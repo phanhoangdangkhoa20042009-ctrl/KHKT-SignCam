@@ -1,0 +1,30 @@
+{
+  "recommendations": [
+    "saoudrizwan.claude-dev",
+    "ms-playwright.playwright",
+    "ms-python.python",
+    "ms-python.debugpy",
+    "ms-python.vscode-python-envs",
+    "ms-vscode.powershell",
+    "redhat.java",
+    "vscjava.vscode-java-pack",
+    "vscjava.vscode-java-debug",
+    "vscjava.vscode-java-test",
+    "vscjava.vscode-java-dependency",
+    "vscjava.vscode-maven",
+    "vscjava.vscode-gradle",
+    "golang.go",
+    "meta.pyrefly",
+    "ms-azuretools.vscode-containers",
+    "ms-azuretools.vscode-docker",
+    "mechatroner.rainbow-csv",
+    "devsense.phptools-vscode",
+    "antigravity-jules-bridge.antigravity-jules-bridge",
+    "zixfel.ag-auto-click-scroll",
+    "platformio.platformio-ide",
+    "ms-vscode.cpptools",
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "firebase.firebase-vscode"
+  ]
+}

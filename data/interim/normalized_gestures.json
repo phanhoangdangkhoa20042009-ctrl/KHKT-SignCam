@@ -1,0 +1,17 @@
+{
+  "description": "Dữ liệu trung gian sau khi qua One-Euro Filter (làm mịn rung giật) và Resampler (chuẩn hóa về 32 frames)",
+  "preprocessing": {
+    "smoother": "OneEuroFilter(minCutoff=1.2, beta=0.02)",
+    "resampler": "LinearInterpolation(targetFrames=32)",
+    "normalization": "WristOriginCentered(landmark_0_at_0_0)"
+  },
+  "samples": [
+    {
+      "id": "sample_xin_chao_01_norm",
+      "label": "Xin chào",
+      "framesCount": 32,
+      "fingerSpreadVector": [0.85, 0.92, 0.88, 0.80],
+      "kineticEnergyProfile": [0.05, 0.12, 0.45, 0.85, 0.92, 0.78, 0.35, 0.08]
+    }
+  ]
+}

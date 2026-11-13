@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <style>
+        body { margin: 0; padding: 0; background: #070d19; overflow: hidden; }
+        #canvas3d { width: 100vw; height: 100vh; display: block; }
+    </style>
+</head>
+<body>
+    <div id="canvas3d"></div>
+    <script>
+        let scene, camera, renderer, hatGroup, espMountGroup;
+
+        function createScreenCanvasTexture() {
+            const canvas = document.createElement('canvas');
+            canvas.width = 512;
+            canvas.height = 512;
+            const ctx = canvas.getContext('2d');
+            
+            ctx.fillStyle = '#09090b';
+            ctx.fillRect(0, 0, 512, 512);
+
+            ctx.strokeStyle = '#0284c7';
+            ctx.lineWidth = 14;
+            ctx.strokeRect(16, 16, 480, 480);
+
+            ctx.fillStyle = '#38bdf8';
+            ctx.font = 'bold 36px Arial';
+            ctx.textAlign = 'center';
+            ctx.fillText('SIGNCAM 2026', 256, 80);
+
+            ctx.fillStyle = '#0f172a';
+            ctx.fillRect(40, 120, 432, 220);
+            ctx.strokeStyle = '#38bdf8';
+            ctx.lineWidth = 4;
+            ctx.strokeRect(40, 120, 432, 220);
+
+            ctx.fillStyle = '#facc15';
+            ctx.font = '900 68px Arial';
+            ctx.fillText('"XIN CHÀO"', 256, 240);
+
+            ctx.fillStyle = '#22c55e';
+            ctx.font = 'bold 32px Arial';
+            ctx.fillText('Độ tin cậy: 98.6%', 256, 305);
+
+            ctx.fillStyle = '#94a3b8';
+            ctx.font = 'bold 28px Arial';
+            ctx.fillText('60 FPS • N16R8 • ON-DEVICE', 256, 420);
+
+            return new THREE.CanvasTexture(canvas);
+        }
+
+        function createWireMesh(points, colorHex, radius = 0.0075) {
+            const curve = new THREE.CatmullRomCurve3(points);
+            const geo = new THREE.TubeGeometry(curve, 28, radius, 10, false);
+            const mat = new THREE.MeshStandardMaterial({
+                color: colorHex,
+                roughness: 0.25,
+                metalness: 0.15
+            });
+            return new THREE.Mesh(geo, mat);
+        }
+
+        function init() {
+            const container = document.getElementById('canvas3d');
+            const w = window.innerWidth;
+            const h = window.innerHeight;
+
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color(0x070d19);
+
+            camera = new THREE.PerspectiveCamera(40, w / h, 0.1, 100);
+
+            renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+            renderer.setSize(w, h);
+            renderer.setPixelRatio(2.0); // Super-sampled crisp rendering
+            renderer.shadowMap.enabled = true;
+            renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.25;
+            container.appendChild(renderer.domElement);
+
+            // Lighting setup
+            const ambient = new THREE.AmbientLight(0xffffff, 0.85);
+            scene.add(ambient);
+
+            const keyLight = new THREE.DirectionalLight(0xfff7ed, 2.0);
+            keyLight.position.set(5, 7, 5);
+            keyLight.castShadow = true;
+            scene.add(keyLight);
+
+            const fillLight = new THREE.DirectionalLight(0x38bdf8, 1.2);
+            fillLight.position.set(-5, 4, 3);
+            scene.add(fillLight);
+
+            const underLight = new THREE.DirectionalLight(0xfef08a, 1.6);
+            underLight.position.set(0, -6, 2);
+            scene.add(underLight);
+
+            const rimLight = new THREE.DirectionalLight(0xf59e0b, 1.4);
+            rimLight.position.set(0, 3, -5);
+            scene.add(rimLight);
+
+            // Assembly Group
+            hatGroup = new THREE.Group();
+
+            // Materials
+            const capFabricMat = new THREE.MeshStandardMaterial({
+                color: 0x18181b,
+                roughness: 0.88,
+                metalness: 0.05
+            });
+            const petgBlackMat = new THREE.MeshStandardMaterial({
+                color: 0x09090b,
+                roughness: 0.35,
+                metalness: 0.25
+            });
+            const brassMat = new THREE.MeshStandardMaterial({
+                color: 0xca8a04,
+                roughness: 0.2,
+                metalness: 0.9
+            });
+            const silverMat = new THREE.MeshStandardMaterial({
+                color: 0xcfd8dc,
+                roughness: 0.15,
+                metalness: 0.95
+            });
+            const goldPinMat = new THREE.MeshStandardMaterial({
+                color: 0xfacc15,
+                roughness: 0.15,
+                metalness: 0.92
+            });
+            const fpcOrangeMat = new THREE.MeshStandardMaterial({
+                color: 0xd97706,
+                roughness: 0.45,
+                metalness: 0.1
+            });
+
+            // 1. Cap Crown (Thân nón vải cotton)
+            const crownGeo = new THREE.SphereGeometry(1.2, 48, 36, 0, Math.PI * 2, 0, Math.PI * 0.52);
+            const crown = new THREE.Mesh(crownGeo, capFabricMat);
+            hatGroup.add(crown);
+
+            // Nút đỉnh nón
+            const btnGeo = new THREE.SphereGeometry(0.08, 20, 20);
+            const topBtn = new THREE.Mesh(btnGeo, capFabricMat);
+            topBtn.position.set(0, 1.2, 0);
+            hatGroup.add(topBtn);
+
+            // 2. Lưỡi trai cong (Brim / Visor)
+            const visorShape = new THREE.Shape();
+            visorShape.moveTo(-1.0, 0);
+            visorShape.quadraticCurveTo(-0.7, 1.3, 0, 1.45);
+            visorShape.quadraticCurveTo(0.7, 1.3, 1.0, 0);
+            visorShape.quadraticCurveTo(0, 0.45, -1.0, 0);
+
+            const extrudeSettings = {
+                steps: 3,
+                depth: 0.04,
+                bevelEnabled: true,
+                bevelThickness: 0.02,
+                bevelSize: 0.02,
+                bevelSegments: 4
+            };
+            const visorGeo = new THREE.ExtrudeGeometry(visorShape, extrudeSettings);
+            const visor = new THREE.Mesh(visorGeo, capFabricMat);
+            visor.rotation.x = -Math.PI / 2 + 0.12;
+            visor.position.set(0, -0.05, 0.35);
+            hatGroup.add(visor);
+
+            // 3. MẶT DƯỚI LƯỠI TRAI: CỤM ĐIỀU KHIỂN ESP32-S3 WROOM CAM N16R8 (CHUẨN CHỮ NHẬT DIP-40)
+            espMountGroup = new THREE.Group();
+            espMountGroup.position.set(0, -0.09, 0.92);
+            espMountGroup.rotation.x = 0.12;
+
+            // Khung gá in 3D PETG chữ nhật ôm trọn bo mạch
+            const bracketGeo = new THREE.BoxGeometry(0.52, 0.04, 1.08);
+            const bracket = new THREE.Mesh(bracketGeo, petgBlackMat);
+            espMountGroup.add(bracket);
+
+            // Bo mạch ESP32-S3 PCB đen chuẩn tỉ lệ chữ nhật dài 28x65mm
+            const pcbGeo = new THREE.BoxGeometry(0.42, 0.025, 0.98);
+            const pcbMat = new THREE.MeshStandardMaterial({ color: 0x18181b, roughness: 0.5 });
+            const pcb = new THREE.Mesh(pcbGeo, pcbMat);
+            pcb.position.y = -0.03;
+            espMountGroup.add(pcb);
+
+            // 40 Chân cắm kim loại mạ vàng: 20 chân bên trái, 20 chân bên phải
+            const pinGeo = new THREE.BoxGeometry(0.016, 0.045, 0.016);
+            for (let i = 0; i < 20; i++) {
+                const zPos = -0.42 + i * 0.044;
+                const pL = new THREE.Mesh(pinGeo, goldPinMat);
+                pL.position.set(-0.19, -0.04, zPos);
+                espMountGroup.add(pL);
+                const pR = new THREE.Mesh(pinGeo, goldPinMat);
+                pR.position.set(0.19, -0.04, zPos);
+                espMountGroup.add(pR);
+            }
+
+            // Tấm chắn RF Shield kim loại dập logo ESPRESSIF
+            const shieldGeo = new THREE.BoxGeometry(0.28, 0.03, 0.45);
+            const shield = new THREE.Mesh(shieldGeo, silverMat);
+            shield.position.set(0, -0.045, -0.02);
+            espMountGroup.add(shield);
+
+            // 2 Cổng Type-C kim loại ở đuôi bo (USB-OTG & UART)
+            const portGeo = new THREE.BoxGeometry(0.12, 0.045, 0.08);
+            const port1 = new THREE.Mesh(portGeo, silverMat);
+            port1.position.set(-0.11, -0.04, -0.49);
+            const port2 = new THREE.Mesh(portGeo, silverMat);
+            port2.position.set(0.11, -0.04, -0.49);
+            espMountGroup.add(port1);
+            espMountGroup.add(port2);
+
+            // 2 Nút bấm RST & BOOT
+            const btnRst = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.03, 12), silverMat);
+            btnRst.position.set(-0.16, -0.035, -0.40);
+            const btnBoot = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.03, 12), silverMat);
+            btnBoot.position.set(0.16, -0.035, -0.40);
+            espMountGroup.add(btnRst);
+            espMountGroup.add(btnBoot);
+
+            // Đầu nối cáp FPC màu trắng
+            const fpcConnector = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.02, 0.06), silverMat);
+            fpcConnector.position.set(0, -0.035, 0.38);
+            espMountGroup.add(fpcConnector);
+
+            // Cáp bẹ FPC dẹt màu cam vàng dẫn ra camera
+            const fpcRibbon = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.01, 0.12), fpcOrangeMat);
+            fpcRibbon.position.set(0, -0.04, 0.44);
+            espMountGroup.add(fpcRibbon);
+
+            // 4 Ốc ren đồng M2
+            const insertGeo = new THREE.CylinderGeometry(0.025, 0.025, 0.06, 12);
+            [[-0.23, -0.46], [0.23, -0.46], [-0.23, 0.46], [0.23, 0.46]].forEach(pos => {
+                const ins = new THREE.Mesh(insertGeo, brassMat);
+                ins.position.set(pos[0], -0.02, pos[1]);
+                espMountGroup.add(ins);
+            });
+
+            // 4. MODULE CAMERA OV2640 PHẲNG MINI THẬT (GẮN NGHIÊNG CHÚC 42 ĐỘ)
+            const camGroup = new THREE.Group();
+            camGroup.position.set(0, -0.06, 0.52);
+            camGroup.rotation.x = -42 * Math.PI / 180;
+
+            const camMiniGeo = new THREE.BoxGeometry(0.16, 0.16, 0.08);
+            const camMini = new THREE.Mesh(camMiniGeo, petgBlackMat);
+            camGroup.add(camMini);
+
+            const lensRing = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.05, 0.04, 24), silverMat);
+            lensRing.rotation.x = Math.PI / 2;
+            lensRing.position.z = 0.05;
+            camGroup.add(lensRing);
+
+            const lensGlass = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.01, 24), 
+                new THREE.MeshStandardMaterial({ color: 0x00e5ff, roughness: 0.1, metalness: 0.95 }));
+            lensGlass.rotation.x = Math.PI / 2;
+            lensGlass.position.z = 0.07;
+            camGroup.add(lensGlass);
+
+            espMountGroup.add(camGroup);
+
+            // 5. MICRO I2S MEMS INMP441 Ở CHÓP MŨI (CHÂN 2x3 SONG SONG)
+            const micGroup = new THREE.Group();
+            micGroup.position.set(0, -0.02, 0.76);
+
+            const micPcb = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.015, 24), petgBlackMat);
+            micGroup.add(micPcb);
+
+            const micHole = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 0.02, 12), brassMat);
+            micGroup.add(micHole);
+
+            // 6 Chân cắm 2 hàng song song (2x3)
+            [-0.035, 0, 0.035].forEach(x => {
+                [-0.025, 0.025].forEach(z => {
+                    const pin = new THREE.Mesh(new THREE.BoxGeometry(0.012, 0.04, 0.012), goldPinMat);
+                    pin.position.set(x, -0.025, z);
+                    micGroup.add(pin);
+                });
+            });
+
+            espMountGroup.add(micGroup);
+
+            // ==================================================================
+            // HỆ THỐNG DÂY ĐIỆN VẬT LÝ NỐI TỪNG CHÂN (WIRES IN 3D)
+            // ==================================================================
+            // Bó 1: 5 DÂY NỐI MICRO INMP441 (Mặt dưới lưỡi trai)
+            // Dây Đỏ (3.3V VDD): từ chân 3V3 (trái pin 20, z=0.416) -> VDD mic
+            espMountGroup.add(createWireMesh([
+                new THREE.Vector3(-0.19, -0.04, 0.416),
+                new THREE.Vector3(-0.14, -0.065, 0.52),
+                new THREE.Vector3(-0.06, -0.055, 0.65),
+                new THREE.Vector3(0, -0.045, 0.735)
+            ], 0xef4444, 0.008));
+
+            // Dây Vàng (SD - GPIO 6): từ chân GPIO 6 (trái pin 16, z=0.24) -> SD mic
+            espMountGroup.add(createWireMesh([
+                new THREE.Vector3(-0.19, -0.04, 0.24),
+                new THREE.Vector3(-0.12, -0.065, 0.45),
+                new THREE.Vector3(-0.02, -0.055, 0.62),
+                new THREE.Vector3(0.035, -0.045, 0.735)
+            ], 0xfacc15, 0.008));
+
+            // Dây Cam (WS - GPIO 5): từ chân GPIO 5 (trái pin 17, z=0.284) -> WS mic
+            espMountGroup.add(createWireMesh([
+                new THREE.Vector3(-0.19, -0.04, 0.284),
+                new THREE.Vector3(-0.10, -0.065, 0.48),
+                new THREE.Vector3(-0.04, -0.055, 0.65),
+                new THREE.Vector3(0, -0.045, 0.785)
+            ], 0xf97316, 0.008));
+
+            // Dây Nâu (SCK - GPIO 4): từ chân GPIO 4 (trái pin 18, z=0.328) -> SCK mic
+            espMountGroup.add(createWireMesh([
+                new THREE.Vector3(-0.19, -0.04, 0.328),
+                new THREE.Vector3(-0.08, -0.065, 0.50),
+                new THREE.Vector3(0.02, -0.055, 0.68),
+                new THREE.Vector3(0.035, -0.045, 0.785)
+            ], 0xa16207, 0.008));
+
+            // Dây Đen (GND & L/R): từ chân GND (phải pin 1, z=-0.42) -> chạy dọc mép phải -> GND mic
+            espMountGroup.add(createWireMesh([
+                new THREE.Vector3(0.19, -0.04, -0.42),
+                new THREE.Vector3(0.24, -0.055, 0.0),
+                new THREE.Vector3(0.18, -0.065, 0.45),
+                new THREE.Vector3(0.05, -0.055, 0.65),
+                new THREE.Vector3(-0.035, -0.045, 0.735)
+            ], 0x334155, 0.009));
+
+            // Bó 2: CÁP TYPE-C TỪ ĐUÔI ESP32 (USB-OTG) CHẠY VỀ SAU GÁY
+            espMountGroup.add(createWireMesh([
+                new THREE.Vector3(-0.11, -0.04, -0.49),
+                new THREE.Vector3(-0.11, -0.03, -0.65),
+                new THREE.Vector3(-0.05, 0.02, -0.85)
+            ], 0xdc2626, 0.014));
+
+            hatGroup.add(espMountGroup);
+
+            // 6. MẶT TRÊN LƯỠI TRAI: MÀN HÌNH TFT 1.44" ST7735 (NGỬA 15 ĐỘ)
+            const tftGroup = new THREE.Group();
+            tftGroup.position.set(0, 0.02, 0.8);
+            tftGroup.rotation.x = 15 * Math.PI / 180;
+
+            const tftBase = new THREE.Mesh(new THREE.BoxGeometry(0.65, 0.05, 0.65), 
+                new THREE.MeshStandardMaterial({ color: 0x1e3a8a, roughness: 0.4 }));
+            tftGroup.add(tftBase);
+
+            const pinBar = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.04, 0.06), petgBlackMat);
+            pinBar.position.set(0, 0.03, -0.28);
+            tftGroup.add(pinBar);
+
+            for (let i = 0; i < 8; i++) {
+                const p = new THREE.Mesh(new THREE.BoxGeometry(0.015, 0.05, 0.015), goldPinMat);
+                p.position.set(-0.24 + i * 0.068, 0.06, -0.28);
+                tftGroup.add(p);
+            }
+
+            const screenMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.52, 0.52), 
+                new THREE.MeshBasicMaterial({ map: createScreenCanvasTexture() }));
+            screenMesh.rotation.x = -Math.PI / 2;
+            screenMesh.position.y = 0.03;
+            tftGroup.add(screenMesh);
+
+            hatGroup.add(tftGroup);
+
+            // Bó 3: 8 DÂY TFT XUYÊN QUA RÃNH VÀNH NÓN LÊN MÀN HÌNH
+            const tftWireColors = [0x334155, 0xef4444, 0xf97316, 0x22c55e, 0xfacc15, 0x0284c7, 0xa855f7, 0xef4444];
+            for (let i = 0; i < 8; i++) {
+                const xTop = -0.24 + i * 0.068;
+                const xBot = -0.15 + i * 0.042;
+                hatGroup.add(createWireMesh([
+                    new THREE.Vector3(xBot, -0.14, 0.65),
+                    new THREE.Vector3(xTop * 0.8, -0.06, 0.62),
+                    new THREE.Vector3(xTop, 0.04, 0.58)
+                ], tftWireColors[i], 0.007));
+            }
+
+            // 7. BÊN HÔNG NÓN: HỘP ÂM THANH PETG CỦ LOA 4Ω 3W + DAC MAX98357A
+            const spkGroup = new THREE.Group();
+            spkGroup.position.set(1.15, 0.15, 0.1);
+            spkGroup.rotation.y = Math.PI / 2 - 0.2;
+
+            const podHousing = new THREE.Mesh(new THREE.CylinderGeometry(0.3, 0.32, 0.18, 32), petgBlackMat);
+            podHousing.rotation.x = Math.PI / 2;
+            spkGroup.add(podHousing);
+
+            const spkRing = new THREE.Mesh(new THREE.RingGeometry(0.22, 0.28, 32), silverMat);
+            spkRing.position.z = 0.1;
+            spkGroup.add(spkRing);
+
+            const spkCone = new THREE.Mesh(new THREE.CircleGeometry(0.22, 32), 
+                new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.8 }));
+            spkCone.position.z = 0.095;
+            spkGroup.add(spkCone);
+
+            hatGroup.add(spkGroup);
+
+            // Bó 4: 5 DÂY NGUỒN VÀ I2S TỪ ESP32 CHẠY DỌC VIỀN NÓN SANG HỘP LOA
+            const spkWireColors = [0xdc2626, 0x334155, 0xa855f7, 0x0284c7, 0x22c55e];
+            for (let i = 0; i < 5; i++) {
+                const yOff = -0.10 + i * 0.015;
+                hatGroup.add(createWireMesh([
+                    new THREE.Vector3(-0.18, yOff, 0.70),
+                    new THREE.Vector3(0.40, yOff - 0.02, 0.65),
+                    new THREE.Vector3(0.85, yOff + 0.05, 0.40),
+                    new THREE.Vector3(1.10, 0.10 + i * 0.02, 0.12)
+                ], spkWireColors[i], 0.008));
+            }
+
+            // 8. ĐUÔI NÓN: KẸP CÁP VÀ CÁP NGUỒN TYPE-C
+            const rearGroup = new THREE.Group();
+            rearGroup.position.set(0, -0.05, -1.18);
+
+            const clamp = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.12, 0.08), 
+                new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.3 }));
+            rearGroup.add(clamp);
+
+            const curve = new THREE.CatmullRomCurve3([
+                new THREE.Vector3(0, 0, 0),
+                new THREE.Vector3(0, -0.3, -0.1),
+                new THREE.Vector3(0.05, -0.8, -0.2),
+                new THREE.Vector3(0.1, -1.4, -0.25)
+            ]);
+            const cable = new THREE.Mesh(new THREE.TubeGeometry(curve, 20, 0.028, 8, false), 
+                new THREE.MeshStandardMaterial({ color: 0xef4444, roughness: 0.6 }));
+            rearGroup.add(cable);
+
+            hatGroup.add(rearGroup);
+
+            scene.add(hatGroup);
+        }
+
+        function setView(pos, lookAt) {
+            camera.position.set(pos[0], pos[1], pos[2]);
+            camera.lookAt(new THREE.Vector3(lookAt[0], lookAt[1], lookAt[2]));
+            renderer.render(scene, camera);
+        }
+
+        window.onload = () => {
+            init();
+            setView([2.4, 1.4, 2.6], [0, 0, 0.3]);
+        };
+    </script>
+</body>
+</html>

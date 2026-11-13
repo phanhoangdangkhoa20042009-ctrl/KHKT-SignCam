@@ -1,0 +1,643 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="100%" height="100%">
+    <defs>
+        <!-- Background Gradients -->
+        <linearGradient id="bg_grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#070d19"/>
+            <stop offset="50%" stop-color="#0b1528"/>
+            <stop offset="100%" stop-color="#050a14"/>
+        </linearGradient>
+        <linearGradient id="panel_grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(15, 23, 42, 0.92)"/>
+            <stop offset="100%" stop-color="rgba(10, 15, 30, 0.98)"/>
+        </linearGradient>
+        <linearGradient id="visor_bottom_grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#1e293b"/>
+            <stop offset="50%" stop-color="#243044"/>
+            <stop offset="100%" stop-color="#0f172a"/>
+        </linearGradient>
+        <linearGradient id="visor_top_grad" x1="0" y1="1" x2="0" y2="0">
+            <stop offset="0%" stop-color="#1e293b"/>
+            <stop offset="70%" stop-color="#2a384e"/>
+            <stop offset="100%" stop-color="#182232"/>
+        </linearGradient>
+        <linearGradient id="cap_fabric" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#2d3748"/>
+            <stop offset="50%" stop-color="#1a202c"/>
+            <stop offset="100%" stop-color="#111827"/>
+        </linearGradient>
+
+        <!-- Glow & Shadow Filters -->
+        <filter id="neon_cyan" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="6" result="blur"/>
+            <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+        <filter id="neon_amber" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="6" flood-color="#f59e0b" result="blur"/>
+            <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+        <filter id="panel_shadow" x="-3%" y="-3%" width="106%" height="106%">
+            <feDropShadow dx="0" dy="14" stdDeviation="18" flood-color="rgba(0,0,0,0.6)"/>
+        </filter>
+    </defs>
+
+    <!-- Deep Tech Blueprint Background -->
+    <rect width="3840" height="2160" fill="url(#bg_grad)"/>
+
+    <!-- Subtle Technical Grid -->
+    <g opacity="0.05">
+        <pattern id="grid_dots" width="80" height="80" patternUnits="userSpaceOnUse">
+            <path d="M 80 0 L 0 0 0 80" fill="none" stroke="#38bdf8" stroke-width="1.2"/>
+            <circle cx="0" cy="0" r="2.5" fill="#38bdf8"/>
+        </pattern>
+        <rect width="3840" height="2160" fill="url(#grid_dots)"/>
+    </g>
+
+    <!-- Border HUD -->
+    <g stroke="#0284c7" stroke-width="2" fill="none" opacity="0.35">
+        <rect x="40" y="40" width="3760" height="2080" rx="14"/>
+        <path d="M 30 90 L 30 30 L 90 30" stroke="#38bdf8" stroke-width="5"/>
+        <path d="M 3810 90 L 3810 30 L 3750 30" stroke="#38bdf8" stroke-width="5"/>
+        <path d="M 30 2070 L 30 2130 L 90 2130" stroke="#38bdf8" stroke-width="5"/>
+        <path d="M 3810 2070 L 3810 2130 L 3750 2130" stroke="#38bdf8" stroke-width="5"/>
+    </g>
+
+    <!-- MASTER TITLE BANNER -->
+    <g transform="translate(80, 75)">
+        <text x="0" y="45" font-family="'Segoe UI', Roboto, sans-serif" font-size="46" font-weight="900" fill="#f8fafc" letter-spacing="1.5">
+            SIGNCAM AI SMART HAT <tspan fill="#38bdf8">V2.0</tspan> — BẢN VẼ HÌNH CHIẾU CÁC MẶT CHI TIẾT
+        </text>
+        <text x="0" y="85" font-family="'Segoe UI', Roboto, sans-serif" font-size="22" font-weight="600" fill="#94a3b8" letter-spacing="0.5">
+            ĐẶC TẢ VỊ TRÍ LẮP ĐẶT 100% LINH KIỆN VẬT LÝ THẬT TRÊN TỪNG MẶT MŨ • CHUẨN THI KHOA HỌC KỸ THUẬT QUỐC GIA
+        </text>
+        <line x1="0" y1="108" x2="2000" y2="108" stroke="#0284c7" stroke-width="3" opacity="0.8"/>
+        <rect x="2005" y="104" width="40" height="8" rx="2" fill="#38bdf8"/>
+    </g>
+
+    <!-- ====================================================================== -->
+    <!-- VIEW 1 (TOP-LEFT): MẶT DƯỚI LƯỠI TRAI (BOTTOM / UNDERSIDE VIEW)        -->
+    <!-- ====================================================================== -->
+    <g transform="translate(80, 205)" filter="url(#panel_shadow)">
+        <!-- Panel Enclosure -->
+        <rect width="1800" height="910" rx="20" fill="url(#panel_grad)" stroke="#0284c7" stroke-width="2.5"/>
+        <rect x="0" y="0" width="1800" height="10" rx="5" fill="#38bdf8"/>
+        
+        <!-- Section Header -->
+        <g transform="translate(40, 45)">
+            <rect width="44" height="44" rx="10" fill="#0284c7"/>
+            <text x="22" y="30" font-family="Arial" font-size="26" font-weight="900" fill="#ffffff" text-anchor="middle">A</text>
+            <text x="60" y="32" font-family="'Segoe UI', sans-serif" font-size="28" font-weight="900" fill="#f8fafc">MẶT DƯỚI LƯỠI TRAI (BOTTOM / UNDERSIDE VIEW)</text>
+            <text x="60" y="58" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#38bdf8">Khu vực chứa Bo Xử Lý AI ESP32-S3 CAM, Camera OV2640 chúc 42° và Micro INMP441 2x3</text>
+        </g>
+
+        <!-- Mechanical Visor Underside Graphic -->
+        <g transform="translate(560, 480) scale(0.88)">
+            <!-- Outer Brim Contour (Mặt dưới vành lưỡi trai) -->
+            <path d="M -480 -80 C -420 180, -260 350, 0 380 C 260 350, 420 180, 480 -80 C 350 -20, 180 20, 0 25 C -180 20, -350 -20, -480 -80 Z" 
+                  fill="url(#visor_bottom_grad)" stroke="#475569" stroke-width="4"/>
+            
+            <!-- Visor Fabric Stitches & Edge Trim -->
+            <path d="M -440 -60 C -380 160, -240 320, 0 350 C 240 320, 380 160, 440 -60" fill="none" stroke="#334155" stroke-width="2" stroke-dasharray="8,6"/>
+            <path d="M -410 -40 C -350 140, -220 290, 0 320 C 220 290, 350 140, 410 -40" fill="none" stroke="#0284c7" stroke-width="1.5" opacity="0.4"/>
+
+            <!-- 1. CỤM ESP32-S3 WROOM CAM (DIP-40 DÀI 28x65mm THẬT) -->
+            <g transform="translate(0, 110)">
+                <!-- 3D Printed Base Mount (Đế nhựa in 3D PETG chữ nhật dài) -->
+                <rect x="-115" y="-140" width="230" height="330" rx="14" fill="#0f172a" stroke="#0284c7" stroke-width="2.5"/>
+                
+                <!-- 4 Ốc vặn M2 có tán ren đồng (Brass Heat-set Inserts) -->
+                <circle cx="-100" cy="-120" r="8" fill="#ca8a04" stroke="#fef08a" stroke-width="2"/>
+                <circle cx="100" cy="-120" r="8" fill="#ca8a04" stroke="#fef08a" stroke-width="2"/>
+                <circle cx="-100" cy="170" r="8" fill="#ca8a04" stroke="#fef08a" stroke-width="2"/>
+                <circle cx="100" cy="170" r="8" fill="#ca8a04" stroke="#fef08a" stroke-width="2"/>
+
+                <!-- The ESP32-S3 Board (Dạng chữ nhật chuẩn 28x65mm) -->
+                <rect x="-85" y="-125" width="170" height="300" rx="8" fill="#18181b" stroke="#3f3f46" stroke-width="2"/>
+                
+                <!-- 40 Chân cắm kim loại DIP-40 (20 chân mỗi bên) -->
+                <g fill="#facc15" stroke="#ca8a04" stroke-width="0.8">
+                    <!-- 20 Chân bên trái -->
+                    <circle cx="-75" cy="-110" r="3"/><circle cx="-75" cy="-96" r="3"/><circle cx="-75" cy="-82" r="3"/><circle cx="-75" cy="-68" r="3"/>
+                    <circle cx="-75" cy="-54" r="3"/><circle cx="-75" cy="-40" r="3"/><circle cx="-75" cy="-26" r="3"/><circle cx="-75" cy="-12" r="3"/>
+                    <circle cx="-75" cy="2" r="3"/><circle cx="-75" cy="16" r="3"/><circle cx="-75" cy="30" r="3"/><circle cx="-75" cy="44" r="3"/>
+                    <circle cx="-75" cy="58" r="3"/><circle cx="-75" cy="72" r="3"/><circle cx="-75" cy="86" r="3"/><circle cx="-75" cy="100" r="3"/>
+                    <circle cx="-75" cy="114" r="3"/><circle cx="-75" cy="128" r="3"/><circle cx="-75" cy="142" r="3"/><circle cx="-75" cy="156" r="3"/>
+                    <!-- 20 Chân bên phải -->
+                    <circle cx="75" cy="-110" r="3"/><circle cx="75" cy="-96" r="3"/><circle cx="75" cy="-82" r="3"/><circle cx="75" cy="-68" r="3"/>
+                    <circle cx="75" cy="-54" r="3"/><circle cx="75" cy="-40" r="3"/><circle cx="75" cy="-26" r="3"/><circle cx="75" cy="-12" r="3"/>
+                    <circle cx="75" cy="2" r="3"/><circle cx="75" cy="16" r="3"/><circle cx="75" cy="30" r="3"/><circle cx="75" cy="44" r="3"/>
+                    <circle cx="75" cy="58" r="3"/><circle cx="75" cy="72" r="3"/><circle cx="75" cy="86" r="3"/><circle cx="75" cy="100" r="3"/>
+                    <circle cx="75" cy="114" r="3"/><circle cx="75" cy="128" r="3"/><circle cx="75" cy="142" r="3"/><circle cx="75" cy="156" r="3"/>
+                </g>
+
+                <!-- Dual Type-C Ports (Quay về phía sau nón) -->
+                <rect x="-65" y="-142" width="45" height="20" rx="4" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5"/>
+                <rect x="20" y="-142" width="45" height="20" rx="4" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1.5"/>
+                <text x="-42" y="-147" font-family="Arial" font-size="10" font-weight="900" fill="#38bdf8" text-anchor="middle">USB-OTG</text>
+                <text x="42" y="-147" font-family="Arial" font-size="10" font-weight="900" fill="#94a3b8" text-anchor="middle">UART</text>
+
+                <!-- Buttons RST & BOOT -->
+                <circle cx="-68" cy="-115" r="5" fill="#94a3b8"/><text x="-68" y="-103" font-family="Arial" font-size="8" fill="#fff" text-anchor="middle">RST</text>
+                <circle cx="68" cy="-115" r="5" fill="#94a3b8"/><text x="68" y="-103" font-family="Arial" font-size="8" fill="#fff" text-anchor="middle">BOOT</text>
+
+                <!-- RF Shield Metallic ESP32-S3 WROOM-1 N16R8 -->
+                <rect x="-55" y="-85" width="110" height="150" rx="5" fill="#cbd5e1" stroke="#94a3b8" stroke-width="2"/>
+                <text x="0" y="-55" font-family="Arial" font-size="13" font-weight="900" fill="#0f172a" text-anchor="middle">ESPRESSIF</text>
+                <text x="0" y="-35" font-family="Arial" font-size="15" font-weight="900" fill="#0f172a" text-anchor="middle">ESP32-S3</text>
+                <text x="0" y="-18" font-family="Arial" font-size="10" font-weight="bold" fill="#334155" text-anchor="middle">WROOM-1 N16R8</text>
+                <rect x="-20" y="-10" width="40" height="20" rx="3" fill="#334155"/>
+                <text x="0" y="4" font-family="Courier" font-size="8" font-weight="bold" fill="#fff" text-anchor="middle">QR CODE</text>
+
+                <!-- FPC Ribbon Connector at Front -->
+                <rect x="-40" y="80" width="80" height="16" rx="3" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+                <rect x="-30" y="96" width="60" height="24" fill="#d97706"/>
+                <text x="0" y="92" font-family="Arial" font-size="9" font-weight="bold" fill="#0f172a" text-anchor="middle">CÁP FPC</text>
+
+                <!-- Antenna PCB -->
+                <path d="M -35 140 h 70 v 15 h -15 v -10 h -15 v 10 h -15 v -10 h -25" fill="none" stroke="#d97706" stroke-width="2.5"/>
+            </g>
+
+            <!-- 2. CỤM CAMERA OV2640 MINI THẬT GÓC CHÚC 42° (Nối qua cáp FPC) -->
+            <g transform="translate(0, 275)">
+                <!-- Ngàm in 3D vát nghiêng 42 độ ôm camera mini 8.5x8.5mm -->
+                <polygon points="-40,-12 40,-12 32,38 -32,38" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+                <rect x="-28" y="-6" width="56" height="38" rx="5" fill="#09090b" stroke="#d97706" stroke-width="1.5"/>
+                <circle cx="0" cy="12" r="15" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+                <circle cx="0" cy="12" r="8" fill="#0284c7"/>
+                <circle cx="0" cy="12" r="3.5" fill="#0369a1"/>
+                <circle cx="-2" cy="10" r="1.8" fill="#fff" opacity="0.85"/>
+                <text x="0" y="-20" font-family="Arial" font-size="12" font-weight="900" fill="#f59e0b" text-anchor="middle">CAMERA OV2640 (CHÚC 42°)</text>
+                <text x="0" y="52" font-family="Arial" font-size="10" font-weight="bold" fill="#fde68a" text-anchor="middle">Mắt mini 8.5x8.5mm nối cáp FPC</text>
+            </g>
+
+            <!-- 3. CỤM MICRO INMP441 MEMS (Đặt tại chóp mũi lưỡi trai) -->
+            <g transform="translate(0, 350)">
+                <!-- Circular PCB -->
+                <circle cx="0" cy="0" r="32" fill="#18181b" stroke="#ca8a04" stroke-width="3"/>
+                <circle cx="0" cy="0" r="6" fill="#ca8a04"/>
+                <circle cx="0" cy="0" r="2.5" fill="#000"/>
+                <!-- 2x3 Parallel Header Pins (Row 1: L/R, WS, SCK | Row 2: GND, VDD, SD) -->
+                <rect x="-24" y="-22" width="48" height="15" rx="3" fill="#0f172a" stroke="#eab308" stroke-width="1.5"/>
+                <circle cx="-16" cy="-15" r="3.5" fill="#facc15"/>
+                <circle cx="0" cy="-15" r="3.5" fill="#facc15"/>
+                <circle cx="16" cy="-15" r="3.5" fill="#facc15"/>
+                
+                <rect x="-24" y="8" width="48" height="15" rx="3" fill="#0f172a" stroke="#eab308" stroke-width="1.5"/>
+                <circle cx="-16" cy="15" r="3.5" fill="#facc15"/>
+                <circle cx="0" cy="15" r="3.5" fill="#facc15"/>
+                <circle cx="16" cy="15" r="3.5" fill="#facc15"/>
+
+                <text x="0" y="50" font-family="Arial" font-size="13" font-weight="900" fill="#22c55e" text-anchor="middle">MICRO INMP441 (CHÂN 2x3)</text>
+                <text x="0" y="68" font-family="Arial" font-size="11" font-weight="bold" fill="#94a3b8" text-anchor="middle">Lỗ mic chĩa ra mép ngoài</text>
+            </g>
+
+            <!-- Rãnh luồn cáp âm (Recessed Cable Routing) -->
+            <path d="M 0 0 L 0 50" fill="none" stroke="#22c55e" stroke-width="3" stroke-dasharray="4,4"/>
+            <path d="M 0 50 L 0 100" fill="none" stroke="#f59e0b" stroke-width="3" stroke-dasharray="4,4"/>
+            <path d="M 0 -80 L 0 -130" fill="none" stroke="#38bdf8" stroke-width="4" stroke-dasharray="6,4"/>
+            <text x="25" y="-100" font-family="Arial" font-size="12" font-weight="bold" fill="#38bdf8">Tuyến cáp Type-C về sau gáy</text>
+        </g>
+
+        <!-- Technical Annotation Box Left -->
+        <g transform="translate(1120, 160)">
+            <rect width="630" height="690" rx="16" fill="rgba(15, 23, 42, 0.85)" stroke="#1e293b" stroke-width="2"/>
+            <text x="30" y="45" font-family="'Segoe UI', sans-serif" font-size="22" font-weight="900" fill="#38bdf8">ĐẶC TẢ CHI TIẾT MẶT DƯỚI LƯỠI TRAI</text>
+            
+            <g transform="translate(30, 80)">
+                <circle cx="10" cy="10" r="10" fill="#0284c7"/>
+                <text x="10" y="15" font-family="Arial" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+                <text x="32" y="16" font-family="'Segoe UI', sans-serif" font-size="18" font-weight="bold" fill="#f8fafc">ESP32-S3 WROOM CAM:</text>
+                <text x="32" y="42" font-family="'Segoe UI', sans-serif" font-size="15" fill="#cbd5e1">• Gắn áp sát mặt dưới vành nón bằng đế in 3D PETG.</text>
+                <text x="32" y="68" font-family="'Segoe UI', sans-serif" font-size="15" fill="#cbd5e1">• Cổng USB-OTG hướng ra sau đón cáp Type-C từ gáy.</text>
+                <text x="32" y="94" font-family="'Segoe UI', sans-serif" font-size="15" fill="#cbd5e1">• 4 lỗ ốc M2 khóa chặt chống rung lắc khi chuyển động.</text>
+
+                <circle cx="10" cy="140" r="10" fill="#f59e0b"/>
+                <text x="10" y="145" font-family="Arial" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+                <text x="32" y="146" font-family="'Segoe UI', sans-serif" font-size="18" font-weight="bold" fill="#f8fafc">Camera OV2640 Góc Chúc 42°:</text>
+                <text x="32" y="172" font-family="'Segoe UI', sans-serif" font-size="15" fill="#cbd5e1">• Ngàm in 3D nghiêng cố định 42° so với mặt phẳng vành.</text>
+                <text x="32" y="198" font-family="'Segoe UI', sans-serif" font-size="15" fill="#cbd5e1">• Ống kính NoIR 120° bao quát cử chỉ từ ngực đến bụng.</text>
+                <text x="32" y="224" font-family="'Segoe UI', sans-serif" font-size="15" fill="#cbd5e1">• Vị trí đối xứng chính giữa trục nón, bắt đều 2 tay.</text>
+
+                <circle cx="10" cy="270" r="10" fill="#22c55e"/>
+                <text x="10" y="275" font-family="Arial" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+                <text x="32" y="276" font-family="'Segoe UI', sans-serif" font-size="18" font-weight="bold" fill="#f8fafc">Micro INMP441 I2S MEMS (Chân 2x3):</text>
+                <text x="32" y="302" font-family="'Segoe UI', sans-serif" font-size="15" fill="#cbd5e1">• Đặt tại mép ngoài cùng của lưỡi trai, lỗ mic hướng ra trước.</text>
+                <text x="32" y="328" font-family="'Segoe UI', sans-serif" font-size="15" fill="#cbd5e1">• Chân 2 hàng song song: Hàng 1 (L/R, WS, SCK), Hàng 2 (GND, VDD, SD).</text>
+                <text x="32" y="354" font-family="'Segoe UI', sans-serif" font-size="15" fill="#cbd5e1">• Thu trọn giọng nói đối phương, cách xa tiếng thở người đội.</text>
+
+                <circle cx="10" cy="400" r="10" fill="#a855f7"/>
+                <text x="10" y="405" font-family="Arial" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+                <text x="32" y="406" font-family="'Segoe UI', sans-serif" font-size="18" font-weight="bold" fill="#f8fafc">Đường Dây Xuyên Vành Lên Màn Hình:</text>
+                <text x="32" y="432" font-family="'Segoe UI', sans-serif" font-size="15" fill="#cbd5e1">• Khe hẹp 2x22mm xuyên qua vành nón lên mặt trên.</text>
+                <text x="32" y="458" font-family="'Segoe UI', sans-serif" font-size="15" fill="#cbd5e1">• Chiều dài dây chỉ 2.5cm nối từ chân ESP32 lên TFT 1.44".</text>
+                <text x="32" y="484" font-family="'Segoe UI', sans-serif" font-size="15" fill="#cbd5e1">• Triệt tiêu hoàn toàn hiện tượng suy hao xung nhịp SPI 27MHz.</text>
+            </g>
+        </g>
+    </g>
+
+    <!-- ====================================================================== -->
+    <!-- VIEW 2 (TOP-RIGHT): MẶT TRÊN LƯỠI TRAI & MẶT TRƯỚC (TOP & FRONT VIEW) -->
+    <!-- ====================================================================== -->
+    <g transform="translate(1960, 205)" filter="url(#panel_shadow)">
+        <rect width="1800" height="910" rx="20" fill="url(#panel_grad)" stroke="#ea580c" stroke-width="2.5"/>
+        <rect x="0" y="0" width="1800" height="10" rx="5" fill="#f97316"/>
+        
+        <!-- Section Header -->
+        <g transform="translate(40, 45)">
+            <rect width="44" height="44" rx="10" fill="#ea580c"/>
+            <text x="22" y="30" font-family="Arial" font-size="26" font-weight="900" fill="#ffffff" text-anchor="middle">B</text>
+            <text x="60" y="32" font-family="'Segoe UI', sans-serif" font-size="28" font-weight="900" fill="#f8fafc">MẶT TRÊN LƯỠI TRAI &amp; MẶT TRƯỚC (TOP &amp; FRONT VIEW)</text>
+            <text x="60" y="58" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#fb923c">Khu vực Màn hình TFT 1.44" hiển thị trực quan cho Người đối diện đọc câu dịch</text>
+        </g>
+
+        <!-- Mechanical Visor Top & Crown Front Graphic -->
+        <g transform="translate(560, 520) scale(0.78)">
+            <!-- Front Crown Dome Curve (Mặt trước trán nón) -->
+            <path d="M -440 -120 C -400 -320, -220 -430, 0 -440 C 220 -430, 400 -320, 440 -120 C 350 -40, 200 0, 0 5 C -200 0, -350 -40, -440 -120 Z" 
+                  fill="url(#cap_fabric)" stroke="#475569" stroke-width="3.5"/>
+            
+            <!-- Crown Center Seam -->
+            <path d="M 0 -440 L 0 5" stroke="#334155" stroke-width="3" stroke-dasharray="6,4"/>
+
+            <!-- Top Crown Embroidered Logo -->
+            <g transform="translate(0, -220)">
+                <ellipse cx="0" cy="0" rx="130" ry="70" fill="none" stroke="rgba(56, 189, 248, 0.4)" stroke-width="2" stroke-dasharray="8,4"/>
+                <text x="0" y="8" font-family="'Segoe UI', sans-serif" font-size="30" font-weight="900" fill="#38bdf8" text-anchor="middle" letter-spacing="3">SIGNCAM</text>
+                <text x="0" y="34" font-family="'Segoe UI', sans-serif" font-size="14" font-weight="bold" fill="#94a3b8" text-anchor="middle">AI SMART HAT V2.0</text>
+            </g>
+
+            <!-- Outer Visor Top Surface (Mặt trên lưỡi trai) -->
+            <path d="M -480 -80 C -420 180, -260 350, 0 380 C 260 350, 420 180, 480 -80 C 350 -20, 180 20, 0 25 C -180 20, -350 -20, -480 -80 Z" 
+                  fill="url(#visor_top_grad)" stroke="#475569" stroke-width="4"/>
+            
+            <!-- Accent Stitch Lines on Visor -->
+            <path d="M -430 -60 C -370 160, -230 320, 0 350 C 230 320, 370 160, 430 -60" fill="none" stroke="#ea580c" stroke-width="2" opacity="0.6"/>
+
+            <!-- 1. MÀN HÌNH TFT 1.44" ST7735 ĐẶT TẠI GỐC LƯỠI TRAI (HƯỚNG ĐỐI DIỆN) -->
+            <g transform="translate(0, 110)">
+                <!-- 3D Bezel Base (Khung viền bảo vệ vát nghiêng 15 độ) -->
+                <rect x="-140" y="-120" width="280" height="240" rx="16" fill="#1e3a8a" stroke="#3b82f6" stroke-width="3"/>
+                
+                <!-- 8 Physical Header Pins (GND, VCC, SCL, SDA, RES, DC, CS, BLK) -->
+                <rect x="-120" y="-155" width="240" height="30" rx="6" fill="#0f172a" stroke="#ca8a04" stroke-width="2"/>
+                <text x="0" y="-135" font-family="Arial" font-size="12" font-weight="900" fill="#facc15" text-anchor="middle">8 CHÂN: GND • VCC • SCL • SDA • RES • DC • CS • BLK</text>
+                <!-- Pin indicators -->
+                <circle cx="-100" cy="-140" r="4" fill="#64748b"/>
+                <circle cx="-75" cy="-140" r="4" fill="#ef4444"/>
+                <circle cx="-50" cy="-140" r="4" fill="#f59e0b"/>
+                <circle cx="-25" cy="-140" r="4" fill="#eab308"/>
+                <circle cx="0" cy="-140" r="4" fill="#3b82f6"/>
+                <circle cx="25" cy="-140" r="4" fill="#10b981"/>
+                <circle cx="50" cy="-140" r="4" fill="#8b5cf6"/>
+                <circle cx="75" cy="-140" r="4" fill="#f43f5e"/>
+
+                <!-- Active Display Glass (128x128 SPI ST7735) -->
+                <rect x="-110" y="-90" width="220" height="190" rx="8" fill="#09090b" stroke="#3f3f46" stroke-width="2"/>
+                
+                <!-- Screen Content (Mẫu hiển thị câu dịch thực tế) -->
+                <text x="0" y="-55" font-family="'Segoe UI', Arial" font-size="16" font-weight="900" fill="#38bdf8" text-anchor="middle">SIGNCAM 2026</text>
+                <rect x="-90" y="-35" width="180" height="70" rx="8" fill="#0f172a" stroke="#0284c7" stroke-width="1.5"/>
+                <text x="0" y="2" font-family="'Segoe UI', Arial" font-size="24" font-weight="900" fill="#facc15" text-anchor="middle">"XIN CHÀO"</text>
+                <text x="0" y="24" font-family="'Segoe UI', Arial" font-size="13" font-weight="bold" fill="#22c55e" text-anchor="middle">Độ tin cậy: 98.6%</text>
+
+                <!-- Status Bar on Screen -->
+                <text x="-80" y="75" font-family="Arial" font-size="12" font-weight="bold" fill="#94a3b8">60 FPS</text>
+                <text x="80" y="75" font-family="Arial" font-size="12" font-weight="bold" fill="#38bdf8" text-anchor="end">WIFI ON</text>
+                <circle cx="35" cy="71" r="4" fill="#22c55e"/>
+            </g>
+
+            <!-- 2. LỖ THOÁT ÂM CỦA MICRO Ở MŨI NÓN -->
+            <g transform="translate(0, 350)">
+                <circle cx="0" cy="0" r="14" fill="#18181b" stroke="#ca8a04" stroke-width="2.5"/>
+                <circle cx="0" cy="0" r="5" fill="#facc15"/>
+                <circle cx="0" cy="0" r="2" fill="#000"/>
+                <text x="0" y="32" font-family="Arial" font-size="12" font-weight="900" fill="#e2e8f0" text-anchor="middle">CỔNG THU ÂM MICRO</text>
+            </g>
+
+            <!-- Tầm mắt người đối diện đọc thuận lợi -->
+            <path d="M 0 30 L 0 -80" stroke="#f97316" stroke-width="3" stroke-dasharray="6,4"/>
+            <text x="120" y="-50" font-family="'Segoe UI', sans-serif" font-size="14" font-weight="bold" fill="#f97316">Góc ngửa 15° đón tầm mắt người đứng đối diện</text>
+        </g>
+
+        <!-- Technical Annotation Box Right -->
+        <g transform="translate(1120, 160)">
+            <rect width="630" height="690" rx="16" fill="rgba(15, 23, 42, 0.85)" stroke="#1e293b" stroke-width="2"/>
+            <text x="30" y="45" font-family="'Segoe UI', sans-serif" font-size="22" font-weight="900" fill="#f97316">ĐẶC TẢ CHI TIẾT MẶT TRÊN &amp; TRƯỚC</text>
+            
+            <g transform="translate(30, 80)">
+                <circle cx="10" cy="10" r="10" fill="#ea580c"/>
+                <text x="10" y="15" font-family="Arial" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+                <text x="32" y="16" font-family="'Segoe UI', sans-serif" font-size="18" font-weight="bold" fill="#f8fafc">Màn Hình Màu TFT 1.44" SPI ST7735:</text>
+                <text x="32" y="42" font-family="'Segoe UI', sans-serif" font-size="15" fill="#cbd5e1">• Đặt tại mặt trên vành nón (ngay sát trán nón).</text>
+                <text x="32" y="68" font-family="'Segoe UI', sans-serif" font-size="15" fill="#cbd5e1">• Hướng thẳng về phía người đối diện trong cuộc hội thoại.</text>
+                <text x="32" y="94" font-family="'Segoe UI', sans-serif" font-size="15" fill="#cbd5e1">• Góc ngửa 15° giúp người có chiều cao 1.5 - 1.8m đọc rõ nét.</text>
+
+                <circle cx="10" cy="140" r="10" fill="#3b82f6"/>
+                <text x="10" y="145" font-family="Arial" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+                <text x="32" y="146" font-family="'Segoe UI', sans-serif" font-size="18" font-weight="bold" fill="#f8fafc">Đúng Chuẩn 100% Thứ Tự 8 Chân Vật Lý:</text>
+                <text x="32" y="172" font-family="'Segoe UI', sans-serif" font-size="15" fill="#facc15">• Pin 1: GND | Pin 2: VCC (3.3V) | Pin 3: SCL (SPI Clock)</text>
+                <text x="32" y="198" font-family="'Segoe UI', sans-serif" font-size="15" fill="#facc15">• Pin 4: SDA (MOSI) | Pin 5: RES | Pin 6: DC | Pin 7: CS | Pin 8: BLK</text>
+                <text x="32" y="224" font-family="'Segoe UI', sans-serif" font-size="15" fill="#cbd5e1">• Tuyệt đối không dùng thứ tự generic cũ, khớp chữ in trên bo.</text>
+
+                <circle cx="10" cy="270" r="10" fill="#10b981"/>
+                <text x="10" y="275" font-family="Arial" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+                <text x="32" y="276" font-family="'Segoe UI', sans-serif" font-size="18" font-weight="bold" fill="#f8fafc">Tương Tác Hai Chiều Tức Thời:</text>
+                <text x="32" y="302" font-family="'Segoe UI', sans-serif" font-size="15" fill="#cbd5e1">• Khi người Điếc làm ký hiệu, AI nhận diện và bắn chữ lên màn.</text>
+                <text x="32" y="328" font-family="'Segoe UI', sans-serif" font-size="15" fill="#cbd5e1">• Người đối diện đọc được chữ ngay tức thì không cần nhìn điện thoại.</text>
+                <text x="32" y="354" font-family="'Segoe UI', sans-serif" font-size="15" fill="#cbd5e1">• Song song đó củ loa bên hông phát âm thanh tiếng nói Tiếng Việt.</text>
+
+                <circle cx="10" cy="400" r="10" fill="#eab308"/>
+                <text x="10" y="405" font-family="Arial" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+                <text x="32" y="406" font-family="'Segoe UI', sans-serif" font-size="18" font-weight="bold" fill="#f8fafc">Bảo Vệ &amp; Thẩm Mỹ:</text>
+                <text x="32" y="432" font-family="'Segoe UI', sans-serif" font-size="15" fill="#cbd5e1">• Khung bảo vệ in 3D che kín các mối hàn chống va chạm.</text>
+                <text x="32" y="458" font-family="'Segoe UI', sans-serif" font-size="15" fill="#cbd5e1">• Tấm mica trong suốt 1mm bảo vệ mặt kính chống xước.</text>
+                <text x="32" y="484" font-family="'Segoe UI', sans-serif" font-size="15" fill="#cbd5e1">• Trọng lượng module siêu nhẹ chỉ 11g, không làm nặng chúc nón.</text>
+            </g>
+        </g>
+    </g>
+
+    <!-- ====================================================================== -->
+    <!-- VIEW 3 (BOTTOM-LEFT): MẶT BÊN HÔNG CÔNG THÁI HỌC (SIDE PROFILE VIEW)   -->
+    <!-- ====================================================================== -->
+    <g transform="translate(80, 1165)" filter="url(#panel_shadow)">
+        <rect width="1800" height="910" rx="20" fill="url(#panel_grad)" stroke="#10b981" stroke-width="2.5"/>
+        <rect x="0" y="0" width="1800" height="10" rx="5" fill="#10b981"/>
+        
+        <!-- Section Header -->
+        <g transform="translate(40, 45)">
+            <rect width="44" height="44" rx="10" fill="#10b981"/>
+            <text x="22" y="30" font-family="Arial" font-size="26" font-weight="900" fill="#ffffff" text-anchor="middle">C</text>
+            <text x="60" y="32" font-family="'Segoe UI', sans-serif" font-size="28" font-weight="900" fill="#f8fafc">MẶT BÊN HÔNG CÔNG THÁI HỌC (SIDE PROFILE VIEW)</text>
+            <text x="60" y="58" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#34d399">Trục Quang Học Camera Chúc 42° • Hộp Loa 4Ω 3W &amp; DAC MAX98357A Bên Hông Nón</text>
+        </g>
+
+        <!-- Mechanical Side Profile Graphic -->
+        <g transform="translate(520, 440) scale(0.82)">
+            <!-- Head Profile Silhouette (Bóng đầu người đội nón) -->
+            <path d="M -220 180 C -250 80, -260 -40, -220 -150 C -180 -250, -80 -320, 40 -320 C 140 -320, 220 -250, 240 -160 C 250 -90, 280 20, 270 90 C 260 140, 210 180, 210 220 C 210 260, 240 320, 270 380 L -180 380 Z" 
+                  fill="#111827" stroke="#1f2937" stroke-width="2" opacity="0.4"/>
+            <text x="20" y="20" font-family="'Segoe UI', sans-serif" font-size="18" font-weight="bold" fill="#334155" text-anchor="middle">ĐẦU NGƯỜI ĐỘI</text>
+
+            <!-- Cap Crown Side View (Thân nón nhìn nghiêng) -->
+            <path d="M -200 60 C -210 -120, -120 -280, 30 -290 C 140 -290, 230 -160, 220 50 C 120 70, -60 70, -200 60 Z" 
+                  fill="url(#cap_fabric)" stroke="#475569" stroke-width="4"/>
+            
+            <!-- Visor Side Profile (Lưỡi trai vươn ra trước nghiêng nhẹ) -->
+            <path d="M 200 45 C 280 50, 380 70, 470 120 C 420 135, 300 110, 190 75 Z" 
+                  fill="url(#visor_top_grad)" stroke="#38bdf8" stroke-width="3.5"/>
+
+            <!-- 1. CỤM ESP32-S3 CAM Ở MẶT DƯỚI LƯỠI TRAI -->
+            <rect x="230" y="70" width="140" height="36" rx="6" fill="#18181b" stroke="#0284c7" stroke-width="2"/>
+            <text x="300" y="93" font-family="Arial" font-size="11" font-weight="900" fill="#38bdf8" text-anchor="middle">ESP32-S3 DƯỚI VÀNH</text>
+
+            <!-- 2. CAMERA CHÚC XUỐNG 42 ĐỘ (CAMERA 42° MOUNT) -->
+            <g transform="translate(360, 95)">
+                <!-- Camera Bracket at 42 degree slope -->
+                <polygon points="0,0 35,32 15,48 -15,16" fill="#f59e0b" stroke="#d97706" stroke-width="2"/>
+                <circle cx="20" cy="35" r="12" fill="#0f172a" stroke="#38bdf8" stroke-width="2.5"/>
+                
+                <!-- Optical Axis Sightline (Trục quang học chúc 42 độ) -->
+                <line x1="20" y1="35" x2="380" y2="430" stroke="#f59e0b" stroke-width="4" stroke-dasharray="10,6" filter="url(#neon_amber)"/>
+                
+                <!-- 120 degree Wide Angle FOV Cone -->
+                <path d="M 20 35 L 520 280 L 180 500 Z" fill="rgba(245, 158, 11, 0.08)" stroke="#fbbf24" stroke-width="1.5" stroke-dasharray="6,4"/>
+                <text x="310" y="320" font-family="'Segoe UI', Arial" font-size="20" font-weight="900" fill="#f59e0b">Góc chúc 42°</text>
+                <text x="310" y="348" font-family="'Segoe UI', Arial" font-size="14" font-weight="bold" fill="#fde68a">FOV 120° Bắt trọn 2 bàn tay</text>
+            </g>
+
+            <!-- Vùng thao tác thủ ngữ ngực - bụng (Hand Gesture Area) -->
+            <g transform="translate(320, 450)">
+                <rect x="-120" y="-30" width="280" height="60" rx="10" fill="rgba(16, 185, 129, 0.2)" stroke="#10b981" stroke-width="2" stroke-dasharray="6,4"/>
+                <text x="20" y="-8" font-family="'Segoe UI', sans-serif" font-size="15" font-weight="900" fill="#34d399" text-anchor="middle">VÙNG THỦ NGỮ TỰ NHIÊN</text>
+                <text x="20" y="16" font-family="'Segoe UI', sans-serif" font-size="12" font-weight="bold" fill="#a7f3d0" text-anchor="middle">Khoảng cách 35cm - 60cm (Ngực đến Thắt lưng)</text>
+            </g>
+
+            <!-- 3. MÀN HÌNH TFT 1.44" Ở MẶT TRÊN LƯỠI TRAI -->
+            <g transform="translate(230, 25)">
+                <polygon points="0,20 120,40 110,-20 -10,-40" fill="#1e3a8a" stroke="#3b82f6" stroke-width="2.5"/>
+                <text x="50" y="-5" font-family="Arial" font-size="12" font-weight="900" fill="#facc15" text-anchor="middle" transform="rotate(10 50 -5)">TFT 1.44" (Ngửa 15°)</text>
+            </g>
+
+            <!-- 4. MICRO INMP441 Ở ĐẦU MŨI LƯỠI TRAI -->
+            <g transform="translate(470, 120)">
+                <circle cx="0" cy="0" r="10" fill="#22c55e" stroke="#16a34a" stroke-width="2"/>
+                <line x1="0" y1="0" x2="50" y2="0" stroke="#22c55e" stroke-width="2.5" stroke-linecap="round"/>
+                <text x="60" y="5" font-family="Arial" font-size="12" font-weight="900" fill="#22c55e">MIC INMP441</text>
+            </g>
+
+            <!-- 5. HỘP CỤM ÂM THANH BÊN HÔNG NÓN (CỦ LOA 4Ω 3W + DAC MAX98357A) -->
+            <g transform="translate(40, 70)">
+                <!-- 3D Acoustic Chamber Base -->
+                <rect x="-60" y="-45" width="120" height="100" rx="14" fill="#581c87" stroke="#a855f7" stroke-width="3"/>
+                <!-- Speaker Cone Visual -->
+                <circle cx="0" cy="5" r="36" fill="#0f172a" stroke="#c084fc" stroke-width="3"/>
+                <circle cx="0" cy="5" r="24" fill="#3b0764"/>
+                <circle cx="0" cy="5" r="10" fill="#1e1b4b"/>
+                <!-- Honeycomb grill holes -->
+                <circle cx="-12" cy="0" r="2" fill="#d8b4fe"/>
+                <circle cx="0" cy="0" r="2" fill="#d8b4fe"/>
+                <circle cx="12" cy="0" r="2" fill="#d8b4fe"/>
+                <circle cx="-6" cy="10" r="2" fill="#d8b4fe"/>
+                <circle cx="6" cy="10" r="2" fill="#d8b4fe"/>
+                <text x="0" y="-22" font-family="Arial" font-size="12" font-weight="900" fill="#f3e8ff" text-anchor="middle">LOA 4Ω 3W</text>
+                <text x="0" y="50" font-family="Arial" font-size="10" font-weight="bold" fill="#e9d5ff" text-anchor="middle">MAX98357A (Trong hộp)</text>
+            </g>
+
+            <!-- 6. KẸP CÁP NGUỒN CHỐNG GIẬT PHÍA SAU GÁY -->
+            <g transform="translate(-195, 75)">
+                <rect x="-25" y="-15" width="50" height="30" rx="6" fill="#dc2626" stroke="#f87171" stroke-width="2"/>
+                <text x="0" y="5" font-family="Arial" font-size="10" font-weight="900" fill="#fff" text-anchor="middle">KẸP CÁP</text>
+                
+                <!-- USB-C Cable flowing downwards -->
+                <path d="M 0 15 C 0 80, -40 180, -60 300" fill="none" stroke="#ef4444" stroke-width="5" stroke-linecap="round"/>
+                <text x="-80" y="240" font-family="'Segoe UI', Arial" font-size="14" font-weight="bold" fill="#f87171">Cáp Type-C siêu mềm</text>
+                <text x="-80" y="265" font-family="'Segoe UI', Arial" font-size="12" font-weight="bold" fill="#cbd5e1">Thả xuống túi sạc 5V</text>
+            </g>
+        </g>
+
+        <!-- Technical Annotation Box Left Bottom -->
+        <g transform="translate(1120, 160)">
+            <rect width="630" height="690" rx="16" fill="rgba(15, 23, 42, 0.85)" stroke="#1e293b" stroke-width="2"/>
+            <text x="30" y="45" font-family="'Segoe UI', sans-serif" font-size="22" font-weight="900" fill="#34d399">TÍNH TOÁN CÔNG THÁI HỌC HÌNH CHIẾU CẠNH</text>
+            
+            <g transform="translate(30, 80)">
+                <circle cx="10" cy="10" r="10" fill="#10b981"/>
+                <text x="10" y="15" font-family="Arial" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">1</text>
+                <text x="32" y="16" font-family="'Segoe UI', sans-serif" font-size="18" font-weight="bold" fill="#f8fafc">Góc Nghiêng Quang Học 42° Chuẩn Xác:</text>
+                <text x="32" y="42" font-family="'Segoe UI', sans-serif" font-size="15" fill="#cbd5e1">• Đứng thẳng hay ngồi làm thủ ngữ: 2 tay luôn ở vùng ngực - bụng.</text>
+                <text x="32" y="68" font-family="'Segoe UI', sans-serif" font-size="15" fill="#cbd5e1">• Camera hướng thẳng 0° sẽ chỉ nhìn thấy mặt đối phương.</text>
+                <text x="32" y="94" font-family="'Segoe UI', sans-serif" font-size="15" fill="#facc15">• Góc chúc 42° bắt trọn 100% khớp tay mà KHÔNG cần cúi cổ.</text>
+
+                <circle cx="10" cy="140" r="10" fill="#7e22ce"/>
+                <text x="10" y="145" font-family="Arial" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">2</text>
+                <text x="32" y="146" font-family="'Segoe UI', sans-serif" font-size="18" font-weight="bold" fill="#f8fafc">Cụm Hộp Loa Vành Hông Nón:</text>
+                <text x="32" y="172" font-family="'Segoe UI', sans-serif" font-size="15" fill="#cbd5e1">• Thể tích hộp cộng hưởng 18cm³ tăng âm trầm và độ rõ tiếng nói.</text>
+                <text x="32" y="198" font-family="'Segoe UI', sans-serif" font-size="15" fill="#cbd5e1">• Loa hướng chếch trước 30° giúp cả người nghe và người đội cùng nghe.</text>
+                <text x="32" y="224" font-family="'Segoe UI', sans-serif" font-size="15" fill="#cbd5e1">• Mạch DAC tích hợp ngay đáy hộp, dây ra cọc loa chỉ 1.5cm.</text>
+
+                <circle cx="10" cy="270" r="10" fill="#ef4444"/>
+                <text x="10" y="275" font-family="Arial" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">3</text>
+                <text x="32" y="276" font-family="'Segoe UI', sans-serif" font-size="18" font-weight="bold" fill="#f8fafc">Cân Bằng Động &amp; Thoải Mái Cả Ngày:</text>
+                <text x="32" y="302" font-family="'Segoe UI', sans-serif" font-size="15" fill="#cbd5e1">• Cụm lưỡi trai: 27g | Cụm loa hông: 32g | Nón vải: 72g.</text>
+                <text x="32" y="328" font-family="'Segoe UI', sans-serif" font-size="15" fill="#cbd5e1">• Tổng trọng lượng trên đầu: 169g (siêu nhẹ, không gây đau trán).</text>
+                <text x="32" y="354" font-family="'Segoe UI', sans-serif" font-size="15" fill="#cbd5e1">• Toàn bộ pin nặng chuyển sang sạc dự phòng bỏ túi qua kẹp gáy.</text>
+
+                <circle cx="10" cy="400" r="10" fill="#38bdf8"/>
+                <text x="10" y="405" font-family="Arial" font-size="12" font-weight="bold" fill="#fff" text-anchor="middle">4</text>
+                <text x="32" y="406" font-family="'Segoe UI', sans-serif" font-size="18" font-weight="bold" fill="#f8fafc">An Toàn Tuyệt Đối &amp; Chống Giật Cáp:</text>
+                <text x="32" y="432" font-family="'Segoe UI', sans-serif" font-size="15" fill="#cbd5e1">• Khi người dùng quay đầu hay vướng dây, kẹp sau gáy hấp thụ lực.</text>
+                <text x="32" y="458" font-family="'Segoe UI', sans-serif" font-size="15" fill="#cbd5e1">• Cổng USB-C trên bo ESP32 không bao giờ bị lực kéo làm gãy chân.</text>
+                <text x="32" y="484" font-family="'Segoe UI', sans-serif" font-size="15" fill="#cbd5e1">• Không lo nóng đầu hay cháy nổ pin Lithium dưới trời nắng nóng.</text>
+            </g>
+        </g>
+    </g>
+
+    <!-- ====================================================================== -->
+    <!-- VIEW 4 (BOTTOM-RIGHT): MẶT SAU GÁY & MA TRẬN PHÂN BỔ (REAR & MATRIX)   -->
+    <!-- ====================================================================== -->
+    <g transform="translate(1960, 1165)" filter="url(#panel_shadow)">
+        <rect width="1800" height="910" rx="20" fill="url(#panel_grad)" stroke="#a855f7" stroke-width="2.5"/>
+        <rect x="0" y="0" width="1800" height="10" rx="5" fill="#c084fc"/>
+        
+        <!-- Section Header -->
+        <g transform="translate(40, 45)">
+            <rect width="44" height="44" rx="10" fill="#a855f7"/>
+            <text x="22" y="30" font-family="Arial" font-size="26" font-weight="900" fill="#ffffff" text-anchor="middle">D</text>
+            <text x="60" y="32" font-family="'Segoe UI', sans-serif" font-size="28" font-weight="900" fill="#f8fafc">MẶT SAU GÁY &amp; MA TRẬN PHÂN BỔ 5 THIẾT BỊ VẬT LÝ</text>
+            <text x="60" y="58" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#c084fc">Kết Cấu Kẹp Cáp Chống Giật Sau Gáy &amp; Bảng Đối Chiếu Cơ Học Toàn Diện</text>
+        </g>
+
+        <!-- Mechanical Rear View Graphic Left Sub-panel -->
+        <g transform="translate(360, 480) scale(0.82)">
+            <!-- Rear Crown Dome (Thân sau nón) -->
+            <path d="M -260 80 C -260 -180, -160 -320, 0 -340 C 160 -320, 260 -180, 260 80 C 180 90, 80 100, 0 100 C -80 100, -180 90, -260 80 Z" 
+                  fill="url(#cap_fabric)" stroke="#475569" stroke-width="3.5"/>
+            
+            <!-- Rear Crown Seams -->
+            <path d="M 0 -340 L 0 -40" stroke="#334155" stroke-width="2.5" stroke-dasharray="6,4"/>
+            <path d="M 0 -340 Q -100 -120 -200 40" stroke="#334155" stroke-width="2" stroke-dasharray="6,4"/>
+            <path d="M 0 -340 Q 100 -120 200 40" stroke="#334155" stroke-width="2" stroke-dasharray="6,4"/>
+
+            <!-- Crown Top Button -->
+            <ellipse cx="0" cy="-340" rx="28" ry="16" fill="#334155" stroke="#64748b" stroke-width="2"/>
+
+            <!-- Semicircular Rear Opening (Khe hở vòng cung sau gáy) -->
+            <path d="M -120 50 C -120 -40, 120 -40, 120 50 Z" fill="#070d19" stroke="#334155" stroke-width="3"/>
+
+            <!-- Adjustable Sizing Strap (Quai khóa tăng giảm cỡ nón) -->
+            <rect x="-135" y="30" width="270" height="26" rx="4" fill="#1e293b" stroke="#475569" stroke-width="2"/>
+            <rect x="-20" y="24" width="40" height="38" rx="4" fill="#94a3b8" stroke="#cbd5e1" stroke-width="2"/>
+            <text x="0" y="48" font-family="Arial" font-size="11" font-weight="900" fill="#0f172a" text-anchor="middle">KHÓA</text>
+
+            <!-- 3D Printed Strain Relief Cable Clamp (Kẹp chống giật) -->
+            <g transform="translate(0, 35)">
+                <rect x="-35" y="10" width="70" height="42" rx="8" fill="#dc2626" stroke="#f87171" stroke-width="2.5"/>
+                <circle cx="-18" cy="31" r="4" fill="#fecaca"/>
+                <circle cx="18" cy="31" r="4" fill="#fecaca"/>
+                <text x="0" y="36" font-family="Arial" font-size="11" font-weight="900" fill="#ffffff" text-anchor="middle">KẸP CÁP</text>
+            </g>
+
+            <!-- USB-C Cable Through Clamp -->
+            <path d="M 0 -20 L 0 35" stroke="#ef4444" stroke-width="6"/>
+            <path d="M 0 77 C 0 140, 30 200, 30 280" fill="none" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/>
+            <text x="45" y="220" font-family="'Segoe UI', Arial" font-size="14" font-weight="bold" fill="#f87171">Cáp Type-C bọc dù</text>
+            <text x="45" y="245" font-family="'Segoe UI', Arial" font-size="12" font-weight="bold" fill="#94a3b8">Chống giật • Tháo lắp nhanh</text>
+
+            <!-- Sạc dự phòng mini ở túi áo -->
+            <g transform="translate(30, 330)">
+                <rect x="-60" y="-10" width="120" height="80" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2"/>
+                <text x="0" y="25" font-family="'Segoe UI', Arial" font-size="14" font-weight="900" fill="#f8fafc" text-anchor="middle">POWERBANK 5V</text>
+                <text x="0" y="48" font-family="'Segoe UI', Arial" font-size="11" font-weight="bold" fill="#38bdf8" text-anchor="middle">Bỏ túi áo / quần</text>
+            </g>
+        </g>
+
+        <!-- Right Side: Master Hardware Allocation Matrix Table -->
+        <g transform="translate(740, 160)">
+            <rect width="1010" height="690" rx="16" fill="rgba(15, 23, 42, 0.85)" stroke="#1e293b" stroke-width="2"/>
+            <text x="40" y="45" font-family="'Segoe UI', sans-serif" font-size="22" font-weight="900" fill="#c084fc">MA TRẬN PHÂN BỔ 5 LINH KIỆN TRÊN CÁC MẶT MŨ</text>
+            
+            <!-- Table Header -->
+            <g transform="translate(40, 75)">
+                <rect width="930" height="42" rx="8" fill="#1e293b"/>
+                <text x="20" y="27" font-family="'Segoe UI', sans-serif" font-size="14" font-weight="900" fill="#38bdf8">THIẾT BỊ ĐÃ MUA</text>
+                <text x="240" y="27" font-family="'Segoe UI', sans-serif" font-size="14" font-weight="900" fill="#38bdf8">MẶT LẮP ĐẶT</text>
+                <text x="460" y="27" font-family="'Segoe UI', sans-serif" font-size="14" font-weight="900" fill="#38bdf8">KẾT CẤU CƠ KHÍ &amp; GÁ ĐẶT</text>
+                <text x="760" y="27" font-family="'Segoe UI', sans-serif" font-size="14" font-weight="900" fill="#38bdf8">KHỐI LƯỢNG</text>
+            </g>
+
+            <!-- Table Rows -->
+            <!-- Row 1: ESP32-S3 WROOM CAM -->
+            <g transform="translate(40, 128)">
+                <rect width="930" height="92" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+                <text x="20" y="32" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="bold" fill="#f8fafc">1. ESP32-S3 WROOM CAM</text>
+                <text x="20" y="56" font-family="Arial" font-size="12" fill="#94a3b8">Dual Type-C • 8MB PSRAM</text>
+                <text x="240" y="35" font-family="'Segoe UI', sans-serif" font-size="15" font-weight="bold" fill="#38bdf8">Mặt dưới lưỡi trai</text>
+                <text x="240" y="58" font-family="Arial" font-size="12" fill="#94a3b8">(View A)</text>
+                <text x="460" y="32" font-family="'Segoe UI', sans-serif" font-size="14" fill="#cbd5e1">Đế nhựa in 3D PETG ôm sát vành,</text>
+                <text x="460" y="54" font-family="'Segoe UI', sans-serif" font-size="14" fill="#cbd5e1">4 vít M2 có tán ren đồng, khe gió.</text>
+                <text x="760" y="45" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="bold" fill="#22c55e">14 g</text>
+            </g>
+
+            <!-- Row 2: Camera OV2640 -->
+            <g transform="translate(40, 230)">
+                <rect width="930" height="92" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+                <text x="20" y="32" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="bold" fill="#f8fafc">2. Camera OV2640 NoIR</text>
+                <text x="20" y="56" font-family="Arial" font-size="12" fill="#94a3b8">Ống kính Fisheye 120°</text>
+                <text x="240" y="35" font-family="'Segoe UI', sans-serif" font-size="15" font-weight="bold" fill="#f59e0b">Mặt dưới vành nón</text>
+                <text x="240" y="58" font-family="Arial" font-size="12" fill="#94a3b8">(Nghiêng chúc 42° - View C)</text>
+                <text x="460" y="32" font-family="'Segoe UI', sans-serif" font-size="14" fill="#cbd5e1">Ngàm vát nghiêng 42° cố định,</text>
+                <text x="460" y="54" font-family="'Segoe UI', sans-serif" font-size="14" fill="#cbd5e1">FPC cắm thẳng bo, bao quát 2 tay.</text>
+                <text x="760" y="45" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="bold" fill="#22c55e">3 g</text>
+            </g>
+
+            <!-- Row 3: Màn hình TFT 1.44" -->
+            <g transform="translate(40, 332)">
+                <rect width="930" height="92" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+                <text x="20" y="32" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="bold" fill="#f8fafc">3. Màn hình TFT 1.44" SPI</text>
+                <text x="20" y="56" font-family="Arial" font-size="12" fill="#facc15">GND..BLK (Đúng chuẩn 8 chân)</text>
+                <text x="240" y="35" font-family="'Segoe UI', sans-serif" font-size="15" font-weight="bold" fill="#ea580c">Mặt trên lưỡi trai</text>
+                <text x="240" y="58" font-family="Arial" font-size="12" fill="#94a3b8">(Hướng đối diện - View B)</text>
+                <text x="460" y="32" font-family="'Segoe UI', sans-serif" font-size="14" fill="#cbd5e1">Khung viền 3D ngửa 15° đón tầm mắt,</text>
+                <text x="460" y="54" font-family="'Segoe UI', sans-serif" font-size="14" fill="#cbd5e1">khe xuyên vành 2x22mm nối ESP32.</text>
+                <text x="760" y="45" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="bold" fill="#22c55e">11 g</text>
+            </g>
+
+            <!-- Row 4: Micro INMP441 -->
+            <g transform="translate(40, 434)">
+                <rect width="930" height="92" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+                <text x="20" y="32" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="bold" fill="#f8fafc">4. Micro INMP441 I2S</text>
+                <text x="20" y="56" font-family="Arial" font-size="12" fill="#22c55e">Header 2 hàng song song (2x3)</text>
+                <text x="240" y="35" font-family="'Segoe UI', sans-serif" font-size="15" font-weight="bold" fill="#22c55e">Chóp mũi lưỡi trai</text>
+                <text x="240" y="58" font-family="Arial" font-size="12" fill="#94a3b8">(Mép trước cùng - View A)</text>
+                <text x="460" y="32" font-family="'Segoe UI', sans-serif" font-size="14" fill="#cbd5e1">Vỏ bảo vệ tròn chống gió rít,</text>
+                <text x="460" y="54" font-family="'Segoe UI', sans-serif" font-size="14" fill="#cbd5e1">hướng trực diện người đối diện nói.</text>
+                <text x="760" y="45" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="bold" fill="#22c55e">2 g</text>
+            </g>
+
+            <!-- Row 5: Cụm Loa + DAC MAX98357A -->
+            <g transform="translate(40, 536)">
+                <rect width="930" height="92" rx="8" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+                <text x="20" y="32" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="bold" fill="#f8fafc">5. Củ Loa 4Ω 3W + DAC 3W</text>
+                <text x="20" y="56" font-family="Arial" font-size="12" fill="#c084fc">MAX98357A (7 chân) + Củ Loa</text>
+                <text x="240" y="35" font-family="'Segoe UI', sans-serif" font-size="15" font-weight="bold" fill="#a855f7">Vành nón bên hông</text>
+                <text x="240" y="58" font-family="Arial" font-size="12" fill="#94a3b8">(View C)</text>
+                <text x="460" y="32" font-family="'Segoe UI', sans-serif" font-size="14" fill="#cbd5e1">Buồng cộng hưởng âm in 3D 18cm³,</text>
+                <text x="460" y="54" font-family="'Segoe UI', sans-serif" font-size="14" fill="#cbd5e1">lưới bảo vệ màng loa, dây 5V riêng.</text>
+                <text x="760" y="45" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="bold" fill="#22c55e">32 g</text>
+            </g>
+
+            <!-- Total Weight Footer -->
+            <g transform="translate(40, 638)">
+                <rect width="930" height="42" rx="8" fill="#14532d" stroke="#22c55e" stroke-width="1.5"/>
+                <text x="20" y="27" font-family="'Segoe UI', sans-serif" font-size="15" font-weight="900" fill="#ffffff">TỔNG TRỌNG LƯỢNG TOÀN BỘ MŨ KÈM THIẾT BỊ: ~169g</text>
+                <text x="910" y="27" font-family="'Segoe UI', sans-serif" font-size="14" font-weight="bold" fill="#86efac" text-anchor="end">CÂN BẰNG HOÀN HẢO • KHÔNG MỎI CỔ</text>
+            </g>
+        </g>
+    </g>
+
+</svg>

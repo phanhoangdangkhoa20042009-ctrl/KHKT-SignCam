@@ -1,0 +1,99 @@
+{
+  "benchmark_title": "Báo cáo Thực nghiệm Hiệu năng & Tốc độ Suy luận ONNX Runtime 60 FPS",
+  "timestamp": "2026-10-24 20:55:12",
+  "hardware_environment": {
+    "platform": "win32",
+    "execution_threads": 1,
+    "provider": "CPUExecutionProvider"
+  },
+  "models": {
+    "SignNet (VSL 161 classes, Dual-View POV/Góc 3)": {
+      "target_fps": 60,
+      "meets_target": true,
+      "fp32": {
+        "file_size_kb": 1141.7,
+        "mean_latency_ms": 0.4,
+        "std_latency_ms": 0.02,
+        "p50_latency_ms": 0.4,
+        "p90_latency_ms": 0.42,
+        "p99_latency_ms": 0.52,
+        "fps_throughput": 2472.9
+      },
+      "int8": {
+        "file_size_kb": 307.3,
+        "mean_latency_ms": 0.4,
+        "std_latency_ms": 0.04,
+        "p50_latency_ms": 0.39,
+        "p90_latency_ms": 0.43,
+        "p99_latency_ms": 0.6,
+        "fps_throughput": 2512.4
+      }
+    },
+    "MouthShapeNet (12 Nguyên âm + 6 Khẩu hình)": {
+      "target_fps": 60,
+      "meets_target": true,
+      "fp32": {
+        "file_size_kb": 389.3,
+        "mean_latency_ms": 0.2,
+        "std_latency_ms": 0.06,
+        "p50_latency_ms": 0.22,
+        "p90_latency_ms": 0.26,
+        "p99_latency_ms": 0.36,
+        "fps_throughput": 4920.8
+      },
+      "int8": {
+        "file_size_kb": 319.1,
+        "mean_latency_ms": 0.18,
+        "std_latency_ms": 0.02,
+        "p50_latency_ms": 0.18,
+        "p90_latency_ms": 0.19,
+        "p99_latency_ms": 0.29,
+        "fps_throughput": 5528.8
+      }
+    },
+    "AudioMelNet (15 Lớp Âm thanh Môi trường & Tiếng khóc)": {
+      "target_fps": 60,
+      "meets_target": true,
+      "fp32": {
+        "file_size_kb": 402.1,
+        "mean_latency_ms": 1.73,
+        "std_latency_ms": 0.33,
+        "p50_latency_ms": 1.63,
+        "p90_latency_ms": 2.21,
+        "p99_latency_ms": 3.44,
+        "fps_throughput": 577.6
+      },
+      "int8": {
+        "file_size_kb": 112.0,
+        "mean_latency_ms": 1.65,
+        "std_latency_ms": 0.24,
+        "p50_latency_ms": 1.61,
+        "p90_latency_ms": 1.79,
+        "p99_latency_ms": 2.83,
+        "fps_throughput": 606.1
+      }
+    },
+    "EssentialVisionNet (Tiền Polymer VN & Đồ vật FPV)": {
+      "target_fps": 60,
+      "meets_target": true,
+      "fp32": {
+        "file_size_kb": 127.1,
+        "mean_latency_ms": 0.03,
+        "std_latency_ms": 0.0,
+        "p50_latency_ms": 0.03,
+        "p90_latency_ms": 0.03,
+        "p99_latency_ms": 0.04,
+        "fps_throughput": 35868.0
+      },
+      "int8": {
+        "file_size_kb": 42.7,
+        "mean_latency_ms": 0.03,
+        "std_latency_ms": 0.01,
+        "p50_latency_ms": 0.03,
+        "p90_latency_ms": 0.03,
+        "p99_latency_ms": 0.04,
+        "fps_throughput": 31279.3
+      }
+    }
+  }
+}

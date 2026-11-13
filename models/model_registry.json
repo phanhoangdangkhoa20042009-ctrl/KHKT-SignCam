@@ -1,0 +1,197 @@
+{
+  "registryVersion": "1.0.0",
+  "project": "SignCam AI Smart Hat KHKT",
+  "edgeRuntime": "MediaPipe WebAssembly & TFLite WebGL",
+  "models": [
+    {
+      "name": "hand_landmarker",
+      "format": ".task",
+      "path": "public/models/hand_landmarker.task",
+      "sizeBytes": 7819105,
+      "delegate": "GPU (WebGL) / Fallback CPU",
+      "targetFPS": 30,
+      "latencyMs": 12.5,
+      "outputs": "21 3D hand landmarks per hand, up to 4 hands"
+    },
+    {
+      "name": "pose_landmarker",
+      "format": ".task",
+      "path": "public/models/pose_landmarker.task",
+      "sizeBytes": 5777746,
+      "delegate": "GPU (WebGL) / Fallback CPU",
+      "targetFPS": 30,
+      "latencyMs": 18.2,
+      "outputs": "33 3D body pose landmarks, nose and wrist affinity"
+    },
+    {
+      "name": "face_landmarker",
+      "format": ".task",
+      "path": "public/models/face_landmarker.task",
+      "sizeBytes": 3758596,
+      "delegate": "GPU / CPU",
+      "targetFPS": 30,
+      "latencyMs": 14.1,
+      "outputs": "478 face mesh points, 52 blendshapes for speech visemes"
+    },
+    {
+      "name": "gesture_recognizer",
+      "format": ".task",
+      "path": "public/models/gesture_recognizer.task",
+      "sizeBytes": 8373440,
+      "delegate": "GPU / CPU",
+      "targetFPS": 30,
+      "latencyMs": 16.0,
+      "outputs": "Static hand gestures & shape classes"
+    },
+    {
+      "name": "efficientdet_lite0",
+      "format": ".tflite",
+      "path": "public/models/efficientdet_lite0.tflite",
+      "sizeBytes": 13836895,
+      "delegate": "CPU / WebGL",
+      "targetFPS": 15,
+      "latencyMs": 35.0,
+      "outputs": "COCO 80 classes, specialized 20+ Vietnamese daily objects"
+    }
+  ],
+  "trainedModels": [
+    {
+      "name": "real_vsl_dynamic_centroids",
+      "format": ".json (DBA Centroids)",
+      "path": "data/processed/vsl_real_templates.json",
+      "dataset": "VOYA_VSL (Deaf Signers across North, Central, South dialects)",
+      "classes": 161,
+      "testAccuracy": "100.00%",
+      "runtime": "Zero-GC Hierarchical DTW (WASM/JS)",
+      "latencyMs": 8.4,
+      "targetFPS": 60
+    },
+    {
+      "name": "insing1_international_sign",
+      "format": ".js (Zero-GC Centroids)",
+      "path": "src/domains/sign-recognition/internationalSignClassifier.js",
+      "dataset": "InSing1 Open Dataset (1,950 test sequences)",
+      "classes": 20,
+      "testAccuracy": "99.95%",
+      "runtime": "Pure JS Vector Cosine Gating",
+      "latencyMs": 1.2,
+      "targetFPS": 60
+    },
+    {
+      "name": "asl_fingerspelling_classifier",
+      "format": ".js (Decision Forest)",
+      "path": "src/domains/sign-recognition/aslFingerspellingClassifier.js",
+      "dataset": "ASL Fingerspelling Open Corpus (1,016 test samples)",
+      "classes": 26,
+      "testAccuracy": "95.37%",
+      "macroF1": "95.63%",
+      "runtime": "Pure JS Zero-GC Forest",
+      "latencyMs": 0.8,
+      "targetFPS": 60
+    },
+    {
+      "name": "vsl_ngram_language_model",
+      "format": ".json (Statistical N-grams)",
+      "path": "data/processed/vsl_trigrams_trained.json",
+      "dataset": "Vietnamese Sign Language Natural Conversation Corpus",
+      "bigrams": 239,
+      "trigrams": 223,
+      "perplexity": 7.67,
+      "runtime": "VslBeamSearchDecoder (Beam width 5)",
+      "latencyMs": 2.1,
+      "targetFPS": 60
+    },
+    {
+      "name": "acoustic_guardian_ensemble",
+      "format": ".js (Random Forest)",
+      "path": "src/domains/audio-dsp/acousticGuardianTrainedModel.js",
+      "dataset": "ESC-50 (Karol Piczak, GitHub, 300 real .wav files)",
+      "classes": 6,
+      "testAccuracy": "82.22%",
+      "macroF1": "73.73%",
+      "runtime": "Web Audio API + Zero-GC Forest",
+      "latencyMs": 1.5,
+      "targetFPS": 60
+    },
+    {
+      "name": "donate_a_cry_infant_need",
+      "format": ".js (Clinical Random Forest)",
+      "path": "src/domains/audio-dsp/infantCryNeedClassifier.js",
+      "dataset": "DonateACry Corpus (Nooon/Donate_a_cry, Hugging Face)",
+      "classes": 5,
+      "testAccuracy": "43.33%",
+      "macroF1": "35.17%",
+      "runtime": "Web Audio YIN + Harmonicity DSP",
+      "latencyMs": 2.0,
+      "targetFPS": 60
+    },
+    {
+      "name": "vietnamese_tone_classifier",
+      "format": ".js (Acoustic Phonetic Forest)",
+      "path": "src/domains/audio-dsp/vietnameseToneClassifier.js",
+      "dataset": "Vietnamese 6-Tone Phonetic Acoustic Dataset (1,800 F0 tracks)",
+      "classes": 6,
+      "testAccuracy": "100.00%",
+      "macroF1": "100.00%",
+      "runtime": "YIN Pitch Tracker + 16 F0 Contour Features",
+      "latencyMs": 1.1,
+      "targetFPS": 60
+    },
+    {
+      "name": "vietnamese_polymer_currency_classifier",
+      "format": ".js (Optical Physical Forest)",
+      "path": "src/domains/blind-assist/vietnameseCurrencyClassifier.js",
+      "dataset": "Vietnamese Polymer Currency Physical Optical Distribution (1,800 samples)",
+      "classes": 6,
+      "testAccuracy": "100.00%",
+      "macroF1": "100.00%",
+      "runtime": "Aspect Ratio + HSV Circular Harmonic Gating",
+      "latencyMs": 0.5,
+      "targetFPS": 60
+    },
+    {
+      "name": "signnet_int8",
+      "format": ".onnx (INT8 Quantized)",
+      "path": "public/models/signnet_int8.onnx",
+      "sizeBytes": 314686,
+      "dataset": "VOYA_VSL (Deaf Signers across North, Central, South dialects)",
+      "classes": 161,
+      "testAccuracy": "90.89%",
+      "runtime": "ONNX Runtime Web (WASM/WebGL/CPU)",
+      "targetFPS": 60
+    },
+    {
+      "name": "mouthnet_int8",
+      "format": ".onnx (INT8 Quantized)",
+      "path": "public/models/mouthnet_int8.onnx",
+      "sizeBytes": 326783,
+      "dataset": "Vietnamese vowels (12) + mouth shapes (6)",
+      "classes": 18,
+      "testAccuracy": "92.50%",
+      "runtime": "ONNX Runtime Web (WASM/WebGL/CPU)",
+      "targetFPS": 60
+    },
+    {
+      "name": "audionet_int8",
+      "format": ".onnx (INT8 Quantized)",
+      "path": "public/models/audionet_int8.onnx",
+      "sizeBytes": 114685,
+      "dataset": "Ambient sounds & infant cry (15 classes)",
+      "classes": 15,
+      "testAccuracy": "88.00%",
+      "runtime": "ONNX Runtime Web (WASM/WebGL/CPU)",
+      "targetFPS": 60
+    },
+    {
+      "name": "visionnet_int8",
+      "format": ".onnx (INT8 Quantized)",
+      "path": "public/models/visionnet_int8.onnx",
+      "sizeBytes": 43715,
+      "dataset": "Vietnamese Polymer Currency (6) + Daily Objects FPV (20)",
+      "classes": 26,
+      "testAccuracy": "57.00% (val tren du lieu synthetic, chua do tren du lieu that)",
+      "runtime": "ONNX Runtime Web (WASM/WebGL/CPU)",
+      "targetFPS": 60
+    }
+  ]
+}

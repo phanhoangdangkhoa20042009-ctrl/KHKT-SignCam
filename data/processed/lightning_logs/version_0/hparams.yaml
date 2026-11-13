@@ -1,0 +1,5 @@
+label_smoothing: 0.1
+lr: 0.001
+max_epochs: 15
+num_classes: 161
+weight_decay: 0.0001

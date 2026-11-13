@@ -1,0 +1,9 @@
+{
+  "model": "SignNet (1D-CNN + Bi-LSTM)",
+  "framework": "PyTorch -> ONNX Runtime",
+  "total_test_samples": 966,
+  "num_classes": 161,
+  "top1_accuracy": 86.13,
+  "top3_accuracy": 100.0,
+  "test_dataset": "data/processed/real_vsl_test.npz"
+}

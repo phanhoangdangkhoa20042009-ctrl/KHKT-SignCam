@@ -1,0 +1,14 @@
+# Khoa board profile dung phan cung that ESP32-S3 N16R8 (16MB flash, 8MB OPI PSRAM)
+# Thay cho mac dinh ESP32S3 Dev Module: FlashSize 4MB, PSRAM qspi, CDCOnBoot disabled
+# Dung: arduino-cli compile --profile esp32s3_n16r8
+profiles:
+  esp32s3_n16r8:
+    fqbn: esp32:esp32:esp32s3:FlashSize=16M,PSRAM=opi,CDCOnBoot=cdc,FlashMode=qio
+    platforms:
+      - platform: esp32:esp32 (3.3.12)
+    libraries:
+      - Adafruit GFX Library (1.13.0)
+      - Adafruit ST7735 and ST7789 Library (1.12.0)
+      - Adafruit NeoPixel (1.15.5)
+      - Adafruit BusIO (1.17.4)
+default_profile: esp32s3_n16r8

@@ -1,0 +1,1290 @@
+{
+  "0": {
+    "class_id": "class_0001",
+    "name": "dia_chi_bac",
+    "label_vi": "địa chỉ (bắc)",
+    "dialect": "north",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "1": {
+    "class_id": "class_0002",
+    "name": "dia_chi_nam",
+    "label_vi": "địa chỉ (nam)",
+    "dialect": "south",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "2": {
+    "class_id": "class_0003",
+    "name": "dia_chi_trung",
+    "label_vi": "địa chỉ (trung)",
+    "dialect": "central",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "3": {
+    "class_id": "class_0004",
+    "name": "tinh",
+    "label_vi": "tỉnh",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "4": {
+    "class_id": "class_0005",
+    "name": "tiep_tan",
+    "label_vi": "tiếp tân",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "5": {
+    "class_id": "class_0006",
+    "name": "nhan_vien",
+    "label_vi": "nhân viên",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "6": {
+    "class_id": "class_0007",
+    "name": "mien_dien_nuoc_mi_an_ma_bac",
+    "label_vi": "Miến Điện (nước Mi-an-ma) (bắc)",
+    "dialect": "north",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "7": {
+    "class_id": "class_0008",
+    "name": "mien_dien_nuoc_mi_an_ma_nam",
+    "label_vi": "Miến Điện (nước Mi-an-ma) (nam)",
+    "dialect": "south",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "8": {
+    "class_id": "class_0009",
+    "name": "mien_dien_nuoc_mi_an_ma_trung",
+    "label_vi": "Miến Điện (nước Mi-an-ma) (trung)",
+    "dialect": "central",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "9": {
+    "class_id": "class_0010",
+    "name": "ma_cao",
+    "label_vi": "Ma Cao",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "10": {
+    "class_id": "class_0011",
+    "name": "do_thai",
+    "label_vi": "Do Thái",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "11": {
+    "class_id": "class_0012",
+    "name": "a_rap_nuoc_a_rap",
+    "label_vi": "Ả Rập (nước Ả Rập)",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "12": {
+    "class_id": "class_0013",
+    "name": "phuong_tay",
+    "label_vi": "phương Tây",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "13": {
+    "class_id": "class_0014",
+    "name": "phuong_dong",
+    "label_vi": "phương Đông",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "14": {
+    "class_id": "class_0015",
+    "name": "du_bai_nuoc_du_bai",
+    "label_vi": "Đu Bai (nước Đu Bai)",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "15": {
+    "class_id": "class_0016",
+    "name": "albania_nuoc_albania",
+    "label_vi": "Albania (nước Albania)",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "16": {
+    "class_id": "class_0017",
+    "name": "nguoi_nuoc_ngoai",
+    "label_vi": "người nước ngoài",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "17": {
+    "class_id": "class_0018",
+    "name": "nhap_khau",
+    "label_vi": "nhập khẩu",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "18": {
+    "class_id": "class_0019",
+    "name": "tuy_hoa",
+    "label_vi": "Tuy Hoà",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "19": {
+    "class_id": "class_0020",
+    "name": "quy_nhon",
+    "label_vi": "Quy Nhơn",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "20": {
+    "class_id": "class_0021",
+    "name": "hap_dan",
+    "label_vi": "hấp dẫn",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "21": {
+    "class_id": "class_0022",
+    "name": "noi_da_ga",
+    "label_vi": "nổi da gà",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "22": {
+    "class_id": "class_0023",
+    "name": "ghen_ti_bac",
+    "label_vi": "ghen tị (bắc)",
+    "dialect": "north",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "23": {
+    "class_id": "class_0024",
+    "name": "ghen_ti_nam",
+    "label_vi": "ghen tị (nam)",
+    "dialect": "south",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "24": {
+    "class_id": "class_0025",
+    "name": "ghen_ti_trung",
+    "label_vi": "ghen tị (trung)",
+    "dialect": "central",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "25": {
+    "class_id": "class_0026",
+    "name": "lung_tung_bac",
+    "label_vi": "lung tung (bắc)",
+    "dialect": "north",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "26": {
+    "class_id": "class_0027",
+    "name": "lung_tung_nam",
+    "label_vi": "lung tung (nam)",
+    "dialect": "south",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "27": {
+    "class_id": "class_0028",
+    "name": "lung_tung_trung",
+    "label_vi": "lung tung (trung)",
+    "dialect": "central",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "28": {
+    "class_id": "class_0029",
+    "name": "hoi_dau",
+    "label_vi": "hói đầu",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "29": {
+    "class_id": "class_0030",
+    "name": "cuoi_nhech_mep",
+    "label_vi": "cười nhếch mép",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "30": {
+    "class_id": "class_0031",
+    "name": "cuoi_vo_bung",
+    "label_vi": "cười vỡ bụng",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "31": {
+    "class_id": "class_0032",
+    "name": "tham_an_bac",
+    "label_vi": "tham ăn (bắc)",
+    "dialect": "north",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "32": {
+    "class_id": "class_0033",
+    "name": "tham_an_nam",
+    "label_vi": "tham ăn (nam)",
+    "dialect": "south",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "33": {
+    "class_id": "class_0034",
+    "name": "tham_an_trung",
+    "label_vi": "tham ăn (trung)",
+    "dialect": "central",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "34": {
+    "class_id": "class_0035",
+    "name": "them",
+    "label_vi": "thèm",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "35": {
+    "class_id": "class_0036",
+    "name": "them_ro_dai",
+    "label_vi": "thèm rỏ dãi",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "36": {
+    "class_id": "class_0037",
+    "name": "dung_dau_hang_dau",
+    "label_vi": "đứng đầu (hàng đầu)",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "37": {
+    "class_id": "class_0038",
+    "name": "thoi_quen_bac",
+    "label_vi": "thói quen (bắc)",
+    "dialect": "north",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "38": {
+    "class_id": "class_0039",
+    "name": "thoi_quen_nam",
+    "label_vi": "thói quen (nam)",
+    "dialect": "south",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "39": {
+    "class_id": "class_0040",
+    "name": "thoi_quen_trung",
+    "label_vi": "thói quen (trung)",
+    "dialect": "central",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "40": {
+    "class_id": "class_0041",
+    "name": "khuyen_khich",
+    "label_vi": "khuyến khích",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "41": {
+    "class_id": "class_0042",
+    "name": "khong_nghe_loi_bac",
+    "label_vi": "không nghe lời (bắc)",
+    "dialect": "north",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "42": {
+    "class_id": "class_0043",
+    "name": "khong_nghe_loi_nam",
+    "label_vi": "không nghe lời (nam)",
+    "dialect": "south",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "43": {
+    "class_id": "class_0044",
+    "name": "khong_nghe_loi_trung",
+    "label_vi": "không nghe lời (trung)",
+    "dialect": "central",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "44": {
+    "class_id": "class_0045",
+    "name": "ai_cho",
+    "label_vi": "ai cho",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "45": {
+    "class_id": "class_0046",
+    "name": "khong_cho_bac",
+    "label_vi": "không cho (bắc)",
+    "dialect": "north",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "46": {
+    "class_id": "class_0047",
+    "name": "khong_cho_nam",
+    "label_vi": "không cho (nam)",
+    "dialect": "south",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "47": {
+    "class_id": "class_0048",
+    "name": "khong_cho_trung",
+    "label_vi": "không cho (trung)",
+    "dialect": "central",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "48": {
+    "class_id": "class_0049",
+    "name": "khong_can",
+    "label_vi": "không cần",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "49": {
+    "class_id": "class_0050",
+    "name": "khong_nen_bac",
+    "label_vi": "không nên (bắc)",
+    "dialect": "north",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "50": {
+    "class_id": "class_0051",
+    "name": "khong_nen_nam",
+    "label_vi": "không nên (nam)",
+    "dialect": "south",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "51": {
+    "class_id": "class_0052",
+    "name": "khong_nen_trung",
+    "label_vi": "không nên (trung)",
+    "dialect": "central",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "52": {
+    "class_id": "class_0053",
+    "name": "buc_minh",
+    "label_vi": "bực mình",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "53": {
+    "class_id": "class_0054",
+    "name": "tu_giac",
+    "label_vi": "tự giác",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "54": {
+    "class_id": "class_0055",
+    "name": "mu_chu",
+    "label_vi": "mù chữ",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "55": {
+    "class_id": "class_0056",
+    "name": "vo_tinh",
+    "label_vi": "vô tình",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "56": {
+    "class_id": "class_0057",
+    "name": "tet_han_thuc_bac",
+    "label_vi": "Tết hàn thực (bắc)",
+    "dialect": "north",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "57": {
+    "class_id": "class_0058",
+    "name": "tet_han_thuc_nam",
+    "label_vi": "Tết hàn thực (nam)",
+    "dialect": "south",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "58": {
+    "class_id": "class_0059",
+    "name": "tet_han_thuc_trung",
+    "label_vi": "Tết hàn thực (trung)",
+    "dialect": "central",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "59": {
+    "class_id": "class_0060",
+    "name": "gio",
+    "label_vi": "giỗ",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "60": {
+    "class_id": "class_0061",
+    "name": "ngay_quoc_te_phu_nu_8_3_bac",
+    "label_vi": "ngày Quốc tế phụ nữ 8/3 (bắc)",
+    "dialect": "north",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "61": {
+    "class_id": "class_0062",
+    "name": "ngay_quoc_te_phu_nu_8_3_nam",
+    "label_vi": "ngày Quốc tế phụ nữ 8/3 (nam)",
+    "dialect": "south",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "62": {
+    "class_id": "class_0063",
+    "name": "ngay_quoc_te_phu_nu_8_3_trung",
+    "label_vi": "ngày Quốc tế phụ nữ 8/3 (trung)",
+    "dialect": "central",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "63": {
+    "class_id": "class_0064",
+    "name": "ngay_giai_phong_thu_do_10_10_bac",
+    "label_vi": "ngày giải phóng thủ đô 10/10 (bắc)",
+    "dialect": "north",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "64": {
+    "class_id": "class_0065",
+    "name": "ngay_giai_phong_thu_do_10_10_nam",
+    "label_vi": "ngày giải phóng thủ đô 10/10 (nam)",
+    "dialect": "south",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "65": {
+    "class_id": "class_0066",
+    "name": "ngay_giai_phong_thu_do_10_10_trung",
+    "label_vi": "ngày giải phóng thủ đô 10/10 (trung)",
+    "dialect": "central",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "66": {
+    "class_id": "class_0067",
+    "name": "ngay_giai_phong_mien_nam_30_4_bac",
+    "label_vi": "ngày Giải phóng miền Nam 30/4 (bắc)",
+    "dialect": "north",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "67": {
+    "class_id": "class_0068",
+    "name": "ngay_giai_phong_mien_nam_30_4_nam",
+    "label_vi": "ngày Giải phóng miền Nam 30/4 (nam)",
+    "dialect": "south",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "68": {
+    "class_id": "class_0069",
+    "name": "ngay_giai_phong_mien_nam_30_4_trung",
+    "label_vi": "ngày Giải phóng miền Nam 30/4 (trung)",
+    "dialect": "central",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "69": {
+    "class_id": "class_0070",
+    "name": "ngay_nguoi_khuyet_tat_viet_nam_18_4_bac",
+    "label_vi": "ngày Người khuyết tật Việt Nam 18/4 (bắc)",
+    "dialect": "north",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "70": {
+    "class_id": "class_0071",
+    "name": "ngay_nguoi_khuyet_tat_viet_nam_18_4_nam",
+    "label_vi": "ngày Người khuyết tật Việt Nam 18/4 (nam)",
+    "dialect": "south",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "71": {
+    "class_id": "class_0072",
+    "name": "ngay_nguoi_khuyet_tat_viet_nam_18_4_trung",
+    "label_vi": "ngày Người khuyết tật Việt Nam 18/4 (trung)",
+    "dialect": "central",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "72": {
+    "class_id": "class_0073",
+    "name": "ngay_nguoi_khuyet_tat_the_gioi_3_12_bac",
+    "label_vi": "ngày Người khuyết tật Thế giới 3/12 (bắc)",
+    "dialect": "north",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "73": {
+    "class_id": "class_0074",
+    "name": "ngay_nguoi_khuyet_tat_the_gioi_3_12_nam",
+    "label_vi": "ngày Người khuyết tật Thế giới 3/12 (nam)",
+    "dialect": "south",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "74": {
+    "class_id": "class_0075",
+    "name": "ngay_nguoi_khuyet_tat_the_gioi_3_12_trung",
+    "label_vi": "ngày Người khuyết tật Thế giới 3/12 (trung)",
+    "dialect": "central",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "75": {
+    "class_id": "class_0076",
+    "name": "le_halloween_31_10_bac",
+    "label_vi": "lễ Halloween 31/10 (bắc)",
+    "dialect": "north",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "76": {
+    "class_id": "class_0077",
+    "name": "le_halloween_31_10_nam",
+    "label_vi": "lễ Halloween 31/10 (nam)",
+    "dialect": "south",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "77": {
+    "class_id": "class_0078",
+    "name": "le_halloween_31_10_trung",
+    "label_vi": "lễ Halloween 31/10 (trung)",
+    "dialect": "central",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "78": {
+    "class_id": "class_0079",
+    "name": "ngay_phu_nu_viet_nam_20_10_bac",
+    "label_vi": "ngày Phụ nữ Việt Nam 20/10 (bắc)",
+    "dialect": "north",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "79": {
+    "class_id": "class_0080",
+    "name": "ngay_phu_nu_viet_nam_20_10_nam",
+    "label_vi": "ngày Phụ nữ Việt Nam 20/10 (nam)",
+    "dialect": "south",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "80": {
+    "class_id": "class_0081",
+    "name": "ngay_phu_nu_viet_nam_20_10_trung",
+    "label_vi": "ngày Phụ nữ Việt Nam 20/10 (trung)",
+    "dialect": "central",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "81": {
+    "class_id": "class_0082",
+    "name": "ngay_thuong_binh_liet_si_27_7_bac",
+    "label_vi": "ngày thương bình liệt sĩ 27/7 (bắc)",
+    "dialect": "north",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "82": {
+    "class_id": "class_0083",
+    "name": "ngay_thuong_binh_liet_si_27_7_nam",
+    "label_vi": "ngày thương bình liệt sĩ 27/7 (nam)",
+    "dialect": "south",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "83": {
+    "class_id": "class_0084",
+    "name": "ngay_thuong_binh_liet_si_27_7_trung",
+    "label_vi": "ngày thương bình liệt sĩ 27/7 (trung)",
+    "dialect": "central",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "84": {
+    "class_id": "class_0085",
+    "name": "ngay_gio_to_hung_vuong_am_lich_10_3_bac",
+    "label_vi": "ngày giỗ tổ Hùng Vương (âm lịch 10/3) (bắc)",
+    "dialect": "north",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "85": {
+    "class_id": "class_0086",
+    "name": "ngay_gio_to_hung_vuong_am_lich_10_3_nam",
+    "label_vi": "ngày giỗ tổ Hùng Vương (âm lịch 10/3) (nam)",
+    "dialect": "south",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "86": {
+    "class_id": "class_0087",
+    "name": "ngay_gio_to_hung_vuong_am_lich_10_3_trung",
+    "label_vi": "ngày giỗ tổ Hùng Vương (âm lịch 10/3) (trung)",
+    "dialect": "central",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "87": {
+    "class_id": "class_0088",
+    "name": "ngay_ngon_ngu_ki_hieu_quoc_te_23_9_bac",
+    "label_vi": "ngày Ngôn ngữ kí hiệu Quốc tế 23/9 (bắc)",
+    "dialect": "north",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "88": {
+    "class_id": "class_0089",
+    "name": "ngay_ngon_ngu_ki_hieu_quoc_te_23_9_nam",
+    "label_vi": "ngày Ngôn ngữ kí hiệu Quốc tế 23/9 (nam)",
+    "dialect": "south",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "89": {
+    "class_id": "class_0090",
+    "name": "ngay_ngon_ngu_ki_hieu_quoc_te_23_9_trung",
+    "label_vi": "ngày Ngôn ngữ kí hiệu Quốc tế 23/9 (trung)",
+    "dialect": "central",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "90": {
+    "class_id": "class_0091",
+    "name": "tuan_le_nguoi_diec_the_gioi_bac",
+    "label_vi": "tuần lễ người Điếc thế giới (bắc)",
+    "dialect": "north",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "91": {
+    "class_id": "class_0092",
+    "name": "tuan_le_nguoi_diec_the_gioi_nam",
+    "label_vi": "tuần lễ người Điếc thế giới (nam)",
+    "dialect": "south",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "92": {
+    "class_id": "class_0093",
+    "name": "tuan_le_nguoi_diec_the_gioi_trung",
+    "label_vi": "tuần lễ người Điếc thế giới (trung)",
+    "dialect": "central",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "93": {
+    "class_id": "class_0094",
+    "name": "ngay_cua_me_bac",
+    "label_vi": "ngày của Mẹ (bắc)",
+    "dialect": "north",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "94": {
+    "class_id": "class_0095",
+    "name": "ngay_cua_me_nam",
+    "label_vi": "ngày của Mẹ (nam)",
+    "dialect": "south",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "95": {
+    "class_id": "class_0096",
+    "name": "ngay_cua_me_trung",
+    "label_vi": "ngày của Mẹ (trung)",
+    "dialect": "central",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "96": {
+    "class_id": "class_0097",
+    "name": "ngay_cua_cha_bac",
+    "label_vi": "ngày của Cha (bắc)",
+    "dialect": "north",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "97": {
+    "class_id": "class_0098",
+    "name": "ngay_cua_cha_nam",
+    "label_vi": "ngày của Cha (nam)",
+    "dialect": "south",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "98": {
+    "class_id": "class_0099",
+    "name": "ngay_cua_cha_trung",
+    "label_vi": "ngày của Cha (trung)",
+    "dialect": "central",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "99": {
+    "class_id": "class_0100",
+    "name": "ngay_gia_dinh_viet_nam_28_6_bac",
+    "label_vi": "ngày gia đình Việt Nam 28/6 (bắc)",
+    "dialect": "north",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "100": {
+    "class_id": "class_0101",
+    "name": "ngay_gia_dinh_viet_nam_28_6_nam",
+    "label_vi": "ngày gia đình Việt Nam 28/6 (nam)",
+    "dialect": "south",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "101": {
+    "class_id": "class_0102",
+    "name": "ngay_gia_dinh_viet_nam_28_6_trung",
+    "label_vi": "ngày gia đình Việt Nam 28/6 (trung)",
+    "dialect": "central",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "102": {
+    "class_id": "class_0103",
+    "name": "ngay_thay_thuoc_viet_nam_bac",
+    "label_vi": "ngày thầy thuốc Việt Nam (bắc)",
+    "dialect": "north",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "103": {
+    "class_id": "class_0104",
+    "name": "ngay_thay_thuoc_viet_nam_nam",
+    "label_vi": "ngày thầy thuốc Việt Nam (nam)",
+    "dialect": "south",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "104": {
+    "class_id": "class_0105",
+    "name": "ngay_thay_thuoc_viet_nam_trung",
+    "label_vi": "ngày thầy thuốc Việt Nam (trung)",
+    "dialect": "central",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "105": {
+    "class_id": "class_0106",
+    "name": "ngay_thanh_lap_quan_doi_nhan_dan_viet_nam_bac",
+    "label_vi": "ngày thành lập quân đội nhân dân Việt Nam (bắc)",
+    "dialect": "north",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "106": {
+    "class_id": "class_0107",
+    "name": "ngay_thanh_lap_quan_doi_nhan_dan_viet_nam_nam",
+    "label_vi": "ngày thành lập quân đội nhân dân Việt Nam (nam)",
+    "dialect": "south",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "107": {
+    "class_id": "class_0108",
+    "name": "ngay_thanh_lap_quan_doi_nhan_dan_viet_nam_trung",
+    "label_vi": "ngày thành lập quân đội nhân dân Việt Nam (trung)",
+    "dialect": "central",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "108": {
+    "class_id": "class_0109",
+    "name": "con_ca_sau",
+    "label_vi": "con cá sấu",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "109": {
+    "class_id": "class_0110",
+    "name": "nham_bac",
+    "label_vi": "nhầm (bắc)",
+    "dialect": "north",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "110": {
+    "class_id": "class_0111",
+    "name": "nham_nam",
+    "label_vi": "nhầm (nam)",
+    "dialect": "south",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "111": {
+    "class_id": "class_0112",
+    "name": "nham_trung",
+    "label_vi": "nhầm (trung)",
+    "dialect": "central",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "112": {
+    "class_id": "class_0113",
+    "name": "dong_bang_song_cuu_long",
+    "label_vi": "đồng bằng sông Cửu Long",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "113": {
+    "class_id": "class_0114",
+    "name": "dong_bang_song_hong",
+    "label_vi": "đồng bằng sông Hồng",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "114": {
+    "class_id": "class_0115",
+    "name": "dong_bang_duyen_hai_mien_trung",
+    "label_vi": "đồng bằng duyên hải miền Trung",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "115": {
+    "class_id": "class_0116",
+    "name": "buon_tham",
+    "label_vi": "buồn thảm",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "116": {
+    "class_id": "class_0117",
+    "name": "mach_bac",
+    "label_vi": "mách (bắc)",
+    "dialect": "north",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "117": {
+    "class_id": "class_0118",
+    "name": "mach_nam",
+    "label_vi": "mách (nam)",
+    "dialect": "south",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "118": {
+    "class_id": "class_0119",
+    "name": "mach_trung",
+    "label_vi": "mách (trung)",
+    "dialect": "central",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "119": {
+    "class_id": "class_0120",
+    "name": "vo_duyen_bac",
+    "label_vi": "vô duyên (bắc)",
+    "dialect": "north",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "120": {
+    "class_id": "class_0121",
+    "name": "vo_duyen_nam",
+    "label_vi": "vô duyên (nam)",
+    "dialect": "south",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "121": {
+    "class_id": "class_0122",
+    "name": "vo_duyen_trung",
+    "label_vi": "vô duyên (trung)",
+    "dialect": "central",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "122": {
+    "class_id": "class_0123",
+    "name": "ti_hi_mat",
+    "label_vi": "ti hí mắt",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "123": {
+    "class_id": "class_0124",
+    "name": "kip_thoi",
+    "label_vi": "kịp thời",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "124": {
+    "class_id": "class_0125",
+    "name": "boi_roi",
+    "label_vi": "bối rối",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "125": {
+    "class_id": "class_0126",
+    "name": "hu_via",
+    "label_vi": "hú vía",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "126": {
+    "class_id": "class_0127",
+    "name": "suyt",
+    "label_vi": "suỵt",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "127": {
+    "class_id": "class_0128",
+    "name": "suyt_bac",
+    "label_vi": "suýt (bắc)",
+    "dialect": "north",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "128": {
+    "class_id": "class_0129",
+    "name": "suyt_nam",
+    "label_vi": "suýt (nam)",
+    "dialect": "south",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "129": {
+    "class_id": "class_0130",
+    "name": "suyt_trung",
+    "label_vi": "suýt (trung)",
+    "dialect": "central",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "130": {
+    "class_id": "class_0131",
+    "name": "ca_voi",
+    "label_vi": "cá voi",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "131": {
+    "class_id": "class_0132",
+    "name": "ca_kiem",
+    "label_vi": "cá kiếm",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "132": {
+    "class_id": "class_0133",
+    "name": "duoi_ca",
+    "label_vi": "đuôi cá",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "133": {
+    "class_id": "class_0134",
+    "name": "duoi_chuot",
+    "label_vi": "đuôi chuột",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "134": {
+    "class_id": "class_0135",
+    "name": "bit_tet_bo_bac",
+    "label_vi": "bít tết (bò) (bắc)",
+    "dialect": "north",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "135": {
+    "class_id": "class_0136",
+    "name": "bit_tet_bo_nam",
+    "label_vi": "bít tết (bò) (nam)",
+    "dialect": "south",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "136": {
+    "class_id": "class_0137",
+    "name": "bit_tet_bo_trung",
+    "label_vi": "bít tết (bò) (trung)",
+    "dialect": "central",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "137": {
+    "class_id": "class_0138",
+    "name": "sup",
+    "label_vi": "súp",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "138": {
+    "class_id": "class_0139",
+    "name": "sup_lo",
+    "label_vi": "súp lơ",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "139": {
+    "class_id": "class_0140",
+    "name": "my_tom_bac",
+    "label_vi": "mỳ tôm (bắc)",
+    "dialect": "north",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "140": {
+    "class_id": "class_0141",
+    "name": "my_tom_nam",
+    "label_vi": "mỳ tôm (nam)",
+    "dialect": "south",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "141": {
+    "class_id": "class_0142",
+    "name": "my_tom_trung",
+    "label_vi": "mỳ tôm (trung)",
+    "dialect": "central",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "142": {
+    "class_id": "class_0143",
+    "name": "my_van_than_bac",
+    "label_vi": "mỳ vằn thắn (bắc)",
+    "dialect": "north",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "143": {
+    "class_id": "class_0144",
+    "name": "my_y_bac",
+    "label_vi": "mỳ ý (bắc)",
+    "dialect": "north",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "144": {
+    "class_id": "class_0145",
+    "name": "my_y_nam",
+    "label_vi": "mỳ ý (nam)",
+    "dialect": "south",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "145": {
+    "class_id": "class_0146",
+    "name": "my_y_trung",
+    "label_vi": "mỳ ý (trung)",
+    "dialect": "central",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "146": {
+    "class_id": "class_0147",
+    "name": "bun_mam",
+    "label_vi": "bún mắm",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "147": {
+    "class_id": "class_0148",
+    "name": "bun_cha",
+    "label_vi": "bún chả",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "148": {
+    "class_id": "class_0149",
+    "name": "bun_ngan",
+    "label_vi": "bún ngan",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "149": {
+    "class_id": "class_0150",
+    "name": "bun_oc",
+    "label_vi": "bún ốc",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "150": {
+    "class_id": "class_0151",
+    "name": "bun_dau_bac",
+    "label_vi": "bún đậu (bắc)",
+    "dialect": "north",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "151": {
+    "class_id": "class_0152",
+    "name": "xoi_gac",
+    "label_vi": "xôi gấc",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "152": {
+    "class_id": "class_0153",
+    "name": "xoi_ga",
+    "label_vi": "xôi gà",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "153": {
+    "class_id": "class_0154",
+    "name": "chao_suon",
+    "label_vi": "cháo sườn",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "154": {
+    "class_id": "class_0155",
+    "name": "com_rang",
+    "label_vi": "cơm rang",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "155": {
+    "class_id": "class_0156",
+    "name": "nhan_manh",
+    "label_vi": "nhấn mạnh",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "156": {
+    "class_id": "class_0157",
+    "name": "dao_dien",
+    "label_vi": "đạo diễn",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "157": {
+    "class_id": "class_0158",
+    "name": "thi_nghiem",
+    "label_vi": "thí nghiệm",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "158": {
+    "class_id": "class_0159",
+    "name": "cam_trai",
+    "label_vi": "cắm trại",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "159": {
+    "class_id": "class_0160",
+    "name": "kha_nang",
+    "label_vi": "khả năng",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  },
+  "160": {
+    "class_id": "class_0161",
+    "name": "ky_nang",
+    "label_vi": "kỹ năng",
+    "dialect": "all",
+    "train_samples": 12,
+    "test_samples": 6
+  }
+}

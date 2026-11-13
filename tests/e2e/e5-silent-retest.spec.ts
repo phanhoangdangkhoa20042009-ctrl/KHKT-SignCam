@@ -1,0 +1,66 @@
+import { test, expect } from '@playwright/test';
+
+test('E5 - retest 6 nut SILENT_SPECIFIC voi probe dung co che', async ({ page }) => {
+  test.setTimeout(300000);
+  const wrapTts = async () => page.evaluate(() => {
+    const a: any = (window as any).app;
+    (window as any).__ttsCalls = [];
+    if (a?.tts?.speak) { const o = a.tts.speak.bind(a.tts); a.tts.speak = (t: string, ...r: any[]) => { (window as any).__ttsCalls.push(t); return o(t, ...r); }; }
+    return !!a?.tts;
+  });
+  const ttsCalls = async (): Promise<string[]> => page.evaluate(() => (window as any).__ttsCalls || []);
+  await page.goto('/app/dan-duong-khiem-thi');
+  await page.waitForTimeout(1500);
+  await page.locator('#btnBlindNightMode').click();
+  await page.waitForTimeout(400);
+  const night = await page.evaluate(() => (window as any).app?.mobilityAssistant?.mode || document.querySelector('#blindVisionStatusBadge')?.textContent || '');
+  await page.locator('#btnBlindDayMode').click();
+  await page.waitForTimeout(400);
+  const day = await page.evaluate(() => (window as any).app?.mobilityAssistant?.mode + '|' + (document.querySelector('#blindVisionStatusBadge')?.textContent || '') + '|' + (document.querySelector('#btnBlindDayMode')?.className || ''));
+  console.log('E5RETEST DayMode night=' + night + ' day=' + day);
+  // Probe cu sai: mobilityAssistant.mode la undefined, badge + class active moi la chi so that cua DayMode.
+  expect(String(night)).toContain('Ban đêm');
+  expect(String(day)).toContain('Ban ngày');
+  expect(String(day)).toContain('active');
+  await page.locator('#btnStartFindObject').click();
+  await page.waitForTimeout(500);
+  const startState = await page.evaluate(() => document.querySelector('#btnStopFindObject')?.getAttribute('style') + '|' + document.querySelector('#btnStartFindObject')?.getAttribute('style'));
+  await page.locator('#btnStopFindObject').click();
+  await page.waitForTimeout(500);
+  const stopState = await page.evaluate(() => document.querySelector('#btnStopFindObject')?.getAttribute('style') + '|' + document.querySelector('#btnStartFindObject')?.getAttribute('style'));
+  console.log('E5RETEST Finder start=' + startState + ' stop=' + stopState);
+  expect(startState).not.toEqual(stopState);
+  await wrapTts();
+  const beforeEnv = await ttsCalls();
+  await page.locator('#btnSpeakEnvironment').click();
+  await page.waitForTimeout(800);
+  const afterEnv = await ttsCalls();
+  console.log('E5RETEST SpeakEnv before=' + beforeEnv.length + ' after=' + afterEnv.length + ' last=' + (afterEnv[afterEnv.length - 1] || ''));
+  expect(afterEnv.length).toBeGreaterThan(beforeEnv.length);
+  await wrapTts();
+  const beforeLesson = await ttsCalls();
+  await page.locator('#btnSpeakLesson2').click();
+  await page.waitForTimeout(800);
+  const afterLesson = await ttsCalls();
+  console.log('E5RETEST SpeakLesson2 before=' + beforeLesson.length + ' after=' + afterLesson.length + ' last=' + (afterLesson[afterLesson.length - 1] || ''));
+  expect(afterLesson.length).toBeGreaterThan(beforeLesson.length);
+  await page.goto('/app/luyen-phat-am');
+  await page.waitForTimeout(1500);
+  await wrapTts();
+  const lesson = await page.evaluate(() => (window as any).app?.activeSpeechLesson?.sampleWord || (window as any).app?.activeSpeechLesson?.title || '');
+  const beforePh = await ttsCalls();
+  await page.locator('#btnPlayPhonemeAudio').click();
+  await page.waitForTimeout(800);
+  const afterPh = await ttsCalls();
+  console.log('E5RETEST Phoneme lesson=' + lesson + ' before=' + beforePh.length + ' after=' + afterPh.length + ' last=' + (afterPh[afterPh.length - 1] || ''));
+  expect(afterPh.length).toBeGreaterThan(beforePh.length);
+  await page.goto('/app/robot-avatar');
+  await page.waitForTimeout(1500);
+  const micBefore = await page.evaluate(() => ({ sr: !!((window as any).SpeechRecognition || (window as any).webkitSpeechRecognition), icon: document.querySelector('#iconMicAvatar')?.textContent || '', text: document.querySelector('#textMicAvatar')?.textContent || '', toast: document.querySelector('#appToastText')?.textContent || '' }));
+  await page.locator('#btnMicAvatarTranslate').click();
+  await page.waitForTimeout(1200);
+  const micAfter = await page.evaluate(() => ({ icon: document.querySelector('#iconMicAvatar')?.textContent || '', text: document.querySelector('#textMicAvatar')?.textContent || '', toast: document.querySelector('#appToastText')?.textContent || '', cls: document.querySelector('#btnMicAvatarTranslate')?.className || '' }));
+  console.log('E5RETEST Mic before=' + JSON.stringify(micBefore) + ' after=' + JSON.stringify(micAfter));
+  const micChanged = micBefore.icon !== micAfter.icon || micBefore.text !== micAfter.text || micBefore.toast !== micAfter.toast;
+  expect(micChanged).toBe(true);
+});

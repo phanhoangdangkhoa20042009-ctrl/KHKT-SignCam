@@ -1,0 +1,63 @@
+# KHKT-SignCam — .gitignore (repo private KHKT-SignCam, 2026-11-13)
+# GIU LAI: src, tests, docs, reports, data, models, firmware (nguon), android (nguon), .agents, .cline, GEMINI.md, AGENTS.md, SETUP-MAY-MOI.md, MANIFEST, ai-setup/
+# LOAI: tai tao duoc, secret, may-cu-the, backup, file cai dat lon
+
+# --- Dependencies / build tai tao duoc ---
+node_modules/
+dist/
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.pio/
+.pio_core/
+**/.pio/
+**/build/
+**/build_codefix/
+build_codefix/
+test-results/
+.cache/
+
+# WASM tai tao bang scripts/copy-wasm.mjs (postinstall / prebuild)
+public/wasm/
+public/ort-wasm/
+# Ban copy web trong Android, tai tao bang Capacitor sync
+android/app/src/main/assets/public/
+
+# --- Backup / thu nghiem / scratch ---
+backup_2026-11-09/
+backup_2026-11-11_act/
+_legacy_backup/
+restored_2026-11-09/
+scratch/
+**/.backup_*/
+.backup_*/
+
+# --- File cai dat / build lon, khong phai ma nguon ---
+/TeamViewer_Setup_x64.exe
+/flash_download_tool.zip
+*.merged.bin
+*.elf
+*.map
+signcam-dev.log
+*.log
+
+# --- Secret / credential — TUYET DOI KHONG DAY ---
+.env
+.env.*
+*.key
+*.pem
+oauth_creds.json
+google_accounts.json
+installation_id
+**/secrets.json
+**/oauth_creds.json
+**/google_accounts.json
+.firebase/
+
+# --- He dieu hanh / IDE ---
+.DS_Store
+Thumbs.db
+*.tmp

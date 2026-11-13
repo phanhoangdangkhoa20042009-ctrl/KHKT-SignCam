@@ -1,0 +1,9 @@
+# SignCam AI Ecosystem
+
+> Hệ Sinh Thái Trợ Lý AI Đa Giác Quan dành cho Người Khiếm Thính và Người Khiếm Thị (SignCam Hat)
+
+SignCam là giải pháp hỗ trợ tiếp cận đa giác quan kết hợp nhận diện thủ ngữ VSL thời gian thực (60 FPS), radar sóng siêu âm FMCW, và hỗ trợ phát âm tiếng Việt.
+
+## Liên kết chính
+- [Trang nghiên cứu KHKT](/index.html): Báo cáo đề tài khoa học kỹ thuật
+- [Ứng dụng web](/app.html): Bộ điều khiển thời gian thực và mô phỏng giao tiếp

@@ -1,0 +1,136 @@
+{
+  "dataset": "Vietnamese 6-Tone Phonetic Acoustic Dataset",
+  "total_samples": 1800,
+  "train_samples": 1260,
+  "test_samples": 540,
+  "feature_dim": 16,
+  "feature_names": [
+    "mean_f0_ratio",
+    "start_f0_ratio",
+    "mid_f0_ratio",
+    "end_f0_ratio",
+    "slope_first_half",
+    "slope_second_half",
+    "overall_slope",
+    "f0_range_ratio",
+    "min_f0_ratio",
+    "max_f0_ratio",
+    "peak_time_fraction",
+    "trough_time_fraction",
+    "curvature",
+    "glottal_drop_present",
+    "duration_ms",
+    "final_decay_rate"
+  ],
+  "classes": [
+    "NGANG",
+    "HUYEN",
+    "SAC",
+    "HOI",
+    "NGA",
+    "NANG"
+  ],
+  "test_accuracy": 1.0,
+  "confusion_matrix": [
+    [
+      90,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      90,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      90,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      90,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      90,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      90
+    ]
+  ],
+  "classification_report": {
+    "NGANG": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 90.0
+    },
+    "HUYEN": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 90.0
+    },
+    "SAC": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 90.0
+    },
+    "HOI": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 90.0
+    },
+    "NGA": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 90.0
+    },
+    "NANG": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 90.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 540.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 540.0
+    }
+  },
+  "num_trees": 20
+}

@@ -1,0 +1,26 @@
+{"timestamp": "2026-10-24 17:45:55", "stage": "KHỞI_ĐỘNG", "message": "=== BẮT ĐẦU CA HUẤN LUYỆN THỬ NGHIỆM ĐA PHÂN HỆ CHO KHKT SIGNCAM ===", "data": {}}
+{"timestamp": "2026-10-24 17:45:55", "stage": "GIAI_ĐOẠN_1", "message": "Bắt đầu huấn luyện SignNet (VSL 161 lớp từ vựng, hỗ trợ POV & Góc 3)...", "data": {}}
+{"timestamp": "2026-10-24 17:48:34", "stage": "GIAI_ĐOẠN_1", "message": "Hoàn tất huấn luyện SignNet! Best Val Accuracy: 90.89%", "data": {"best_checkpoint": "D:\\Dowload\\KHKT\\data\\processed\\lightning_checkpoints\\signnet-v2-epoch=29-val_acc=0.91.ckpt", "val_accuracy": 0.9089027047157288}}
+{"timestamp": "2026-10-24 17:48:35", "stage": "GIAI_ĐOẠN_1", "message": "Đã xuất file trọng số ONNX thành công: data/processed/signnet.onnx", "data": {}}
+{"timestamp": "2026-10-24 17:48:35", "stage": "GIAI_ĐOẠN_2", "message": "Bắt đầu huấn luyện AudioMelNet (2D-CNN Log-Mel Spectrogram 15 lớp)...", "data": {}}
+{"timestamp": "2026-10-24 17:49:57", "stage": "KHỞI_ĐỘNG", "message": "=== BẮT ĐẦU CA HUẤN LUYỆN THỬ NGHIỆM ĐA PHÂN HỆ CHO KHKT SIGNCAM ===", "data": {}}
+{"timestamp": "2026-10-24 17:49:57", "stage": "GIAI_ĐOẠN_1", "message": "Đã có sẵn Checkpoint SignNet-v2 đạt chuẩn xuất sắc: signnet-v2-epoch=29-val_acc=0.91.ckpt (90.89% Val Accuracy). Bỏ qua train lại và chuyển ngay sang Stage 2!", "data": {}}
+{"timestamp": "2026-10-24 17:49:57", "stage": "GIAI_ĐOẠN_2", "message": "Bắt đầu huấn luyện AudioMelNet (2D-CNN Log-Mel Spectrogram 15 lớp)...", "data": {}}
+{"timestamp": "2026-10-24 17:50:45", "stage": "GIAI_ĐOẠN_2", "message": "AudioMelNet Epoch [05/25] | Loss: 2.7574 | Acc: 5.67%", "data": {}}
+{"timestamp": "2026-10-24 17:51:41", "stage": "GIAI_ĐOẠN_2", "message": "AudioMelNet Epoch [10/25] | Loss: 2.7339 | Acc: 6.92%", "data": {}}
+{"timestamp": "2026-10-24 17:52:34", "stage": "GIAI_ĐOẠN_2", "message": "AudioMelNet Epoch [15/25] | Loss: 2.7269 | Acc: 6.33%", "data": {}}
+{"timestamp": "2026-10-24 17:53:29", "stage": "GIAI_ĐOẠN_2", "message": "AudioMelNet Epoch [20/25] | Loss: 2.7116 | Acc: 6.67%", "data": {}}
+{"timestamp": "2026-10-24 17:54:24", "stage": "GIAI_ĐOẠN_2", "message": "AudioMelNet Epoch [25/25] | Loss: 2.7313 | Acc: 7.25%", "data": {}}
+{"timestamp": "2026-10-24 17:54:25", "stage": "GIAI_ĐOẠN_2", "message": "Hoàn tất huấn luyện AudioMelNet! Đã xuất ONNX: data/processed/audionet.onnx", "data": {}}
+{"timestamp": "2026-10-24 17:54:25", "stage": "GIAI_ĐOẠN_3", "message": "Bắt đầu huấn luyện EssentialVisionNet (26 lớp Tiền Polymer VN & Đồ vật)...", "data": {}}
+{"timestamp": "2026-10-24 17:54:27", "stage": "GIAI_ĐOẠN_3", "message": "EssentialVisionNet Epoch [10/30] | Loss: 2.8476 | Acc: 18.33%", "data": {}}
+{"timestamp": "2026-10-24 17:54:29", "stage": "GIAI_ĐOẠN_3", "message": "EssentialVisionNet Epoch [20/30] | Loss: 2.4582 | Acc: 27.40%", "data": {}}
+{"timestamp": "2026-10-24 17:54:31", "stage": "GIAI_ĐOẠN_3", "message": "EssentialVisionNet Epoch [30/30] | Loss: 2.1547 | Acc: 36.13%", "data": {}}
+{"timestamp": "2026-10-24 17:54:31", "stage": "GIAI_ĐOẠN_3", "message": "Hoàn tất huấn luyện EssentialVisionNet! Đã xuất ONNX: data/processed/visionnet.onnx", "data": {}}
+{"timestamp": "2026-10-24 17:54:31", "stage": "GIAI_ĐOẠN_4", "message": "Bắt đầu lượng tử hóa INT8 các mô hình nơ-ron xuất xưởng...", "data": {}}
+{"timestamp": "2026-10-24 17:54:32", "stage": "GIAI_ĐOẠN_4", "message": "Lượng tử hóa signnet: 1141.7 KB -> 307.3 KB (Giảm 73.1%)", "data": {}}
+{"timestamp": "2026-10-24 17:54:32", "stage": "GIAI_ĐOẠN_4", "message": "Lượng tử hóa audionet: 402.1 KB -> 112.0 KB (Giảm 72.1%)", "data": {}}
+{"timestamp": "2026-10-24 17:54:32", "stage": "GIAI_ĐOẠN_4", "message": "Lượng tử hóa visionnet: 127.1 KB -> 42.7 KB (Giảm 66.4%)", "data": {}}
+{"timestamp": "2026-10-24 17:54:32", "stage": "GIAI_ĐOẠN_5", "message": "Bắt đầu đánh giá toàn diện hệ thống và lập báo cáo nghiệm thu...", "data": {}}
+{"timestamp": "2026-10-24 17:54:32", "stage": "GIAI_ĐOẠN_5", "message": "Hoàn tất toàn bộ ca huấn luyện thử nghiệm! Đã xuất báo cáo tại: data/processed/one_hour_experiment_report.json", "data": {}}
+{"timestamp": "2026-10-24 17:54:32", "stage": "KẾT_THÚC", "message": "=== TOÀN BỘ QUY TRÌNH HOÀN TẤT TRONG 4.59 PHÚT ===", "data": {}}

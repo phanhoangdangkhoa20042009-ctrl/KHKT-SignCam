@@ -1,0 +1,43 @@
+import { writeFileSync, mkdirSync } from 'node:fs';
+import { getBaselineDataset } from '../src/data/defaultDataset.js';
+import { VSL_161_LABELS } from '../src/domains/sign-recognition/signNetInference.js';
+
+const STATIC_LABELS = ['chao_ban', 'tuyet_voi', 'dong_y', 'khong_dong_y', 'yeu_thuong', 'chien_thang', 'goi_cho_toi', 'chu_y'];
+const base = getBaselineDataset('pov');
+const counts = {};
+for (const s of base) counts[s.label] = (counts[s.label] || 0) + 1;
+const dtwLabels = new Set(base.map((s) => s.label));
+const covered = VSL_161_LABELS.filter((l) => dtwLabels.has(l) || STATIC_LABELS.includes(l));
+const uncovered = VSL_161_LABELS.filter((l) => !dtwLabels.has(l) && !STATIC_LABELS.includes(l));
+const dtwOnlyOutside = [...dtwLabels].filter((l) => !VSL_161_LABELS.includes(l));
+const summary = { vslTotal: VSL_161_LABELS.length, baselineSamples: base.length, dtwUniqueLabels: dtwLabels.size, staticLabels: STATIC_LABELS.length, coveredByDtwOrStatic: covered.length, uncovered: uncovered.length, dtwLabelsOutsideVsl161: dtwOnlyOutside.length };
+const lines = [];
+lines.push('# Phase 1 - Coverage matrix VSL (2026-11-11)');
+lines.push('');
+lines.push('## Tong quan');
+lines.push('- VSL_161_LABELS: ' + summary.vslTotal);
+lines.push('- Baseline samples (pov): ' + summary.baselineSamples);
+lines.push('- DTW unique labels: ' + summary.dtwUniqueLabels);
+lines.push('- Static rules: ' + summary.staticLabels + ' (' + STATIC_LABELS.join(', ') + ')');
+lines.push('- Covered by DTW hoac static: ' + summary.coveredByDtwOrStatic);
+lines.push('- CHUA PHU (chi phu thuoc SignNet, chua tinh la dich duoc): ' + summary.uncovered);
+lines.push('- DTW labels ngoai VSL_161: ' + summary.dtwLabelsOutsideVsl161);
+lines.push('');
+lines.push('## Bang 3 chieu tung token VSL_161');
+lines.push('| token | DTW template | static rule | nguon nhan dien hien tai |');
+lines.push('|---|---|---|---|');
+for (const l of VSL_161_LABELS) {
+  const hasDtw = dtwLabels.has(l);
+  const hasStatic = STATIC_LABELS.includes(l);
+  const src = hasDtw || hasStatic ? 'DTW/static' : 'SignNet only - CHUA NOI';
+  lines.push('| ' + l + ' | ' + (hasDtw ? 'CO (' + counts[l] + ' mau)' : 'KHONG') + ' | ' + (hasStatic ? 'CO' : 'KHONG') + ' | ' + src + ' |');
+}
+lines.push('');
+lines.push('## CHUA DAT - token chua phu DTW/static');
+for (const l of uncovered) lines.push('- ' + l);
+lines.push('');
+lines.push('## DTW labels ngoai VSL_161 (tu vung doi song hang ngay)');
+for (const l of dtwOnlyOutside) lines.push('- ' + l + ': ' + counts[l] + ' mau');
+mkdirSync('reports', { recursive: true });
+writeFileSync('reports/phase1-coverage-matrix.md', lines.join('\n'));
+console.log('COVERAGE_SUMMARY=' + JSON.stringify(summary));

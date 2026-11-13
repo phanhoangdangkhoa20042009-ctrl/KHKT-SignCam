@@ -1,0 +1,524 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 3840 2160" width="100%" height="100%">
+    <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#060c18"/>
+            <stop offset="50%" stop-color="#091326"/>
+            <stop offset="100%" stop-color="#040812"/>
+        </linearGradient>
+        <linearGradient id="panel_grad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="rgba(15, 23, 42, 0.96)"/>
+            <stop offset="100%" stop-color="rgba(10, 15, 30, 0.98)"/>
+        </linearGradient>
+        <linearGradient id="fabric_brim" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#18181b"/>
+            <stop offset="50%" stop-color="#27272a"/>
+            <stop offset="100%" stop-color="#09090b"/>
+        </linearGradient>
+        <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+            <feDropShadow dx="0" dy="12" stdDeviation="16" flood-color="rgba(0,0,0,0.65)"/>
+        </filter>
+        <filter id="wire_glow" x="-20%" y="-20%" width="140%" height="140%">
+            <feGaussianBlur stdDeviation="3.5" result="blur"/>
+            <feMerge>
+                <feMergeNode in="blur"/>
+                <feMergeNode in="SourceGraphic"/>
+            </feMerge>
+        </filter>
+    </defs>
+
+    <!-- Deep Tech Blueprint Background -->
+    <rect width="3840" height="2160" fill="url(#bg)"/>
+
+    <!-- Grid lines -->
+    <pattern id="grid" width="60" height="60" patternUnits="userSpaceOnUse">
+        <path d="M 60 0 L 0 0 0 60" fill="none" stroke="rgba(56, 189, 248, 0.04)" stroke-width="1"/>
+    </pattern>
+    <rect width="3840" height="2160" fill="url(#grid)"/>
+
+    <!-- ====================================================================== -->
+    <!-- MASTER TITLE & STANDARD BANNER                                         -->
+    <!-- ====================================================================== -->
+    <g transform="translate(80, 50)">
+        <rect width="3680" height="110" rx="16" fill="url(#panel_grad)" stroke="#0284c7" stroke-width="2.5"/>
+        <rect x="0" y="0" width="3680" height="8" rx="4" fill="#38bdf8"/>
+
+        <circle cx="50" cy="55" r="24" fill="#0284c7"/>
+        <text x="50" y="63" font-family="Arial" font-size="24" font-weight="900" fill="#fff" text-anchor="middle">SC</text>
+
+        <text x="95" y="48" font-family="'Segoe UI', Roboto, sans-serif" font-size="34" font-weight="900" fill="#f8fafc" letter-spacing="1">
+            SIGNCAM V2.0 — <tspan fill="#38bdf8">BẢN VẼ KỸ THUẬT CÁC MẶT CỦA CHIẾC MŨ THÔNG MINH</tspan>
+        </text>
+        <text x="95" y="85" font-family="'Segoe UI', Roboto, sans-serif" font-size="18" font-weight="600" fill="#94a3b8">
+            THỂ HIỆN CHUẨN XÁC 100% CÁC MẶT CHIẾC MŨ • HÌNH DÁNG LINH KIỆN THẬT MUA 100% • TOÀN BỘ ĐƯỜNG DÂY ĐIỆN VẬT LÝ VÀ CHÂN NỐI
+        </text>
+
+        <rect x="3180" y="30" width="460" height="50" rx="8" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+        <text x="3410" y="62" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="900" fill="#38bdf8" text-anchor="middle">
+            CHUẨN HỒ SƠ THI KHKT QUỐC GIA 2026
+        </text>
+    </g>
+
+    <!-- ====================================================================== -->
+    <!-- PANEL 1 (LEFT): MẶT DƯỚI LƯỠI TRAI (UNDERSIDE VISOR) — CỰC KỲ CHI TIẾT -->
+    <!-- ====================================================================== -->
+    <g transform="translate(80, 185)" filter="url(#shadow)">
+        <rect width="2060" height="1910" rx="20" fill="url(#panel_grad)" stroke="#0284c7" stroke-width="2.5"/>
+        <rect x="0" y="0" width="2060" height="10" rx="5" fill="#38bdf8"/>
+
+        <!-- Header -->
+        <g transform="translate(40, 45)">
+            <rect width="48" height="48" rx="10" fill="#0284c7"/>
+            <text x="24" y="34" font-family="Arial" font-size="28" font-weight="900" fill="#ffffff" text-anchor="middle">A</text>
+            <text x="68" y="34" font-family="'Segoe UI', sans-serif" font-size="28" font-weight="900" fill="#f8fafc">
+                MẶT DƯỚI LƯỠI TRAI (UNDERSIDE VIEW) — CỤM ĐIỀU KHIỂN &amp; HỆ THỐNG DÂY ĐIỆN
+            </text>
+            <text x="68" y="60" font-family="'Segoe UI', sans-serif" font-size="16" font-weight="700" fill="#38bdf8">
+                Chi tiết gá lắp Bo ESP32-S3 CAM (DIP-40), Camera OV2640, Micro INMP441 và toàn bộ bó dây điện nổi
+            </text>
+        </g>
+
+        <!-- Graphic Area: The Real Visor Underside Contour -->
+        <g transform="translate(1030, 970) scale(1.18)">
+            <!-- Vành nón vải cotton đen than -->
+            <path d="M -640 -410 C -560 0, -340 300, 0 340 C 340 300, 560 0, 640 -410 C 450 -330, 240 -290, 0 -280 C -240 -290, -450 -330, -640 -410 Z" 
+                  fill="url(#fabric_brim)" stroke="#3f3f46" stroke-width="5"/>
+            <!-- Đường chỉ may nổi kép viền quanh mép nón -->
+            <path d="M -600 -390 C -520 0, -320 270, 0 310 C 320 270, 520 0, 600 -390" fill="none" stroke="#71717a" stroke-width="2.5" stroke-dasharray="10,8"/>
+            <path d="M -580 -380 C -500 0, -300 250, 0 290 C 300 250, 500 0, 580 -380" fill="none" stroke="#52525b" stroke-width="2" stroke-dasharray="8,6"/>
+
+            <!-- RÃNH KHE XUYÊN VÀNH 2x22mm LÊN MẶT TRÊN NÓN (CHO 8 DÂY MÀN HÌNH) -->
+            <rect x="-150" y="-240" width="300" height="30" rx="8" fill="#09090b" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6,4"/>
+            <text x="0" y="-220" font-family="'Segoe UI', Arial" font-size="14" font-weight="900" fill="#facc15" text-anchor="middle">
+                KHE XUYÊN VÀNH 2x22mm (8 DÂY TÍN HIỆU LÊN TFT MẶT TRÊN)
+            </text>
+
+            <!-- 1. BO MẠCH THẬT ESP32-S3 CAM N16R8 (CHUẨN CHỮ NHẬT DÀI 28x65mm, 40 CHÂN) -->
+            <g id="esp32_board" transform="translate(0, -20)">
+                <!-- Khung gá in 3D PETG màu đen -->
+                <rect x="-185" y="-175" width="370" height="430" rx="14" fill="#09090b" stroke="#0284c7" stroke-width="2.5"/>
+                
+                <!-- 4 Ốc ren đồng M2 bắt mép ngoài -->
+                <circle cx="-165" cy="-155" r="10" fill="#ca8a04" stroke="#fef08a" stroke-width="2"/>
+                <circle cx="165" cy="-155" r="10" fill="#ca8a04" stroke="#fef08a" stroke-width="2"/>
+                <circle cx="-165" cy="235" r="10" fill="#ca8a04" stroke="#fef08a" stroke-width="2"/>
+                <circle cx="165" cy="235" r="10" fill="#ca8a04" stroke="#fef08a" stroke-width="2"/>
+
+                <!-- Bo mạch ESP32 PCB đen chữ nhật thon dài 28x65mm -->
+                <rect x="-135" y="-155" width="270" height="390" rx="8" fill="#18181b" stroke="#3f3f46" stroke-width="2"/>
+
+                <!-- 2 CỔNG TYPE-C Ở ĐUÔI BO -->
+                <rect x="-105" y="-182" width="70" height="30" rx="6" fill="#cbd5e1" stroke="#94a3b8" stroke-width="2"/>
+                <rect x="-92" y="-177" width="44" height="12" rx="3" fill="#0f172a"/>
+                <text x="-70" y="-190" font-family="Arial" font-size="12" font-weight="900" fill="#38bdf8" text-anchor="middle">USB-OTG</text>
+
+                <rect x="35" y="-182" width="70" height="30" rx="6" fill="#cbd5e1" stroke="#94a3b8" stroke-width="2"/>
+                <rect x="48" y="-177" width="44" height="12" rx="3" fill="#0f172a"/>
+                <text x="70" y="-190" font-family="Arial" font-size="12" font-weight="900" fill="#94a3b8" text-anchor="middle">UART</text>
+
+                <!-- 2 Nút bấm RST & BOOT -->
+                <circle cx="-112" cy="-135" r="9" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/><circle cx="-112" cy="-135" r="5" fill="#0f172a"/>
+                <text x="-112" y="-120" font-family="Arial" font-size="9" font-weight="bold" fill="#fff" text-anchor="middle">RST</text>
+                <circle cx="112" cy="-135" r="9" fill="#e2e8f0" stroke="#475569" stroke-width="1.5"/><circle cx="112" cy="-135" r="5" fill="#0f172a"/>
+                <text x="112" y="-120" font-family="Arial" font-size="9" font-weight="bold" fill="#fff" text-anchor="middle">BOOT</text>
+
+                <!-- TẤM CHẮN KIM LOẠI RF SHIELD DẬP LOGO ESPRESSIF -->
+                <rect x="-85" y="-95" width="170" height="190" rx="6" fill="#cbd5e1" stroke="#94a3b8" stroke-width="2"/>
+                <rect x="-80" y="-90" width="160" height="180" rx="4" fill="#e2e8f0"/>
+                <text x="0" y="-60" font-family="Arial" font-size="14" font-weight="900" fill="#334155" text-anchor="middle">ESPRESSIF</text>
+                <text x="0" y="-38" font-family="Arial" font-size="16" font-weight="900" fill="#0f172a" text-anchor="middle">ESP32-S3</text>
+                <text x="0" y="-20" font-family="Arial" font-size="12" font-weight="bold" fill="#475569" text-anchor="middle">WROOM-1 N16R8</text>
+                <rect x="-24" y="-10" width="48" height="48" rx="3" fill="#334155"/>
+                <text x="0" y="19" font-family="Courier" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">QR CODE</text>
+                <text x="0" y="65" font-family="Arial" font-size="9" font-weight="bold" fill="#64748b" text-anchor="middle">FCC ID: 2AC7Z-ESPS3WROOM1</text>
+
+                <!-- ĐẦU NỐI CÁP BẸ FPC DẸT CAMERA -->
+                <rect x="-60" y="115" width="120" height="24" rx="4" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+                <rect x="-45" y="139" width="90" height="40" fill="#d97706"/>
+                <text x="0" y="131" font-family="Arial" font-size="11" font-weight="bold" fill="#0f172a" text-anchor="middle">CÁP BẸ FPC CAMERA</text>
+
+                <!-- 20 CHÂN TRÁI & 20 CHÂN PHẢI (40 CHÂN DIP) -->
+                <circle cx="-120" cy="-140" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="-105" y="-136" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc">5V</text>
+<circle cx="-120" cy="-122" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="-105" y="-118" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc">14</text>
+<circle cx="-120" cy="-104" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="-105" y="-100" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc">13</text>
+<circle cx="-120" cy="-86" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="-105" y="-82" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc">12</text>
+<circle cx="-120" cy="-68" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="-105" y="-64" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc">11</text>
+<circle cx="-120" cy="-50" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="-105" y="-46" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc">10</text>
+<circle cx="-120" cy="-32" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="-105" y="-28" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc">9</text>
+<circle cx="-120" cy="-14" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="-105" y="-10" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc">46</text>
+<circle cx="-120" cy="4" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="-105" y="8" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc">3</text>
+<circle cx="-120" cy="22" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="-105" y="26" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc">8</text>
+<circle cx="-120" cy="40" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="-105" y="44" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc">18</text>
+<circle cx="-120" cy="58" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="-105" y="62" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc">17</text>
+<circle cx="-120" cy="76" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="-105" y="80" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc">16</text>
+<circle cx="-120" cy="94" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="-105" y="98" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc">15</text>
+<circle cx="-120" cy="112" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="-105" y="116" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc">7</text>
+<circle cx="-120" cy="130" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="-105" y="134" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc">6</text>
+<circle cx="-120" cy="148" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="-105" y="152" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc">5</text>
+<circle cx="-120" cy="166" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="-105" y="170" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc">4</text>
+<circle cx="-120" cy="184" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="-105" y="188" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc">EN</text>
+<circle cx="-120" cy="202" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="-105" y="206" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc">3V3</text>
+                <circle cx="120" cy="-140" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="105" y="-136" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc" text-anchor="end">GND</text>
+<circle cx="120" cy="-122" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="105" y="-118" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc" text-anchor="end">19</text>
+<circle cx="120" cy="-104" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="105" y="-100" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc" text-anchor="end">20</text>
+<circle cx="120" cy="-86" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="105" y="-82" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc" text-anchor="end">21</text>
+<circle cx="120" cy="-68" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="105" y="-64" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc" text-anchor="end">47</text>
+<circle cx="120" cy="-50" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="105" y="-46" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc" text-anchor="end">48</text>
+<circle cx="120" cy="-32" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="105" y="-28" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc" text-anchor="end">45</text>
+<circle cx="120" cy="-14" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="105" y="-10" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc" text-anchor="end">0</text>
+<circle cx="120" cy="4" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="105" y="8" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc" text-anchor="end">35</text>
+<circle cx="120" cy="22" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="105" y="26" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc" text-anchor="end">36</text>
+<circle cx="120" cy="40" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="105" y="44" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc" text-anchor="end">37</text>
+<circle cx="120" cy="58" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="105" y="62" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc" text-anchor="end">38</text>
+<circle cx="120" cy="76" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="105" y="80" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc" text-anchor="end">39</text>
+<circle cx="120" cy="94" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="105" y="98" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc" text-anchor="end">40</text>
+<circle cx="120" cy="112" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="105" y="116" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc" text-anchor="end">41</text>
+<circle cx="120" cy="130" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="105" y="134" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc" text-anchor="end">42</text>
+<circle cx="120" cy="148" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="105" y="152" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc" text-anchor="end">2</text>
+<circle cx="120" cy="166" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="105" y="170" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc" text-anchor="end">1</text>
+<circle cx="120" cy="184" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="105" y="188" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc" text-anchor="end">RX</text>
+<circle cx="120" cy="202" r="5.5" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+<text x="105" y="206" font-family="Arial" font-size="10" font-weight="bold" fill="#f8fafc" text-anchor="end">TX</text>
+            </g>
+
+            <!-- 2. CAMERA OV2640 GÓC CHÚC 42° -->
+            <g id="camera_module" transform="translate(0, 215)">
+                <polygon points="-50,-15 50,-15 40,40 -40,40" fill="#1e293b" stroke="#f59e0b" stroke-width="2.5"/>
+                <rect x="-35" y="-5" width="70" height="44" rx="6" fill="#09090b" stroke="#d97706" stroke-width="2"/>
+                <circle cx="0" cy="17" r="18" fill="#0f172a" stroke="#00e5ff" stroke-width="2.5"/>
+                <circle cx="0" cy="17" r="10" fill="#0284c7"/>
+                <circle cx="0" cy="17" r="4.5" fill="#0369a1"/>
+                <circle cx="-3" cy="14" r="2.2" fill="#fff" opacity="0.85"/>
+                <text x="0" y="-22" font-family="Arial" font-size="12" font-weight="900" fill="#f59e0b" text-anchor="middle">CAMERA OV2640 (CHÚC 42° ĐÓN TAY)</text>
+            </g>
+
+            <!-- 3. MICRO I2S MEMS INMP441 (CHÂN 2 HÀNG SONG SONG 2x3) -->
+            <g id="inmp441_module" transform="translate(0, 310)">
+                <circle cx="0" cy="0" r="30" fill="#18181b" stroke="#ca8a04" stroke-width="3"/>
+                <circle cx="0" cy="0" r="6" fill="#ca8a04"/>
+                <circle cx="0" cy="0" r="2.5" fill="#000"/>
+                
+                <!-- HÀNG CHÂN 2x3 SONG SONG -->
+                <rect x="-24" y="-20" width="48" height="14" rx="2" fill="#0f172a" stroke="#eab308" stroke-width="1"/>
+                <circle cx="-16" cy="-13" r="3.2" fill="#facc15"/>
+                <circle cx="0" cy="-13" r="3.2" fill="#facc15"/>
+                <circle cx="16" cy="-13" r="3.2" fill="#facc15"/>
+
+                <rect x="-24" y="6" width="48" height="14" rx="2" fill="#0f172a" stroke="#eab308" stroke-width="1"/>
+                <circle cx="-16" cy="13" r="3.2" fill="#facc15"/>
+                <circle cx="0" cy="13" r="3.2" fill="#facc15"/>
+                <circle cx="16" cy="13" r="3.2" fill="#facc15"/>
+
+                <text x="0" y="46" font-family="Arial" font-size="12" font-weight="900" fill="#22c55e" text-anchor="middle">MICRO INMP441 (CHÂN 2x3)</text>
+            </g>
+
+            <!-- HỆ THỐNG ĐƯỜNG DÂY ĐIỆN VẬT LÝ VẼ RÕ RÀNG 100% (1 DÂY 1 MÀU) -->
+            <g id="wires_physical" filter="url(#wire_glow)">
+                <!-- BÓ DÂY 1: 5 DÂY NỐI MICRO INMP441 -->
+                <path d="M -120 202 C -180 202, -180 280, -40 310 L 0 323" fill="none" stroke="#e53935" stroke-width="4" stroke-linecap="round"/>
+                <path d="M 120 -160 C 230 -160, 230 260, 40 310 L -16 323" fill="none" stroke="#475569" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M -120 130 C -160 130, -160 250, 16 280 L 16 323" fill="none" stroke="#facc15" stroke-width="4" stroke-linecap="round"/>
+                <path d="M -120 148 C -150 148, -150 260, 0 270 L 0 297" fill="none" stroke="#f97316" stroke-width="4" stroke-linecap="round"/>
+                <path d="M -120 166 C -140 166, -140 270, 16 285 L 16 297" fill="none" stroke="#a16207" stroke-width="4" stroke-linecap="round"/>
+
+                <!-- BÓ DÂY 2: 8 DÂY TFT LÊN KHE XUYÊN VÀNH -->
+                <path d="M 120 2 C 160 2, 160 -180, 20 -200 L 0 -225" fill="none" stroke="#f97316" stroke-width="4" stroke-linecap="round"/>
+                <path d="M 120 -16 C 170 -16, 170 -190, 40 -200 L 20 -225" fill="none" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
+                <path d="M 120 -106 C 180 -106, 180 -200, 60 -210 L 40 -225" fill="none" stroke="#facc15" stroke-width="4" stroke-linecap="round"/>
+                <path d="M 120 38 C 190 38, 190 -170, 80 -200 L 60 -225" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+                <path d="M 120 20 C 200 20, 200 -160, 100 -200 L 80 -225" fill="none" stroke="#a855f7" stroke-width="4" stroke-linecap="round"/>
+                <path d="M -120 202 C -200 202, -200 -180, -40 -200 L -20 -225" fill="none" stroke="#ef4444" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M 120 -160 C 140 -160, 140 -210, -50 -210 L -40 -225" fill="none" stroke="#475569" stroke-width="4.5" stroke-linecap="round"/>
+
+                <!-- BÓ DÂY 3: 5 DÂY SANG HỘP LOA BÊN HÔNG NÓN -->
+                <path d="M -120 -160 C -320 -160, -480 -180, -580 -260" fill="none" stroke="#dc2626" stroke-width="5.5" stroke-linecap="round"/>
+                <text x="-520" y="-230" font-family="Arial" font-size="13" font-weight="900" fill="#ef4444">5V NGUỒN LOA</text>
+                <path d="M -120 -140 C -300 -140, -450 -160, -580 -240" fill="none" stroke="#475569" stroke-width="4.5" stroke-linecap="round"/>
+                <path d="M -120 112 C -280 112, -430 -60, -580 -220" fill="none" stroke="#a855f7" stroke-width="4" stroke-linecap="round"/>
+                <path d="M -120 22 C -260 22, -410 -80, -580 -200" fill="none" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+                <path d="M -120 -32 C -240 -32, -390 -100, -580 -180" fill="none" stroke="#22c55e" stroke-width="4" stroke-linecap="round"/>
+
+                <!-- CÁP TYPE-C CHẠY VỀ SAU GÁY -->
+                <path d="M -70 -190 L -70 -280" stroke="#ef4444" stroke-width="9" stroke-linecap="round"/>
+                <text x="-70" y="-295" font-family="'Segoe UI', Arial" font-size="14" font-weight="900" fill="#f87171" text-anchor="middle">CÁP NGUỒN TYPE-C VỀ SAU GÁY</text>
+            </g>
+        </g>
+    </g>
+
+    <!-- ====================================================================== -->
+    <!-- PANEL 2 (TOP RIGHT): MẶT TRÊN LƯỠI TRAI (TOP VISOR) — MÀN HÌNH TFT     -->
+    <!-- ====================================================================== -->
+    <g transform="translate(2180, 185)" filter="url(#shadow)">
+        <rect width="1580" height="600" rx="20" fill="url(#panel_grad)" stroke="#0284c7" stroke-width="2.5"/>
+        <rect x="0" y="0" width="1580" height="8" rx="4" fill="#38bdf8"/>
+
+        <!-- Header -->
+        <g transform="translate(30, 35)">
+            <rect width="44" height="44" rx="10" fill="#0284c7"/>
+            <text x="22" y="31" font-family="Arial" font-size="26" font-weight="900" fill="#ffffff" text-anchor="middle">B</text>
+            <text x="60" y="31" font-family="'Segoe UI', sans-serif" font-size="24" font-weight="900" fill="#f8fafc">
+                MẶT TRÊN LƯỠI TRAI (TOP VISOR VIEW) — MÀN HÌNH MÀU TFT 1.44"
+            </text>
+            <text x="60" y="54" font-family="'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#38bdf8">
+                Màn hình ngửa 15° hiển thị câu dịch tiếng Việt, 8 chân nhận tín hiệu từ rãnh xuyên vành
+            </text>
+        </g>
+
+        <!-- Graphic Area: Top Visor with Screen -->
+        <g transform="translate(790, 330)">
+            <!-- Vành nón mặt trên -->
+            <path d="M -450 180 C -380 -100, -200 -200, 0 -220 C 200 -200, 380 -100, 450 180 Z" fill="#18181b" stroke="#3f3f46" stroke-width="3"/>
+
+            <!-- Khung Bezel Màn hình TFT 1.44" ST7735 -->
+            <g transform="translate(0, -30)">
+                <rect x="-210" y="-140" width="420" height="280" rx="12" fill="#0f172a" stroke="#0284c7" stroke-width="3"/>
+                <!-- Kính màn hình đen -->
+                <rect x="-170" y="-100" width="340" height="200" rx="6" fill="#09090b" stroke="#38bdf8" stroke-width="2"/>
+                
+                <!-- Nội dung hiển thị TFT -->
+                <text x="0" y="-60" font-family="'Segoe UI', Arial" font-size="16" font-weight="bold" fill="#38bdf8" text-anchor="middle">SIGNCAM 2026 • THI QUỐC GIA</text>
+                <rect x="-140" y="-40" width="280" height="90" rx="6" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+                <text x="0" y="15" font-family="Arial" font-size="40" font-weight="900" fill="#facc15" text-anchor="middle">"XIN CHÀO"</text>
+                <text x="0" y="42" font-family="Arial" font-size="15" font-weight="bold" fill="#22c55e" text-anchor="middle">Độ tin cậy: 98.6%</text>
+                <text x="0" y="85" font-family="'Segoe UI', Arial" font-size="13" font-weight="bold" fill="#94a3b8" text-anchor="middle">60 FPS • LOCAL ON-DEVICE • VSL MODEL</text>
+
+                <!-- Dãy 8 chân mạ vàng & 8 dây điện từ rãnh vành cắm vào -->
+                
+        <g transform="translate(-175, 105)">
+            <circle cx="0" cy="0" r="8" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+            <text x="0" y="-14" font-family="Arial" font-size="11" font-weight="900" fill="#fff" text-anchor="middle">1.GND</text>
+            <path d="M 0 60 L 0 8" fill="none" stroke="#475569" stroke-width="4.5" stroke-linecap="round"/>
+        </g>
+        
+
+        <g transform="translate(-125, 105)">
+            <circle cx="0" cy="0" r="8" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+            <text x="0" y="-14" font-family="Arial" font-size="11" font-weight="900" fill="#fff" text-anchor="middle">2.VCC</text>
+            <path d="M 0 60 L 0 8" fill="none" stroke="#ef4444" stroke-width="4.5" stroke-linecap="round"/>
+        </g>
+        
+
+        <g transform="translate(-75, 105)">
+            <circle cx="0" cy="0" r="8" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+            <text x="0" y="-14" font-family="Arial" font-size="11" font-weight="900" fill="#fff" text-anchor="middle">3.SCL</text>
+            <path d="M 0 60 L 0 8" fill="none" stroke="#f97316" stroke-width="4.5" stroke-linecap="round"/>
+        </g>
+        
+
+        <g transform="translate(-25, 105)">
+            <circle cx="0" cy="0" r="8" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+            <text x="0" y="-14" font-family="Arial" font-size="11" font-weight="900" fill="#fff" text-anchor="middle">4.SDA</text>
+            <path d="M 0 60 L 0 8" fill="none" stroke="#22c55e" stroke-width="4.5" stroke-linecap="round"/>
+        </g>
+        
+
+        <g transform="translate(25, 105)">
+            <circle cx="0" cy="0" r="8" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+            <text x="0" y="-14" font-family="Arial" font-size="11" font-weight="900" fill="#fff" text-anchor="middle">5.RES</text>
+            <path d="M 0 60 L 0 8" fill="none" stroke="#facc15" stroke-width="4.5" stroke-linecap="round"/>
+        </g>
+        
+
+        <g transform="translate(75, 105)">
+            <circle cx="0" cy="0" r="8" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+            <text x="0" y="-14" font-family="Arial" font-size="11" font-weight="900" fill="#fff" text-anchor="middle">6.DC</text>
+            <path d="M 0 60 L 0 8" fill="none" stroke="#0284c7" stroke-width="4.5" stroke-linecap="round"/>
+        </g>
+        
+
+        <g transform="translate(125, 105)">
+            <circle cx="0" cy="0" r="8" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+            <text x="0" y="-14" font-family="Arial" font-size="11" font-weight="900" fill="#fff" text-anchor="middle">7.CS</text>
+            <path d="M 0 60 L 0 8" fill="none" stroke="#a855f7" stroke-width="4.5" stroke-linecap="round"/>
+        </g>
+        
+
+        <g transform="translate(175, 105)">
+            <circle cx="0" cy="0" r="8" fill="#facc15" stroke="#ca8a04" stroke-width="2"/>
+            <text x="0" y="-14" font-family="Arial" font-size="11" font-weight="900" fill="#fff" text-anchor="middle">8.BLK</text>
+            <path d="M 0 60 L 0 8" fill="none" stroke="#ef4444" stroke-width="4.5" stroke-linecap="round"/>
+        </g>
+        
+            </g>
+        </g>
+    </g>
+
+    <!-- ====================================================================== -->
+    <!-- PANEL 3 (MIDDLE RIGHT): MẶT BÊN HÔNG (SIDE VIEW) — HỘP LOA & CỦ LOA    -->
+    <!-- ====================================================================== -->
+    <g transform="translate(2180, 825)" filter="url(#shadow)">
+        <rect width="1580" height="620" rx="20" fill="url(#panel_grad)" stroke="#0284c7" stroke-width="2.5"/>
+        <rect x="0" y="0" width="1580" height="8" rx="4" fill="#38bdf8"/>
+
+        <!-- Header -->
+        <g transform="translate(30, 35)">
+            <rect width="44" height="44" rx="10" fill="#0284c7"/>
+            <text x="22" y="31" font-family="Arial" font-size="26" font-weight="900" fill="#ffffff" text-anchor="middle">C</text>
+            <text x="60" y="31" font-family="'Segoe UI', sans-serif" font-size="24" font-weight="900" fill="#f8fafc">
+                MẶT BÊN HÔNG NÓN (SIDE VIEW) — HỘP ÂM THANH &amp; CỦ LOA 4Ω 3W
+            </text>
+            <text x="60" y="54" font-family="'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#38bdf8">
+                Khoang cộng hưởng PETG 18cm³, bo khuếch đại DAC MAX98357A và củ loa thông báo phát âm thanh
+            </text>
+        </g>
+
+        <!-- Graphic Area: Side Profile & Acoustic Pod -->
+        <g transform="translate(790, 350)">
+            <!-- Dáng nón nhìn nghiêng -->
+            <path d="M -420 120 C -380 -80, -200 -180, 50 -180 C 250 -180, 380 -50, 420 120 Z" fill="#18181b" stroke="#3f3f46" stroke-width="3"/>
+            <path d="M 420 120 C 480 120, 540 140, 580 160 L 400 160 Z" fill="#27272a" stroke="#3f3f46" stroke-width="2"/> <!-- Lưỡi trai nghiêng -->
+
+            <!-- HỘP ÂM THANH PETG CHỨA LOA VÀ DAC -->
+            <g transform="translate(-50, 0)">
+                <rect x="-240" y="-120" width="480" height="240" rx="16" fill="#09090b" stroke="#a855f7" stroke-width="3"/>
+                
+                <!-- Củ loa mini 4Ω 3W -->
+                <circle cx="-110" cy="0" r="90" fill="#18181b" stroke="#64748b" stroke-width="3"/>
+                <circle cx="-110" cy="0" r="70" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+                <circle cx="-110" cy="0" r="30" fill="#334155"/>
+                <text x="-110" y="110" font-family="Arial" font-size="14" font-weight="900" fill="#38bdf8" text-anchor="middle">CỦ LOA 4Ω 3W</text>
+
+                <!-- Bo DAC MAX98357A màu tím -->
+                <g transform="translate(110, 0)">
+                    <rect x="-90" y="-80" width="180" height="160" rx="8" fill="#4a044e" stroke="#c084fc" stroke-width="2"/>
+                    <text x="0" y="-55" font-family="Arial" font-size="13" font-weight="900" fill="#f5d0fe" text-anchor="middle">MAX98357A DAC</text>
+                    
+                    <!-- Trạm vặn ốc VO+/VO- -->
+                    <rect x="-40" y="-35" width="80" height="40" rx="4" fill="#15803d" stroke="#4ade80" stroke-width="1.5"/>
+                    <circle cx="-20" cy="-15" r="8" fill="#0f172a"/><circle cx="20" cy="-15" r="8" fill="#0f172a"/>
+                    <text x="0" y="20" font-family="Arial" font-size="11" font-weight="bold" fill="#86efac" text-anchor="middle">VO- / VO+ (RA LOA)</text>
+
+                    <!-- 7 Chân cắm -->
+                    
+        <g transform="translate(-90, 100)">
+            <circle cx="0" cy="0" r="6" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+            <text x="0" y="-12" font-family="Arial" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">LRC</text>
+        </g>
+        
+
+        <g transform="translate(-60, 100)">
+            <circle cx="0" cy="0" r="6" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+            <text x="0" y="-12" font-family="Arial" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">BCLK</text>
+        </g>
+        
+
+        <g transform="translate(-30, 100)">
+            <circle cx="0" cy="0" r="6" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+            <text x="0" y="-12" font-family="Arial" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">DIN</text>
+        </g>
+        
+
+        <g transform="translate(0, 100)">
+            <circle cx="0" cy="0" r="6" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+            <text x="0" y="-12" font-family="Arial" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">GAIN</text>
+        </g>
+        
+
+        <g transform="translate(30, 100)">
+            <circle cx="0" cy="0" r="6" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+            <text x="0" y="-12" font-family="Arial" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">SD</text>
+        </g>
+        
+
+        <g transform="translate(60, 100)">
+            <circle cx="0" cy="0" r="6" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+            <text x="0" y="-12" font-family="Arial" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">GND</text>
+        </g>
+        
+
+        <g transform="translate(90, 100)">
+            <circle cx="0" cy="0" r="6" fill="#facc15" stroke="#ca8a04" stroke-width="1.5"/>
+            <text x="0" y="-12" font-family="Arial" font-size="10" font-weight="bold" fill="#fff" text-anchor="middle">Vin</text>
+        </g>
+        
+                </g>
+
+                <!-- 2 Dây xoắn đỏ/đen từ trạm ốc ra củ loa -->
+                <path d="M 90 -15 C 30 -50, -10 -50, -40 -15" fill="none" stroke="#ef4444" stroke-width="3.5"/>
+                <path d="M 130 -15 C 70 20, 20 20, -40 15" fill="none" stroke="#475569" stroke-width="3.5"/>
+            </g>
+        </g>
+    </g>
+
+    <!-- ====================================================================== -->
+    <!-- PANEL 4 (BOTTOM RIGHT): MẶT SAU GÁY (REAR VIEW) — KẸP CÁP & NGUỒN      -->
+    <!-- ====================================================================== -->
+    <g transform="translate(2180, 1485)" filter="url(#shadow)">
+        <rect width="1580" height="610" rx="20" fill="url(#panel_grad)" stroke="#0284c7" stroke-width="2.5"/>
+        <rect x="0" y="0" width="1580" height="8" rx="4" fill="#38bdf8"/>
+
+        <!-- Header -->
+        <g transform="translate(30, 35)">
+            <rect width="44" height="44" rx="10" fill="#0284c7"/>
+            <text x="22" y="31" font-family="Arial" font-size="26" font-weight="900" fill="#ffffff" text-anchor="middle">D</text>
+            <text x="60" y="31" font-family="'Segoe UI', sans-serif" font-size="24" font-weight="900" fill="#f8fafc">
+                MẶT SAU GÁY NÓN (REAR VIEW) — KẸP CÁP CHỐNG GIẬT &amp; DÂY TYPE-C
+            </text>
+            <text x="60" y="54" font-family="'Segoe UI', sans-serif" font-size="15" font-weight="700" fill="#38bdf8">
+                Cơ chế thoát lực giật cáp an toàn, tách biệt 100% pin dự phòng khỏi đầu người dùng
+            </text>
+        </g>
+
+        <!-- Graphic Area: Rear Cap with Strain Relief Clamp -->
+        <g transform="translate(790, 340)">
+            <!-- Vòm sau nón và khóa dán điều chỉnh -->
+            <path d="M -350 120 C -300 -120, 300 -120, 350 120 Z" fill="#18181b" stroke="#3f3f46" stroke-width="3"/>
+            <!-- Khe hở bán nguyệt phía sau nón -->
+            <path d="M -160 120 C -120 40, 120 40, 160 120 Z" fill="#09090b" stroke="#52525b" stroke-width="2"/>
+            <!-- Dây đai khóa cài kim loại -->
+            <rect x="-140" y="100" width="280" height="24" rx="4" fill="#27272a" stroke="#71717a" stroke-width="1.5"/>
+            <rect x="30" y="96" width="30" height="32" rx="3" fill="#cbd5e1" stroke="#94a3b8" stroke-width="2"/>
+
+            <!-- KẸP CÁP CHỐNG GIẬT MÀU ĐỎ IN 3D -->
+            <g transform="translate(0, 30)">
+                <rect x="-70" y="-30" width="140" height="60" rx="8" fill="#dc2626" stroke="#fca5a5" stroke-width="2"/>
+                <circle cx="-45" cy="0" r="6" fill="#fef08a"/><circle cx="45" cy="0" r="6" fill="#fef08a"/>
+                <text x="0" y="5" font-family="Arial" font-size="11" font-weight="900" fill="#fff" text-anchor="middle">KẸP CÁP CHỐNG GIẬT</text>
+
+                <!-- Cáp Type-C đỏ chạy qua kẹp -->
+                <path d="M 0 -80 L 0 160" stroke="#ef4444" stroke-width="10" stroke-linecap="round"/>
+                <text x="0" y="185" font-family="'Segoe UI', Arial" font-size="13" font-weight="900" fill="#f87171" text-anchor="middle">
+                    DẪN XUỐNG SẠC DỰ PHÒNG 5V TRONG TÚI ÁO
+                </text>
+            </g>
+        </g>
+    </g>
+</svg>

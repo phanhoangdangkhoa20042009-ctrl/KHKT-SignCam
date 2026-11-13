@@ -1,0 +1,162 @@
+{
+  "timestamp": "2026-11-05T12:56:05.776Z",
+  "targetUrl": "https://suachuadanhda-bnh.web.app/spa",
+  "summary": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "passRate": "100%"
+  },
+  "suites": [
+    {
+      "name": "Gói A: Network, WASM & MediaPipe Assets Integrity",
+      "tests": [
+        {
+          "id": "TC-NET-001",
+          "name": "Xác thực file WebAssembly Vision Internal",
+          "status": "PASSED",
+          "details": {
+            "file": "public/wasm/vision_wasm_internal.wasm",
+            "sizeBytes": 11153617
+          }
+        },
+        {
+          "id": "TC-NET-002",
+          "name": "Kiểm tra file Model HandLandmarker Local",
+          "status": "PASSED",
+          "details": {
+            "file": "public/models/hand_landmarker.task"
+          }
+        },
+        {
+          "id": "TC-NET-003",
+          "name": "Cơ chế 4 tầng Fallback Google Storage CDN cho HandEngine",
+          "status": "PASSED",
+          "details": {
+            "cdnDetected": true
+          }
+        },
+        {
+          "id": "TC-NET-004",
+          "name": "Cơ chế Fallback Google Storage CDN cho PoseEngine",
+          "status": "PASSED",
+          "details": {
+            "cdnDetected": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Gói B: Console, Routing & Redirect Sentry",
+      "tests": [
+        {
+          "id": "TC-UI-001",
+          "name": "Xác thực triệt tiêu hoàn toàn script ép buộc redirect trong spa.html",
+          "status": "PASSED",
+          "details": {
+            "isClean": true
+          }
+        },
+        {
+          "id": "TC-UI-002",
+          "name": "Xác thực triệt tiêu hoàn toàn script ép buộc redirect trong app.html",
+          "status": "PASSED",
+          "details": {
+            "isClean": true
+          }
+        },
+        {
+          "id": "TC-UI-003",
+          "name": "Chuyển tab Cài Đặt Chung, Trợ Thính, Học Tập tức thì 0ms (Bỏ màn hình khóa 5s)",
+          "status": "PASSED",
+          "details": {
+            "verified": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Gói C: Functional & UI Interactivity Audit",
+      "tests": [
+        {
+          "id": "TC-UI-004",
+          "name": "Kho Từ Điển VSL 115+ câu đọc đúng tokens và output (Chống rỗng ruột)",
+          "status": "PASSED",
+          "details": {
+            "isFixed": true
+          }
+        },
+        {
+          "id": "TC-UI-005",
+          "name": "Nối sự kiện nút Hội Thoại & Nghe Đọc trong Từ Điển kích hoạt Robot 3D",
+          "status": "PASSED",
+          "details": {
+            "wired": true
+          }
+        },
+        {
+          "id": "TC-UI-006",
+          "name": "Robot 3D chuẩn High-Tech (Mũ giáp trắng sứ PBR, Visor đen cong, Mắt LED Cyan O-O)",
+          "status": "PASSED",
+          "details": {
+            "isPbrMesh": true
+          }
+        },
+        {
+          "id": "TC-UI-007",
+          "name": "Diễn hoạt mượt mà đầy đủ 19 cử chỉ VSL thiết yếu của Robot 3D",
+          "status": "PASSED",
+          "details": {
+            "totalGestures": 19,
+            "allFound": true
+          }
+        },
+        {
+          "id": "TC-UI-008",
+          "name": "Danh mục 20 đồ vật đời thực thiết yếu cho người khiếm thị",
+          "status": "PASSED",
+          "details": {
+            "count20": true
+          }
+        },
+        {
+          "id": "TC-UI-009",
+          "name": "Bảng từ đồng nghĩa phương ngữ Bắc - Trung - Nam (ly/cốc, muỗng/thìa, bóp/ví, kiếng/kính)",
+          "status": "PASSED",
+          "details": {
+            "synonymsLoaded": true
+          }
+        },
+        {
+          "id": "TC-UI-010",
+          "name": "Phản hồi giọng nói tiếng Việt khi chuyển đổi Camera / Radar / Xem Kép",
+          "status": "PASSED",
+          "details": {
+            "audioAnnounced": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "Gói D: Clean Architecture & Cookiecutter Standards",
+      "tests": [
+        {
+          "id": "TC-ARC-001",
+          "name": "Dọn dẹp module thừa src/ui/skeletonRenderer.js thành Facade Re-export",
+          "status": "PASSED",
+          "details": {
+            "isFacade": true
+          }
+        },
+        {
+          "id": "TC-ARC-002",
+          "name": "Bản build Production Vite (dist/index.html & dist/spa.html) đóng gói sẵn sàng",
+          "status": "PASSED",
+          "details": {
+            "distBuilt": true
+          }
+        }
+      ]
+    }
+  ]
+}

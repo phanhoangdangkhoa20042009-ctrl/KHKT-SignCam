@@ -1,0 +1,1906 @@
+/* ==========================================================================
+   SignCam Studio — Skeuomorphic & Doodle Design System Theme
+   Concept: The Tactile Inventor's Sketchbook & Physical Control Deck
+   Fusion of:
+   - SKEUOMORPHISM: Real-world tactile depth, 3D extruded push-buttons,
+     embossed trays, recessed slots, metallic screw studs, physical switches
+   - DOODLE: Hand-drawn ink outlines, organic wavy borders, washi tape pins,
+     chalk/marker underlines, sticker badges (HOT 🔥), handwritten Caveat notes
+   ========================================================================== */
+
+/* 1. ROOT VARIABLES & THEME TOKENS */
+:root,
+body.theme-doodle-skeuomorphic,
+body.theme-bright.theme-doodle-skeuomorphic {
+  /* Surfaces & Paper Canvas */
+  --bg-ground: #FAF7F0; /* Warm craft sketchbook parchment */
+  --bg-surface: #FFFFFF; /* Clean index card / polaroid surface */
+  --bg-surface-high: #F4EEDF; /* Recessed tray / drafting deck */
+  --bg-tray: #EFE7D8; /* Embossed metallic/wooden slot */
+  --bg-notebook-card: #FFFFFF;
+  --bg-sticky-amber: #FEF9C3;
+  --bg-sticky-blue: #E0F2FE;
+
+  /* Ink & Outline Tokens */
+  --ink-primary: #263D5B; /* Deep drafting ink navy */
+  --ink-muted: #526581; /* Soft graphite pencil */
+  --ink-subtle: rgba(38, 61, 91, 0.25);
+  --ink-border-heavy: 2.5px solid #263D5B;
+  --ink-border-medium: 2px solid #263D5B;
+  --ink-border-dashed: 2px dashed rgba(38, 61, 91, 0.4);
+
+  /* Tactile Physical Accent Colors */
+  --accent-orange: #FA3C00; /* Warm lacquer push button red-orange */
+  --accent-orange-shadow: #B32B00;
+  --accent-cyan: #49B6E5; /* Highlighter sky blue */
+  --accent-cyan-shadow: #2185B0;
+  --accent-amber: #F59E0B; /* Sketch marker amber */
+  --accent-amber-shadow: #B45309;
+  --accent-green: #16A34A; /* LED indicator / Chalk green */
+  --accent-green-shadow: #15803D;
+  --accent-rose: #DC2626; /* Warning red / Recording tally */
+  --accent-purple: #8B5CF6; /* Cyber Violet ink */
+
+  /* Text & Typography */
+  --text-main: #263D5B;
+  --text-muted: #526581;
+  --text-sub: #78889E;
+  --font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: 'Be Vietnam Pro', 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sketch: 'Be Vietnam Pro', 'Nunito', cursive, sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Tactile Depths & Radii */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-pill: 9999px;
+
+  /* 3D Physical Button Shadows */
+  --btn-3d-shadow: 0 4px 0 #1B2B40, 0 6px 12px rgba(38, 61, 91, 0.16);
+  --btn-3d-orange-shadow: 0 4px 0 var(--accent-orange-shadow), 0 6px 14px rgba(250, 60, 0, 0.28);
+  --btn-3d-cyan-shadow: 0 4px 0 var(--accent-cyan-shadow), 0 6px 14px rgba(73, 182, 229, 0.28);
+  --btn-3d-amber-shadow: 0 4px 0 var(--accent-amber-shadow), 0 6px 14px rgba(245, 158, 11, 0.28);
+  --btn-inset-shadow: inset 0 3px 6px rgba(38, 61, 91, 0.28), 0 1px 0 rgba(255, 255, 255, 0.85);
+
+  /* Card Physical Elevation */
+  --card-physical-shadow: 0 6px 0 #263D5B, 0 12px 24px rgba(38, 61, 91, 0.12);
+  --card-viewfinder-shadow: 0 8px 0 #1B2B40, 0 16px 28px rgba(38, 61, 91, 0.18);
+}
+
+/* 2. BLUEPRINT & DRAFTING PAPER CANVAS */
+body.theme-doodle-skeuomorphic {
+  background-color: var(--bg-ground) !important;
+  color: var(--text-main) !important;
+  font-family: var(--font-family) !important;
+  background-image: 
+    radial-gradient(#263d5b12 1px, transparent 1px),
+    linear-gradient(to right, #263d5b08 1px, transparent 1px),
+    linear-gradient(to bottom, #263d5b08 1px, transparent 1px) !important;
+  background-size: 20px 20px, 40px 40px, 40px 40px !important;
+  background-attachment: fixed !important;
+}
+
+/* Hide soft blobs in doodle mode to maintain authentic sketchbook feel */
+body.theme-doodle-skeuomorphic .ambient-mesh-canvas {
+  opacity: 0.15;
+  filter: grayscale(80%);
+}
+
+/* 3. TACTILE REAL-WORLD SKEUOMORPHIC CONTROLS */
+
+/* (A) Metallic Screw Studs */
+.screw-stud {
+  width: 14px;
+  height: 14px;
+  background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, #E2D7C5 45%, #9E8569 85%, #6B553F 100%);
+  border: 1.5px solid #3B2A1C;
+  border-radius: 50%;
+  position: relative;
+  box-shadow: 1px 1px 3px rgba(0, 0, 0, 0.35);
+  display: inline-block;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.screw-stud::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 2px;
+  right: 2px;
+  height: 2px;
+  background: #3B2A1C;
+  transform: rotate(38deg);
+  border-radius: 1px;
+}
+
+/* (B) Washi Tape Strips (Tape pinned corners) */
+.washi-tape {
+  background: rgba(254, 240, 138, 0.82);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+  backdrop-filter: blur(1px);
+  border-left: 2px dashed rgba(180, 140, 60, 0.5);
+  border-right: 2px dashed rgba(180, 140, 60, 0.5);
+}
+.washi-tape-cyan {
+  background: rgba(186, 230, 253, 0.85);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+  border-left: 2px dashed rgba(38, 61, 91, 0.4);
+  border-right: 2px dashed rgba(38, 61, 91, 0.4);
+}
+.washi-tape-orange {
+  background: rgba(254, 215, 170, 0.85);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+  border-left: 2px dashed rgba(180, 83, 9, 0.4);
+  border-right: 2px dashed rgba(180, 83, 9, 0.4);
+}
+
+/* (C) 3D Chunky Push Buttons */
+.tactile-button-3d,
+body.theme-doodle-skeuomorphic .btn-primary,
+body.theme-doodle-skeuomorphic .btn-primary-action {
+  background-color: var(--accent-orange) !important;
+  color: #FFFFFF !important;
+  border: var(--ink-border-heavy) !important;
+  box-shadow: var(--btn-3d-orange-shadow) !important;
+  border-radius: var(--radius-md) !important;
+  font-weight: 800 !important;
+  transition: transform 0.08s ease, box-shadow 0.08s ease !important;
+  cursor: pointer;
+  text-shadow: 0 1px 2px rgba(0,0,0,0.25);
+}
+
+.tactile-button-3d:hover,
+body.theme-doodle-skeuomorphic .btn-primary:hover,
+body.theme-doodle-skeuomorphic .btn-primary-action:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 var(--accent-orange-shadow), 0 8px 16px rgba(250, 60, 0, 0.32) !important;
+}
+
+.tactile-button-3d:active,
+body.theme-doodle-skeuomorphic .btn-primary:active,
+body.theme-doodle-skeuomorphic .btn-primary-action:active {
+  transform: translateY(3px) !important;
+  box-shadow: 0 1px 0 var(--accent-orange-shadow), 0 2px 4px rgba(250, 60, 0, 0.2) !important;
+}
+
+/* (D) Inset / Depressed Physical Buttons */
+.tactile-button-inset,
+body.theme-doodle-skeuomorphic .sidebar-nav-item.active {
+  background-color: #FEF3C7 !important;
+  color: var(--ink-primary) !important;
+  border: var(--ink-border-heavy) !important;
+  box-shadow: var(--btn-inset-shadow) !important;
+  transform: translateY(2px) !important;
+  font-weight: 800 !important;
+}
+
+/* (E) Beveled Recessed Trays */
+.tactile-bevel-tray {
+  background-color: var(--bg-tray);
+  box-shadow: inset 2px 3px 5px rgba(38, 61, 91, 0.18), inset -2px -2px 4px rgba(255, 255, 255, 0.9);
+  border: var(--ink-border-medium);
+}
+
+/* (F) Hand-drawn Doodle Wavy Borders */
+.doodle-border {
+  border: var(--ink-border-heavy);
+  border-radius: 255px 15px 225px 15px / 15px 225px 15px 255px;
+}
+.doodle-border-subtle {
+  border: var(--ink-border-medium);
+  border-radius: 14px 16px 12px 15px;
+}
+
+/* (G) Hand-drawn Sticker Badges */
+.doodle-sticker-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.25rem 0.65rem;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--ink-primary);
+  font-family: var(--font-sketch);
+  font-size: 0.95rem;
+  font-weight: 700;
+  box-shadow: 1px 2px 0 var(--ink-primary);
+  transform: rotate(-3deg);
+  transition: transform 0.15s ease;
+}
+.doodle-sticker-badge:hover {
+  transform: rotate(0deg) scale(1.05);
+}
+
+/* 4. SIDEBAR NAVIGATION — PHYSICAL CONSOLE PANEL */
+body.theme-doodle-skeuomorphic .app-sidebar {
+  background-color: #FFFFFF !important;
+  border-right: 3px solid var(--ink-primary) !important;
+  box-shadow: 4px 0 16px rgba(38, 61, 91, 0.08) !important;
+  position: relative;
+}
+
+/* Brand Section */
+body.theme-doodle-skeuomorphic .sidebar-brand {
+  border-bottom: 2px dashed rgba(38, 61, 91, 0.25) !important;
+  padding-bottom: 1.25rem !important;
+  margin-bottom: 1.25rem !important;
+}
+
+body.theme-doodle-skeuomorphic .brand-logo-icon {
+  background: linear-gradient(135deg, var(--accent-orange), var(--accent-amber)) !important;
+  border: 2px solid var(--ink-primary) !important;
+  box-shadow: 0 4px 0 var(--ink-primary) !important;
+  border-radius: 12px !important;
+}
+
+body.theme-doodle-skeuomorphic .brand-title {
+  font-family: var(--font-display) !important;
+  font-weight: 900 !important;
+  color: var(--ink-primary) !important;
+  font-size: 1.15rem !important;
+  letter-spacing: -0.02em !important;
+}
+
+body.theme-doodle-skeuomorphic .brand-subtitle {
+  font-family: var(--font-sketch) !important;
+  font-size: 1rem !important;
+  font-weight: 700 !important;
+  color: #9a3412 !important; /* Burnt Amber - contrast > 5.5:1 against light teal */
+}
+
+/* Sidebar Nav Buttons: 3D Push Button feel */
+body.theme-doodle-skeuomorphic .sidebar-nav-item {
+  background-color: #FFFFFF !important;
+  border: 2px solid var(--ink-primary) !important;
+  box-shadow: 0 3px 0 var(--ink-primary), 0 4px 8px rgba(38, 61, 91, 0.08) !important;
+  border-radius: 12px !important;
+  margin-bottom: 0.5rem !important;
+  color: var(--ink-primary) !important;
+  font-weight: 700 !important;
+  transition: all 0.1s ease !important;
+}
+
+body.theme-doodle-skeuomorphic .sidebar-nav-item:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 0 var(--ink-primary), 0 6px 12px rgba(38, 61, 91, 0.12) !important;
+  background-color: #FFFDF8 !important;
+}
+
+body.theme-doodle-skeuomorphic .sidebar-nav-item.active {
+  background-color: #FEF3C7 !important;
+  border: 2px solid var(--ink-primary) !important;
+  box-shadow: inset 0 2px 4px rgba(38, 61, 91, 0.25), 0 1px 0 rgba(255, 255, 255, 0.8) !important;
+  transform: translateY(2px) !important;
+  color: var(--ink-primary) !important;
+}
+
+body.theme-doodle-skeuomorphic .sidebar-nav-item.active .nav-icon {
+  color: var(--accent-orange) !important;
+}
+
+body.theme-doodle-skeuomorphic .nav-pill-badge {
+  background-color: var(--accent-cyan) !important;
+  color: #0f172a !important; /* High contrast slate-900 text on cyan badge > 8.5:1 */
+  border: 1px solid var(--ink-primary) !important;
+  box-shadow: 1px 1px 0 var(--ink-primary) !important;
+  font-family: var(--font-sketch) !important;
+  font-size: 0.85rem !important;
+  font-weight: 800 !important;
+  border-radius: var(--radius-pill) !important;
+}
+
+body.theme-doodle-skeuomorphic .nav-pill-badge.hot {
+  background-color: #ea580c !important;
+  color: #FFFFFF !important;
+  transform: rotate(-6deg) !important;
+}
+
+/* Sidebar Profile Card: Sketched Index Card with Tape */
+body.theme-doodle-skeuomorphic .sidebar-profile-card {
+  background-color: #FEF9C3 !important;
+  border: 2px solid var(--ink-primary) !important;
+  border-radius: 12px !important;
+  box-shadow: 0 4px 0 var(--ink-primary) !important;
+  position: relative;
+  overflow: visible !important;
+}
+
+body.theme-doodle-skeuomorphic .sidebar-profile-card::before {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: 20px;
+  width: 50px;
+  height: 16px;
+  background: rgba(245, 214, 137, 0.85);
+  border-left: 2px dashed rgba(180, 140, 60, 0.6);
+  border-right: 2px dashed rgba(180, 140, 60, 0.6);
+  transform: rotate(-2deg);
+  box-shadow: 0 1px 2px rgba(0,0,0,0.1);
+  z-index: 2;
+}
+
+/* 5. TOPBAR — VINTAGE LABORATORY CONSOLE DECK */
+body.theme-doodle-skeuomorphic .app-topbar {
+  background-color: #FFFFFF !important;
+  border-bottom: 3px solid var(--ink-primary) !important;
+  box-shadow: 0 4px 12px rgba(38, 61, 91, 0.06) !important;
+  padding: 0.85rem 1.5rem !important;
+}
+
+body.theme-doodle-skeuomorphic .page-title {
+  font-family: var(--font-display) !important;
+  font-weight: 900 !important;
+  color: var(--ink-primary) !important;
+  font-size: 1.45rem !important;
+  letter-spacing: -0.02em !important;
+}
+
+body.theme-doodle-skeuomorphic .page-subtitle {
+  font-family: var(--font-sketch) !important;
+  font-size: 1.1rem !important;
+  font-weight: 600 !important;
+  color: var(--ink-muted) !important;
+}
+
+/* Topbar Chips: Tactile 3D Inset & Raised Status Pills */
+body.theme-doodle-skeuomorphic .chip-stat {
+  background-color: var(--bg-tray) !important;
+  border: 1.5px solid var(--ink-primary) !important;
+  color: var(--ink-primary) !important;
+  font-family: var(--font-mono) !important;
+  font-weight: 700 !important;
+  box-shadow: inset 1px 2px 3px rgba(38, 61, 91, 0.15), 0 1px 0 #FFF !important;
+  border-radius: 8px !important;
+  padding: 0.35rem 0.75rem !important;
+}
+
+body.theme-doodle-skeuomorphic .btn-icon-chip {
+  background-color: #FFFFFF !important;
+  border: 2px solid var(--ink-primary) !important;
+  box-shadow: 0 3px 0 var(--ink-primary) !important;
+  border-radius: 10px !important;
+  color: var(--ink-primary) !important;
+  transition: all 0.08s ease !important;
+}
+body.theme-doodle-skeuomorphic .btn-icon-chip:active {
+  transform: translateY(2px) !important;
+  box-shadow: 0 1px 0 var(--ink-primary) !important;
+}
+
+/* 6. CENTRAL VIEWPORT STAGE — INDUSTRIAL VIEWFINDER */
+body.theme-doodle-skeuomorphic .camera-stage {
+  background-color: #FFFFFF !important;
+  border: 3.5px solid var(--ink-primary) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--card-viewfinder-shadow) !important;
+  padding: 1.25rem !important;
+  position: relative !important;
+}
+
+/* Screw Studs in the 4 corners of camera stage */
+body.theme-doodle-skeuomorphic .camera-stage::before {
+  content: '';
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 12px;
+  height: 12px;
+  background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, #D4C5B0 50%, #8A7356 100%);
+  border: 1.5px solid #3B2A1C;
+  border-radius: 50%;
+  box-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+body.theme-doodle-skeuomorphic .camera-stage::after {
+  content: '';
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  width: 12px;
+  height: 12px;
+  background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, #D4C5B0 50%, #8A7356 100%);
+  border: 1.5px solid #3B2A1C;
+  border-radius: 50%;
+  box-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+}
+
+/* HUD Top Bar */
+body.theme-doodle-skeuomorphic .camera-hud-top {
+  border-bottom: 2px dashed rgba(38, 61, 91, 0.25) !important;
+  padding-bottom: 0.65rem !important;
+  margin-bottom: 0.75rem !important;
+}
+
+body.theme-doodle-skeuomorphic .hud-badge {
+  background-color: #FEF3C7 !important;
+  border: 1.5px solid var(--ink-primary) !important;
+  color: var(--ink-primary) !important;
+  box-shadow: 1px 2px 0 var(--ink-primary) !important;
+  font-weight: 700 !important;
+  border-radius: 6px !important;
+}
+
+/* Video Render Container */
+body.theme-doodle-skeuomorphic .video-render-container {
+  border: 2.5px solid var(--ink-primary) !important;
+  border-radius: 14px !important;
+  overflow: hidden !important;
+  box-shadow: inset 0 2px 8px rgba(0,0,0,0.3) !important;
+}
+
+/* Camera Floating Toolbar: 3D Chunky Floating Chips */
+body.theme-doodle-skeuomorphic .camera-floating-toolbar {
+  background-color: #FFFFFF !important;
+  border: 2px solid var(--ink-primary) !important;
+  border-radius: 9999px !important;
+  box-shadow: 0 4px 0 var(--ink-primary), 0 6px 14px rgba(38, 61, 91, 0.12) !important;
+  margin: 0.65rem auto 0.45rem !important;
+  padding: 0.35rem 0.85rem !important;
+  gap: 0.75rem !important;
+  width: fit-content !important;
+}
+
+body.theme-doodle-skeuomorphic .btn-floating-action {
+  background-color: #FFFFFF !important;
+  border: 2px solid var(--ink-primary) !important;
+  box-shadow: 0 3px 0 var(--ink-primary), 0 4px 8px rgba(0,0,0,0.12) !important;
+  color: var(--ink-primary) !important;
+  border-radius: 10px !important;
+  transition: all 0.08s ease !important;
+}
+
+body.theme-doodle-skeuomorphic .btn-floating-action:active {
+  transform: translateY(2px) !important;
+  box-shadow: 0 1px 0 var(--ink-primary) !important;
+}
+
+/* Camera Telemetry Strip: Embossed Ticker Tape */
+body.theme-doodle-skeuomorphic .camera-telemetry-strip {
+  background-color: var(--bg-ground) !important;
+  border: 2px solid var(--ink-primary) !important;
+  box-shadow: inset 1px 2px 4px rgba(38, 61, 91, 0.12) !important;
+  border-radius: 10px !important;
+  margin-top: 0.85rem !important;
+}
+
+body.theme-doodle-skeuomorphic .strip-label {
+  font-family: var(--font-sketch) !important;
+  font-size: 0.95rem !important;
+  font-weight: 700 !important;
+  color: var(--ink-muted) !important;
+}
+
+body.theme-doodle-skeuomorphic .strip-val {
+  font-family: var(--font-mono) !important;
+  font-weight: 800 !important;
+  color: var(--ink-primary) !important;
+}
+
+/* 7. RIGHT INTELLIGENCE DECK — HAND-SKETCHED NOTEBOOK */
+body.theme-doodle-skeuomorphic .workspace-card,
+body.theme-doodle-skeuomorphic .glass-panel,
+body.theme-doodle-skeuomorphic .bento-card,
+body.theme-doodle-skeuomorphic .radar-card,
+body.theme-doodle-skeuomorphic .voiceover-box {
+  background-color: #FFFFFF !important;
+  border: 2.5px solid var(--ink-primary) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--card-physical-shadow) !important;
+  position: relative !important;
+}
+
+/* Live Translated Sentence Box — Taped Index Card */
+body.theme-doodle-skeuomorphic .voiceover-box {
+  background-color: #FFFFFF !important;
+  border: 2.5px solid var(--ink-primary) !important;
+  transform: rotate(0.4deg);
+}
+
+body.theme-doodle-skeuomorphic .voiceover-box::before {
+  content: 'BẢN DỊCH VSL';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1deg);
+  width: 120px;
+  height: 22px;
+  background: rgba(254, 240, 138, 0.9);
+  border-left: 2px dashed rgba(180, 140, 60, 0.6);
+  border-right: 2px dashed rgba(180, 140, 60, 0.6);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #78350F;
+  letter-spacing: 0.05em;
+  z-index: 5;
+}
+
+body.theme-doodle-skeuomorphic #detectedText {
+  font-family: var(--font-display) !important;
+  font-weight: 900 !important;
+  color: var(--ink-primary) !important;
+  font-size: 1.55rem !important;
+  line-height: 1.35 !important;
+  text-decoration: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--accent-orange);
+  text-decoration-thickness: 2px;
+}
+
+/* Quick Speech Reply Doodle Push-Chips */
+body.theme-doodle-skeuomorphic .quick-speech-chip,
+body.theme-doodle-skeuomorphic .quick-reply-btn {
+  background-color: #FEF9C3 !important;
+  border: 2px solid var(--ink-primary) !important;
+  box-shadow: 0 3px 0 var(--ink-primary) !important;
+  border-radius: 12px !important;
+  color: var(--ink-primary) !important;
+  font-weight: 800 !important;
+  font-size: 0.85rem !important;
+  transition: all 0.08s ease !important;
+}
+
+body.theme-doodle-skeuomorphic .quick-speech-chip:hover,
+body.theme-doodle-skeuomorphic .quick-reply-btn:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 0 var(--ink-primary) !important;
+  background-color: #FEF08A !important;
+}
+
+body.theme-doodle-skeuomorphic .quick-speech-chip:active,
+body.theme-doodle-skeuomorphic .quick-reply-btn:active {
+  transform: translateY(2px) !important;
+  box-shadow: 0 1px 0 var(--ink-primary) !important;
+}
+
+/* 8. SPEECH TUTOR & LEARN MODES (PRACTICE DECK) */
+body.theme-doodle-skeuomorphic .tutor-gauge-circle {
+  filter: drop-shadow(0 4px 0 rgba(38, 61, 91, 0.2));
+}
+
+body.theme-doodle-skeuomorphic .guide-step-card {
+  background-color: #FFFFFF !important;
+  border: 2px solid var(--ink-primary) !important;
+  box-shadow: 0 3px 0 var(--ink-primary) !important;
+  border-radius: 12px !important;
+}
+
+body.theme-doodle-skeuomorphic .guide-step-card.active {
+  background-color: #E0F2FE !important;
+  border: 2.5px solid var(--ink-primary) !important;
+  box-shadow: inset 0 2px 4px rgba(38, 61, 91, 0.15), 0 1px 0 #FFF !important;
+}
+
+/* 9. BLIND ASSIST & SENSOR RADAR */
+body.theme-doodle-skeuomorphic .radar-card {
+  background-color: #FAF7F0 !important;
+  border: 3px solid var(--ink-primary) !important;
+  background-image: 
+    radial-gradient(circle, rgba(38,61,91,0.12) 1px, transparent 1px) !important;
+  background-size: 16px 16px !important;
+}
+
+body.theme-doodle-skeuomorphic .obstacle-threat-card {
+  background-color: #FEE2E2 !important;
+  border: 2px solid var(--accent-rose) !important;
+  box-shadow: 0 4px 0 var(--accent-rose) !important;
+  color: #7F1D1D !important;
+  border-radius: 12px !important;
+}
+
+/* 10. MODAL DIALOGS — INVENTOR'S BLUEPRINT SCHEMATIC */
+body.theme-doodle-skeuomorphic .modal-dialog {
+  background-color: #FAF7F0 !important;
+  border: 4px solid var(--ink-primary) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 16px 0 var(--ink-primary), 0 24px 48px rgba(38, 61, 91, 0.35) !important;
+}
+
+body.theme-doodle-skeuomorphic .modal-header {
+  border-bottom: 2px dashed rgba(38, 61, 91, 0.3) !important;
+}
+
+/* 11. TOAST NOTIFICATIONS — ROTATED STICKER NOTE */
+body.theme-doodle-skeuomorphic .toast-notification {
+  background-color: #FEF08A !important;
+  border: 2px solid var(--ink-primary) !important;
+  color: var(--ink-primary) !important;
+  box-shadow: 0 6px 0 var(--ink-primary), 0 8px 16px rgba(0,0,0,0.15) !important;
+  border-radius: 12px !important;
+  font-family: var(--font-sketch) !important;
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+  transform: rotate(-1.5deg);
+}
+
+/* 12. RESPONSIVE TOUCH & MOBILE OPTIMIZATIONS */
+@media (max-width: 768px) {
+  body.theme-doodle-skeuomorphic .tactile-button-3d,
+  body.theme-doodle-skeuomorphic .btn-primary,
+  body.theme-doodle-skeuomorphic .sidebar-nav-item {
+    box-shadow: 0 3px 0 var(--ink-primary) !important;
+  }
+  body.theme-doodle-skeuomorphic .tactile-button-3d:active,
+  body.theme-doodle-skeuomorphic .btn-primary:active,
+  body.theme-doodle-skeuomorphic .sidebar-nav-item:active {
+    transform: translateY(2px) !important;
+    box-shadow: 0 1px 0 var(--ink-primary) !important;
+  }
+}
+
+/* ==========================================================================
+   13. CORNER SCREW STUDS & WASHI TAPE PINS
+   ========================================================================== */
+.card-screw-tl { position: absolute; top: 12px; left: 14px; z-index: 3; }
+.card-screw-tr { position: absolute; top: 12px; right: 14px; z-index: 3; }
+.card-screw-bl { position: absolute; bottom: 12px; left: 14px; z-index: 3; }
+.card-screw-br { position: absolute; bottom: 12px; right: 14px; z-index: 3; }
+
+.dsp-screw-tl { position: absolute; top: 16px; left: 16px; z-index: 3; }
+.dsp-screw-tr { position: absolute; top: 16px; right: 16px; z-index: 3; }
+.dsp-screw-bl { position: absolute; bottom: 16px; left: 16px; z-index: 3; }
+.dsp-screw-br { position: absolute; bottom: 16px; right: 16px; z-index: 3; }
+
+.card-tape-header {
+  position: absolute;
+  top: -11px;
+  left: 36px;
+  padding: 3px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  transform: rotate(-1deg);
+  z-index: 4;
+  border-radius: 2px;
+}
+
+/* ==========================================================================
+   14. ANALOG DSP HEARING ASSIST WORKBENCH (#workspaceHearing)
+   ========================================================================== */
+#workspaceHearing {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1.25rem;
+  max-width: 920px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.dsp-console-chassis {
+  background: #FFFFFF;
+  border: 3px solid var(--ink-primary);
+  border-radius: 24px;
+  box-shadow: 0 8px 0 var(--ink-primary), 0 16px 32px rgba(38, 61, 91, 0.16);
+  padding: 2.25rem 2rem 2rem 2rem;
+  position: relative;
+  width: 100%;
+}
+
+.dsp-tape-label {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%) rotate(0.4deg);
+  padding: 4px 18px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #78350F;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  z-index: 5;
+}
+
+.dsp-console-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px dashed rgba(38, 61, 91, 0.25);
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.dsp-header-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.dsp-analog-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #10B981, #059669);
+  border: 2px solid var(--ink-primary);
+  box-shadow: 0 4px 0 var(--ink-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.dsp-console-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: var(--ink-primary);
+  margin-bottom: 0.2rem;
+}
+
+.dsp-console-subtitle {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+
+.dsp-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.85rem;
+  background: #DCFCE7;
+  border: 1.5px solid #16A34A;
+  border-radius: 99px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #166534;
+  box-shadow: 0 2px 0 #16A34A;
+}
+
+.dsp-status-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #16A34A;
+  box-shadow: 0 0 8px #16A34A;
+  animation: pulse 1.6s infinite;
+}
+
+.dsp-slider-chassis {
+  background-color: var(--bg-tray);
+  border: 2px solid var(--ink-primary);
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: inset 2px 3px 6px rgba(38, 61, 91, 0.16), 0 1px 0 #FFFFFF;
+}
+
+.dsp-slider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.dsp-slider-label {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.dsp-gain-display {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #FFFFFF;
+  border: 2px solid var(--ink-primary);
+  border-radius: 8px;
+  padding: 0.25rem 0.75rem;
+  box-shadow: 0 2px 0 var(--ink-primary);
+}
+
+.dsp-gain-needle {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.dsp-gain-value {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #16A34A;
+}
+
+.dsp-range-wrapper {
+  padding: 0.5rem 0;
+}
+
+.dsp-range-control {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 12px;
+  background: #E2E8F0;
+  border: 2px solid var(--ink-primary);
+  border-radius: 99px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
+  outline: none;
+  margin: 0.5rem 0;
+  cursor: pointer;
+}
+
+.dsp-range-control::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, #E2E8F0 50%, #94A3B8 100%);
+  border: 2.5px solid var(--ink-primary);
+  box-shadow: 0 4px 0 var(--ink-primary), 0 6px 12px rgba(0, 0, 0, 0.2);
+  cursor: grab;
+  transition: transform 0.08s ease;
+}
+
+.dsp-range-control::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+.dsp-range-control::-webkit-slider-thumb:active {
+  transform: scale(0.95);
+  cursor: grabbing;
+  box-shadow: 0 1px 0 var(--ink-primary);
+}
+
+.dsp-slider-scale {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-top: 0.35rem;
+}
+
+.dsp-modules-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 768px) {
+  .dsp-modules-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dsp-module-card {
+  background: #FFFFFF;
+  border: 2px solid var(--ink-primary);
+  border-radius: 16px;
+  padding: 1.25rem;
+  box-shadow: 0 4px 0 var(--ink-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.dsp-module-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dsp-module-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.dsp-chip-active {
+  background: #DCFCE7;
+  color: #166534;
+  border: 1.5px solid #16A34A;
+  border-radius: 99px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 0.15rem 0.55rem;
+  font-family: var(--font-mono);
+  box-shadow: 0 1px 0 #16A34A;
+}
+
+.dsp-module-desc {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.dsp-tech-spec {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-primary);
+  background: #F8FAFC;
+  border: 1px dashed rgba(38, 61, 91, 0.35);
+  border-radius: 8px;
+  padding: 0.4rem 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.dsp-doodle-tip {
+  background: #FEF9C3;
+  border: 2px solid var(--ink-primary);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  box-shadow: 0 3px 0 var(--ink-primary);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #78350F;
+  line-height: 1.45;
+}
+
+/* ==========================================================================
+   15. INVENTOR'S SYSTEM SETTINGS DECK (#workspaceSettings)
+   ========================================================================== */
+#workspaceSettings {
+  display: flex;
+  flex-direction: column;
+  max-width: 920px;
+  margin: 0 auto;
+  width: 100%;
+  gap: 1.5rem;
+  padding: 1.5rem 1.25rem;
+}
+
+.settings-section-card {
+  background: #FFFFFF !important;
+  border: 2.5px solid var(--ink-primary) !important;
+  border-radius: 18px !important;
+  box-shadow: 0 6px 0 var(--ink-primary), 0 10px 20px rgba(38, 61, 91, 0.1) !important;
+  padding: 1.75rem 1.5rem 1.5rem 1.5rem !important;
+  position: relative !important;
+  transition: transform 0.1s ease !important;
+}
+
+.settings-section-title {
+  font-family: var(--font-display) !important;
+  font-size: 1.12rem !important;
+  font-weight: 900 !important;
+  color: var(--ink-primary) !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.55rem !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.icon-title-orange { color: #FA3C00 !important; }
+.icon-title-cyan { color: #0284C7 !important; }
+.icon-title-purple { color: #8B5CF6 !important; }
+.icon-title-green { color: #16A34A !important; }
+.icon-title-amber { color: #D97706 !important; }
+
+.settings-section-desc {
+  font-size: 0.85rem !important;
+  color: var(--ink-muted) !important;
+  line-height: 1.5 !important;
+  margin-bottom: 1.15rem !important;
+}
+
+.settings-font-deck {
+  display: flex;
+  gap: 0.65rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.setting-font-btn {
+  flex: 1;
+  min-width: 140px;
+  padding: 0.75rem 1rem !important;
+  background: #FFFFFF !important;
+  border: 2px solid var(--ink-primary) !important;
+  box-shadow: 0 4px 0 var(--ink-primary) !important;
+  border-radius: 12px !important;
+  color: var(--ink-primary) !important;
+  font-weight: 800 !important;
+  font-size: 0.85rem !important;
+  cursor: pointer;
+  transition: all 0.08s ease !important;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.setting-font-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 0 var(--ink-primary) !important;
+}
+
+.setting-font-btn.primary,
+.setting-font-btn.active {
+  background: #FEF3C7 !important;
+  color: var(--accent-orange) !important;
+  box-shadow: inset 0 2px 4px rgba(38, 61, 91, 0.25), 0 1px 0 #FFF !important;
+  transform: translateY(2px) !important;
+  border-color: var(--ink-primary) !important;
+}
+
+.settings-font-preview {
+  background: #FFFDF8;
+  border: 2px dashed rgba(38, 61, 91, 0.4);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+}
+
+.preview-tag {
+  font-family: var(--font-sketch);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.35rem;
+}
+
+.preview-content {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink-primary);
+  line-height: 1.45;
+}
+
+.settings-theme-deck {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+@media (max-width: 640px) {
+  .settings-theme-deck { grid-template-columns: 1fr; }
+}
+
+.tactile-theme-card-btn {
+  background: #FFFFFF !important;
+  border: 2.5px solid var(--ink-primary) !important;
+  box-shadow: 0 4px 0 var(--ink-primary) !important;
+  border-radius: 16px !important;
+  padding: 1.25rem 1rem !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+  text-align: center !important;
+  cursor: pointer !important;
+  transition: all 0.08s ease !important;
+}
+
+.tactile-theme-card-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 var(--ink-primary) !important;
+}
+
+.tactile-theme-card-btn.primary {
+  background: #FEF3C7 !important;
+  box-shadow: inset 0 3px 5px rgba(38, 61, 91, 0.25), 0 1px 0 #FFF !important;
+  transform: translateY(2px) !important;
+}
+
+.theme-card-icon {
+  font-size: 32px !important;
+}
+
+.theme-card-icon.sun { color: #F59E0B !important; }
+.theme-card-icon.moon { color: #8B5CF6 !important; }
+
+.theme-card-title {
+  font-family: var(--font-display);
+  font-size: 0.98rem;
+  font-weight: 900;
+  color: var(--ink-primary) !important;
+}
+
+.theme-card-sub {
+  font-size: 0.78rem;
+  color: var(--ink-muted) !important;
+  line-height: 1.4;
+}
+
+.settings-lang-deck {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.settings-lang-deck .hero-ctrl-btn {
+  padding: 0.85rem !important;
+  justify-content: center !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.65rem !important;
+  background: #FFFFFF !important;
+  border: 2px solid var(--ink-primary) !important;
+  box-shadow: 0 4px 0 var(--ink-primary) !important;
+  border-radius: 12px !important;
+  font-weight: 800 !important;
+  color: var(--ink-primary) !important;
+}
+
+.settings-lang-deck .hero-ctrl-btn.primary {
+  background: #FEF3C7 !important;
+  box-shadow: inset 0 2px 4px rgba(38, 61, 91, 0.25) !important;
+  transform: translateY(2px) !important;
+}
+
+.settings-camera-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  background: var(--bg-tray);
+  border: 2px solid var(--ink-primary);
+  border-radius: 14px;
+  padding: 1.15rem 1.25rem;
+  box-shadow: inset 1px 2px 4px rgba(38, 61, 91, 0.12);
+}
+
+.camera-status-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+}
+
+.camera-status-sub {
+  font-size: 0.8rem;
+  color: var(--ink-muted);
+  margin-top: 0.2rem;
+}
+
+.settings-tts-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+}
+
+@media (max-width: 768px) {
+  .settings-tts-grid { grid-template-columns: 1fr; }
+}
+
+.tts-field-card {
+  padding: 1rem 1.25rem;
+  border-radius: 14px;
+  background: var(--bg-tray);
+  border: 2px solid var(--ink-primary);
+  box-shadow: inset 1px 2px 4px rgba(38, 61, 91, 0.12);
+}
+
+.tts-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.tactile-select {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  background: #FFFFFF !important;
+  border: 2px solid var(--ink-primary) !important;
+  border-radius: 10px !important;
+  color: var(--ink-primary) !important;
+  font-size: 0.85rem !important;
+  font-weight: 700 !important;
+  box-shadow: 0 2px 0 var(--ink-primary) !important;
+  outline: none;
+}
+
+.tts-slider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.4rem;
+}
+
+.tts-val-badge {
+  font-family: var(--font-mono);
+  font-weight: 900;
+  color: #0284C7;
+  font-size: 0.95rem;
+  background: #FFFFFF;
+  padding: 0.15rem 0.5rem;
+  border-radius: 6px;
+  border: 1.5px solid var(--ink-primary);
+}
+
+.tts-scale-legend {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-top: 0.25rem;
+}
+
+.settings-buttons-bank {
+  display: flex;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+}
+
+.settings-buttons-bank .phrase-chip-btn,
+.settings-buttons-bank .btn-primary-action {
+  flex: 1;
+  min-width: 180px;
+  justify-content: center;
+  padding: 0.85rem 1rem !important;
+  font-weight: 800 !important;
+  font-size: 0.85rem !important;
+}
+
+.btn-record-studio-highlight {
+  background: #FEE2E2 !important;
+  color: #DC2626 !important;
+  border-color: #DC2626 !important;
+  box-shadow: 0 4px 0 #DC2626 !important;
+}
+
+.btn-record-studio-highlight:hover {
+  background: #FECACA !important;
+  transform: translateY(-1px) !important;
+}
+
+/* ==========================================================================
+   16. CHALKBOARD & BRASS LAB DARK MODE OVERRIDES
+   Guaranteed 100% WCAG AAA Contrast (Zero dark-on-dark muddy text!)
+   ========================================================================== */
+html.dark body.theme-doodle-skeuomorphic,
+body.theme-chalkboard,
+body.theme-dark {
+  --bg-ground: #161B22 !important;
+  --bg-surface: #21262D !important;
+  --bg-surface-high: #2D333B !important;
+  --bg-tray: #1C2128 !important;
+  --ink-primary: #F0F6FC !important;
+  --ink-muted: #CBD5E1 !important;
+  --text-main: #FFFFFF !important;
+  --text-muted: #CBD5E1 !important;
+  --text-sub: #94A3B8 !important;
+  background-color: #161B22 !important;
+  color: #FFFFFF !important;
+  background-image: 
+    radial-gradient(#ffffff18 1px, transparent 1px),
+    linear-gradient(to right, #ffffff0a 1px, transparent 1px),
+    linear-gradient(to bottom, #ffffff0a 1px, transparent 1px) !important;
+}
+
+html.dark body.theme-doodle-skeuomorphic .settings-section-card,
+html.dark body.theme-doodle-skeuomorphic .dsp-console-chassis,
+html.dark body.theme-doodle-skeuomorphic .dsp-module-card,
+html.dark body.theme-doodle-skeuomorphic .workspace-card,
+html.dark body.theme-doodle-skeuomorphic .glass-panel,
+html.dark body.theme-doodle-skeuomorphic .bento-card,
+html.dark body.theme-doodle-skeuomorphic .voiceover-box,
+html.dark body.theme-doodle-skeuomorphic .app-sidebar,
+html.dark body.theme-doodle-skeuomorphic .app-topbar {
+  background-color: #21262D !important;
+  border-color: #475569 !important;
+  box-shadow: 0 6px 0 #0D1117, 0 12px 24px rgba(0, 0, 0, 0.45) !important;
+  color: #FFFFFF !important;
+}
+
+html.dark body.theme-doodle-skeuomorphic .settings-section-title,
+html.dark body.theme-doodle-skeuomorphic .dsp-console-title,
+html.dark body.theme-doodle-skeuomorphic .dsp-module-title,
+html.dark body.theme-doodle-skeuomorphic .page-title,
+html.dark body.theme-doodle-skeuomorphic .brand-title,
+html.dark body.theme-doodle-skeuomorphic .theme-card-title,
+html.dark body.theme-doodle-skeuomorphic .camera-status-title {
+  color: #FFFFFF !important;
+}
+
+html.dark body.theme-doodle-skeuomorphic .settings-section-desc,
+html.dark body.theme-doodle-skeuomorphic .dsp-console-subtitle,
+html.dark body.theme-doodle-skeuomorphic .dsp-module-desc,
+html.dark body.theme-doodle-skeuomorphic .theme-card-sub,
+html.dark body.theme-doodle-skeuomorphic .camera-status-sub,
+html.dark body.theme-doodle-skeuomorphic .preview-tag {
+  color: #CBD5E1 !important;
+}
+
+html.dark body.theme-doodle-skeuomorphic .setting-font-btn,
+html.dark body.theme-doodle-skeuomorphic .tactile-theme-card-btn,
+html.dark body.theme-doodle-skeuomorphic .settings-lang-deck .hero-ctrl-btn,
+html.dark body.theme-doodle-skeuomorphic .tactile-select {
+  background-color: #2D333B !important;
+  border-color: #64748B !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 4px 0 #0D1117 !important;
+}
+
+html.dark body.theme-doodle-skeuomorphic .setting-font-btn.primary,
+html.dark body.theme-doodle-skeuomorphic .tactile-theme-card-btn.primary,
+html.dark body.theme-doodle-skeuomorphic .settings-lang-deck .hero-ctrl-btn.primary {
+  background-color: #1E3A5F !important;
+  color: #38BDF8 !important;
+  border-color: #38BDF8 !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4) !important;
+}
+
+html.dark body.theme-doodle-skeuomorphic .settings-font-preview,
+html.dark body.theme-doodle-skeuomorphic .dsp-slider-chassis,
+html.dark body.theme-doodle-skeuomorphic .settings-camera-row,
+html.dark body.theme-doodle-skeuomorphic .tts-field-card {
+  background-color: #161B22 !important;
+  border-color: #475569 !important;
+  color: #FFFFFF !important;
+}
+
+html.dark body.theme-doodle-skeuomorphic .preview-content {
+  color: #FACC15 !important;
+}
+
+html.dark body.theme-doodle-skeuomorphic .washi-tape-cyan {
+  background: #0369A1 !important;
+  color: #E0F2FE !important;
+  border-color: #38BDF8 !important;
+}
+
+html.dark body.theme-doodle-skeuomorphic .washi-tape-orange {
+  background: #9A3412 !important;
+  color: #FFEDD5 !important;
+  border-color: #FB923C !important;
+}
+
+html.dark body.theme-doodle-skeuomorphic .dsp-gain-display {
+  background-color: #2D333B !important;
+  border-color: #64748B !important;
+}
+
+html.dark body.theme-doodle-skeuomorphic .dsp-tech-spec {
+  background-color: #161B22 !important;
+  border-color: #475569 !important;
+  color: #CBD5E1 !important;
+}
+
+html.dark body.theme-doodle-skeuomorphic .dsp-doodle-tip {
+  background-color: #2D2415 !important;
+  border-color: #D97706 !important;
+  color: #FDE68A !important;
+}
+
+/* ==========================================================================
+   17. TOTAL OVERRIDE OF LEGACY GEMINI STYLES & DIALOGUE CONTRAST
+   Ensures zero residual dark glass / low contrast text can bleed through
+   ========================================================================== */
+body.theme-doodle-skeuomorphic [style*="color:#fff"],
+body.theme-doodle-skeuomorphic [style*="color: #fff"] {
+  color: inherit !important;
+}
+
+body.theme-doodle-skeuomorphic [style*="background:rgba(0,0,0,0.3)"],
+body.theme-doodle-skeuomorphic [style*="background: rgba(0,0,0,0.3)"] {
+  background: var(--bg-tray) !important;
+  border: 1.5px solid var(--ink-primary) !important;
+}
+
+body.theme-doodle-skeuomorphic .hero-ctrl-btn {
+  background-color: #FFFFFF;
+  border: 2px solid var(--ink-primary);
+  box-shadow: 0 3px 0 var(--ink-primary);
+  color: var(--ink-primary);
+}
+
+/* ==========================================================================
+   18. DARK MODE SIDEBAR FIXES (Eliminates white-on-white washed out menu)
+   ========================================================================== */
+html.dark .sidebar-nav-item,
+body.theme-chalkboard .sidebar-nav-item,
+body.theme-dark .sidebar-nav-item,
+html.dark body.theme-doodle-skeuomorphic .sidebar-nav-item {
+  background-color: #21262D !important;
+  border: 2px solid #475569 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 3px 0 #0D1117 !important;
+}
+
+html.dark .sidebar-nav-item .nav-text,
+body.theme-chalkboard .sidebar-nav-item .nav-text,
+body.theme-dark .sidebar-nav-item .nav-text,
+html.dark body.theme-doodle-skeuomorphic .sidebar-nav-item .nav-text {
+  color: #FFFFFF !important;
+  font-weight: 700 !important;
+}
+
+html.dark .sidebar-nav-item:hover,
+body.theme-chalkboard .sidebar-nav-item:hover,
+body.theme-dark .sidebar-nav-item:hover {
+  background-color: #2D333B !important;
+  border-color: #64748B !important;
+  color: #FACC15 !important;
+  transform: translateY(-1px) !important;
+}
+
+html.dark .sidebar-nav-item:hover .nav-text,
+body.theme-chalkboard .sidebar-nav-item:hover .nav-text,
+body.theme-dark .sidebar-nav-item:hover .nav-text {
+  color: #FACC15 !important;
+}
+
+html.dark .sidebar-nav-item.active,
+body.theme-chalkboard .sidebar-nav-item.active,
+body.theme-dark .sidebar-nav-item.active {
+  background-color: #1E3A5F !important;
+  border: 2px solid #38BDF8 !important;
+  color: #38BDF8 !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.4) !important;
+  transform: translateY(2px) !important;
+}
+
+html.dark .sidebar-nav-item.active .nav-text,
+body.theme-chalkboard .sidebar-nav-item.active .nav-text,
+body.theme-dark .sidebar-nav-item.active .nav-text {
+  color: #38BDF8 !important;
+  font-weight: 800 !important;
+}
+
+html.dark .sidebar-nav-item.active .nav-icon,
+body.theme-chalkboard .sidebar-nav-item.active .nav-icon,
+body.theme-dark .sidebar-nav-item.active .nav-icon {
+  color: #38BDF8 !important;
+}
+
+html.dark body.theme-doodle-skeuomorphic .sidebar-profile-card,
+body.theme-chalkboard .sidebar-profile-card,
+body.theme-dark .sidebar-profile-card {
+  background-color: #21262D !important;
+  border: 2px solid #475569 !important;
+  box-shadow: 0 4px 0 #0D1117 !important;
+  color: #FFFFFF !important;
+}
+
+html.dark body.theme-doodle-skeuomorphic .sidebar-profile-card .profile-name,
+body.theme-chalkboard .sidebar-profile-card .profile-name,
+body.theme-dark .sidebar-profile-card .profile-name {
+  color: #FFFFFF !important;
+}
+
+html.dark body.theme-doodle-skeuomorphic .sidebar-profile-card .profile-coins,
+body.theme-chalkboard .sidebar-profile-card .profile-coins,
+body.theme-dark .sidebar-profile-card .profile-coins {
+  color: #94A3B8 !important;
+}
+
+html.dark body.theme-doodle-skeuomorphic .sidebar-chip-toggle,
+body.theme-chalkboard .sidebar-chip-toggle,
+body.theme-dark .sidebar-chip-toggle {
+  background-color: #21262D !important;
+  border: 2px solid #475569 !important;
+  color: #FFFFFF !important;
+}
+
+html.dark body.theme-doodle-skeuomorphic .cam-toggle-btn,
+body.theme-chalkboard .cam-toggle-btn,
+body.theme-dark .cam-toggle-btn {
+  background-color: #1E293B !important;
+  border-color: #475569 !important;
+  color: #38BDF8 !important;
+}
+
+/* ==========================================================================
+   19. TWO-WAY DIALOGUE LOG (NHẬT KÝ HỘI THOẠI 2 CHIỀU) HIGH CONTRAST
+   Light Mode: Rich blue/purple ink text (exceeds WCAG AAA)
+   Dark Mode: Crisp white text on dark blue/purple slate
+   ========================================================================== */
+.dialogue-card {
+  background: #FFFFFF !important;
+  border: 2.5px solid var(--ink-primary) !important;
+  box-shadow: 0 6px 0 var(--ink-primary) !important;
+  border-radius: 16px !important;
+}
+
+.dialogue-bubble {
+  border-radius: 14px !important;
+  padding: 0.75rem 1rem !important;
+  font-size: 0.88rem !important;
+  line-height: 1.4 !important;
+}
+
+/* Light mode bubbles */
+body.theme-doodle-skeuomorphic .dialogue-bubble.signer {
+  align-self: flex-start;
+  background-color: #E0F2FE !important;
+  border: 2px solid var(--ink-primary) !important;
+  color: #1E3A8A !important;
+  box-shadow: 0 3px 0 var(--ink-primary) !important;
+  font-weight: 600 !important;
+}
+
+body.theme-doodle-skeuomorphic .dialogue-bubble.hearing {
+  align-self: flex-end;
+  background-color: #F3E8FF !important;
+  border: 2px solid var(--ink-primary) !important;
+  color: #4C1D95 !important;
+  box-shadow: 0 3px 0 var(--ink-primary) !important;
+  font-weight: 600 !important;
+}
+
+body.theme-doodle-skeuomorphic .bubble-meta {
+  color: #475569 !important;
+  font-weight: 700 !important;
+  font-size: 0.72rem !important;
+}
+
+/* Dark mode bubbles */
+html.dark body.theme-doodle-skeuomorphic .dialogue-card,
+body.theme-chalkboard .dialogue-card,
+body.theme-dark .dialogue-card {
+  background: #21262D !important;
+  border-color: #475569 !important;
+  box-shadow: 0 6px 0 #0D1117 !important;
+}
+
+html.dark body.theme-doodle-skeuomorphic .dialogue-bubble.signer,
+body.theme-chalkboard .dialogue-bubble.signer,
+body.theme-dark .dialogue-bubble.signer {
+  background-color: #1E3A5F !important;
+  border-color: #38BDF8 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 3px 0 #0D1117 !important;
+}
+
+html.dark body.theme-doodle-skeuomorphic .dialogue-bubble.hearing,
+body.theme-chalkboard .dialogue-bubble.hearing,
+body.theme-dark .dialogue-bubble.hearing {
+  background-color: #3B1D5F !important;
+  border-color: #A855F7 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 3px 0 #0D1117 !important;
+}
+
+html.dark body.theme-doodle-skeuomorphic .bubble-meta,
+body.theme-chalkboard .bubble-meta,
+body.theme-dark .bubble-meta {
+  color: #94A3B8 !important;
+}
+
+/* ==========================================================================
+   20. CURRICULUM CHIPS (GIÁO TRÌNH VSL) TACTILE BUTTONS
+   ========================================================================== */
+body.theme-doodle-skeuomorphic .curriculum-chip-btn {
+  background-color: #FFFFFF !important;
+  border: 2px solid var(--ink-primary) !important;
+  box-shadow: 0 3px 0 var(--ink-primary) !important;
+  color: var(--ink-primary) !important;
+  font-weight: 700 !important;
+  border-radius: 99px !important;
+  padding: 0.45rem 0.95rem !important;
+  transition: all 0.08s ease !important;
+}
+
+body.theme-doodle-skeuomorphic .curriculum-chip-btn:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 0 var(--ink-primary) !important;
+}
+
+body.theme-doodle-skeuomorphic .curriculum-chip-btn.active {
+  background-color: #FEF3C7 !important;
+  color: #B45309 !important;
+  border-color: var(--ink-primary) !important;
+  box-shadow: inset 0 2px 4px rgba(38, 61, 91, 0.25) !important;
+  transform: translateY(2px) !important;
+}
+
+html.dark body.theme-doodle-skeuomorphic .curriculum-chip-btn,
+body.theme-chalkboard .curriculum-chip-btn,
+body.theme-dark .curriculum-chip-btn {
+  background-color: #2D333B !important;
+  border-color: #64748B !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 3px 0 #0D1117 !important;
+}
+
+html.dark body.theme-doodle-skeuomorphic .curriculum-chip-btn.active,
+body.theme-chalkboard .curriculum-chip-btn.active,
+body.theme-dark .curriculum-chip-btn.active {
+  background-color: #1E3A5F !important;
+  border-color: #38BDF8 !important;
+  color: #38BDF8 !important;
+}
+
+/* ==========================================================================
+   21. UNIVERSAL DARK MODE TACTILE BUTTONS & ICONS HIGH-CONTRAST SYSTEM
+   Fixes all washed-out / white-on-white buttons and invisible icons in dark mode
+   ========================================================================== */
+html.dark .btn-floating-action,
+body.theme-chalkboard .btn-floating-action,
+body.theme-dark .btn-floating-action,
+html.dark .btn-icon-chip,
+body.theme-chalkboard .btn-icon-chip,
+body.theme-dark .btn-icon-chip,
+html.dark #btnOpenSettings,
+body.theme-chalkboard #btnOpenSettings,
+body.theme-dark #btnOpenSettings,
+html.dark #btnSpeakCurrent,
+body.theme-chalkboard #btnSpeakCurrent,
+body.theme-dark #btnSpeakCurrent {
+  background-color: #21262D !important;
+  border: 2px solid #475569 !important;
+  color: #38BDF8 !important;
+  box-shadow: 0 3px 0 #0D1117 !important;
+}
+
+html.dark .btn-floating-action .material-symbols-outlined,
+body.theme-chalkboard .btn-floating-action .material-symbols-outlined,
+body.theme-dark .btn-floating-action .material-symbols-outlined,
+html.dark .btn-icon-chip .material-symbols-outlined,
+body.theme-chalkboard .btn-icon-chip .material-symbols-outlined,
+body.theme-dark .btn-icon-chip .material-symbols-outlined,
+html.dark #btnOpenSettings .material-symbols-outlined,
+body.theme-chalkboard #btnOpenSettings .material-symbols-outlined,
+body.theme-dark #btnOpenSettings .material-symbols-outlined,
+html.dark #btnSpeakCurrent .material-symbols-outlined,
+body.theme-chalkboard #btnSpeakCurrent .material-symbols-outlined,
+body.theme-dark #btnSpeakCurrent .material-symbols-outlined {
+  color: #38BDF8 !important;
+}
+
+html.dark .hero-ctrl-btn,
+body.theme-chalkboard .hero-ctrl-btn,
+body.theme-dark .hero-ctrl-btn,
+html.dark .hero-speed-btn,
+body.theme-chalkboard .hero-speed-btn,
+body.theme-dark .hero-speed-btn,
+html.dark .speed-btn,
+body.theme-chalkboard .speed-btn,
+body.theme-dark .speed-btn {
+  background-color: #21262D !important;
+  border: 2px solid #475569 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 3px 0 #0D1117 !important;
+}
+
+html.dark .hero-ctrl-btn span,
+body.theme-chalkboard .hero-ctrl-btn span,
+body.theme-dark .hero-ctrl-btn span,
+html.dark .hero-ctrl-btn .material-symbols-outlined,
+body.theme-chalkboard .hero-ctrl-btn .material-symbols-outlined,
+body.theme-dark .hero-ctrl-btn .material-symbols-outlined {
+  color: #FFFFFF !important;
+}
+
+html.dark .hero-ctrl-btn.primary,
+body.theme-chalkboard .hero-ctrl-btn.primary,
+body.theme-dark .hero-ctrl-btn.primary,
+html.dark .hero-speed-btn.active,
+body.theme-chalkboard .hero-speed-btn.active,
+body.theme-dark .hero-speed-btn.active,
+html.dark .speed-btn.active,
+body.theme-chalkboard .speed-btn.active,
+body.theme-dark .speed-btn.active {
+  background: linear-gradient(135deg, #0284C7, #2563EB) !important;
+  border-color: #38BDF8 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 0 #0C4A6E, inset 0 1px 2px rgba(255,255,255,0.2) !important;
+}
+
+html.dark .hero-ctrl-btn.primary span,
+body.theme-chalkboard .hero-ctrl-btn.primary span,
+body.theme-dark .hero-ctrl-btn.primary span,
+html.dark .hero-ctrl-btn.primary .material-symbols-outlined,
+body.theme-chalkboard .hero-ctrl-btn.primary .material-symbols-outlined,
+body.theme-dark .hero-ctrl-btn.primary .material-symbols-outlined {
+  color: #FFFFFF !important;
+}
+
+html.dark .phrase-chip-btn,
+body.theme-chalkboard .phrase-chip-btn,
+body.theme-dark .phrase-chip-btn,
+html.dark .quick-speech-chip,
+body.theme-chalkboard .quick-speech-chip,
+body.theme-dark .quick-speech-chip,
+html.dark .quick-reply-btn,
+body.theme-chalkboard .quick-reply-btn,
+body.theme-dark .quick-reply-btn,
+html.dark .predict-chip,
+body.theme-chalkboard .predict-chip,
+body.theme-dark .predict-chip {
+  background-color: #21262D !important;
+  border: 2px solid #475569 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 3px 0 #0D1117 !important;
+  font-weight: 700 !important;
+}
+
+html.dark .phrase-chip-btn:hover,
+body.theme-chalkboard .phrase-chip-btn:hover,
+body.theme-dark .phrase-chip-btn:hover,
+html.dark .predict-chip:hover,
+body.theme-chalkboard .predict-chip:hover,
+body.theme-dark .predict-chip:hover {
+  background-color: #2D333B !important;
+  border-color: #38BDF8 !important;
+  color: #38BDF8 !important;
+  transform: translateY(-1px) !important;
+}
+
+html.dark .phrase-chip-btn .material-symbols-outlined,
+body.theme-chalkboard .phrase-chip-btn .material-symbols-outlined,
+body.theme-dark .phrase-chip-btn .material-symbols-outlined {
+  color: #38BDF8 !important;
+}
+
+/* Mobile Bottom Nav & Drawer Dark Mode Enhancements */
+html.dark .mobile-bottom-nav,
+body.theme-dark .mobile-bottom-nav,
+body.theme-chalkboard .mobile-bottom-nav {
+  background-color: #161B22 !important;
+  border-top-color: #38BDF8 !important;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.5) !important;
+}
+
+html.dark .mobile-nav-btn,
+body.theme-dark .mobile-nav-btn,
+body.theme-chalkboard .mobile-nav-btn {
+  color: #8B949E !important;
+}
+
+html.dark .mobile-nav-btn.active,
+body.theme-dark .mobile-nav-btn.active,
+body.theme-chalkboard .mobile-nav-btn.active {
+  color: #38BDF8 !important;
+}
+
+html.dark .mobile-nav-btn.active .mobile-nav-icon-wrap,
+body.theme-dark .mobile-nav-btn.active .mobile-nav-icon-wrap,
+body.theme-chalkboard .mobile-nav-btn.active .mobile-nav-icon-wrap {
+  background: #21262D !important;
+  border-color: #38BDF8 !important;
+  box-shadow: 0 2px 0 #0C4A6E !important;
+  color: #38BDF8 !important;
+}
+
+html.dark .btn-mobile-menu-toggle,
+body.theme-dark .btn-mobile-menu-toggle,
+body.theme-chalkboard .btn-mobile-menu-toggle,
+html.dark .btn-sidebar-close-mobile,
+body.theme-dark .btn-sidebar-close-mobile,
+body.theme-chalkboard .btn-sidebar-close-mobile {
+  background-color: #21262D !important;
+  border-color: #38BDF8 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 3px 0 #0D1117 !important;
+}
+
+html.dark .app-sidebar,
+body.theme-dark .app-sidebar,
+body.theme-chalkboard .app-sidebar {
+  background-color: #161B22 !important;
+  border-right-color: #38BDF8 !important;
+}
+
+html.dark .mobile-subtabs-bar,
+body.theme-dark .mobile-subtabs-bar,
+body.theme-chalkboard .mobile-subtabs-bar {
+  background-color: #21262D !important;
+  border-color: #38BDF8 !important;
+}
+
+html.dark .mobile-subtab-btn,
+body.theme-dark .mobile-subtab-btn,
+body.theme-chalkboard .mobile-subtab-btn {
+  color: #8B949E !important;
+}
+
+html.dark .mobile-subtab-btn.active,
+body.theme-dark .mobile-subtab-btn.active,
+body.theme-chalkboard .mobile-subtab-btn.active {
+  background-color: #30363D !important;
+  color: #38BDF8 !important;
+  border-color: #38BDF8 !important;
+  box-shadow: 0 2px 0 #0C4A6E !important;
+}
+
+html.dark .speech-card-model,
+body.theme-dark .speech-card-model,
+body.theme-chalkboard .speech-card-model,
+html.dark .speech-card-mirror,
+body.theme-dark .speech-card-mirror,
+body.theme-chalkboard .speech-card-mirror {
+  background-color: #161B22 !important;
+  border-color: #38BDF8 !important;
+}
+
+/* WCAG 2.2 AAA Color Contrast Enhancements */
+body.theme-doodle-skeuomorphic #cameraToggleLabel {
+  color: #0369a1 !important;
+  font-weight: 800 !important;
+}
+
+body.theme-doodle-skeuomorphic .vocab-explorer-sub {
+  color: #334155 !important;
+  font-weight: 600 !important;
+}
+
+body.theme-doodle-skeuomorphic .vocab-cat-btn {
+  background: #f1f5f9 !important;
+  border: 1.5px solid #cbd5e1 !important;
+  color: #0f172a !important;
+  font-weight: 700 !important;
+}
+
+body.theme-doodle-skeuomorphic .vocab-cat-btn.active {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border-color: #0f172a !important;
+}
+
+body.theme-doodle-skeuomorphic .vocab-cat-tag {
+  color: #0369a1 !important;
+  font-weight: 800 !important;
+}
+
+body.theme-doodle-skeuomorphic .vocab-gesture-tag {
+  color: #1e293b !important;
+  background: #f1f5f9 !important;
+  font-weight: 600 !important;
+}
+
+body.theme-doodle-skeuomorphic .vocab-btn-action.btn-speak {
+  background: #ecfdf5 !important;
+  color: #15803d !important;
+  border: 1.5px solid #86efac !important;
+  font-weight: 700 !important;
+}
+
+body.theme-doodle-skeuomorphic .vocab-btn-action.btn-select {
+  background: #f0f9ff !important;
+  color: #0369a1 !important;
+  border: 1.5px solid #7dd3fc !important;
+  font-weight: 700 !important;
+}
+
+body.theme-doodle-skeuomorphic .chips-title {
+  color: #0f172a !important;
+  font-weight: 800 !important;
+}
+
+body.theme-doodle-skeuomorphic .phrase-chip-btn {
+  background: #ffffff !important;
+  border: 1.5px solid #263d5b !important;
+  color: #0f172a !important;
+  box-shadow: 1px 2px 0 #263d5b !important;
+  font-weight: 700 !important;
+}
+
+body.theme-doodle-skeuomorphic .phrase-chip-btn:hover {
+  background: #fef08a !important;
+  border-color: #263d5b !important;
+  color: #0f172a !important;
+}
+
+
+
+

@@ -1,0 +1,21 @@
+item,coco_class,in_labels_vn,in_simulated20,ket_luan
+backpack,backpack,1,1,CO_CLASS
+bottle,bottle,1,1,CO_CLASS
+bowl,bowl,1,1,CO_CLASS
+cane,cane,0,1,KHONG_CO_CLASS
+chair,chair,1,1,CO_CLASS
+cup,cup,1,1,CO_CLASS
+door,door,1,1,KHONG_CO_CLASS
+glasses,glasses,0,1,KHONG_CO_CLASS
+keys,keys,0,1,KHONG_CO_CLASS
+laptop,laptop,1,1,CO_CLASS
+medicine,medicine_bottle,0,1,KHONG_CO_CLASS
+person,person,1,1,CO_CLASS
+phone,cell phone,1,1,CO_CLASS
+plate,plate,0,1,KHONG_CO_CLASS
+remote,remote,1,1,CO_CLASS
+spoon,spoon,1,1,CO_CLASS
+stairs,stairs,1,1,KHONG_CO_CLASS
+table,dining table,1,1,CO_CLASS
+wallet,wallet,0,1,KHONG_CO_CLASS
+watch,watch,0,1,KHONG_CO_CLASS

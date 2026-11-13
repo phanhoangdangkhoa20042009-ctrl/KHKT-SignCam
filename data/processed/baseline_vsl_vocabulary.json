@@ -1,0 +1,24 @@
+{
+  "datasetName": "VSL-15 Baseline Sign Language Dataset",
+  "version": "1.2.0",
+  "numClasses": 15,
+  "samplingRate": 30,
+  "targetSequenceLength": 32,
+  "classes": [
+    { "id": "vsl_01", "text": "Xin chào", "type": "dynamic", "hand": "single_right", "clusterGroup": "open_palm" },
+    { "id": "vsl_02", "text": "Cảm ơn", "type": "dynamic", "hand": "single_right", "clusterGroup": "chin_touch" },
+    { "id": "vsl_03", "text": "Tạm biệt", "type": "dynamic", "hand": "single_right", "clusterGroup": "wave" },
+    { "id": "vsl_04", "text": "Tôi", "type": "static", "hand": "single_right", "clusterGroup": "index_point" },
+    { "id": "vsl_05", "text": "Bạn", "type": "static", "hand": "single_right", "clusterGroup": "index_point" },
+    { "id": "vsl_06", "text": "Đồng ý", "type": "static", "hand": "single_right", "clusterGroup": "thumbs_up" },
+    { "id": "vsl_07", "text": "Không đồng ý", "type": "dynamic", "hand": "single_right", "clusterGroup": "wave" },
+    { "id": "vsl_08", "text": "Xin lỗi", "type": "dynamic", "hand": "single_right", "clusterGroup": "chest_rub" },
+    { "id": "vsl_09", "text": "Yêu thương", "type": "dynamic", "hand": "both_cross", "clusterGroup": "cross_chest" },
+    { "id": "vsl_10", "text": "Cần giúp đỡ", "type": "dynamic", "hand": "both", "clusterGroup": "open_palm" },
+    { "id": "vsl_11", "text": "Bao nhiêu tiền", "type": "dynamic", "hand": "single_right", "clusterGroup": "finger_rub" },
+    { "id": "vsl_12", "text": "Ăn cơm", "type": "dynamic", "hand": "single_right", "clusterGroup": "mouth_touch" },
+    { "id": "vsl_13", "text": "Uống nước", "type": "dynamic", "hand": "single_right", "clusterGroup": "mouth_touch" },
+    { "id": "vsl_14", "text": "Khỏe không", "type": "dynamic", "hand": "both", "clusterGroup": "open_palm" },
+    { "id": "vsl_15", "text": "Tên bạn là gì", "type": "dynamic", "hand": "both", "clusterGroup": "open_palm" }
+  ]
+}

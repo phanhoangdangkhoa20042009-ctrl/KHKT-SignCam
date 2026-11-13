@@ -1,0 +1,136 @@
+{
+  "dataset": "VSL Non-Manual Markers Morphology Dataset",
+  "total_samples": 1200,
+  "train_samples": 840,
+  "test_samples": 360,
+  "feature_dim": 16,
+  "feature_names": [
+    "au1_inner_brow_raise",
+    "au2_outer_brow_raise",
+    "au4_brow_lowerer",
+    "au5_lid_open_mean",
+    "au12_smile_mean",
+    "au15_frown_mean",
+    "au25_jaw_open",
+    "head_pitch_mean",
+    "head_yaw_mean",
+    "head_roll_mean",
+    "yaw_amplitude",
+    "yaw_crossings",
+    "pitch_amplitude",
+    "pitch_delta",
+    "brow_asymmetry",
+    "motion_energy"
+  ],
+  "classes": [
+    "NEUTRAL",
+    "POLAR_QUESTION",
+    "WH_QUESTION",
+    "NEGATION",
+    "AFFIRMATION",
+    "CONDITIONAL_TOPIC"
+  ],
+  "test_accuracy": 1.0,
+  "confusion_matrix": [
+    [
+      60,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      60,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      60,
+      0,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      60,
+      0,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      60,
+      0
+    ],
+    [
+      0,
+      0,
+      0,
+      0,
+      0,
+      60
+    ]
+  ],
+  "classification_report": {
+    "NEUTRAL": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 60.0
+    },
+    "POLAR_QUESTION": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 60.0
+    },
+    "WH_QUESTION": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 60.0
+    },
+    "NEGATION": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 60.0
+    },
+    "AFFIRMATION": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 60.0
+    },
+    "CONDITIONAL_TOPIC": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 60.0
+    },
+    "accuracy": 1.0,
+    "macro avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 360.0
+    },
+    "weighted avg": {
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1-score": 1.0,
+      "support": 360.0
+    }
+  },
+  "num_trees": 15
+}
