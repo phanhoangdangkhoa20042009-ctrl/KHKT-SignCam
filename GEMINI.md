@@ -86,6 +86,8 @@ R4. Small diffs only. Never rewrite full files.
 R5. Uncertain command? Say unverified, look it up.
 R6. Wrong? Correct immediately, same response.
 R7. Report = file links + test output + what remains.
+R8. SNAPSHOT NGAY KHI THIẾT BỊ XÁC NHẬN CHẠY: Ngay khi người dùng xác nhận thiết bị/tính năng hoạt động thực tế, NGAY LẬP TỨC ghi trạng thái code đang chạy vào PROJECT_MEMORY.md (L5+) và ANCHOR.md — không trì hoãn, không chờ task xong. Mục tiêu: session mới luôn có baseline "last known good".
+R9. DEEP THINKING — ĐỐT TOKEN THOẢI MÁI: Với mọi vấn đề firmware/phần cứng/AI/kiến trúc, ưu tiên suy nghĩ sâu và kỹ hơn trả lời nhanh. Phân tích đủ root cause, check edge case, trace signal path đầy đủ trước khi đề xuất fix. Token = công cụ — dùng hết để ra giải pháp đúng ngay lần đầu, tránh vòng lặp sửa đi sửa lại.
 
 ---
 
@@ -119,7 +121,9 @@ Directory map:
 
 Test command:   npx vitest run
 Python tests:   pytest src/khkt_signcam/
-Current status: Vitest 527/527 PASS hoan toan (73 files, khong co fail) + Phase 3 robot DONE them getPlacementStep hand guide; pytest 45/45 passing — Baseline 2026-11-12, xem reports/phase3-robot.md va reports/phase9-regression.md
+Current status: Vitest 541/541 PASS (74 files) + pytest 45/45 PASS — Baseline 2026-11-12.
+Firmware: ALL 4 DEVICES WORKING (TFT+Loa+Mic+Cam) — Confirmed 2026-11-19, tag: firmware-working-20261119.
+Backup: firmware/backups/main_working_20261119_all4devices.cpp | FW_VERSION="2026-11-19-STABLE-ALL4"
 
 ---
 
