@@ -35,3 +35,28 @@ if (existsSync(ortSrc)) {
 } else {
   console.warn('[copy-wasm] Không tìm thấy', ortSrc, '- bo qua copy ORT wasm.');
 }
+
+// APK Android cho nut "Cai dat APK" trong UI.
+// - APK 101MB > 5MB nen KHONG commit vao git.
+// - Firebase Hosting goi Spark (free) CAM file thuc thi (.apk) => deploy that bai.
+//   => chi copy khi co bien moi SIGNCAM_INCLUDE_APK=1 (da nang cap len goi Blaze).
+// - Mac dinh: nut tro ve GitHub Release (repo PRIVATE => can dang nhap de tai).
+const includeApk = process.env.SIGNCAM_INCLUDE_APK === '1';
+if (includeApk) {
+  const apkCandidates = [
+    join(root, 'apk', 'SignCamHat.apk'),
+    join(root, 'android', 'app', 'build', 'outputs', 'apk', 'debug', 'app-debug.apk')
+  ];
+  const apkSrc = apkCandidates.find((p) => existsSync(p));
+  if (apkSrc) {
+    const apkDst = join(root, 'public', 'SignCamHat.apk');
+    mkdirSync(dirname(apkDst), { recursive: true });
+    cpSync(apkSrc, apkDst);
+    console.log(`[copy-wasm] Da copy APK -> public/SignCamHat.apk (tu ${apkSrc.replace(root, '.')})`);
+  } else {
+    console.warn('[copy-wasm] Khong tim thay APK Android (SIGNCAM_INCLUDE_APK=1).');
+  }
+} else {
+  console.log('[copy-wasm] Bo qua copy APK (Spark plan cam file thuc thi). Dat SIGNCAM_INCLUDE_APK=1 neu da len Blaze.');
+}
+

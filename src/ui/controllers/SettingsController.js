@@ -6,6 +6,15 @@ import { setLanguage, getLanguage } from '../../core/i18n/index.js';
 import { MODE_CONFIGS } from '../../core/config/modes.js';
 import { MobileControllerUI } from '../mobileControllerUI.js';
 
+/**
+ * Link tai APK Android.
+ * - APK 101MB: KHONG commit vao git va KHONG deploy duoc qua Firebase Hosting goi Spark
+ *   ("Executable files are forbidden on the Spark billing plan").
+ * - Giu tai day: GitHub Release (repo KHKT-SignCam dang PRIVATE => can dang nhap GitHub de tai).
+ * - Neu len goi Blaze: dat bien moi SIGNCAM_INCLUDE_APK=1 khi build => phuc vu truc tiep /SignCamHat.apk.
+ */
+export const APK_DOWNLOAD_URL = 'https://github.com/phanhoangdangkhoa20042009-ctrl/KHKT-SignCam/releases/tag/apk-v2.9.0';
+
 export class SettingsController {
   constructor(app) {
     this.app = app;
@@ -31,6 +40,61 @@ export class SettingsController {
         if (this.dom.speechRateSettingsVal) {
           this.dom.speechRateSettingsVal.textContent = `${rate.toFixed(1)}x`;
         }
+      });
+    }
+
+    // Điều chỉnh độ lớn loa ESP32 (MAX98357A)
+    const updateSpeakerVolumeUi = (pct) => {
+      const volNum = Math.round(pct);
+      if (this.dom.speakerVolumeSettingsSlider) this.dom.speakerVolumeSettingsSlider.value = volNum;
+      if (this.dom.speakerVolumeSettingsVal) this.dom.speakerVolumeSettingsVal.textContent = `${volNum}%`;
+      if (this.dom.quickSpeakerVolSlider) this.dom.quickSpeakerVolSlider.value = volNum;
+      if (this.dom.quickSpeakerVolBadge) this.dom.quickSpeakerVolBadge.textContent = `${volNum}%`;
+      if (this.dom.speakerVolIcon) {
+        if (volNum === 0) this.dom.speakerVolIcon.textContent = 'volume_off';
+        else if (volNum < 50) this.dom.speakerVolIcon.textContent = 'volume_down';
+        else this.dom.speakerVolIcon.textContent = 'volume_up';
+      }
+    };
+
+    if (this.app.tts) {
+      const currentPct = Math.round((this.app.tts.volume !== undefined ? this.app.tts.volume : 1.0) * 100);
+      updateSpeakerVolumeUi(currentPct);
+    }
+
+    if (this.dom.speakerVolumeSettingsSlider && this.app.tts) {
+      this.dom.speakerVolumeSettingsSlider.addEventListener('input', (e) => {
+        const pct = parseInt(e.target.value, 10);
+        this.app.tts.setVolume(pct / 100.0);
+        updateSpeakerVolumeUi(pct);
+      });
+    }
+
+    if (this.dom.quickSpeakerVolSlider && this.app.tts) {
+      this.dom.quickSpeakerVolSlider.addEventListener('input', (e) => {
+        const pct = parseInt(e.target.value, 10);
+        this.app.tts.setVolume(pct / 100.0);
+        updateSpeakerVolumeUi(pct);
+      });
+    }
+
+    const setVol = (pct) => {
+      if (this.app.tts) {
+        this.app.tts.setVolume(pct / 100.0);
+        updateSpeakerVolumeUi(pct);
+      }
+    };
+
+    if (this.dom.btnVolPreset0) this.dom.btnVolPreset0.addEventListener('click', () => setVol(0));
+    if (this.dom.btnVolPreset30) this.dom.btnVolPreset30.addEventListener('click', () => setVol(30));
+    if (this.dom.btnVolPreset70) this.dom.btnVolPreset70.addEventListener('click', () => setVol(70));
+    if (this.dom.btnVolPreset100) this.dom.btnVolPreset100.addEventListener('click', () => setVol(100));
+
+    if (this.dom.btnTestSpeakerVol && this.app.tts) {
+      this.dom.btnTestSpeakerVol.addEventListener('click', () => {
+        const pct = Math.round((this.app.tts.volume || 1.0) * 100);
+        this.app.tts.speak(`Kiểm tra âm lượng loa ESP32, mức ${pct} phần trăm.`, 'vi', true);
+        if (this.app.showToast) this.app.showToast(`🔊 Đang thử loa ESP32 ở mức ${pct}%...`);
       });
     }
 
@@ -67,6 +131,34 @@ export class SettingsController {
         this.app.deviceHub.connectBle().then(ok => {
           this.app.showToast(ok ? '✓ Đã kết nối phần cứng qua Bluetooth BLE!' : 'Chưa kết nối BLE.');
         });
+      });
+    }
+    const btnBtScan = this.dom.btnBluetoothScan || document.getElementById('btnBluetoothScan');
+    if (btnBtScan) {
+      btnBtScan.addEventListener('click', async () => {
+        if (!navigator.bluetooth) {
+          this.app.showToast('⚠️ Trình duyệt hiện tại chưa hỗ trợ Web Bluetooth API.');
+          return;
+        }
+        try {
+          this.app.showToast('🔍 Đang mở hộp thoại quét thiết bị Bluetooth...');
+          const device = await navigator.bluetooth.requestDevice({
+            acceptAllDevices: true
+          });
+          const listEl = document.getElementById('bluetoothDeviceList');
+          if (listEl && device) {
+            listEl.innerHTML = `<div style="padding:0.5rem 0.75rem; background:rgba(34,197,94,0.1); border:1px solid rgba(34,197,94,0.3); border-radius:8px; color:var(--accent-green, #22c55e); display:flex; align-items:center; gap:8px;">
+              <span class="material-symbols-outlined">check_circle</span>
+              <span>Đã chọn thiết bị: <strong>${device.name || device.id}</strong></span>
+            </div>`;
+          }
+          this.app.showToast(`✓ Đã kết nối thiết bị: ${device.name || 'Bluetooth'}`);
+        } catch (e) {
+          if (e.name !== 'NotFoundError') {
+            console.warn('[SettingsController] Bluetooth scan error:', e);
+            this.app.showToast(`Lỗi quét Bluetooth: ${e.message}`);
+          }
+        }
       });
     }
     if (this.dom.btnSettingConnectEsp && this.app.deviceHub) {
@@ -114,14 +206,22 @@ export class SettingsController {
       });
     }
     if (this.dom.btnInstallApk) {
+      // Expose link de E2E/QA kiem tra duoc (khong phai click de doc gia tri)
+      this.dom.btnInstallApk.setAttribute('data-apk-url', APK_DOWNLOAD_URL);
       this.dom.btnInstallApk.addEventListener('click', () => {
+        const host = window.location.hostname || 'localhost';
+        const isLocalBridge = window.location.protocol === 'http:' && (host === 'localhost' || host === '127.0.0.1');
+        // Local: bridge daemon (port 5000) phuc vu APK. Production/HTTPS: GitHub Release (repo PRIVATE).
+        const apkUrl = isLocalBridge ? `http://${host}:5000/apk` : APK_DOWNLOAD_URL;
         const a = document.createElement('a');
-        a.href = '/SignCamHat.apk';
+        a.href = apkUrl;
         a.download = 'SignCamHat.apk';
         document.body.appendChild(a);
         a.click();
         a.remove();
-        this.app.showToast('📥 Đang tải gói cài đặt SignCamHat.apk cho thiết bị Mũ AI...');
+        this.app.showToast(isLocalBridge
+          ? '📥 Đang tải gói cài đặt SignCamHat.apk cho thiặt bị5 Mũ AI...'
+          : '📥 Đang mở trang tải SignCamHat.apk (GitHub Release — cần đăng nhập GitHub).');
       });
     }
     if (this.dom.btnExportData) {

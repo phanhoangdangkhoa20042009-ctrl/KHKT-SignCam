@@ -47,6 +47,24 @@ test.describe('Production HTTPS - camera & quality control', () => {
     expect(fatalErrors).toHaveLength(0);
   });
 
+  test('nut tai APK tro dung trang Release (khong phai duong dan 404)', async ({ page }) => {
+    await page.goto('/app/cai-dat', { waitUntil: 'domcontentloaded' });
+    await expect(page.locator('#workspaceSettings')).toBeVisible({ timeout: 45000 });
+
+    const href: string | null = await page.evaluate(() => {
+      const btn = document.getElementById('btnInstallApk') as HTMLButtonElement | null;
+      if (!btn) return null;
+      // Controller gan href vao phan tử <a> tam khi bam -> doc tu source de tranh phu thuoc thu tu DOM
+      return btn.getAttribute('data-apk-url') || btn.getAttribute('href');
+    });
+
+    console.log('APK_LINK=' + String(href));
+    // Duong dan cu /SignCamHat.apk tra 404 (APK 101MB > gioi han 5MB cua Firebase Hosting goi Spark)
+    expect(href).not.toBe('/SignCamHat.apk');
+    // Phai tro ve GitHub Release (repo PRIVATE => can dang nhap de tai)
+    expect(href).toContain('github.com/phanhoangdangkhoa20042009-ctrl/KHKT-SignCam/releases');
+  });
+
   test('tat ca route chinh load duoc tren production', async ({ page }) => {
     const routes = [
       '/app/dich-pov',
