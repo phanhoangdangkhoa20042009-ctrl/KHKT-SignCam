@@ -4,6 +4,7 @@ Project: KHKT SignCam (Sign Language + Accessibility v2.9)
 Stack: Vite+JS frontend / Python src/khkt_signcam/ / Vitest tests/ / ESP32-S3 N16R8
 Tests: npx vitest run (618/618 PASS, 84 files) | Typecheck: npm run typecheck (0 errors, phủ toàn bộ src/**/*.ts) | Python: pytest src/khkt_signcam/ (45/45 PASS)
 Deploy: Firebase Hosting https://suachuadanhda-bnh.web.app — verify bằng Playwright prod (5/5 pass, 0 lỗi Mixed Content, 0 page error, FPS avatar 56 headless)
+Git: origin/main = db0e3eb (9c83172 feature + db0e3eb calibration) — đã push; cây commit build + typecheck + 598 test PASS trên worktree sạch
 Quality Gates + MediaPipe QC: src/recognition/evaluation/*.ts + src/vision/filters/*.ts — đã có test, đã fix 12 lỗi logic/syntax
 Stability = TÍNH NHẤT QUÁN hướng (net/path), không phải tốc độ: cử chỉ nhanh đều hướng → ~0.6 (cho phép), rung đảo hướng → ~0.13 (chặn, ngưỡng 0.35)
 

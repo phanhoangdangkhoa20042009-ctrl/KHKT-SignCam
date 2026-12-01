@@ -16,7 +16,8 @@
 
 ## 🏛️ L2: KIẾN TRÚC HỆ THỐNG & CODE-GRAPH
 - **Mã nguồn chính:** Vanilla JavaScript (ES6+ Modules), Three.js (WebGL 3D Avatar), MediaPipe Tasks Vision (`@mediapipe/tasks-vision`), Vite 5.4.
-- **Hosting & Deploy:** Firebase Hosting (`suachuadanhda-bnh.web.app`), target `/` và `/spa`.
+- **Hosting & Deploy:** Firebase Hosting (`suachuadanhda-bnh.web.app`), target `/` và `/spa`. Đã verify bằng Playwright prod config (`playwright.prod.config.ts`): 5/5 pass, 0 lỗi Mixed Content, 0 page error, FPS avatar 56 (headless).
+- **Git baseline (2026-12-02):** `origin/main` = `db0e3eb` (gồm `9c83172` feature Quality Gates + MediaPipe QC). Cây commit build + typecheck + 598 test PASS trên worktree sạch; 0 import còn thiếu.
 - **Cổng kết nối:**
   - Vite Dev Server: `http://localhost:5173/` (`app/dich-pov`, `app.html`)
   - Hardware Bridge Daemon (`scripts/web_viewer.py`): Port 5000 (`http://127.0.0.1:5000/`) kết nối qua USB COM8 (921600 baud).
