@@ -1,4 +1,6 @@
 import { test, expect } from '@playwright/test';
+import { writeFileSync, mkdirSync } from 'node:fs';
+import { resolve, dirname } from 'node:path';
 
 /**
  * CALIBRATION — thu thap quality flags THAT tren camera may de hieu chinh nguong Quality Gate 3.
@@ -93,6 +95,47 @@ test.describe('Quality Gate 3 - calibration voi camera that', () => {
 
     console.log('CALIBRATION=' + JSON.stringify(stats));
     console.log('CALIBRATION_PAGE_ERRORS=' + JSON.stringify(pageErrors.filter((e) => !/MIXED_CONTENT/i.test(e))));
+
+    // Luu mau ve data/quality_calibration_samples.json de hieu chinh nguong offline duoc
+    const rawSamples: any[] = await page.evaluate(() => {
+      const app: any = (window as any).app;
+      const out: any[] = [];
+      const flags = app?.lastQualityFlags;
+      if (flags) {
+        out.push({
+          frameIdx: flags.frameIdx,
+          overallQuality: flags.overallQuality,
+          leftHand: flags.leftHand,
+          rightHand: flags.rightHand
+        });
+      }
+      return out;
+    });
+
+    const recommendation = {
+      currentBlockThreshold: 0.35,
+      note: 'Dung cho: cu chay nhanh deu huong (stability ~0.6) van duoc phep; tay rung dao huong (~0.13) bi chan',
+      measuredOnRealHand: stats.framesWithHand > 0,
+      action: stats.framesWithHand === 0
+        ? 'CHUA DUOC DO - can nguoi dua tay vao khung hinh khi chay spec nay'
+        : (stats.blockedRate > 0.25
+            ? 'blockedRate > 0.25 - nen tang nguong chan len'
+            : 'nguong hien tai 0.35 phu hop voi du lieu that')
+    };
+
+    const payload = {
+      capturedAt: new Date().toISOString(),
+      device: 'host-webcam (USB2.0 HD UVC WebCam)',
+      durationMs: 20000,
+      stats,
+      recommendation,
+      samples: rawSamples
+    };
+    const outPath = resolve(process.cwd(), 'data/quality_calibration_samples.json');
+    mkdirSync(dirname(outPath), { recursive: true });
+    writeFileSync(outPath, JSON.stringify(payload, null, 2), 'utf8');
+    console.log('CALIBRATION_SAVED=' + outPath);
+    console.log('CALIBRATION_RECOMMENDATION=' + JSON.stringify(recommendation));
 
     // Kiem chung xac dinh tren CHINH app dang chay: bom 3 ho so chuyen dong vao quality checker that
     // va kiem tra quyet dinh chan cua Quality Gate 3 khop voi bang mau da hieu chinh.
