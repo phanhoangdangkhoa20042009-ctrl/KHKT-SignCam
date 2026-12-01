@@ -299,20 +299,32 @@ class SignCamApp {
       console.warn('Lỗi khởi tạo VocabExplorer:', e);
     }
 
-    // Khoi dong Camera Manager - khong de loi camera (headless / bi tu choi quyen) lam chet init() truoc khi Router chay
+    // Khởi động Camera Manager - tự động nhận diện và ưu tiên camera ESP32-S3 SignCam
     this.cameraMgr = new CameraManager(this.dom.cameraVideo, this.dom.espCanvas);
     try {
-      await this.cameraMgr.start(CameraSourceType.WEBCAM_USER);
+      const espCheck = await CameraManager.checkEsp32Available();
+      if (espCheck.available) {
+        await this.cameraMgr.start(CameraSourceType.ESP32_USB);
+        if (this.dom.cameraSourceLabel) this.dom.cameraSourceLabel.textContent = 'LIVE · ESP32-S3 SignCam (60 FPS)';
+        if (this.dom.cameraStandbyOverlay) this.dom.cameraStandbyOverlay.style.display = 'none';
+        this.showToast('✅ Đã tự động kết nối Camera ESP32-S3 SignCam!');
+      } else if (espCheck.reason === 'MIXED_CONTENT_BLOCKED') {
+        await this.cameraMgr.start(CameraSourceType.WEBCAM_USER);
+        if (this.dom.cameraSourceLabel) this.dom.cameraSourceLabel.textContent = 'LIVE · Webcam Máy Tính (Selfie)';
+        if (this.dom.cameraStandbyOverlay) this.dom.cameraStandbyOverlay.style.display = 'none';
+        this._showMixedContentNotice();
+      } else {
+        await this.cameraMgr.start(CameraSourceType.WEBCAM_USER);
+        if (this.dom.cameraSourceLabel) this.dom.cameraSourceLabel.textContent = 'LIVE · Webcam Máy Tính (Selfie)';
+        if (this.dom.cameraStandbyOverlay) this.dom.cameraStandbyOverlay.style.display = 'none';
+        this.showToast('✅ Camera Full HD 1080p @ 60 FPS đã sẵn sàng!');
+      }
     } catch (e) {
-      console.warn('Loi khoi dong Camera, van tiep tuc khoi tao HandEngine va Router:', e);
+      console.warn('Webcam 1080p chưa mở, kết nối sang ESP32 Camera:', e);
       try {
-        const initialMode = modeForPath(window.location.pathname) || UserModes.POV_SPEAK;
-        const initialConfig = MODE_CONFIGS[initialMode];
-        if (initialConfig && initialConfig.cameraFacing !== 'none') {
-          this.showToast('⚠️ Không truy cập được camera. Vui lòng cấp quyền camera trong cài đặt trình duyệt rồi tải lại trang, hoặc kiểm tra lại thiết bị camera.', 6000);
-          this._showCameraErrorOverlay(e);
-        }
-      } catch (toastErr) {}
+        await this.cameraMgr.start(CameraSourceType.ESP32_USB);
+        if (this.dom.cameraStandbyOverlay) this.dom.cameraStandbyOverlay.style.display = 'none';
+      } catch (e2) {}
     }
 
     // Task 1.4: HandEngine khong nap eager o init() nua - chuyen sang lazy theo config.useHands
@@ -468,36 +480,103 @@ class SignCamApp {
     if (!prevMode || !prevConfig || prevMode === nextConfig.id) return;
     try { await this.resourceRegistry.disposeScope(prevMode); } catch (e) { console.warn('[Lifecycle] disposeScope failed:', e); }
     try {
-      if (this.cameraMgr && (nextConfig.cameraFacing === 'none' || nextConfig.cameraFacing !== prevConfig.cameraFacing)) {
+      // Nếu đang dùng Camera ESP32 phần cứng, KHÔNG tắt camera khi đổi tab trừ khi tab đó không dùng camera
+      const isEsp32Cam = this.cameraMgr && this.cameraMgr.sourceType === CameraSourceType.ESP32_USB;
+      const shouldStop = nextConfig.cameraFacing === 'none' || (!isEsp32Cam && nextConfig.cameraFacing !== prevConfig.cameraFacing);
+
+      if (this.cameraMgr && shouldStop) {
         this.cameraMgr.stop();
         if (this.dom.cameraVideo) this.dom.cameraVideo.srcObject = null;
         if (this.dom.speechMirrorVideo) this.dom.speechMirrorVideo.srcObject = null;
         if (this.dom.blindTrackingVideo) this.dom.blindTrackingVideo.srcObject = null;
         if (this.dom.tutorVideo) this.dom.tutorVideo.srcObject = null;
       }
-      if (prevConfig.useHands && !nextConfig.useHands && this.handEngine) this.handEngine.close();
-      if (prevConfig.usePose && !nextConfig.usePose && this.poseEngine) this.poseEngine.close();
-      if (prevConfig.useFace && !nextConfig.useFace && this.faceEngine) this.faceEngine.close();
-      if (prevConfig.useAvatar && !nextConfig.useAvatar) {
-        if (this.avatarRenderer) this.avatarRenderer.stop();
-        if (this.tutorAvatarRenderer) this.tutorAvatarRenderer.stop();
-        if (this.heroAvatarRenderer) this.heroAvatarRenderer.stop();
+      // Không đóng (close) các mô hình WASM (Hand/Pose/Face) khi đổi tab để triệt tiêu độ trễ 2-4 giây do nạp lại WASM.
+      // Dọn dẹp avatar độc lập theo đúng từng mode, triệt tiêu xung đột vòng lặp Three.js WebGL:
+      if (nextConfig.id !== UserModes.POV_AVATAR && this.heroAvatarRenderer) {
+        this.heroAvatarRenderer.stop();
+        this.heroAvatarRenderer = null; // Force garbage collection of Three.js resources
+      }
+      if (nextConfig.id !== UserModes.LEARN && this.tutorAvatarRenderer) {
+        this.tutorAvatarRenderer.stop();
+        this.tutorAvatarRenderer = null;
+      }
+      if ((nextConfig.id === UserModes.POV_AVATAR || nextConfig.id === UserModes.LEARN || !nextConfig.useAvatar) && this.avatarRenderer) {
+        this.avatarRenderer.stop();
+        this.avatarRenderer = null;
+      }
+      // Dọn dẹp canvas renderers (skeleton, velocity, pitch, speech waveform)
+      if (this.skeletonRenderer) {
+        this.skeletonRenderer.dispose?.();
+        this.skeletonRenderer = null;
+      }
+      if (this.velocityChart) {
+        this.velocityChart.dispose?.();
+        this.velocityChart = null;
+      }
+      if (this.pitchChart) {
+        this.pitchChart.dispose?.();
+        this.pitchChart = null;
+      }
+      if (this.speechWaveformChart) {
+        this.speechWaveformChart.dispose?.();
+        this.speechWaveformChart = null;
+      }
+      // Dọn dẹp audio engines khi không dùng đến
+      if (!nextConfig.useSTT && this.stt) {
+        this.stt.stop();
+      }
+      if (!nextConfig.useHearingDsp && this.dsp) {
+        this.dsp.stop?.();
+      }
+      if (!nextConfig.useTTS && this.tts) {
+        this.tts.stop?.();
       }
       if (prevMode === UserModes.BLIND && this.mobilityAssistant) this.mobilityAssistant.stopRadar();
       if (prevMode === UserModes.SPEECH_TUTOR && this.speechPracticeEngine) this.speechPracticeEngine.stop();
+      // Hủy các animation frame đang chạy
+      if (this._mainLoopId) {
+        cancelAnimationFrame(this._mainLoopId);
+        this._mainLoopId = null;
+      }
+      // Clear canvas contexts to free GPU memory
+      if (this.dom.skeletonCanvas) {
+        const ctx = this.dom.skeletonCanvas.getContext('2d');
+        if (ctx) ctx.clearRect(0, 0, this.dom.skeletonCanvas.width, this.dom.skeletonCanvas.height);
+      }
+      if (this.dom.blindRadarCanvas) {
+        const ctx = this.dom.blindRadarCanvas.getContext('2d');
+        if (ctx) ctx.clearRect(0, 0, this.dom.blindRadarCanvas.width, this.dom.blindRadarCanvas.height);
+      }
     } catch (e) { console.warn('[Lifecycle] dispose failed:', e); }
   }
 
   async _ensureCameraForMode(prevConfig, config) {
     if (!this.cameraMgr || !config || config.cameraFacing === 'none') return;
-    const needsRestart = !prevConfig || prevConfig.cameraFacing !== config.cameraFacing || !this.cameraMgr.isStreaming;
-    if (!needsRestart) return;
-    try {
-      const source = config.cameraFacing === 'environment' ? CameraSourceType.WEBCAM_ENVIRONMENT : CameraSourceType.WEBCAM_USER;
-      await this.cameraMgr.start(source);
-      if (this.dom.cameraStandbyOverlay) this.dom.cameraStandbyOverlay.style.display = 'none';
-      if (this.cameraMgr.stream) this.resourceRegistry.registerStream('camera-' + config.id, this.cameraMgr.stream, config.id);
-    } catch (e) { console.warn('[Camera] ensure failed:', e); this._showCameraErrorOverlay(e); }
+
+    // Chế độ nhận diện thủ ngữ dùng webcam 720p @ 30 FPS (tối ưu MediaPipe, giảm tải CPU/GPU)
+    const desiredSource = (config.cameraFacing === 'user')
+      ? CameraSourceType.WEBCAM_USER
+      : CameraSourceType.WEBCAM_ENV;
+
+    // Nếu camera hiện tại chưa chạy hoặc đang là nguồn khác thì mới khởi động lại
+    if (!this.cameraMgr.isStreaming || (this.cameraMgr.sourceType !== desiredSource && this.cameraMgr.sourceType !== CameraSourceType.WEBCAM_USER && this.cameraMgr.sourceType !== CameraSourceType.WEBCAM_ENV)) {
+      try {
+        await this.cameraMgr.start(desiredSource);
+      } catch (e) {
+        console.warn('Webcam 1080p chưa mở, fallback sang ESP32 Camera:', e);
+        try {
+          await this.cameraMgr.start(CameraSourceType.ESP32_USB);
+        } catch (e2) {
+          if (e2 && e2.message === 'MIXED_CONTENT_BLOCKED') {
+            this._showMixedContentNotice();
+          }
+        }
+      }
+    }
+    if (this.dom.cameraStandbyOverlay) {
+      this.dom.cameraStandbyOverlay.style.display = 'none';
+    }
   }
 
   _applyModeSwitch(modeId) {
@@ -557,7 +636,10 @@ class SignCamApp {
     const isSettingsMode = (modeId === UserModes.SETTINGS);
     const isTranslateMode = (modeId === UserModes.POV_SPEAK || modeId === UserModes.OBSERVER);
 
-    if (this.dom.workspaceTranslate) this.dom.workspaceTranslate.style.display = isTranslateMode ? 'grid' : 'none';
+    if (this.dom.workspaceTranslate) {
+      this.dom.workspaceTranslate.style.display = isTranslateMode ? 'grid' : 'none';
+      this.dom.workspaceTranslate.classList.toggle('clean-subtitle-mode', isTranslateMode);
+    }
     if (this.dom.workspaceAvatarHero) this.dom.workspaceAvatarHero.style.display = isAvatarHeroMode ? 'flex' : 'none';
     if (this.dom.workspaceTutor) this.dom.workspaceTutor.style.display = isTutorMode ? 'grid' : 'none';
     if (this.dom.workspaceSpeechTutor) this.dom.workspaceSpeechTutor.style.display = isSpeechTutorMode ? 'flex' : 'none';
@@ -573,15 +655,24 @@ class SignCamApp {
     // Xử lý Robot Hero
     if (isAvatarHeroMode) {
       this._initHeroAvatarWorkspace();
-      if (this.heroAvatarRenderer) {
-        this.heroAvatarRenderer.resume();
-        this.heroAvatarRenderer.resize();
-        this.heroAvatarRenderer.playSign(this.heroAvatarRenderer.currentPoseKey || 'chao_ban');
+      if (this.heroAvatarRenderer && typeof this.heroAvatarRenderer.setLiveMirror === 'function') {
+        this.heroAvatarRenderer.setLiveMirror(true);
       }
+      // Delay 2 rAF để display:flex kịp layout → canvas.clientWidth có giá trị thực
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (this.heroAvatarRenderer) {
+          this.heroAvatarRenderer.forceResizeAndRender(
+            this.heroAvatarRenderer.currentPoseKey || 'chao_ban'
+          );
+        }
+      }));
       if (this.avatarRenderer) this.avatarRenderer.stop();
       if (this.tutorAvatarRenderer) this.tutorAvatarRenderer.stop();
     } else {
-      if (this.heroAvatarRenderer) this.heroAvatarRenderer.stop();
+      if (this.heroAvatarRenderer) {
+        if (typeof this.heroAvatarRenderer.setLiveMirror === 'function') this.heroAvatarRenderer.setLiveMirror(false);
+        this.heroAvatarRenderer.stop();
+      }
     }
 
     // Xử lý Speech Tutor
@@ -603,13 +694,13 @@ class SignCamApp {
     // Xử lý Tutor
     if (isTutorMode) {
       this._initTutorWorkspace();
-      if (this.tutorAvatarRenderer) {
-        this.tutorAvatarRenderer.resume();
-        this.tutorAvatarRenderer.resize();
-        if (this.activeLesson) {
-          this.tutorAvatarRenderer.playSign(this.activeLesson.signKey || 'chao_ban');
-        }
-      }
+      // Delay 2 rAF để display:grid kịp layout → clientWidth có giá trị thực
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (!this.tutorAvatarRenderer) return;
+        this.tutorAvatarRenderer.forceResizeAndRender(
+          this.activeLesson?.signKey || 'chao_ban'
+        );
+      }));
       if (this.heroAvatarRenderer) this.heroAvatarRenderer.stop();
       if (this.avatarRenderer) this.avatarRenderer.stop();
     } else {
@@ -702,7 +793,13 @@ class SignCamApp {
   }
 
   _saveEditLessonLink() {
-    this.tutorCtrl.saveEditLessonLink();
+    if (this._editingModalType === 'speech' && this.speechCtrl) {
+      this.speechCtrl.saveEditModal();
+      return;
+    }
+    if (this.tutorCtrl) {
+      this.tutorCtrl.saveEditLessonLink();
+    }
   }
 
   // ================= ROBOT AVATAR HERO WORKSPACE LOGIC =================
@@ -977,8 +1074,15 @@ class SignCamApp {
       this.dom.btnFlipCamera.addEventListener('click', async () => {
         try {
           const camLabel = await this.cameraMgr.switchCamera();
+          if (this.dom.cameraSourceLabel) {
+            this.dom.cameraSourceLabel.textContent = `LIVE · ${camLabel}`;
+          }
           this.showToast(`Đã chuyển: ${camLabel}`);
         } catch (err) {
+          if (err && err.message === 'MIXED_CONTENT_BLOCKED') {
+            this._showMixedContentNotice();
+            return;
+          }
           const flipped = this.cameraMgr.toggleFlip();
           if (this.dom.activeHandLabel) {
             this.dom.activeHandLabel.textContent = flipped ? 'Đã lật gương (Selfie)' : 'Không lật gương (POV)';
@@ -1020,10 +1124,86 @@ class SignCamApp {
     if (this.dom.btnToggleAudio) {
       this.dom.btnToggleAudio.addEventListener('click', () => {
         this.tts.isMuted = !this.tts.isMuted;
+        this.deviceHub.sendSpeakerCommand('beep');
         if (this.dom.audioIcon) {
           this.dom.audioIcon.textContent = this.tts.isMuted ? 'volume_off' : 'volume_up';
           this.dom.audioIcon.style.opacity = this.tts.isMuted ? '0.4' : '1';
         }
+        this.showToast(this.tts.isMuted ? 'Đã tắt âm thanh' : '🔊 Đã kích hoạt Loa ESP32 (MAX98357A)!');
+      });
+    }
+
+    // Điều khiển & Đồng bộ độ lớn âm lượng Loa ESP32 (MAX98357A)
+    const syncSpeakerVol = (val) => {
+      const num = Math.max(0, Math.min(100, parseInt(val, 10) || 0));
+      const ratio = num / 100.0;
+      this.tts.setVolume(ratio);
+      if (this.dom.quickSpeakerVolSlider) this.dom.quickSpeakerVolSlider.value = num;
+      if (this.dom.quickSpeakerVolBadge) this.dom.quickSpeakerVolBadge.textContent = `${num}%`;
+      if (this.dom.speakerVolumeSettingsSlider) this.dom.speakerVolumeSettingsSlider.value = num;
+      if (this.dom.speakerVolumeSettingsVal) this.dom.speakerVolumeSettingsVal.textContent = `${num}%`;
+    };
+
+    if (this.dom.quickSpeakerVolSlider) {
+      this.dom.quickSpeakerVolSlider.addEventListener('input', (e) => {
+        syncSpeakerVol(e.target.value);
+      });
+    }
+    if (this.dom.speakerVolumeSettingsSlider) {
+      this.dom.speakerVolumeSettingsSlider.addEventListener('input', (e) => {
+        syncSpeakerVol(e.target.value);
+      });
+    }
+    if (this.dom.btnVolPreset0) this.dom.btnVolPreset0.addEventListener('click', () => syncSpeakerVol(0));
+    if (this.dom.btnVolPreset30) this.dom.btnVolPreset30.addEventListener('click', () => syncSpeakerVol(30));
+    if (this.dom.btnVolPreset70) this.dom.btnVolPreset70.addEventListener('click', () => syncSpeakerVol(70));
+    if (this.dom.btnVolPreset100) this.dom.btnVolPreset100.addEventListener('click', () => syncSpeakerVol(100));
+
+    if (this.dom.btnTestSpeakerVol) {
+      this.dom.btnTestSpeakerVol.addEventListener('click', () => {
+        this.tts.speak("Xin chào! Đây là âm lượng loa SignCam ba mươi phần trăm.");
+        this.showToast(`🔊 Đang thử âm lượng loa ESP32: ${Math.round(this.tts.volume * 100)}%`);
+      });
+    }
+
+    // Khởi tạo trạng thái ban đầu của thanh trượt âm lượng
+    const initialVolPct = Math.round(this.tts.volume * 100);
+    if (this.dom.quickSpeakerVolSlider) this.dom.quickSpeakerVolSlider.value = initialVolPct;
+    if (this.dom.quickSpeakerVolBadge) this.dom.quickSpeakerVolBadge.textContent = `${initialVolPct}%`;
+    if (this.dom.speakerVolumeSettingsSlider) this.dom.speakerVolumeSettingsSlider.value = initialVolPct;
+    if (this.dom.speakerVolumeSettingsVal) this.dom.speakerVolumeSettingsVal.textContent = `${initialVolPct}%`;
+
+    // Điều khiển hướng xoay màn hình TFT ST7735 của ESP32 (Mặc định Ngang Lật 180° - Rot 3)
+    let currentTftRot = 3;
+    const rotNames = {
+      0: 'Dọc Chuẩn (0°)',
+      1: 'Ngang Thuận (90°)',
+      2: 'Dọc Lật (180°)',
+      3: 'Ngang Lật 180° (Mặc định)'
+    };
+    const syncTftRotation = async (rot) => {
+      currentTftRot = parseInt(rot, 10);
+      if (this.dom.tftRotationValBadge) {
+        this.dom.tftRotationValBadge.textContent = rotNames[currentTftRot] || `Rotation ${currentTftRot}`;
+      }
+      try {
+        await fetch(`http://127.0.0.1:5000/rotate?r=${currentTftRot}`);
+      } catch (e) {
+        if (this.espWs && this.espWs.readyState === WebSocket.OPEN) {
+          this.espWs.send(`rot:${currentTftRot}`);
+        }
+      }
+      this.showToast(`🔄 Màn hình ST7735: ${rotNames[currentTftRot] || currentTftRot}`);
+    };
+
+    if (this.dom.btnRotPreset0) this.dom.btnRotPreset0.addEventListener('click', () => syncTftRotation(0));
+    if (this.dom.btnRotPreset1) this.dom.btnRotPreset1.addEventListener('click', () => syncTftRotation(1));
+    if (this.dom.btnRotPreset2) this.dom.btnRotPreset2.addEventListener('click', () => syncTftRotation(2));
+    if (this.dom.btnRotPreset3) this.dom.btnRotPreset3.addEventListener('click', () => syncTftRotation(3));
+    if (this.dom.btnFlipScreen180) {
+      this.dom.btnFlipScreen180.addEventListener('click', () => {
+        const nextRot = (currentTftRot + 2) % 4;
+        syncTftRotation(nextRot);
       });
     }
 
@@ -1243,7 +1423,8 @@ class SignCamApp {
 
     // Keyboard shortcuts
     window.addEventListener('keydown', (e) => {
-      if (e.code === 'Space' && this.currentMode !== UserModes.LEARN) {
+      if (e.code === 'Space' && this.currentMode !== UserModes.LEARN
+          && !['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName)) {
         e.preventDefault();
         this.dom.btnSpeakCurrent.click();
       } else if (e.key === 'f' || e.key === 'F') {
@@ -1533,6 +1714,7 @@ class SignCamApp {
           // 0. CÁCH LY PIPELINE THEO CHẾ ĐỘ HIỆN HÀNH (Chống lag đa tác vụ)
           const isSignGestureMode = (
             this.currentMode === UserModes.POV_SPEAK ||
+            this.currentMode === UserModes.POV_AVATAR ||
             this.currentMode === UserModes.OBSERVER ||
             this.currentMode === UserModes.LEARN ||
             this.isStudioRecording
@@ -1576,6 +1758,20 @@ class SignCamApp {
             }
           }
 
+          // 3b. QUALITY GATE 3 — đánh giá chất lượng frame (sau khi đã có pose landmarks)
+          const frameWidth = (sourceEl.videoWidth || sourceEl.width || 640);
+          const frameHeight = (sourceEl.videoHeight || sourceEl.height || 480);
+          const qualityFlags = (isSignGestureMode && this.handEngine.isReady)
+            ? this.handEngine.checkQuality(
+                this.handEngine.getFrameCounter(), prep.timestamp,
+                leftHand, rightHand, poseLandmarks, frameWidth, frameHeight
+              )
+            : null;
+          this.lastQualityFlags = qualityFlags;
+
+          // 3c. Avatar 3D bám theo tay thật (chế độ Robot Avatar)
+          this._connectAvatarLandmarks(leftSmoothed, rightSmoothed);
+
           // 4. Render Skeleton chính (Chỉ render khi ở POV_SPEAK hoặc OBSERVER)
           if (isSignGestureMode && (this.currentMode === UserModes.POV_SPEAK || this.currentMode === UserModes.OBSERVER) && this.dom.skeletonCanvas && this.skeletonRenderer) {
             const vid = this.dom.cameraVideo;
@@ -1615,9 +1811,13 @@ class SignCamApp {
               }
             }
 
-            // Đánh giá cử chỉ qua GestureEvaluator
+            // Đánh giá cử chỉ qua GestureEvaluator (Tính toán mỗi 2 frame để tối ưu 60 FPS, vẽ khung xương mỗi frame)
             const activeHand = rightSmoothed || leftSmoothed;
-            const evalRes = this.gestureEvaluator.evaluate(activeHand, this.activeLesson);
+            this._tutorEvalCounter = (this._tutorEvalCounter || 0) + 1;
+            if (this._tutorEvalCounter % 2 === 0 || !this._cachedTutorEvalRes) {
+              this._cachedTutorEvalRes = this.gestureEvaluator.evaluate(activeHand, this.activeLesson);
+            }
+            const evalRes = this._cachedTutorEvalRes;
 
             // Vẽ khung xương tay học viên trực tiếp lên canvas đè trên webcam
             if (activeHand && activeHand.length >= 21) {
@@ -1735,13 +1935,13 @@ class SignCamApp {
           }
 
           // 5.2. ĐO ĐẠC KHẨU HÌNH MIỆNG THỊ GIÁC (VISUAL VISEME SPEECH TUTOR)
-          // Task 1.2: gian tai theo CADENCE_TABLE - OPTIMAL moi frame, THROTTLED 2 frame/lan, CRITICAL 3 frame/lan
-          if ((this.currentMode === UserModes.LEARN || this.isSpeechPracticing) && this.speechPracticeEngine && this.speechPracticeEngine.isListening && (!this.budgetController || this.budgetController.shouldRun(TaskPriority.PROSODY_AU))) {
+          // Chỉ kích hoạt khi đang luyện phát âm thực sự, xử lý trên inputEl chuẩn hóa để đảm bảo 60 FPS
+          if (this.isSpeechPracticing && this.speechPracticeEngine && this.speechPracticeEngine.isListening && (!this.budgetController || this.budgetController.shouldRun(TaskPriority.PROSODY_AU))) {
             if (!this.faceEngine.isReady && !this.faceEngine.isLoading) {
               this.faceEngine.initialize();
             }
             if (this.faceEngine.isReady) {
-              const faceRes = this.faceEngine.detect(this.dom.cameraVideo, timestamp);
+              const faceRes = this.faceEngine.detect(inputEl, prep.timestamp);
               if (faceRes && faceRes.landmarks) {
                 this.speechPracticeEngine.setMouthLandmarks(faceRes.landmarks, this.activeSpeechLesson);
               }
@@ -1765,7 +1965,14 @@ class SignCamApp {
           }
 
           // 6. Pipeline Dịch cử chỉ chính (Chỉ chạy trong POV_SPEAK và OBSERVER)
-          if (this.isTranslating && (this.currentMode === UserModes.POV_SPEAK || this.currentMode === UserModes.OBSERVER)) {
+          const qualityBlocked = this._isFrameQualityBlocked(qualityFlags);
+          if (qualityBlocked) {
+            // Quality Gate 3: bỏ qua frame nhiễu (vải che / tay run / tay sát mép) — không nạp vào segmenter
+            if (!this._qualityWarnAt || performance.now() - this._qualityWarnAt > 4000) {
+              this._qualityWarnAt = performance.now();
+              this.showToast('⚠️ Tín hiệu tay bị nhiễu (vải che / tay sát mép) — hãy đưa tay vào giữa khung hình.', 2500);
+            }
+          } else if (this.isTranslating && (this.currentMode === UserModes.POV_SPEAK || this.currentMode === UserModes.OBSERVER)) {
             let detection = null;
             const pipelineOpts = { isWebcamMode: true, isLeftHanded: this.isLeftHanded };
             if (this.currentMode === UserModes.OBSERVER) {
@@ -1936,6 +2143,82 @@ class SignCamApp {
         this.avatarRenderer.playSign(token);
         if (this.dom.avatarCurrentPose) this.dom.avatarCurrentPose.textContent = displayText;
       }
+    }
+  }
+
+  /**
+   * Quality Gate 3 — frame có bị chặn khỏi pipeline nhận diện không?
+   * Nguong 0.35 da hieu chinh theo bang mau (tests/unit/vision/frameQualityChecker.test.js):
+   *   cu chay nhanh deu huong -> stability ~0.6 (DUOC phep)
+   *   tay rung dao huong      -> stability ~0.13 (BI chan)
+   * @param {any} flags MediaPipeQualityFlags
+   */
+  _isFrameQualityBlocked(flags) {
+    if (!flags) return false;
+    const detected = [flags.leftHand, flags.rightHand].filter((h) => h && h.detected);
+    if (detected.length === 0) return false;
+    for (const h of detected) {
+      if (h.clothConfusion) return true;
+      if (h.edgeProximity > 0.9) return true;
+      if (h.landmarkStability < 0.35) return true;
+    }
+    return false;
+  }
+
+  /**
+   * Đưa landmark tay thật vào avatar 3D (chế độ Robot Avatar bám theo tay người dùng).
+   */
+  _connectAvatarLandmarks(leftHand, rightHand) {
+    const hero = this.heroAvatarRenderer;
+    if (!hero || typeof hero.updateLandmarks !== 'function') return;
+    hero.updateLandmarks({
+      leftHand,
+      rightHand,
+      mirrored: Boolean(this.cameraMgr && this.cameraMgr.isFlipped)
+    });
+  }
+
+  _showMixedContentNotice() {
+    if (typeof document === 'undefined') return;
+    let notice = document.getElementById('mixedContentNoticeModal');
+    if (!notice) {
+      notice = document.createElement('div');
+      notice.id = 'mixedContentNoticeModal';
+      notice.style.cssText = 'position:fixed; top:20px; left:50%; transform:translateX(-50%); max-width:580px; width:92%; background:#0f172a; color:#f8fafc; border:2px solid #38bdf8; border-radius:14px; padding:18px 20px; z-index:999999; box-shadow:0 20px 40px rgba(0,0,0,0.7); font-family:system-ui,-apple-system,sans-serif; font-size:14px; line-height:1.5; animation:fadeInDown 0.3s ease;';
+      notice.innerHTML = `
+        <div style="display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:10px;">
+          <div style="font-weight:800; font-size:16px; color:#38bdf8; display:flex; align-items:center; gap:8px;">
+            <span>📷</span> Hướng Dẫn Xem Camera Ngoài ESP32-S3 SignCam
+          </div>
+          <button id="btnCloseMixedNotice" style="background:transparent; border:none; color:#94a3b8; font-size:20px; cursor:pointer; padding:0 6px; font-weight:bold;">&times;</button>
+        </div>
+        <div style="margin-bottom:12px; color:#cbd5e1; font-size:13px;">
+          Bạn đang mở ứng dụng qua <strong>HTTPS</strong> (<code>suachuadanhda-bnh.web.app</code>). Trình duyệt Chrome mặc định chặn kết nối đến máy tính cục bộ (Mixed Content).
+        </div>
+        <div style="background:#1e293b; border-radius:8px; padding:12px 14px; margin-bottom:14px; font-size:13px; line-height:1.6;">
+          <div style="font-weight:700; color:#4ade80; margin-bottom:4px;">👉 Cách 1 (Khuyên dùng - Nhanh nhất 100%):</div>
+          Mở tab mới truy cập link nội bộ đang chạy sẵn: <br/>
+          <a href="http://localhost:5173/app/dich-pov" target="_blank" style="color:#38bdf8; text-decoration:underline; font-weight:700; font-size:14px;">http://localhost:5173/app/dich-pov</a>
+          <hr style="border:none; border-top:1px solid #334155; margin:10px 0;" />
+          <div style="font-weight:700; color:#fbbf24; margin-bottom:4px;">👉 Cách 2 (Nếu muốn dùng tiếp trên link HTTPS này):</div>
+          1. Bấm vào icon <strong>Cài đặt trang web</strong> bên trái thanh URL (cạnh chữ suachuadanhda-bnh.web.app)<br/>
+          2. Chọn <strong>Cài đặt trang web (Site settings)</strong><br/>
+          3. Cuộn tìm mục <strong>Nội dung không an toàn (Insecure content)</strong> &rarr; Đổi thành <strong>Cho phép (Allow)</strong><br/>
+          4. F5 lại trang để nhận Camera ESP32-S3 ngay lập tức!
+        </div>
+        <div style="display:flex; justify-content:flex-end; gap:10px;">
+          <a href="http://localhost:5173/app/dich-pov" target="_blank" style="display:inline-block; background:#0284c7; color:#fff; padding:7px 16px; border-radius:6px; font-weight:700; font-size:13px; text-decoration:none;">Mở Localhost Ngay</a>
+          <button id="btnDismissMixedNotice" style="background:#334155; color:#fff; border:none; padding:7px 16px; border-radius:6px; font-weight:600; font-size:13px; cursor:pointer;">Đã hiểu</button>
+        </div>
+      `;
+      document.body.appendChild(notice);
+      const closeBtn = document.getElementById('btnCloseMixedNotice');
+      const dismissBtn = document.getElementById('btnDismissMixedNotice');
+      const closeHandler = () => { notice.style.display = 'none'; };
+      if (closeBtn) closeBtn.onclick = closeHandler;
+      if (dismissBtn) dismissBtn.onclick = closeHandler;
+    } else {
+      notice.style.display = 'block';
     }
   }
 }

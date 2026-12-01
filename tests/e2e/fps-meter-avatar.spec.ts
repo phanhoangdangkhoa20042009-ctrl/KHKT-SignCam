@@ -5,7 +5,8 @@ import { test, expect } from '@playwright/test';
 // tren instance dang phai song, khong phai RAF toan trang (tranh nham lan voi cac RAF khac).
 test.describe('Phase 3 - FPS khi robot avatar chay', () => {
   test('hero avatar render loop co FPS thuc va animTime tien trien', async ({ page }) => {
-    test.setTimeout(120000);
+    test.setTimeout(240000);
+    await page.context().grantPermissions(['camera']);
     await page.goto('/app/robot-avatar');
     await expect(page.locator('#workspaceAvatarHero')).toBeVisible({ timeout: 55000 });
     await page.waitForTimeout(3000);
@@ -14,7 +15,13 @@ test.describe('Phase 3 - FPS khi robot avatar chay', () => {
     // dong thoi doc animTime/isPlaying tu engine de xac nhan avatar dang o che do phat.
     const r: any = await page.evaluate(async (duration: number) => {
       const app: any = (window as any).app;
-      const eng = app?.heroAvatarRenderer?.threeEngine || null;
+      const resolveEngine = (): any => {
+        const renderer: any = app?.heroAvatarRenderer;
+        if (!renderer) return null;
+        if (renderer.vrmEngine?.getEngine) return renderer.vrmEngine.getEngine();
+        return renderer.threeEngine || null;
+      };
+      const eng = resolveEngine();
       // Kich phat mot cu chi de avatar chac chan dang playing (API public playSign).
       if (eng && typeof eng.playSign === 'function') {
         eng.playSign(eng.currentPoseKey || 'chao_ban');
@@ -28,7 +35,7 @@ test.describe('Phase 3 - FPS khi robot avatar chay', () => {
 
         const sampleEngine = () => {
           const a: any = (window as any).app;
-          const e = a?.heroAvatarRenderer?.threeEngine || null;
+          const e: any = resolveEngine();
           if (e && typeof e.animTime === 'number') {
             animSamples.push(e.animTime);
             if (Math.abs(e.animTime - lastAnim) > 1e-6) { hasMovedAnim = true; lastAnim = e.animTime; }

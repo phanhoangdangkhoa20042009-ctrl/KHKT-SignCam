@@ -9,6 +9,7 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "typecheck": "tsc -p tsconfig.typecheck.json",
     "postinstall": "node scripts/copy-wasm.mjs"
   },
   "dependencies": {
@@ -17,13 +18,16 @@
     "@capacitor/core": "^8.5.2",
     "@google/genai": "^2.31.0",
     "@mediapipe/tasks-vision": "^0.10.14",
+    "@pixiv/three-vrm": "^3.6.0",
     "canvas-confetti": "^1.9.4",
+    "kalidokit": "^1.1.0",
     "onnxruntime-web": "^1.31.1",
     "three": "^0.186.1"
   },
   "devDependencies": {
     "@playwright/test": "^1.64.1",
     "@wokwi/elements": "^1.9.2",
+    "typescript": "^5.6.3",
     "vite": "^5.4.0",
     "vitest": "^2.1.9"
   }

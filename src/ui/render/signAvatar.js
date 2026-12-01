@@ -5,11 +5,13 @@
  * - Khuôn mặt biểu cảm thân thiện: Mắt to long lanh có ánh sao phản chiếu, má hồng phấn, khuôn miệng mỉm cười
  * - Thân hình mặc áo hoodie ấm áp, có độ dày dặn 3D (Volumetric Cozy Hoodie)
  * - Cánh tay & 5 ngón tay mũm mĩm, đầy đặn, khớp xương rõ ràng, cử chỉ thủ ngữ trực quan dễ học
+ * 
+ * VRM Integration: Uses VRMAvatarEngine for VRM 1.0 humanoid avatar with MediaPipe/Kalidokit retargeting
  */
 
 import { SIGN_AVATAR_POSES, HandShapes } from '../../data/signLibrary.js';
-// ThreeAvatarRenderer nạp lười qua dynamic import() trong _loadThreeEngine(),
-// để vendor-three không bị kéo vào main chunk lúc mở app.
+// VRMAvatarRenderer nạp lười qua dynamic import() trong _loadVRMEngine(),
+// để vendor-three/vrm không bị kéo vào main chunk lúc mở app.
 
 export class SignAvatarRenderer {
   constructor(canvas) {
@@ -17,15 +19,16 @@ export class SignAvatarRenderer {
     this.currentPoseKey = 'chao_ban';
     this.isPlaying = false;
     this.speedMultiplier = 1.0;
-    this.threeEngine = null;
+    this.vrmEngine = null;
     this.ctx = null;
-    this._threeLoadPromise = null;
-    this._threeFailed = false;
+    this._vrmLoadPromise = null;
+    this._vrmFailed = false;
+    this._pendingLandmarks = null;
+    this._liveMirror = false;
 
-    // Nạp lười Three.js khi rảnh, không chặn tải ban đầu.
-    // Không lấy ctx 2D ở đây để tránh khóa canvas khiến WebGL không tạo được.
+    // Nạp lười VRM engine khi rảnh, không chặn tải ban đầu.
     if (typeof window !== 'undefined' && canvas) {
-      const kickOff = () => this._loadThreeEngine();
+      const kickOff = () => this._loadVRMEngine();
       if (typeof window.requestIdleCallback === 'function') {
         window.requestIdleCallback(kickOff, { timeout: 2000 });
       } else {
@@ -41,35 +44,40 @@ export class SignAvatarRenderer {
     this.isBlinking = false;
   }
 
-  async _loadThreeEngine() {
-    if (this.threeEngine) return this.threeEngine;
-    if (this._threeFailed) return null;
-    if (this._threeLoadPromise) return this._threeLoadPromise;
-    this._threeLoadPromise = (async () => {
+  async _loadVRMEngine() {
+    if (this.vrmEngine) return this.vrmEngine;
+    if (this._vrmFailed) return null;
+    if (this._vrmLoadPromise) return this._vrmLoadPromise;
+    this._vrmLoadPromise = (async () => {
       try {
-        const { ThreeAvatarRenderer } = await import('../../avatar/threeAvatarRenderer.js');
+        const { VRMAvatarEngine } = await import('../../avatar/VRMAvatarEngine.js');
         if (!this.canvas) return null;
-        const engine = new ThreeAvatarRenderer(this.canvas);
-        this.threeEngine = engine;
+        const engine = new VRMAvatarEngine(this.canvas);
+        await engine.initialize();
+        this.vrmEngine = engine;
         this.ctx = null;
+        if (typeof engine.setLiveMirror === 'function') engine.setLiveMirror(Boolean(this._liveMirror));
+        if (this._pendingLandmarks && typeof engine.updateLandmarks === 'function') {
+          engine.updateLandmarks(this._pendingLandmarks);
+        }
         if (this.animTimer) { clearInterval(this.animTimer); this.animTimer = null; }
         if (this.isPlaying) engine.playSign(this.currentPoseKey);
         else engine.stop();
         return engine;
       } catch (e) {
         console.warn('[SignAvatarRenderer] Chạy chế độ dự phòng 2D Canvas:', e);
-        this._threeFailed = true;
+        this._vrmFailed = true;
         this.ctx = this.canvas && this.canvas.getContext ? this.canvas.getContext('2d') : null;
         if (this.isPlaying) this.render();
         return null;
       }
     })();
-    return this._threeLoadPromise;
+    return this._vrmLoadPromise;
   }
 
   resize(w, h) {
-    if (this.threeEngine) {
-      this.threeEngine.resize(w, h);
+    if (this.vrmEngine) {
+      this.vrmEngine.resize(w, h);
       return;
     }
     this.canvas.width = w;
@@ -77,13 +85,70 @@ export class SignAvatarRenderer {
     this.render();
   }
 
+  forceResizeAndRender(poseKey) {
+    const canvas = this.canvas;
+    if (!canvas) return;
+    const w = canvas.clientWidth || canvas.offsetWidth || 480;
+    const h = canvas.clientHeight || canvas.offsetHeight || 360;
+    if (this.vrmEngine) {
+      if (w > 0) this.vrmEngine.resize(w, h);
+      if (poseKey) this.vrmEngine.playSign(poseKey);
+      else this.vrmEngine.stop();
+      return;
+    }
+    if (this._vrmLoadPromise && !this._vrmFailed) {
+      this._vrmLoadPromise.then((engine) => {
+        if (engine) {
+          const cw = canvas.clientWidth || canvas.offsetWidth || 480;
+          const ch = canvas.clientHeight || canvas.offsetHeight || 360;
+          if (cw > 0) engine.resize(cw, ch);
+          if (poseKey) engine.playSign(poseKey);
+          else engine.stop();
+        } else {
+          if (w > 0) { this.canvas.width = w; this.canvas.height = h; }
+          if (poseKey) this.playSign(poseKey); else this.renderRest();
+        }
+      }).catch(() => {
+        if (w > 0) { this.canvas.width = w; this.canvas.height = h; }
+        this.renderRest();
+      });
+      return;
+    }
+    if (w > 0) { this.canvas.width = w; this.canvas.height = h; }
+    if (poseKey) this.playSign(poseKey);
+    else this.renderRest();
+  }
+
   setSpeed(speed) {
     this.speedMultiplier = Math.max(0.25, Math.min(2.0, speed));
-    if (this.threeEngine) {
-      this.threeEngine.setSpeed(this.speedMultiplier);
+    if (this.vrmEngine) {
+      this.vrmEngine.setSpeed(this.speedMultiplier);
     }
     if (this.isPlaying) {
       this.playSign(this.currentPoseKey);
+    }
+  }
+
+  /** Đưa landmark tay thật (MediaPipe) vào avatar 3D */
+  updateLandmarks(input) {
+    if (!input) {
+      this._pendingLandmarks = null;
+      if (this.vrmEngine && typeof this.vrmEngine.updateLandmarks === 'function') {
+        this.vrmEngine.updateLandmarks(null);
+      }
+      return;
+    }
+    this._pendingLandmarks = input;
+    if (this.vrmEngine && typeof this.vrmEngine.updateLandmarks === 'function') {
+      this.vrmEngine.updateLandmarks(input);
+    }
+  }
+
+  /** Bật/tắt chế độ avatar bám theo tay thật */
+  setLiveMirror(enabled) {
+    this._liveMirror = Boolean(enabled);
+    if (this.vrmEngine && typeof this.vrmEngine.setLiveMirror === 'function') {
+      this.vrmEngine.setLiveMirror(this._liveMirror);
     }
   }
 
@@ -195,17 +260,17 @@ export class SignAvatarRenderer {
 
   playSign(phraseKey) {
     const resolvedKey = this._resolvePoseKey(phraseKey);
-    if (!resolvedKey) { this.currentPoseKey = null; this.isPlaying = false; if (this.threeEngine) this.threeEngine.stop(); this.renderRest(); return; }
+    if (!resolvedKey) { this.currentPoseKey = null; this.isPlaying = false; if (this.vrmEngine) this.vrmEngine.stop(); this.renderRest(); return; }
     this.currentPoseKey = resolvedKey;
     this.isPlaying = true;
 
-    if (this.threeEngine) {
-      this.threeEngine.playSign(resolvedKey);
+    if (this.vrmEngine) {
+      this.vrmEngine.playSign(resolvedKey);
       return;
     }
-    // Three chưa nạp xong: chạy ngay ngã rẽ 2D đồng bộ để giữ hợp đồng sync cũ,
-    // _loadThreeEngine() vẫn chạy nền và sẽ tiếp quản + phát lại pose khi xong.
-    this._loadThreeEngine();
+    // VRM chưa nạp xong: chạy ngay ngã rẽ 2D đồng bộ để giữ hợp đồng sync cũ,
+    // _loadVRMEngine() vẫn chạy nền và sẽ tiếp quản + phát lại pose khi xong.
+    this._loadVRMEngine();
 
     const pose = SIGN_AVATAR_POSES[resolvedKey] || SIGN_AVATAR_POSES['chao_ban'];
     this.frameIndex = 0;
@@ -230,17 +295,17 @@ export class SignAvatarRenderer {
 
   playSequence(tokens, onWordChange, onComplete) {
     this.isPlaying = true;
-    if (this.threeEngine && typeof this.threeEngine.playSequence === 'function') {
+    if (this.vrmEngine && typeof this.vrmEngine.playSequence === 'function') {
       const syncOnWordChange = (poseKey, idx, total) => {
         this.currentPoseKey = poseKey;
         if (onWordChange) onWordChange(poseKey, idx, total);
       };
       if (tokens && tokens.length > 0) this.currentPoseKey = this._resolvePoseKey(tokens[0]);
-      return this.threeEngine.playSequence(tokens, syncOnWordChange, onComplete);
+      return this.vrmEngine.playSequence(tokens, syncOnWordChange, onComplete);
     }
-    // Chưa có 3D: chạy ngay ngã rẽ 2D đồng bộ, không chờ promise.
-    // _loadThreeEngine() chạy nền, khi xong sẽ tiếp quản pose hiện tại.
-    this._loadThreeEngine();
+    // Chưa có VRM: chạy ngay ngã rẽ 2D đồng bộ, không chờ promise.
+    // _loadVRMEngine() chạy nền, khi xong sẽ tiếp quản pose hiện tại.
+    this._loadVRMEngine();
     if (!tokens || tokens.length === 0) {
       if (onComplete) onComplete();
       return;
@@ -261,8 +326,8 @@ export class SignAvatarRenderer {
   }
 
   stepForward() {
-    if (this.threeEngine) {
-      this.threeEngine.stepForward();
+    if (this.vrmEngine) {
+      this.vrmEngine.stepForward();
       return;
     }
     const p = SIGN_AVATAR_POSES[this.currentPoseKey];
@@ -274,8 +339,8 @@ export class SignAvatarRenderer {
   }
 
   stepBackward() {
-    if (this.threeEngine) {
-      this.threeEngine.stepBackward();
+    if (this.vrmEngine) {
+      this.vrmEngine.stepBackward();
       return;
     }
     const p = SIGN_AVATAR_POSES[this.currentPoseKey];
@@ -288,8 +353,8 @@ export class SignAvatarRenderer {
 
   pause() {
     this.isPlaying = false;
-    if (this.threeEngine) {
-      this.threeEngine.pause();
+    if (this.vrmEngine) {
+      this.vrmEngine.pause();
       return;
     }
     if (this.animTimer) {
@@ -301,8 +366,8 @@ export class SignAvatarRenderer {
   resume() {
     const wasPlaying = this.isPlaying;
     this.isPlaying = true;
-    if (this.threeEngine) {
-      this.threeEngine.resume();
+    if (this.vrmEngine) {
+      this.vrmEngine.resume();
       return;
     }
     if (!wasPlaying) {
@@ -312,8 +377,9 @@ export class SignAvatarRenderer {
 
   stop() {
     this.isPlaying = false;
-    if (this.threeEngine) {
-      this.threeEngine.stop();
+    if (this.vrmEngine) {
+      this.vrmEngine.stop();
+      if (typeof this.vrmEngine.updateLandmarks === 'function') this.vrmEngine.updateLandmarks(null);
       return;
     }
     this.pause();
@@ -322,14 +388,14 @@ export class SignAvatarRenderer {
 
   destroy() {
     this.stop();
-    if (this.threeEngine) {
-      this.threeEngine.destroy();
-      this.threeEngine = null;
+    if (this.vrmEngine) {
+      this.vrmEngine.destroy();
+      this.vrmEngine = null;
     }
   }
 
   renderRest() {
-    if (this.threeEngine || !this.ctx || !this.canvas) return;
+    if (this.vrmEngine || !this.ctx || !this.canvas) return;
     const w = this.canvas.width;
     const h = this.canvas.height;
     const ctx = this.ctx;
@@ -345,7 +411,7 @@ export class SignAvatarRenderer {
   }
 
   render() {
-    if (this.threeEngine || !this.ctx || !this.canvas) return;
+    if (this.vrmEngine || !this.ctx || !this.canvas) return;
     const w = this.canvas.width;
     const h = this.canvas.height;
     const ctx = this.ctx;

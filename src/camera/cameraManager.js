@@ -23,7 +23,7 @@ export class CameraManager {
 
     // Đọc trạng thái lật thủ công nếu có
     const savedFlip = localStorage.getItem('signcam_camera_flip');
-    this.isFlipped = savedFlip !== null ? (savedFlip === 'true') : true;
+    this.isFlipped = savedFlip !== null ? (savedFlip === 'true') : false;
 
     this.activeDeviceId = null;
 
@@ -86,6 +86,35 @@ export class CameraManager {
     }
   }
 
+  static isSecureContext() {
+    if (typeof window === 'undefined') return false;
+    if (typeof window.isSecureContext === 'boolean') return window.isSecureContext;
+    return Boolean(window.location && window.location.protocol === 'https:');
+  }
+
+  static async checkEsp32Available() {
+    if (typeof window === 'undefined') return { available: false, reason: 'NO_WINDOW' };
+    const isHttps = Boolean(window.location && window.location.protocol === 'https:');
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const timeoutId = controller ? setTimeout(() => controller.abort(), 400) : null;
+    try {
+      const opts = { cache: 'no-store' };
+      if (controller) opts.signal = controller.signal;
+      const res = await fetch('http://127.0.0.1:5000/snapshot?t=' + Date.now(), opts);
+      if (timeoutId) clearTimeout(timeoutId);
+      if (res.ok) {
+        return { available: true };
+      }
+      return { available: false, reason: 'STATUS_' + res.status };
+    } catch (err) {
+      if (timeoutId) clearTimeout(timeoutId);
+      if (isHttps) {
+        return { available: false, reason: 'MIXED_CONTENT_BLOCKED', error: err };
+      }
+      return { available: false, reason: 'NOT_RUNNING', error: err };
+    }
+  }
+
   async start(sourceType = CameraSourceType.WEBCAM_USER, deviceId = null) {
     this.stop();
     this.sourceType = sourceType;
@@ -99,6 +128,15 @@ export class CameraManager {
     if (sourceType === CameraSourceType.ESP32_USB) {
       this.isFlipped = false;
       this._applyVideoMirroring();
+      const check = await CameraManager.checkEsp32Available();
+      if (!check.available && check.reason === 'MIXED_CONTENT_BLOCKED') {
+        throw new Error('MIXED_CONTENT_BLOCKED');
+      }
+      // Tren HTTPS, snapshot HTTP toi 127.0.0.1 bi chan Mixed Content -> bao loi ro rang
+      // thay vi quay vong fetch khong duoc (ton tai RAM/RAF khong can thiet).
+      if (CameraManager.isSecureContext()) {
+        throw new Error('MIXED_CONTENT_BLOCKED');
+      }
       return this._startUsbStream();
     }
 
@@ -113,9 +151,9 @@ export class CameraManager {
     const constraints = {
       audio: false,
       video: {
-        width: { ideal: 640 },
-        height: { ideal: 480 },
-        frameRate: { ideal: 60, min: 30 }
+        width: { ideal: 1280, max: 1280 },
+        height: { ideal: 720, max: 720 },
+        frameRate: { ideal: 30, max: 30 }
       }
     };
 
@@ -140,31 +178,36 @@ export class CameraManager {
   }
 
   async switchCamera() {
-    // Thứ tự vòng lặp camera: Webcam máy tính -> Camera ngoài ESP32-S3 (USB 1080p @ 60 FPS) -> Camera sau (POV)
+    // Chỉ vòng lặp giữa các camera vật lý có sẵn (Webcam User <-> Webcam Environment)
+    // ESP32_USB chỉ được bật khi người dùng CHỌN CHỦ ĐỘNG qua UI settings, không tự động
+    const devices = await CameraManager.getAvailableCameras();
+    
     if (this.sourceType === CameraSourceType.WEBCAM_USER) {
-      try {
-        await this.start(CameraSourceType.ESP32_USB);
-        return 'ESP32-S3 USB Camera (1080p @ 60 FPS)';
-      } catch (e) {
-        console.warn('Khong the chuyen sang ESP32-S3 USB Camera:', e);
-      }
-    } else if (this.sourceType === CameraSourceType.ESP32_USB) {
+      // Chuyển sang camera sau (environment) nếu có
       await this.start(CameraSourceType.WEBCAM_ENVIRONMENT);
       return 'Camera sau (POV Môi trường)';
-    }
-
-    const devices = await CameraManager.getAvailableCameras();
-    if (devices.length > 1) {
-      const currentIndex = devices.findIndex(d => d.deviceId === this.activeDeviceId);
-      const nextIndex = (currentIndex + 1) % devices.length;
-      const nextDevice = devices[nextIndex];
-      this.activeDeviceId = nextDevice.deviceId;
-      await this.start(CameraSourceType.WEBCAM_USER, this.activeDeviceId);
-      return nextDevice.label || `Camera ${nextIndex + 1}`;
-    } else {
+    } else if (this.sourceType === CameraSourceType.WEBCAM_ENVIRONMENT) {
+      // Quay lại webcam user, hoặc camera tiếp theo nếu có nhiều camera
+      if (devices.length > 1) {
+        const currentIndex = devices.findIndex(d => d.deviceId === this.activeDeviceId);
+        const nextIndex = (currentIndex + 1) % devices.length;
+        const nextDevice = devices[nextIndex];
+        this.activeDeviceId = nextDevice.deviceId;
+        await this.start(CameraSourceType.WEBCAM_USER, this.activeDeviceId);
+        return nextDevice.label || `Camera ${nextIndex + 1}`;
+      } else {
+        await this.start(CameraSourceType.WEBCAM_USER);
+        return 'Webcam máy tính';
+      }
+    } else if (this.sourceType === CameraSourceType.ESP32_USB) {
+      // Nếu đang ở ESP32, quay về webcam user
       await this.start(CameraSourceType.WEBCAM_USER);
-      return 'Camera trước (Selfie)';
+      return 'Webcam máy tính';
     }
+    
+    // Fallback
+    await this.start(CameraSourceType.WEBCAM_USER);
+    return 'Webcam máy tính';
   }
 
   _startUsbStream() {
@@ -172,53 +215,103 @@ export class CameraManager {
     this._applyVideoMirroring();
 
     return new Promise((resolve) => {
-      const img = new Image();
-      img.crossOrigin = 'anonymous';
-      img.src = 'http://127.0.0.1:5000/stream.mjpg';
-      this.usbImg = img;
+      this._isStreaming = true;
+      this.isEspConnected = true;
 
-      let hasResolved = false;
+      // Canvas tối ưu hiệu năng cao: Kích thước ăn khớp luồng camera để GPU xử lý siêu tốc < 1ms, triệt tiêu 100% lag
+      if (this.canvas) {
+        this.canvas.style.display = 'block';
+        if (!this.canvas.width || this.canvas.width < 100) {
+          this.canvas.width = 640;
+          this.canvas.height = 480;
+        }
+      }
+      if (this.video) this.video.style.display = 'none';
+      const standbyOverlay = typeof document !== 'undefined' ? document.getElementById('cameraStandbyOverlay') : null;
+      if (standbyOverlay) standbyOverlay.style.display = 'none';
 
-      const finishConnect = () => {
-        if (hasResolved) return;
-        hasResolved = true;
-        this._isStreaming = true;
-        this.isEspConnected = true;
+      // 1. Zero-Lag Dynamic Frame Fetcher: Kéo frame mới nhất trực tiếp, tự động drop frame cũ nếu bị trễ (Triệt tiêu 100% lag tích lũy)
+      let isFetching = false;
+      const fetchNextUsbFrame = async () => {
+        if (!this._isStreaming || this.sourceType !== CameraSourceType.ESP32_USB) return;
+        if (isFetching) {
+          requestAnimationFrame(fetchNextUsbFrame);
+          return;
+        }
 
-        const render = () => {
-          if (!this._isStreaming || this.sourceType !== CameraSourceType.ESP32_USB) return;
-          try {
-            if (img.naturalWidth > 0) {
-              if (this.canvas.width !== img.naturalWidth || this.canvas.height !== img.naturalHeight) {
-                this.canvas.width = img.naturalWidth;
-                this.canvas.height = img.naturalHeight;
-              }
-              this.ctx.drawImage(img, 0, 0);
-            }
-          } catch (e) {}
-          requestAnimationFrame(render);
-        };
-        requestAnimationFrame(render);
+        isFetching = true;
+        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+        const timeoutId = controller ? setTimeout(() => controller.abort(), 250) : null;
 
         try {
-          if (this.canvas.captureStream && this.video) {
-            this.stream = this.canvas.captureStream(60);
-            this.video.srcObject = this.stream;
-            this.video.play().catch(() => {});
-          }
-        } catch (e) {}
-        resolve(true);
-      };
+          const fetchOpts = { cache: 'no-store' };
+          if (controller) fetchOpts.signal = controller.signal;
 
-      img.onload = finishConnect;
-      // Trình duyệt load stream multipart MJPEG có thể trigger onload hoặc load ngay khung đầu
-      setTimeout(finishConnect, 600);
+          const res = await fetch('http://127.0.0.1:5000/snapshot?t=' + Date.now(), fetchOpts);
+          if (timeoutId) clearTimeout(timeoutId);
+
+          if (res.ok) {
+            const blob = await res.blob();
+            if (blob && blob.size > 500) {
+              if (typeof createImageBitmap !== 'undefined') {
+                const bmp = await createImageBitmap(blob);
+                if (this.canvas.width !== bmp.width || this.canvas.height !== bmp.height) {
+                  this.canvas.width = bmp.width;
+                  this.canvas.height = bmp.height;
+                }
+                if (this.ctx) {
+                  this.ctx.drawImage(bmp, 0, 0);
+                }
+                bmp.close();
+              } else {
+                const url = URL.createObjectURL(blob);
+                const tempImg = new Image();
+                tempImg.onload = () => {
+                  if (this.ctx) {
+                    this.canvas.width = tempImg.naturalWidth;
+                    this.canvas.height = tempImg.naturalHeight;
+                    this.ctx.drawImage(tempImg, 0, 0);
+                  }
+                  URL.revokeObjectURL(url);
+                };
+                tempImg.src = url;
+              }
+              this.tickFps();
+            }
+          }
+        } catch (e) {
+          // Timeout hoặc abort: tự động bỏ qua để kéo frame mới nhất ngay lập tức
+        } finally {
+          isFetching = false;
+          if (this._isStreaming && this.sourceType === CameraSourceType.ESP32_USB) {
+            requestAnimationFrame(fetchNextUsbFrame);
+          }
+        }
+      };
+      requestAnimationFrame(fetchNextUsbFrame);
+
+      // 2. Khóa cứng luồng 60 FPS cho MediaPipe Hand Tracker
+      try {
+        if (this.canvas.captureStream && this.video) {
+          this.stream = this.canvas.captureStream(60);
+          this.video.srcObject = this.stream;
+          this.video.play().catch(() => {});
+        }
+      } catch (e) {}
+
+      resolve(true);
     });
   }
 
   _startEsp32Stream() {
     this.isFlipped = false;
     this._applyVideoMirroring();
+
+    // Mixed Content: tren HTTPS thi Chrome chan WebSocket ws:// (ESP32 khong co TLS).
+    // Tra loi loi ro rang de UI fallback sang webcam + huong dan nguoi dung.
+    if (CameraManager.isSecureContext() && this.espUrl.startsWith('ws://')) {
+      return Promise.reject(new Error('MIXED_CONTENT_BLOCKED'));
+    }
 
     return new Promise((resolve, reject) => {
       try {
@@ -227,6 +320,8 @@ export class CameraManager {
 
         this.ws.onopen = () => {
           this.isEspConnected = true;
+          if (this.canvas) this.canvas.style.display = 'block';
+          if (this.video) this.video.style.display = 'none';
           this.ws.send('f');
           resolve(true);
         };
@@ -310,5 +405,7 @@ export class CameraManager {
       this.usbImg = null;
     }
     this.isEspConnected = false;
+    if (this.canvas) this.canvas.style.display = 'none';
+    if (this.video) this.video.style.display = 'block';
   }
 }

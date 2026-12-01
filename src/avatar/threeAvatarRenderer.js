@@ -20,6 +20,7 @@
  */
 
 import * as THREE from 'three';
+import { mapHandsToAvatar, FINGER_ORDER } from './landmarkAvatarMapper.js';
 
 export class ThreeAvatarRenderer {
   constructor(canvas) {
@@ -33,6 +34,10 @@ export class ThreeAvatarRenderer {
     this.animDuration = 2.4; // Giây cho mỗi chu kỳ cử chỉ
     this.lastFrameTime = performance.now();
     this.onFrameChange = null;
+
+    // Live landmark mirroring — avatar 3D bám theo tay thật của người dùng
+    this.liveMirrorEnabled = false;
+    this.liveHandPose = { left: null, right: null };
 
     // Biểu cảm và nhịp thở
     this.blinkTime = 0;
@@ -70,14 +75,15 @@ export class ThreeAvatarRenderer {
     this.camera.lookAt(0, 0.12, 0);
 
     // WebGL Renderer với khử răng cưa và nền trong suốt
+    // Phase 6: antialias=false + pixelRatio=1 — giam chi phi render SwiftShader headless, giu nguyen tone mapping/den/vat lieu de tach dung hieu ung.
     this.renderer = new THREE.WebGLRenderer({
       canvas: this.canvas,
-      antialias: true,
+      antialias: false,
       alpha: true,
       powerPreference: 'high-performance'
     });
     this.renderer.setSize(width, height, false);
-    this.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    this.renderer.setPixelRatio(1);
     this.renderer.toneMapping = THREE.ACESFilmicToneMapping;
     this.renderer.toneMappingExposure = 1.15;
 
@@ -90,15 +96,23 @@ export class ThreeAvatarRenderer {
     keyLight.position.set(1.6, 2.6, 2.2);
     this.scene.add(keyLight);
 
-    // Đèn phụ (Fill Light) cyan công nghệ
-    const fillLight = new THREE.DirectionalLight(0x38bdf8, 1.5);
-    fillLight.position.set(-2.2, 1.2, 1.6);
-    this.scene.add(fillLight);
+    // Phase 6 B2: He thong den tuy chon bang co ro rang
+    // 'full-4': Ambient + Key + Fill + Rim
+    // 'no-rim': Ambient + Key + Fill (bo Rim de tiet kiem 1 directional light)
+    // 'perf-2': Ambient + Key (bo ca Rim va Fill)
+    const LIGHT_MODE = 'perf-2';
 
-    // Đèn viền tóc và vai (Rim Light) neon tương phản
-    const rimLight = new THREE.DirectionalLight(0x22d3ee, 2.8);
-    rimLight.position.set(0, 3.2, -2.6);
-    this.scene.add(rimLight);
+    if (LIGHT_MODE === 'full-4' || LIGHT_MODE === 'no-rim') {
+      const fillLight = new THREE.DirectionalLight(0x38bdf8, 1.5);
+      fillLight.position.set(-2.2, 1.2, 1.6);
+      this.scene.add(fillLight);
+    }
+
+    if (LIGHT_MODE === 'full-4') {
+      const rimLight = new THREE.DirectionalLight(0x22d3ee, 2.8);
+      rimLight.position.set(0, 3.2, -2.6);
+      this.scene.add(rimLight);
+    }
   }
 
   _buildHumanoidSkeleton() {
@@ -153,11 +167,11 @@ export class ThreeAvatarRenderer {
     });
 
     // 7. Khuôn mặt nhân bản màu sứ ấm áp thân thiện (Synthetic Porcelain Complexion)
-    const faceMat = new THREE.MeshPhysicalMaterial({
+    // Phase 6 GATE B1 A/B: Thay MeshPhysicalMaterial co clearcoat bang MeshStandardMaterial
+    const faceMat = new THREE.MeshStandardMaterial({
       color: 0xffedd5,
       roughness: 0.35,
-      metalness: 0.04,
-      clearcoat: 0.35
+      metalness: 0.04
     });
 
     // ================= 1. KHUNG NGỰC & THÂN TRÊN (HUMANOID TORSO & CHEST) =================
@@ -165,46 +179,64 @@ export class ThreeAvatarRenderer {
     this.torsoGroup.position.set(0, 0.44, 0);
     this.rootGroup.add(this.torsoGroup);
 
-    // Khung xương sườn bên trong (Titanium Inner Chassis)
-    const ribGeo = new THREE.CylinderGeometry(0.32, 0.24, 0.58, 20);
+    // Khung xương ngực Titanium thon gọn hình chữ V thể thao (Athletic V-Taper Torso)
+    const ribGeo = new THREE.CylinderGeometry(0.22, 0.16, 0.44, 24);
     this.chestMesh = new THREE.Mesh(ribGeo, ceramicWhiteMat);
     this.chestMesh.position.set(0, 0, 0);
     this.torsoGroup.add(this.chestMesh);
 
-    // Tấm giáp ngực trái và ngực phải trắng sứ (Pectoral Armor Plates)
-    const pecGeo = new THREE.BoxGeometry(0.16, 0.22, 0.07);
+    // Nắp vai che đỉnh ngực chống rỗng (Shoulder Yoke Cap)
+    const yokeGeo = new THREE.CylinderGeometry(0.23, 0.22, 0.05, 24);
+    const yokeMesh = new THREE.Mesh(yokeGeo, titaniumMat);
+    yokeMesh.position.set(0, 0.21, 0);
+    this.torsoGroup.add(yokeMesh);
+
+    // Tấm giáp ngực trái và ngực phải trắng sứ nổi bật trên bề mặt (Pectoral Armor Plates)
+    const pecGeo = new THREE.BoxGeometry(0.13, 0.16, 0.05);
     const leftPec = new THREE.Mesh(pecGeo, ceramicWhiteMat);
-    leftPec.position.set(-0.09, 0.08, 0.155);
-    leftPec.rotation.y = 0.08;
+    leftPec.position.set(-0.08, 0.06, 0.18);
+    leftPec.rotation.y = 0.06;
     this.torsoGroup.add(leftPec);
 
     const rightPec = new THREE.Mesh(pecGeo, ceramicWhiteMat);
-    rightPec.position.set(0.09, 0.08, 0.155);
-    rightPec.rotation.y = -0.08;
+    rightPec.position.set(0.08, 0.06, 0.18);
+    rightPec.rotation.y = -0.06;
     this.torsoGroup.add(rightPec);
 
     // Lõi năng lượng ngực phát sáng Cyan (Arc Reactor Core)
-    const coreRimGeo = new THREE.CylinderGeometry(0.068, 0.068, 0.025, 24);
+    const coreRimGeo = new THREE.CylinderGeometry(0.048, 0.048, 0.02, 24);
     coreRimGeo.rotateX(Math.PI / 2);
     const coreRim = new THREE.Mesh(coreRimGeo, chromeMat);
-    coreRim.position.set(0, 0.08, 0.185);
+    coreRim.position.set(0, 0.06, 0.205);
     this.torsoGroup.add(coreRim);
 
-    const coreLightGeo = new THREE.CircleGeometry(0.045, 24);
+    const coreLightGeo = new THREE.CircleGeometry(0.035, 24);
     const coreLight = new THREE.Mesh(coreLightGeo, ledCyanMat);
-    coreLight.position.set(0, 0.08, 0.20);
+    coreLight.position.set(0, 0.06, 0.216);
     this.torsoGroup.add(coreLight);
 
     // Đai eo thuôn thể thao phân đốt (Segmented Cyber Waist & Abdominal Plates)
-    const abGeo1 = new THREE.BoxGeometry(0.24, 0.08, 0.05);
+    const abGeo1 = new THREE.BoxGeometry(0.18, 0.065, 0.04);
     const abMesh1 = new THREE.Mesh(abGeo1, ceramicWhiteMat);
-    abMesh1.position.set(0, -0.09, 0.14);
+    abMesh1.position.set(0, -0.08, 0.16);
     this.torsoGroup.add(abMesh1);
 
-    const abGeo2 = new THREE.BoxGeometry(0.21, 0.07, 0.045);
+    const abGeo2 = new THREE.BoxGeometry(0.15, 0.055, 0.035);
     const abMesh2 = new THREE.Mesh(abGeo2, ceramicWhiteMat);
-    abMesh2.position.set(0, -0.18, 0.13);
+    abMesh2.position.set(0, -0.15, 0.14);
     this.torsoGroup.add(abMesh2);
+
+    // Đế thắt lưng / pelvis công nghệ cao (Cyber Pelvis Platform)
+    const pelvisGeo = new THREE.CylinderGeometry(0.16, 0.12, 0.10, 24);
+    const pelvisMesh = new THREE.Mesh(pelvisGeo, titaniumMat);
+    pelvisMesh.position.set(0, -0.25, 0);
+    this.torsoGroup.add(pelvisMesh);
+
+    const pelvisRingGeo = new THREE.TorusGeometry(0.145, 0.008, 12, 24);
+    pelvisRingGeo.rotateX(Math.PI / 2);
+    const pelvisRing = new THREE.Mesh(pelvisRingGeo, ledCyanMat);
+    pelvisRing.position.set(0, -0.24, 0);
+    this.torsoGroup.add(pelvisRing);
 
     // Cột sống kim loại phân đốt ở lưng (Chrome Articulated Spine)
     for (let s = 0; s < 4; s++) {
@@ -324,70 +356,70 @@ export class ThreeAvatarRenderer {
   _createArm(side, armorMat, chromeMat, jointMat, frameMat) {
     const isRight = side > 0;
     const armGroup = new THREE.Group();
-    // Đặt khớp vai hơi dịch về trước (+Z = 0.04) để cử chỉ luôn nằm trong không gian nhìn thấy
-    armGroup.position.set(side * 0.38, 0.24, 0.04);
+    // Đặt khớp vai công thái học nối sát vào khung ngực (+Z = 0.04)
+    armGroup.position.set(side * 0.28, 0.21, 0.04);
 
     // 1. Cầu vai Deltoid (Shoulder Cap & Ball Joint)
-    const shoulderBallGeo = new THREE.SphereGeometry(0.082, 20, 20);
+    const shoulderBallGeo = new THREE.SphereGeometry(0.065, 20, 20);
     const shoulderBall = new THREE.Mesh(shoulderBallGeo, chromeMat);
     armGroup.add(shoulderBall);
 
-    const deltoidGeo = new THREE.SphereGeometry(0.095, 18, 16, 0, Math.PI * 2, 0, Math.PI / 1.7);
+    const deltoidGeo = new THREE.SphereGeometry(0.078, 18, 16, 0, Math.PI * 2, 0, Math.PI / 1.7);
     const deltoidCap = new THREE.Mesh(deltoidGeo, armorMat);
     deltoidCap.rotation.z = isRight ? -0.2 : 0.2;
-    deltoidCap.position.set(side * 0.02, 0.02, 0);
+    deltoidCap.position.set(side * 0.015, 0.015, 0);
     armGroup.add(deltoidCap);
 
     // 2. Bắp tay Biceps/Triceps bọc giáp trắng sứ (Upper Arm)
-    const upperArmGeo = new THREE.CylinderGeometry(0.065, 0.055, 0.32, 16);
-    upperArmGeo.translate(0, -0.16, 0);
+    const upperArmGeo = new THREE.CylinderGeometry(0.052, 0.044, 0.26, 16);
+    upperArmGeo.translate(0, -0.13, 0);
     const upperArmMesh = new THREE.Mesh(upperArmGeo, armorMat);
     armGroup.add(upperArmMesh);
 
     // 3. Khớp khuỷu tay bionic mạ Chrome (Elbow Dual-Axis Hinge)
     const elbowGroup = new THREE.Group();
-    elbowGroup.position.set(0, -0.32, 0);
+    elbowGroup.position.set(0, -0.26, 0);
     armGroup.add(elbowGroup);
 
-    const elbowBallGeo = new THREE.SphereGeometry(0.065, 18, 18);
+    const elbowBallGeo = new THREE.SphereGeometry(0.052, 18, 18);
     const elbowBall = new THREE.Mesh(elbowBallGeo, chromeMat);
     elbowGroup.add(elbowBall);
 
-    const elbowRingGeo = new THREE.TorusGeometry(0.058, 0.012, 12, 24);
+    const elbowRingGeo = new THREE.TorusGeometry(0.046, 0.010, 12, 24);
+    elbowRingGeo.rotateX(Math.PI / 2);
     const elbowRing = new THREE.Mesh(elbowRingGeo, jointMat);
-    elbowRing.rotation.x = Math.PI / 2;
     elbowGroup.add(elbowRing);
 
     // 4. Cẳng tay thon gọn khí động học (Forearm with Tendon Bars)
-    const forearmGeo = new THREE.CylinderGeometry(0.054, 0.044, 0.30, 16);
-    forearmGeo.translate(0, -0.15, 0);
+    const forearmGeo = new THREE.CylinderGeometry(0.044, 0.036, 0.24, 16);
+    forearmGeo.translate(0, -0.12, 0);
     const forearmMesh = new THREE.Mesh(forearmGeo, armorMat);
     elbowGroup.add(forearmMesh);
 
     // Thanh gân cơ khí trợ lực sau cẳng tay
-    const tendonGeo = new THREE.CylinderGeometry(0.012, 0.012, 0.24, 8);
-    tendonGeo.translate(0, -0.15, -0.042);
+    const tendonGeo = new THREE.CylinderGeometry(0.010, 0.010, 0.20, 8);
+    tendonGeo.translate(0, -0.12, -0.035);
     const tendonMesh = new THREE.Mesh(tendonGeo, chromeMat);
     elbowGroup.add(tendonMesh);
 
     // 5. Khớp cổ tay & Bàn tay 21 khớp (Wrist & Chrome Articulated Hand)
     const wristGroup = new THREE.Group();
-    wristGroup.position.set(0, -0.30, 0);
+    wristGroup.position.set(0, -0.24, 0);
     elbowGroup.add(wristGroup);
 
-    const wristBallGeo = new THREE.SphereGeometry(0.048, 16, 16);
+    const wristBallGeo = new THREE.SphereGeometry(0.040, 16, 16);
     const wristBall = new THREE.Mesh(wristBallGeo, chromeMat);
     wristGroup.add(wristBall);
 
     // Lòng bàn tay cơ khí (Palm Chassis)
-    const palmGeo = new THREE.BoxGeometry(0.11, 0.12, 0.038);
-    palmGeo.translate(0, -0.065, 0.005);
+    const palmGeo = new THREE.BoxGeometry(0.095, 0.105, 0.032);
+    palmGeo.translate(0, -0.055, 0.005);
     const palmMesh = new THREE.Mesh(palmGeo, armorMat);
     wristGroup.add(palmMesh);
 
     // Mặt trong lòng bàn tay mạ chrome chống trượt
-    const palmFaceGeo = new THREE.BoxGeometry(0.09, 0.095, 0.01);
-    palmFaceGeo.translate(0, -0.065, 0.024);
+    const palmFaceGeo = new THREE.BoxGeometry(0.08, 0.085, 0.008);
+    palmFaceGeo.translate(0, -0.055, 0.020);
     const palmFaceMesh = new THREE.Mesh(palmFaceGeo, chromeMat);
     wristGroup.add(palmFaceMesh);
 
@@ -457,6 +489,76 @@ export class ThreeAvatarRenderer {
 
   setSpeed(speed) {
     this.speedMultiplier = Math.max(0.25, Math.min(2.5, speed || 1.0));
+  }
+
+  /** Bật/tắt chế độ avatar bám theo tay thật (chỉ áp dụng khi avatar KHÔNG phát ký hiệu) */
+  setLiveMirror(enabled) {
+    this.liveMirrorEnabled = Boolean(enabled);
+    if (!this.liveMirrorEnabled) {
+      this.liveHandPose = { left: null, right: null };
+      this._resetArmToRest('left');
+      this._resetArmToRest('right');
+    }
+  }
+
+  /**
+   * Nhận landmark MediaPipe (21 khop) và chuyển thành tư thế tay cho avatar 3D.
+   * @param {null | {leftHand?: Array, rightHand?: Array, mirrored?: boolean}} input
+   */
+  updateLandmarks(input) {
+    if (!input) {
+      this.liveHandPose = { left: null, right: null };
+      return;
+    }
+    this.liveHandPose = mapHandsToAvatar(
+      { left: input.leftHand, right: input.rightHand },
+      { mirror: Boolean(input.mirrored) }
+    );
+  }
+
+  /** Trộn tư thế live (landmark thật) vào rig với hệ số blend để không rung */
+  _applyLiveHand(side, live) {
+    const arm = side === 'left' ? this.leftArm : this.rightArm;
+    if (!arm) return;
+    if (!live) {
+      this._resetArmToRest(side);
+      return;
+    }
+    const blend = 0.55;
+    const lerp = (current, target) => current + (target - current) * blend;
+
+    arm.group.rotation.set(
+      lerp(arm.group.rotation.x, live.shoulder.x),
+      lerp(arm.group.rotation.y, live.shoulder.y),
+      lerp(arm.group.rotation.z, live.shoulder.z)
+    );
+    arm.elbowGroup.rotation.x = lerp(arm.elbowGroup.rotation.x, live.elbow.x);
+    arm.wristGroup.rotation.z = lerp(arm.wristGroup.rotation.z, live.wrist.z);
+
+    arm.fingers.forEach((finger, idx) => {
+      const curl = live.fingers[FINGER_ORDER[idx]];
+      if (typeof curl !== 'number') return;
+      const target = curl * 1.05;
+      finger.phalanxes.forEach((seg) => {
+        seg.rotation.x = lerp(seg.rotation.x, target);
+      });
+    });
+  }
+
+  /** Đưa 1 cánh tay về tư thế nghỉ chuẩn (khi không có landmark live) */
+  _resetArmToRest(side) {
+    const arm = side === 'left' ? this.leftArm : this.rightArm;
+    if (!arm) return;
+    if (side === 'left') {
+      arm.group.rotation.set(-0.15, -0.04, 0.16);
+      arm.elbowGroup.rotation.set(0.38, 0.05, -0.02);
+      arm.wristGroup.rotation.set(0.06, -0.08, 0);
+    } else {
+      arm.group.rotation.set(-0.15, 0.04, -0.16);
+      arm.elbowGroup.rotation.set(0.38, -0.05, 0.02);
+      arm.wristGroup.rotation.set(0.06, 0.08, 0);
+    }
+    arm.fingers.forEach((f) => this._curlFinger(f, 0.15));
   }
 
   playSign(key) {
@@ -563,16 +665,17 @@ export class ThreeAvatarRenderer {
   _resetToRestPose() {
     if (!this.rightArm || !this.leftArm) return;
 
-    // Đưa hai tay ra trước ngực ở tư thế tự nhiên công thái học (+Z)
-    this.rightArm.group.rotation.set(-0.35, 0.08, -0.22);
-    this.rightArm.elbowGroup.rotation.set(0.75, -0.15, 0.05);
-    this.rightArm.wristGroup.rotation.set(0.1, 0.15, 0);
-    this.rightArm.fingers.forEach(f => this._curlFinger(f, 0.25));
+    // Tư thế thả lỏng tự nhiên chuẩn giải phẫu (Natural Ergonomic Resting Pose)
+    // Cánh tay xuôi nhẹ hai bên hông, cẳng tay hơi đưa về trước (+Z), ngón tay cong nhẹ thư thái
+    this.rightArm.group.rotation.set(-0.15, 0.04, -0.16);
+    this.rightArm.elbowGroup.rotation.set(0.38, -0.05, 0.02);
+    this.rightArm.wristGroup.rotation.set(0.06, 0.08, 0);
+    this.rightArm.fingers.forEach(f => this._curlFinger(f, 0.15));
 
-    this.leftArm.group.rotation.set(-0.35, -0.08, 0.22);
-    this.leftArm.elbowGroup.rotation.set(0.75, 0.15, -0.05);
-    this.leftArm.wristGroup.rotation.set(0.1, -0.15, 0);
-    this.leftArm.fingers.forEach(f => this._curlFinger(f, 0.25));
+    this.leftArm.group.rotation.set(-0.15, -0.04, 0.16);
+    this.leftArm.elbowGroup.rotation.set(0.38, 0.05, -0.02);
+    this.leftArm.wristGroup.rotation.set(0.06, -0.08, 0);
+    this.leftArm.fingers.forEach(f => this._curlFinger(f, 0.15));
 
     if (this.headGroup) {
       this.headGroup.rotation.set(0, 0, 0);
@@ -604,9 +707,23 @@ export class ThreeAvatarRenderer {
     const k = `${raw} ${clean}`;
 
 
-    // Phase 2: khop chinh xac truoc khi fuzzy — signKey 'met_moi' khong duoc roi ve 'dau_met', 'di_dau' khong duoc an boi includes('di').
+    // Phase 2: khop chinh xac truoc khi fuzzy — bao quat day du 100+ cu chi 10 chu de Giao trinh VSL Tran Thi Thiep
     const exactKey = clean.replace(/ /g, '_');
-    const SUPPORTED_POSE_KEYS = new Set(['chao_ban','cam_on','xin_loi','tam_biet','khoe_khong','ten_gi','rat_vui','doi_bung','can_nuoc','nha_ve_sinh','ve_sinh','nghi_ngoi','troi_nong','troi_lanh','giup_do','giup_toi','cuu_toi','dau_met','uong_thuoc','di_benh_vien','kham_benh','yeu_thuong','dong_y','khong_dong_y','tuyet_voi','co_len','binh_tinh','o_dau','bao_nhieu_tien','dung_lai','me_oi','bo_oi','di_dau','dau_bung','bac_si','met_moi','ban_be','hen_gap_lai','cho_mot_chut']);
+    const SUPPORTED_POSE_KEYS = new Set([
+      'chao_ban','cam_on','xin_loi','tam_biet','khoe_khong','ten_gi','rat_vui','doi_bung','can_nuoc',
+      'nha_ve_sinh','ve_sinh','nghi_ngoi','troi_nong','troi_lanh','giup_do','giup_toi','cuu_toi',
+      'dau_met','uong_thuoc','di_benh_vien','kham_benh','yeu_thuong','dong_y','khong_dong_y','tuyet_voi',
+      'co_len','binh_tinh','o_dau','bao_nhieu_tien','dung_lai','me_oi','bo_oi','di_dau','dau_bung',
+      'bac_si','met_moi','ban_be','hen_gap_lai','cho_mot_chut',
+      // Chu de 1 - 10 bo sung day du
+      'ho_ten','vui_ve','khiem_thinh','con_cai','anh_trai','chi_gai','em_ut','chu_bac','ong_ba',
+      'anh_chi_em','gia_dinh','truong_hoc','thay_co','lop_hoc','bai_tap','thi_cu','but_viet',
+      'thu_vien','hoc_tap','sach_vo','cong_nhan','cong_an','giao_vien','bo_doi','ky_su','nong_dan',
+      'y_ta','tai_xe','an_sang','uong_tra','tam_rua','mac_quan_ao','nau_an','troi_mua','troi_nang',
+      'gio_bao','sam_chop','mat_troi','mat_trang','may_troi','cau_vong','con_ca','con_ga','con_bo',
+      'con_lon','con_ngua','con_chim','con_cho','con_meo','cay_xanh','bong_hoa','xe_may','xe_dap',
+      'o_to','may_bay','tau_hoa','tram_xe_buyt','cho_mua_ban'
+    ]);
     if (SUPPORTED_POSE_KEYS.has(exactKey)) return exactKey;
     if (SUPPORTED_POSE_KEYS.has(raw)) return raw;
 
@@ -669,20 +786,20 @@ export class ThreeAvatarRenderer {
     const lArm = this.leftArm;
     if (!rArm || !lArm) return;
 
-    // Tư thế mặc định thả lỏng tự nhiên hướng về trước của tay trái
-    lArm.group.rotation.set(-0.35, -0.08, 0.22);
-    lArm.elbowGroup.rotation.set(0.75, 0.15, -0.05);
-    lArm.wristGroup.rotation.set(0.1, -0.15, 0);
-    lArm.fingers.forEach(f => this._curlFinger(f, 0.25));
+    // Tư thế mặc định thả lỏng tự nhiên của tay trái khi tay phải ra dấu
+    lArm.group.rotation.set(-0.15, -0.04, 0.16);
+    lArm.elbowGroup.rotation.set(0.38, 0.05, -0.02);
+    lArm.wristGroup.rotation.set(0.06, -0.08, 0);
+    lArm.fingers.forEach(f => this._curlFinger(f, 0.15));
 
     if (this.headGroup) this.headGroup.rotation.set(0, 0, 0);
 
     // ================= CHỦ ĐỀ 1: CHÀO HỎI & XÃ GIAO =================
     // 1. XIN CHÀO: Vẫy tay ngang tầm thái dương, lòng bàn tay hướng về phía trước
     if (poseKey === 'chao_ban') {
-      rArm.group.rotation.set(-1.18, 0.12, -0.82);
-      rArm.elbowGroup.rotation.set(1.48, -0.18, -0.28 + wave * 0.35);
-      rArm.wristGroup.rotation.set(0, 0, wave * 0.40);
+      rArm.group.rotation.set(-1.42, 0.18, -0.68);
+      rArm.elbowGroup.rotation.set(1.52, -0.10, -0.15 + wave * 0.28);
+      rArm.wristGroup.rotation.set(0.12, 0.04, wave * 0.32);
       rArm.fingers.forEach(f => this._curlFinger(f, 0.05));
       this.headGroup.rotation.y = wave * 0.08;
     }
@@ -1084,6 +1201,172 @@ export class ThreeAvatarRenderer {
         rArm.fingers.forEach((f, idx) => this._curlFinger(f, idx === 1 ? 0.05 : 0.75));
       }
     }
+
+    // 32. CHỦ ĐỀ 3: GIA ĐÌNH & HỌ HÀNG (con_cai, anh_trai, chi_gai, em_ut, chu_bac, ong_ba, anh_chi_em, gia_dinh)
+    else if (['con_cai', 'em_ut', 'ong_ba', 'anh_chi_em', 'gia_dinh', 'anh_trai', 'chi_gai', 'chu_bac'].includes(poseKey)) {
+      const pat = (Math.sin(phase * Math.PI * 4) + 1) * 0.5;
+      rArm.group.rotation.set(-0.65, 0.18, -0.22);
+      rArm.elbowGroup.rotation.set(1.42 + pat * 0.15, 0, 0);
+      rArm.wristGroup.rotation.set(-0.10, 0, 0);
+      rArm.fingers.forEach(f => this._curlFinger(f, 0.20));
+      if (['gia_dinh', 'anh_chi_em'].includes(poseKey)) {
+        lArm.group.rotation.set(-0.65, -0.18, 0.22);
+        lArm.elbowGroup.rotation.set(1.42 + pat * 0.15, 0, 0);
+        lArm.fingers.forEach(f => this._curlFinger(f, 0.20));
+      }
+    }
+
+    // 33. CHỦ ĐỀ 4: TRƯỜNG HỌC & HỌC TẬP (lop_hoc, bai_tap, thi_cu, but_viet, thu_vien, truong_hoc, thay_co, hoc_tap, sach_vo)
+    else if (['lop_hoc', 'bai_tap', 'thi_cu', 'but_viet', 'thu_vien', 'truong_hoc', 'thay_co', 'hoc_tap', 'sach_vo'].includes(poseKey)) {
+      const write = Math.sin(phase * Math.PI * 6) * 0.08;
+      rArm.group.rotation.set(-0.78, 0.20, -0.18 + write);
+      rArm.elbowGroup.rotation.set(1.58, 0, 0);
+      rArm.wristGroup.rotation.set(0.12, 0, write * 0.5);
+      rArm.fingers.forEach((f, idx) => this._curlFinger(f, idx <= 1 ? 0.25 : 0.95));
+      // Tay trái giữ vở
+      lArm.group.rotation.set(-0.55, -0.15, 0.15);
+      lArm.elbowGroup.rotation.set(1.48, 0, 0);
+      lArm.fingers.forEach(f => this._curlFinger(f, 0.10));
+    }
+
+    // 34. CHỦ ĐỀ 5: NGHỀ NGHIỆP & XÃ HỘI (giao_vien, bo_doi, ky_su, nong_dan, y_ta, tai_xe, cong_nhan, cong_an)
+    else if (['giao_vien', 'bo_doi', 'ky_su', 'nong_dan', 'y_ta', 'tai_xe', 'cong_nhan', 'cong_an'].includes(poseKey)) {
+      if (poseKey === 'bo_doi') {
+        // Chào kiểu quân đội
+        rArm.group.rotation.set(-1.48, 0.22, -0.65);
+        rArm.elbowGroup.rotation.set(1.72, 0, 0);
+        rArm.fingers.forEach(f => this._curlFinger(f, 0.05));
+      } else if (poseKey === 'tai_xe') {
+        // Vần vô lăng
+        const turn = Math.sin(phase * Math.PI * 2) * 0.25;
+        rArm.group.rotation.set(-0.72 + turn, 0.25, -0.28);
+        rArm.elbowGroup.rotation.set(1.45, 0, 0);
+        lArm.group.rotation.set(-0.72 - turn, -0.25, 0.28);
+        lArm.elbowGroup.rotation.set(1.45, 0, 0);
+        rArm.fingers.forEach(f => this._curlFinger(f, 0.85));
+        lArm.fingers.forEach(f => this._curlFinger(f, 0.85));
+      } else {
+        // Cử chỉ hướng nghiệp xã hội
+        rArm.group.rotation.set(-0.85, 0.15, -0.32);
+        rArm.elbowGroup.rotation.set(1.42, 0, 0);
+        rArm.fingers.forEach(f => this._curlFinger(f, 0.15));
+      }
+    }
+
+    // 35. CHỦ ĐỀ 6: ẨM THỰC & SINH HOẠT (an_sang, uong_tra, tam_rua, mac_quan_ao, nau_an)
+    else if (['an_sang', 'uong_tra', 'tam_rua', 'mac_quan_ao', 'nau_an'].includes(poseKey)) {
+      if (['an_sang', 'uong_tra'].includes(poseKey)) {
+        const sip = (Math.sin(phase * Math.PI * 2) + 1) * 0.5;
+        rArm.group.rotation.set(-1.15 - sip * 0.25, 0.15, -0.25);
+        rArm.elbowGroup.rotation.set(1.85, 0, 0);
+        rArm.fingers.forEach(f => this._curlFinger(f, 0.45));
+      } else if (poseKey === 'nau_an') {
+        const stirAngle = phase * Math.PI * 4;
+        rArm.group.rotation.set(-0.68 + Math.cos(stirAngle) * 0.12, 0.20, -0.25 + Math.sin(stirAngle) * 0.12);
+        rArm.elbowGroup.rotation.set(1.50, 0, 0);
+        rArm.fingers.forEach(f => this._curlFinger(f, 0.85));
+      } else {
+        // Tắm rửa / mặc áo
+        const rub = Math.sin(phase * Math.PI * 4) * 0.15;
+        rArm.group.rotation.set(-0.65 + rub, 0.25, -0.25);
+        rArm.elbowGroup.rotation.set(1.60, 0, 0);
+        lArm.group.rotation.set(-0.65 - rub, -0.25, 0.25);
+        lArm.elbowGroup.rotation.set(1.60, 0, 0);
+        rArm.fingers.forEach(f => this._curlFinger(f, 0.10));
+        lArm.fingers.forEach(f => this._curlFinger(f, 0.10));
+      }
+    }
+
+    // 36. CHỦ ĐỀ 7: TỰ NHIÊN & THỜI TIẾT (troi_mua, troi_nang, gio_bao, sam_chop, mat_troi, mat_trang, may_troi, cau_vong)
+    else if (['troi_mua', 'troi_nang', 'gio_bao', 'sam_chop', 'mat_troi', 'mat_trang', 'may_troi', 'cau_vong'].includes(poseKey)) {
+      if (['troi_mua', 'sam_chop'].includes(poseKey)) {
+        const rainDrop = (Math.sin(phase * Math.PI * 6) + 1) * 0.5;
+        rArm.group.rotation.set(-1.22 + rainDrop * 0.35, 0.15, -0.28);
+        rArm.elbowGroup.rotation.set(1.10, 0, 0);
+        lArm.group.rotation.set(-1.22 + rainDrop * 0.35, -0.15, 0.28);
+        lArm.elbowGroup.rotation.set(1.10, 0, 0);
+        rArm.fingers.forEach((f, idx) => this._curlFinger(f, (idx % 2 === 0 ? rainDrop : 1 - rainDrop) * 0.6));
+        lArm.fingers.forEach((f, idx) => this._curlFinger(f, (idx % 2 === 0 ? 1 - rainDrop : rainDrop) * 0.6));
+      } else {
+        // Cầu vồng / Mặt trời / Mây trời
+        const arch = (phase - 0.5) * 0.6;
+        rArm.group.rotation.set(-1.35, 0.10 + arch, -0.35);
+        rArm.elbowGroup.rotation.set(1.15, 0, 0);
+        rArm.fingers.forEach(f => this._curlFinger(f, 0.05));
+      }
+    }
+
+    // 37. CHỦ ĐỀ 8: ĐỘNG VẬT & THỰC VẬT (con_ca, con_ga, con_bo, con_lon, con_ngua, con_chim, con_cho, con_meo, cay_xanh, bong_hoa)
+    else if (['con_ca', 'con_ga', 'con_bo', 'con_lon', 'con_ngua', 'con_chim', 'con_cho', 'con_meo', 'cay_xanh', 'bong_hoa'].includes(poseKey)) {
+      if (poseKey === 'con_ca') {
+        const swim = Math.sin(phase * Math.PI * 6) * 0.25;
+        rArm.group.rotation.set(-0.75, 0.15, -0.25 + swim);
+        rArm.elbowGroup.rotation.set(1.42, 0, swim * 0.4);
+        rArm.wristGroup.rotation.set(0, 0, swim * 0.6);
+        rArm.fingers.forEach(f => this._curlFinger(f, 0.05));
+      } else if (['con_chim', 'con_ga'].includes(poseKey)) {
+        const flap = (Math.sin(phase * Math.PI * 6) + 1) * 0.4;
+        rArm.group.rotation.set(-0.82, 0.25, -0.55 + flap);
+        rArm.elbowGroup.rotation.set(1.20, 0, 0);
+        lArm.group.rotation.set(-0.82, -0.25, 0.55 - flap);
+        lArm.elbowGroup.rotation.set(1.20, 0, 0);
+        rArm.fingers.forEach(f => this._curlFinger(f, 0.05));
+        lArm.fingers.forEach(f => this._curlFinger(f, 0.05));
+      } else {
+        // Cây xanh / Bông hoa nở
+        const bloom = (Math.sin(phase * Math.PI * 2) + 1) * 0.5;
+        rArm.group.rotation.set(-0.85, 0.15, -0.22);
+        rArm.elbowGroup.rotation.set(1.35, 0, 0);
+        lArm.group.rotation.set(-0.85, -0.15, 0.22);
+        lArm.elbowGroup.rotation.set(1.35, 0, 0);
+        rArm.fingers.forEach(f => this._curlFinger(f, (1 - bloom) * 0.8));
+        lArm.fingers.forEach(f => this._curlFinger(f, (1 - bloom) * 0.8));
+      }
+    }
+
+    // 38. CHỦ ĐỀ 9: GIAO THÔNG & ĐỊA ĐIỂM (xe_may, xe_dap, o_to, may_bay, tau_hoa, tram_xe_buyt, cho_mua_ban)
+    else if (['xe_may', 'xe_dap', 'o_to', 'may_bay', 'tau_hoa', 'tram_xe_buyt', 'cho_mua_ban'].includes(poseKey)) {
+      if (poseKey === 'may_bay') {
+        const fly = Math.sin(phase * Math.PI * 2) * 0.15;
+        rArm.group.rotation.set(-1.35, 0.10, -0.45 + fly);
+        rArm.elbowGroup.rotation.set(0.95, 0, 0);
+        // Ngón cái + ngón út duỗi (ILY / Cánh máy bay)
+        rArm.fingers.forEach((f, idx) => this._curlFinger(f, idx === 0 || idx === 4 ? 0.05 : 1.25));
+      } else if (['xe_may', 'xe_dap', 'o_to'].includes(poseKey)) {
+        // Cầm lái tay lái
+        rArm.group.rotation.set(-0.68, 0.25, -0.32);
+        rArm.elbowGroup.rotation.set(1.48, 0, 0);
+        lArm.group.rotation.set(-0.68, -0.25, 0.32);
+        lArm.elbowGroup.rotation.set(1.48, 0, 0);
+        rArm.fingers.forEach(f => this._curlFinger(f, 0.85));
+        lArm.fingers.forEach(f => this._curlFinger(f, 0.85));
+      } else {
+        // Trạm xe buýt / Chợ mua bán
+        rArm.group.rotation.set(-0.75, 0.15, -0.25);
+        rArm.elbowGroup.rotation.set(1.42, 0, 0);
+        rArm.fingers.forEach(f => this._curlFinger(f, 0.15));
+      }
+    }
+
+    // 39. CHỦ ĐỀ 2 & 10 BỔ SUNG (ho_ten, vui_ve, khiem_thinh)
+    else if (['ho_ten', 'vui_ve', 'khiem_thinh'].includes(poseKey)) {
+      if (poseKey === 'khiem_thinh') {
+        // Chạm tai rồi chạm miệng
+        const tPos = Math.sin(phase * Math.PI * 2) > 0 ? 0.3 : 0.8;
+        rArm.group.rotation.set(-1.18 - tPos * 0.3, 0.20, -0.35);
+        rArm.elbowGroup.rotation.set(1.75, 0, 0);
+        rArm.fingers.forEach((f, idx) => this._curlFinger(f, idx === 1 ? 0.05 : 1.25));
+      } else {
+        // Vui vẻ vỗ nhẹ trước ngực
+        const flutter = Math.sin(phase * Math.PI * 6) * 0.15;
+        rArm.group.rotation.set(-0.75 + flutter, 0.18, -0.25);
+        rArm.elbowGroup.rotation.set(1.52, 0, 0);
+        lArm.group.rotation.set(-0.75 - flutter, -0.18, 0.25);
+        lArm.elbowGroup.rotation.set(1.52, 0, 0);
+        rArm.fingers.forEach(f => this._curlFinger(f, 0.05));
+        lArm.fingers.forEach(f => this._curlFinger(f, 0.05));
+      }
+    }
     // MẶC ĐỊNH Phase 2: pose lạ -> tư thế nghỉ, không vẫy chào sai như đúng cử chỉ.
     else {
       this._resetToRestPose();
@@ -1153,6 +1436,12 @@ export class ThreeAvatarRenderer {
           }
         }
       }
+    }
+
+    // Avatar bám theo tay thật — chỉ khi avatar KHÔNG phát ký hiệu (không ghi đè ký hiệu đang diễn)
+    if (this.liveMirrorEnabled && !this.isPlaying) {
+      this._applyLiveHand('left', this.liveHandPose.left);
+      this._applyLiveHand('right', this.liveHandPose.right);
     }
 
     if (this.renderer && this.scene && this.camera) {

@@ -1,12 +1,15 @@
 /**
  * HandEngine: Nhận diện 21 khớp bàn tay (HandLandmarker)
  * Chạy ở chế độ VIDEO bằng GPU WebGL, độ trễ cực thấp < 10-15ms
+ * Tích hợp: FrameQualityChecker (Quality Gate 3) + OneEuroFilter (temporal smoothing)
  */
 
 import { HandLandmarker } from '@mediapipe/tasks-vision';
 import { getWasmFileset } from './mediapipeLoader.js';
 import { PATHS } from '../config/constants.js';
 import { PrimarySignerTracker } from './primarySignerTracker.js';
+import { FrameQualityChecker } from './filters/frameQualityChecker.ts';
+import { HandOneEuroFilter } from './filters/oneEuroFilter.ts';
 export { kinematicInfillHandLandmarks, isLandmarkValid } from './kinematicInfiller.js';
 
 export class HandEngine {
@@ -15,6 +18,13 @@ export class HandEngine {
     this.isReady = false;
     this.isLoading = false;
     this.primaryTracker = new PrimarySignerTracker();
+    this.frameQualityChecker = new FrameQualityChecker();
+    // MOI BONG TAY dung mot bo One-Euro rieng (truoc day chi landmarks[0] duoc loc,
+    // tay phu khong duoc loc => tin hieu rung khong duoc khu).
+    this.oneEuroFilters = [new HandOneEuroFilter(), new HandOneEuroFilter()];
+    this.frameCounter = 0;
+    this.lastQualityFlags = null;
+    this.lastTimestamp = 0;
   }
 
   async initialize(onProgress = () => {}) {
@@ -39,14 +49,13 @@ export class HandEngine {
           delegate: delegate
         },
         runningMode: 'VIDEO',
-        numHands: 2, // 2 bàn tay tối ưu tốc độ 60 FPS, không gây giật lag
+        numHands: 2,
         minHandDetectionConfidence: minConfidence,
         minHandPresenceConfidence: minConfidence,
         minTrackingConfidence: minConfidence
       });
     };
 
-    // Chiến lược 4 tầng phục hồi tự động (Local GPU -> Local CPU -> Google CDN GPU -> Google CDN CPU)
     try {
       this.landmarker = await tryCreate(PATHS.MODELS.HAND, 'GPU', 0.35);
     } catch (errLocalGpu) {
@@ -66,14 +75,67 @@ export class HandEngine {
 
   detect(canvasElement, timestamp) {
     if (!this.isReady || !this.landmarker) return null;
-    return this.landmarker.detectForVideo(canvasElement, timestamp);
+    
+    const result = this.landmarker.detectForVideo(canvasElement, timestamp);
+    this.frameCounter++;
+    
+    // Apply One-Euro Filter cho TAT CA cac tay (truoc day chi tay 0 duoc loc)
+    if (result && result.landmarks && result.landmarks.length > 0) {
+      result.landmarks = result.landmarks.map((handLandmarks, handIdx) => {
+        let filter = this.oneEuroFilters[handIdx];
+        if (!filter) {
+          filter = new HandOneEuroFilter();
+          this.oneEuroFilters[handIdx] = filter;
+        }
+        return filter.filterLandmarks(handLandmarks, timestamp);
+      });
+    }
+    
+    return result;
   }
 
-  classifyHands(landmarks, handedness = [], isFlipped = false, poseLandmarks = null) {
+  classifyHands(landmarks, handedness = [], isFlipped = false, poseLandmarks = null, timestamp = 0, imageWidth = 640, imageHeight = 480) {
     if (!landmarks || landmarks.length === 0) {
-      return { left: null, right: null, noiseHands: [], isLocked: false };
+      return { left: null, right: null, noiseHands: [], isLocked: false, qualityFlags: this.lastQualityFlags };
     }
-    return this.primaryTracker.filterPrimarySigner(landmarks, handedness, isFlipped, poseLandmarks);
+    
+    const classification = this.primaryTracker.filterPrimarySigner(landmarks, handedness, isFlipped, poseLandmarks);
+    
+    // Generate quality flags for Quality Gate 3
+    const qualityFlags = this.lastQualityFlags;
+    
+    return {
+      ...classification,
+      qualityFlags
+    };
+  }
+
+  /**
+   * Quality Gate 3 - danh gia chat luong frame.
+   * Phai goi SAU khi da co pose landmarks (checkFrame can pose de tinh ty le nhin thay).
+   */
+  checkQuality(frameIdx, timestamp, leftHand, rightHand, poseLandmarks = null, imageWidth = 640, imageHeight = 480) {
+    const flags = this.frameQualityChecker.checkFrame(
+      frameIdx, timestamp, leftHand, rightHand, poseLandmarks, imageWidth, imageHeight
+    );
+    this.lastQualityFlags = flags;
+    return flags;
+  }
+  
+  getFrameCounter() {
+    return this.frameCounter;
+  }
+  
+  getLastQualityFlags() {
+    return this.lastQualityFlags;
+  }
+  
+  getFrameQualityChecker() {
+    return this.frameQualityChecker;
+  }
+
+  getOneEuroFilter() {
+    return this.oneEuroFilters[0];
   }
 
   close() {
@@ -83,5 +145,8 @@ export class HandEngine {
       this.isReady = false;
     }
     this.isLoading = false;
+    this.frameQualityChecker.reset();
+    this.oneEuroFilters.forEach((f) => f.reset());
+    this.lastQualityFlags = null;
   }
 }

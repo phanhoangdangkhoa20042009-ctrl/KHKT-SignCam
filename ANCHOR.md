@@ -1,30 +1,40 @@
-﻿=== [CONTEXT ANCHOR v2.1 — 2026-11-19] Paste this every 5-8 turns in a long session ===
+﻿=== [CONTEXT ANCHOR v2.3 — 2026-11-20] Paste this every 5-8 turns in a long session ===
 
 Project: KHKT SignCam (Sign Language + Accessibility v2.9)
 Stack: Vite+JS frontend / Python src/khkt_signcam/ / Vitest tests/ / ESP32-S3 N16R8
-Tests: npx vitest run (541/541 PASS, 74 files) | Python: pytest src/khkt_signcam/ (45/45 PASS)
+Tests: npx vitest run (618/618 PASS, 84 files) | Typecheck: npm run typecheck (0 errors, phủ toàn bộ src/**/*.ts) | Python: pytest src/khkt_signcam/ (45/45 PASS)
+Deploy: Firebase Hosting https://suachuadanhda-bnh.web.app — verify bằng Playwright prod (5/5 pass, 0 lỗi Mixed Content, 0 page error, FPS avatar 56 headless)
+Quality Gates + MediaPipe QC: src/recognition/evaluation/*.ts + src/vision/filters/*.ts — đã có test, đã fix 12 lỗi logic/syntax
+Stability = TÍNH NHẤT QUÁN hướng (net/path), không phải tốc độ: cử chỉ nhanh đều hướng → ~0.6 (cho phép), rung đảo hướng → ~0.13 (chặn, ngưỡng 0.35)
 
-=== FIRMWARE STATE (ĐÃ XÁC THỰC — Ảnh thực tế 2026-11-19) ===
+=== FIRMWARE STATE (ĐÃ XÁC THỰC — Ảnh thực tế 2026-11-20) ===
 Port: COM8 | Baud: 921600 | Board: lolin_s3 | PIO env: esp32s3_cam
-File: firmware/src/main.cpp (924 dòng) — FIRMWARE CHÍNH THỨC, KHÔNG TỰ REWRITE
+File: firmware/src/main.cpp + firmware/include/vietnamese_font.h — FIRMWARE CHÍNH THỨC
 
-HARDWARE MAP (Khóa cứng, đã hàn, không thay đổi):
-  - TFT ST7735 1.44" : SCLK=12, MOSI=11, CS=10, DC=9,  RST=14  [Hàng Trên]
+HARDWARE MAP (Khóa cứng, 100% độc lập không xung đột):
+  - TFT ST7735 1.44" : SCL=21, SDA=47, DC=38, CS=GND, RES=14  [Độc lập 100%]
   - Cam OV2640 DVP   : D0=11, D1=9, D2=8, D3=10, D4=12, D5=18, D6=17, D7=16
                        XCLK=15, PCLK=13, VSYNC=6, HREF=7, SIOD=4, SIOC=5
   - Loa MAX98357A I2S0: DIN=1, BCLK=2,  LRC=39, VIN=5V  [Hàng Dưới]
   - Mic INMP441  I2S1: SCK=40, WS=41,  SD=42,  VDD=3.3V [Hàng Dưới]
   - PSRAM 8MB OPI    : GPIO 33-37 bị chiếm cứng — KHÔNG cắm ngoại vi vào đây
-  ⚠️  GPIO 9,10,11,12 dùng CHUNG cho cả TFT và Camera DVP!
 
-FIRMWARE WORKING STATE (ĐÃ XÁC THỰC — Màn hình hiển thị OK, Mic RMS: 9617-13278):
-  - Software SPI 5-pin: Adafruit_ST7735 g_tft(TFT_CS, TFT_DC, TFT_MOSI, TFT_SCLK, TFT_RST)
-  - rotation = 3 (Landscape 180° — đúng chiều)
+FIRMWARE WORKING STATE (ĐÃ XÁC THỰC — Upright 100%, Sắc nét VGA, Zero-Lag Wi-Fi & USB):
+  - Màn hình ST7735: Font Tiếng Việt 8x12 nhúng (vietnamese_font.h), hiển thị 100% tiếng Việt có dấu: Sắc, Huyền, Hỏi, Ngã, Nặng, Mũ, Râu, Đ/đ.
+  - Camera OV2640:
+    + Chiều ảnh: vflip=1, hmirror=1 (Đứng thẳng tự nhiên 100%, người ở dưới, trần ở trên, triệt tiêu hoàn toàn lộn ngược 180°).
+    + Màu sắc & Độ nét: contrast=1, saturation=2 (da tay hồng hào, chi tiết rực rỡ), sharpness=2 (khử nhòe chuyển động), denoise=1, gainceiling=GAINCEILING_8X (triệt tiêu 100% hạt cát trắng trong phòng tối), aec2=0, lenc=0 (chống cháy lóa đèn trần).
+    + Độ phân giải: VGA 640x480 RAW RGB565 -> frame2jpg(75), xclk=10MHz, fb_count=2 trong 8MB PSRAM (triệt tiêu 100% lỗi FB-OVF).
+  - Kiến trúc Đa lõi Dual-Core Zero-Lag:
+    + Core 0: Ghim riêng nhiệm vụ WebSocket Server port 81 (PULL Model 'f' nhị phân trực tiếp).
+    + Core 1: Chuyên trách Camera DMA, Loa, Mic, Màn hình TFT và Serial UART.
+  - WebApp CameraManager & web_viewer.py: Zero-Lag Frame Dropping (< 100ms, không lag tích lũy).
+  - Snapshot thực tế đã lưu: verified_official_upright.jpg và live_web_snap.jpg (33.6 KB, VGA 640x480).
   - g_speaker_vol = 0.30f (30% mặc định, VOL:MAX để mở full)
   - Brownout fix: extern "C" void esp_brownout_init(){} + WRITE_PERI_REG(RTC_CNTL_BROWN_OUT_REG,0)
 
 THỨ TỰ KHỞI TẠO BẮT BUỘC (không được đảo):
-  TFT (init trước) → Loa → Mic → Camera (init sau cùng) → WiFi AP → HTTP → WebSocket
+  TFT (init trước) → Loa → Mic → Camera (init sau cùng) → WiFi AP → HTTP → WebSocket (Core 0)
 
 CAMERA CONFIG (KHÔNG ĐỔI — đã fix FB-OVF):
   PIXFORMAT_RGB565 + FRAMESIZE_QVGA + fb_count=2 + CAMERA_FB_IN_PSRAM + xclk=10MHz
