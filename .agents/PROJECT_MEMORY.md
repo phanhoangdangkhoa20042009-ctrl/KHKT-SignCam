@@ -17,7 +17,9 @@
 ## 🏛️ L2: KIẾN TRÚC HỆ THỐNG & CODE-GRAPH
 - **Mã nguồn chính:** Vanilla JavaScript (ES6+ Modules), Three.js (WebGL 3D Avatar), MediaPipe Tasks Vision (`@mediapipe/tasks-vision`), Vite 5.4.
 - **Hosting & Deploy:** Firebase Hosting (`suachuadanhda-bnh.web.app`), target `/` và `/spa`. Đã verify bằng Playwright prod config (`playwright.prod.config.ts`): 5/5 pass, 0 lỗi Mixed Content, 0 page error, FPS avatar 56 (headless).
-- **Git baseline (2026-12-02):** `origin/main` = `db0e3eb` (gồm `9c83172` feature Quality Gates + MediaPipe QC). Cây commit build + typecheck + 598 test PASS trên worktree sạch; 0 import còn thiếu.
+- **Git baseline (2026-12-02):** `origin/main` = `6de701b` (9 commit mới: core/domain sync, VSL grammar engine, Python ML pipeline, docs, agent config, firmware, models). Working tree còn lại 165 file: 162 là artifact `data/` (cố ý bỏ — checkpoint/log/PDF bản quyền), 2 `android/` (JDK path máy), 1 `src/data/realVslTemplates.js` (17 MB — app cần, phải giữ).
+- **Repo pack size 245 MB** — do blob dataset lớn đã commit (`vsl_real_templates.json` 27 MB, `realVslTemplates.js` 17.4 MB, `real_vsl_train.npz` 27.9 MB). Kế hoạch giảm: Git LFS + untrack file >10 MB.
+- **APK Android:** build `gradlew assembleDebug` → 101 MB, phát hành GitHub Release tag `apk-v2.9.0` (asset `SignCamHat.apk`). Firebase Hosting gói Spark **cấm file thực thi** → deploy có `.apk` sẽ fail (HTTP 400 "Executable files are forbidden").
 - **Cổng kết nối:**
   - Vite Dev Server: `http://localhost:5173/` (`app/dich-pov`, `app.html`)
   - Hardware Bridge Daemon (`scripts/web_viewer.py`): Port 5000 (`http://127.0.0.1:5000/`) kết nối qua USB COM8 (921600 baud).
