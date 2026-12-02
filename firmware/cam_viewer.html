@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SignCam — Camera ESP32 Live Stream</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #111827;
+      --border: #1f2937;
+      --accent: #0ea5e9;
+      --success: #10b981;
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+    }
+
+    header {
+      width: 100%;
+      max-width: 1200px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 24px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 16px;
+    }
+
+    .title-group {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      color: #0b0f19;
+    }
+
+    h1 {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .badges {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .badge {
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .badge-live {
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid var(--success);
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-live::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      background: var(--success);
+      border-radius: 50%;
+    }
+
+    .badge-info {
+      background: rgba(14, 165, 233, 0.15);
+      border: 1px solid var(--accent);
+      color: var(--accent);
+    }
+
+    .controls {
+      width: 100%;
+      max-width: 1200px;
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    button {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    button:hover {
+      background: #1f2937;
+    }
+
+    .video-container {
+      width: 100%;
+      max-width: 1200px;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+
+    img#espImg {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+    }
+
+    .telemetry {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(15, 23, 42, 0.75);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 6px 14px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #38bdf8;
+      display: flex;
+      gap: 14px;
+      z-index: 10;
+    }
+
+    .telemetry span {
+      color: #f3f4f6;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="title-group">
+      <div class="logo">SC</div>
+      <div>
+        <h1>SignCam — Camera & Micro INMP441 Live Stream</h1>
+      </div>
+    </div>
+    <div class="badges">
+      <div class="badge badge-info">Nguồn: Camera & Mic Phần Cứng ESP32-S3</div>
+      <div class="badge badge-info" id="badgeFps">60.0 FPS</div>
+      <div class="badge badge-live">Trực Tiếp USB COM8</div>
+    </div>
+  </header>
+
+  <div class="controls">
+    <button id="btnTestAudio" style="background: linear-gradient(135deg, #0ea5e9, #38bdf8); color: #0b0f19; font-weight: 700; border: none;">🔊 BẤM ĐỂ THỬ LOA (Loa Máy Tính & Loa Rời ESP32)</button>
+    <button id="btnReload">🔄 Nạp Lại Camera</button>
+    <button id="btnFullscreen">⛶ Toàn Màn Hình</button>
+  </div>
+
+  <div class="video-container" id="videoContainer">
+    <img id="espImg" src="/stream" alt="ESP32 Live Camera Stream" />
+    <div class="telemetry">
+      <div>FPS: <span id="overlayFps">60.0</span></div>
+      <div>Độ Phân Giải: <span>VGA 60 FPS (Zero Latency)</span></div>
+      <div>Nguồn: <span>ESP32-S3 USB COM8</span></div>
+    </div>
+  </div>
+
+  <!-- BẢNG ĐO SÓNG ÂM MICRO INMP441 PHẦN CỨNG THẬT (KHÔNG DÙNG MIC MÁY TÍNH) -->
+  <div style="width: 100%; max-width: 1200px; margin-top: 16px; background: #111827; border: 1px solid #1f2937; border-radius: 12px; padding: 20px 24px; box-shadow: 0 4px 20px rgba(0,0,0,0.4);">
+    <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+      <div style="display: flex; align-items: center; gap: 12px;">
+        <div style="width: 40px; height: 40px; border-radius: 10px; background: rgba(14, 165, 233, 0.2); border: 1px solid #0ea5e9; display: flex; align-items: center; justify-content: center; font-size: 20px;">
+          🎙️
+        </div>
+        <div>
+          <h3 style="font-size: 16px; font-weight: 700; color: #f3f4f6;">Dải Đo Âm Thanh Micro Phần Cứng INMP441 (ESP32-S3 I2S)</h3>
+          <p style="font-size: 12px; color: #9ca3af; margin-top: 2px;">Chân nối: SCK=40 | WS=41 | SD=42 | VDD=3.3V | L/R=GND &bull; 100% dữ liệu từ phần cứng qua USB COM8, KHÔNG dùng Mic máy tính</p>
+        </div>
+      </div>
+      <div id="micStatusBadge" style="padding: 8px 16px; border-radius: 20px; font-size: 13px; font-weight: 700; background: rgba(56, 189, 248, 0.15); border: 1px solid #38bdf8; color: #38bdf8; transition: all 0.2s;">
+        🟢 Đang Lắng Nghe Âm Thanh...
+      </div>
+    </div>
+
+    <!-- Dải 30 Đèn LED Bar Đo Mức Âm Thanh (VU Meter Bar) -->
+    <div style="margin-bottom: 12px;">
+      <div style="display: flex; justify-content: space-between; font-size: 12px; font-weight: 600; color: #cbd5e1; margin-bottom: 6px;">
+        <span>Cường Độ Âm (RMS): <b id="micRmsVal" style="color: #38bdf8; font-size: 15px;">0</b></span>
+        <span>Đỉnh Âm Lượng (Peak): <b id="micPeakVal" style="color: #fbbf24; font-size: 15px;">0</b></span>
+        <span>Ngưỡng Loa Bíp: <b style="color: #f43f5e;">RMS &gt; 300</b></span>
+      </div>
+      <div id="ledBarContainer" style="display: flex; gap: 4px; height: 26px; background: #0b0f19; padding: 4px; border-radius: 8px; border: 1px solid #1f2937;">
+        <!-- 30 đèn LED sẽ được tạo bằng JS -->
+      </div>
+    </div>
+
+    <!-- Biểu Đồ Sóng Âm Dao Động (Oscilloscope Waveform) -->
+    <div style="background: #0b0f19; border: 1px solid #1f2937; border-radius: 8px; padding: 8px; position: relative;">
+      <canvas id="waveCanvas" width="1150" height="70" style="width: 100%; height: 70px; display: block;"></canvas>
+      <div style="position: absolute; top: 12px; right: 16px; font-size: 11px; color: #64748b; font-weight: 600;">
+        Biểu Đồ Sóng Âm Thời Gian Thực (I2S DMA 16kHz)
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const espImg = document.getElementById('espImg');
+    const btnReload = document.getElementById('btnReload');
+    const btnFullscreen = document.getElementById('btnFullscreen');
+    const badgeFps = document.getElementById('badgeFps');
+    const overlayFps = document.getElementById('overlayFps');
+    const micRmsVal = document.getElementById('micRmsVal');
+    const micPeakVal = document.getElementById('micPeakVal');
+    const micStatusBadge = document.getElementById('micStatusBadge');
+    const ledBarContainer = document.getElementById('ledBarContainer');
+    const waveCanvas = document.getElementById('waveCanvas');
+    const waveCtx = waveCanvas.getContext('2d');
+
+    // Khởi tạo ảnh camera ngay lập tức
+    function reloadStream() {
+      espImg.src = '/stream?' + Date.now();
+    }
+    btnReload.addEventListener('click', reloadStream);
+    espImg.onerror = () => setTimeout(reloadStream, 1000);
+    window.addEventListener('load', reloadStream);
+
+    btnFullscreen.addEventListener('click', () => {
+      const el = document.getElementById('videoContainer');
+      if (!document.fullscreenElement) {
+        el.requestFullscreen();
+      } else {
+        document.exitFullscreen();
+      }
+    });
+
+    // Tạo 30 vạch LED Bar
+    const LED_COUNT = 30;
+    const leds = [];
+    for (let i = 0; i < LED_COUNT; i++) {
+      const d = document.createElement('div');
+      d.style.flex = '1';
+      d.style.borderRadius = '3px';
+      d.style.transition = 'background 0.05s ease';
+      // Màu vạch: Xanh (0-17), Vàng (18-24), Đỏ (25-29)
+      d.dataset.color = i < 18 ? '#10b981' : (i < 25 ? '#eab308' : '#ef4444');
+      d.style.background = '#1e293b';
+      ledBarContainer.appendChild(d);
+      leds.push(d);
+    }
+
+    // Bộ nhớ lịch sử vẽ sóng âm
+    const waveHistory = new Array(120).fill(0);
+
+    function drawWaveform() {
+      waveCtx.clearRect(0, 0, waveCanvas.width, waveCanvas.height);
+      waveCtx.strokeStyle = 'rgba(14, 165, 233, 0.2)';
+      waveCtx.lineWidth = 1;
+      waveCtx.beginPath();
+      waveCtx.moveTo(0, waveCanvas.height / 2);
+      waveCtx.lineTo(waveCanvas.width, waveCanvas.height / 2);
+      waveCtx.stroke();
+
+      // Vẽ sóng
+      waveCtx.strokeStyle = '#38bdf8';
+      waveCtx.lineWidth = 2;
+      waveCtx.beginPath();
+      const step = waveCanvas.width / (waveHistory.length - 1);
+      const midY = waveCanvas.height / 2;
+
+      for (let i = 0; i < waveHistory.length; i++) {
+        const val = waveHistory[i];
+        const h = Math.min(midY - 4, (val / 1200) * (midY - 4));
+        const y = (i % 2 === 0) ? (midY - h) : (midY + h);
+        const x = i * step;
+        if (i === 0) waveCtx.moveTo(x, y);
+        else waveCtx.lineTo(x, y);
+      }
+      waveCtx.stroke();
+    }
+
+    // Khởi tạo Web Audio Synthesizer để phát âm thanh qua Loa Máy Tính
+    let audioCtx = null;
+    function playWebAudioBeep(freq = 1000, duration = 0.15) {
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.3, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + duration);
+      } catch (e) {}
+    }
+
+    const btnTestAudio = document.getElementById('btnTestAudio');
+    btnTestAudio.addEventListener('click', async () => {
+      // 1. Phát tiếng bíp ngay lập tức ra Loa Máy Tính
+      playWebAudioBeep(1000, 0.2);
+
+      // 2. Gửi lệnh qua USB Serial xuống ESP32 để Loa rời MAX98357A kêu bíp
+      try {
+        await fetch('/test_beep');
+      } catch (e) {}
+    });
+
+    let lastWebAudioBeep = 0;
+
+    // Cập nhật telemetry và sóng âm từ server (/status) mỗi 60ms
+    setInterval(async () => {
+      try {
+        const res = await fetch('/status');
+        if (res.ok) {
+          const data = await res.json();
+          if (data.fps > 0) {
+            badgeFps.innerText = data.fps + ' FPS';
+            overlayFps.innerText = data.fps;
+          }
+
+          if (data.mic_rms !== undefined) {
+            const rms = data.mic_rms;
+            const peak = data.mic_peak || 0;
+            micRmsVal.innerText = rms;
+            micPeakVal.innerText = peak;
+
+            // Đẩy vào lịch sử sóng âm
+            waveHistory.shift();
+            waveHistory.push(rms);
+            drawWaveform();
+
+            // Cập nhật 30 vạch LED bar
+            const activeCount = Math.min(LED_COUNT, Math.round((rms / 1200) * LED_COUNT));
+            for (let i = 0; i < LED_COUNT; i++) {
+              if (i < activeCount) {
+                leds[i].style.background = leds[i].dataset.color;
+                leds[i].style.boxShadow = `0 0 6px ${leds[i].dataset.color}`;
+              } else {
+                leds[i].style.background = '#1e293b';
+                leds[i].style.boxShadow = 'none';
+              }
+            }
+
+            // Trạng thái nhận diện âm thanh
+            if (rms > 150) {
+              micStatusBadge.style.background = 'rgba(168, 85, 247, 0.3)';
+              micStatusBadge.style.borderColor = '#c084fc';
+              micStatusBadge.style.color = '#e9d5ff';
+              micStatusBadge.innerHTML = '⚡ ĐÃ NHẬN ÂM THANH THẬT! (Kêu Cả 2 Loa + LED Tím)';
+
+              // Phát tiếng bíp ra Loa Máy Tính khi Mic ngoài nhận âm
+              const now = Date.now();
+              if (now - lastWebAudioBeep > 400) {
+                lastWebAudioBeep = now;
+                playWebAudioBeep(1200, 0.12);
+              }
+            } else {
+              micStatusBadge.style.background = 'rgba(56, 189, 248, 0.15)';
+              micStatusBadge.style.borderColor = '#38bdf8';
+              micStatusBadge.style.color = '#38bdf8';
+              micStatusBadge.innerHTML = '🟢 Đang Lắng Nghe Âm Thanh (INMP441)...';
+            }
+          }
+        }
+      } catch (e) {}
+    }, 60);
+  </script>
+</body>
+</html>

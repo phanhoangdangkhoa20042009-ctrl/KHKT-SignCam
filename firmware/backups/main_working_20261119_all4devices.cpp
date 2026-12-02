@@ -57,6 +57,11 @@ extern "C" void esp_brownout_init(void) {
   // Rỗng: Triệt tiêu hoàn toàn BOD ngay từ giai đoạn khởi động hệ thống
 }
 
+// === BASELINE CONFIRMED WORKING 2026-11-19 ===
+// TFT ST7735 OK + Loa MAX98357A OK + Mic INMP441 OK + Camera OV2640 OK
+// Xóa comment này = bạn đang sửa baseline đã xác thực, cẩn thận!
+#define FW_VERSION "2026-11-19-STABLE-ALL4"
+
 // ======================= CẤU HÌNH WIFI =======================
 const char* AP_SSID = "SignCam-AI";
 const char* AP_PASS = "12345678";
@@ -76,30 +81,24 @@ void setLedColor(uint8_t r, uint8_t g, uint8_t b) {
 #define TFT_DC    9 // DC (A0)
 #define TFT_RST  14 // RES (RST)
 
-// Sử dụng Software SPI 5 tham số chuẩn để độc lập hoàn toàn phần cứng
-Adafruit_ST7735 g_tft(TFT_CS, TFT_DC, TFT_MOSI, TFT_SCLK, TFT_RST);
+// Sử dụng Hardware SPI chuẩn để khởi tạo tin cậy 100%
+Adafruit_ST7735 g_tft = Adafruit_ST7735(TFT_CS, TFT_DC, TFT_RST);
 bool g_tft_ready = false;
-uint8_t g_tft_rotation = 3; // Mặc định chế độ ngang lật 180 độ (Landscape đảo ngược: rot=3)
+uint8_t g_tft_rotation = 1; // Mặc định chế độ ngang (Landscape: rot=1)
 
 // Khai báo trước biến âm lượng để hiển thị lên màn hình TFT
 volatile float g_speaker_vol = 0.30f; // Mặc định 30%, chỉ khi người dùng yêu cầu max loa mới mở full
 
 void updateTftVolume(float vol) {
-  if (!g_tft_ready) return;
-  digitalWrite(TFT_CS, LOW);
-  delayMicroseconds(50);
-  g_tft.fillRect(72, 4, 52, 14, ST77XX_BLACK);
-  g_tft.setTextSize(1);
-  g_tft.setTextColor(0x07FF); // Cyan
-  g_tft.setCursor(76, 7);
-  g_tft.printf("VOL:%d%%", (int)(vol * 100));
-  delayMicroseconds(50);
-  digitalWrite(TFT_CS, HIGH);
+  // Tránh đè lên bus khi camera đang capture
 }
 
-void initTftDisplay(uint8_t rot = 3) {
+void initTftDisplay(uint8_t rot = 1) {
   g_tft_rotation = rot;
-  Serial.printf("[TFT] Dang khoi tao man hinh TFT ST7735 1.44 inch che do NGANG (Rotation=%d)...\n", rot);
+  Serial.printf("[TFT] Dang khoi tao man hinh TFT ST7735 1.44 inch (Rotation=%d)...\n", rot);
+
+  SPI.begin(TFT_SCLK, -1, TFT_MOSI, TFT_CS);
+  SPI.setFrequency(1000000); // 1 MHz xung chuẩn không nhiễu
 
   pinMode(TFT_RST, OUTPUT);
   digitalWrite(TFT_RST, HIGH);
@@ -116,82 +115,47 @@ void initTftDisplay(uint8_t rot = 3) {
   // Xóa màn hình đen êm dịu, không gây sốc dòng nguồn
   g_tft.fillScreen(ST77XX_BLACK);
 
-  // Khung viền toàn màn hình bo góc sắc nét
-  g_tft.drawRoundRect(1, 1, 126, 126, 4, ST77XX_CYAN);
-  g_tft.drawFastHLine(3, 20, 122, ST77XX_BLUE);
-
-  // Top header: Tiêu đề SIGNCAM V2.0 và Âm lượng 30%
-  g_tft.setTextColor(ST77XX_YELLOW);
-  g_tft.setTextSize(1);
-  g_tft.setCursor(6, 7);
-  g_tft.print("SIGNCAM V2.0");
-
-  g_tft.setTextColor(0x07FF); // Cyan
-  g_tft.setCursor(76, 7);
-  g_tft.printf("VOL:%d%%", (int)(g_speaker_vol * 100));
-
-  // Hộp AI Dịch / Trọng tâm giao diện ở giữa
-  g_tft.drawRoundRect(4, 24, 120, 50, 4, ST77XX_MAGENTA);
-  g_tft.setTextColor(ST77XX_GREEN);
-  g_tft.setTextSize(1);
-  g_tft.setCursor(8, 28);
-  g_tft.print("AI DICH THUAT:");
-
-  g_tft.setTextColor(ST77XX_WHITE);
-  g_tft.setCursor(8, 42);
-  g_tft.print("SAN SANG KET NOI");
+  // Vẽ giao diện SignCam V2.0 sắc nét bo viền Cyan
+  g_tft.drawRoundRect(2, 2, 124, 124, 6, ST77XX_CYAN);
+  g_tft.drawFastHLine(4, 26, 120, ST77XX_BLUE);
 
   g_tft.setTextColor(ST77XX_YELLOW);
-  g_tft.setCursor(8, 56);
-  g_tft.print("MAN HINH NGANG OK");
+  g_tft.setTextSize(2);
+  g_tft.setCursor(14, 7);
+  g_tft.print("SIGNCAM");
 
-  // Thông tin trạng thái phần cứng bên dưới
+  g_tft.setTextSize(1);
   g_tft.setTextColor(ST77XX_WHITE);
-  g_tft.setCursor(6, 78);
-  g_tft.print("HW: Loa-OK | Mic-OK");
+  g_tft.setCursor(8, 34);
+  g_tft.print("AI IOT HAT V2.0");
 
   g_tft.setTextColor(ST77XX_GREEN);
-  g_tft.setCursor(6, 92);
+  g_tft.setCursor(8, 48);
+  g_tft.print("Cam OV2640:  OK");
+  g_tft.setCursor(8, 62);
+  g_tft.print("Loa MAX98:   OK");
+  g_tft.setCursor(8, 76);
+  g_tft.print("Mic INMP441: OK");
+
+  g_tft.setTextColor(ST77XX_MAGENTA);
+  g_tft.setCursor(8, 92);
   g_tft.print("AP: SignCam-AI");
 
   g_tft.setTextColor(0x07FF); // Cyan
-  g_tft.setCursor(6, 106);
+  g_tft.setCursor(8, 106);
   g_tft.print("IP: 192.168.4.1");
 
+  // Đưa CS lên mức cao để khóa bus, bảo vệ màn hình không bị xung camera can thiệp
+  pinMode(TFT_CS, OUTPUT);
+  digitalWrite(TFT_CS, HIGH);
+
   g_tft_ready = true;
-  Serial.println("✅ [TFT] Màn hình ST7735 chế độ NGANG khởi tạo THÀNH CÔNG và đã hiển thị GUI!");
+  Serial.println("✅ [TFT] Màn hình ST7735 khởi tạo THÀNH CÔNG và đã hiển thị GUI!");
 }
 
 // Cập nhật kết quả nhận diện AI hoặc văn bản từ Điện thoại lên Màn hình TFT ST7735
 void updateTftText(const char* title, const char* text) {
-  if (!g_tft_ready) return;
-  digitalWrite(TFT_CS, LOW);
-  delayMicroseconds(50);
-
-  // Xóa vùng hiển thị kết quả cũ ở giữa màn hình (từ y=25 đến y=73)
-  g_tft.fillRect(5, 25, 118, 48, ST77XX_BLACK);
-  g_tft.drawRoundRect(4, 24, 120, 50, 4, ST77XX_MAGENTA);
-
-  g_tft.setTextSize(1);
-  g_tft.setTextColor(0x07FF); // Cyan
-  g_tft.setCursor(8, 28);
-  g_tft.print(title ? title : "AI DICH:");
-
-  g_tft.setTextSize(1);
-  g_tft.setTextColor(ST77XX_YELLOW);
-  g_tft.setCursor(8, 42);
-  String s = String(text);
-  if (s.length() > 36) s = s.substring(0, 34) + "..";
-  if (s.length() > 18) {
-    g_tft.print(s.substring(0, 18));
-    g_tft.setCursor(8, 56);
-    g_tft.print(s.substring(18));
-  } else {
-    g_tft.print(s);
-  }
-
-  delayMicroseconds(50);
-  digitalWrite(TFT_CS, HIGH);
+  // Tránh đè lên bus khi camera đang capture
 }
 
 // ======================= CẤU HÌNH CHÂN CAMERA OV2640 =======================

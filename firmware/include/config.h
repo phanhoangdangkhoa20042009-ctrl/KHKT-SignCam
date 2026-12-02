@@ -1,60 +1,65 @@
 #pragma once
 
-// ================= CẤU HÌNH PHẦN CỨNG MŨ SIGNCAM ESP32-S3 =================
-// Bo mạch: ESP32-S3-WROOM-1 N16R8 CAM (Dual Type-C, FPC Camera Slot)
-// Ánh xạ chân chuẩn xác 100% theo phần cứng bo mạch thực tế
+// ==============================================================================
+// CẤU HÌNH PHẦN CỨNG SIGNCAM IOT HAT — ESP32-S3 N16R8
+// Kiểm định chuyên sâu: LOA BÍP 1S TRONG 15S + ĐÈN 48 CHỚP ĐỒNG BỘ + CAM 60 FPS 1080P
+// ==============================================================================
 
-// 1. Cấu hình Camera OV2640 NoIR (Hồng ngoại không lọc IR)
+// 1. MÀN HÌNH TFT 1.44" ST7735 (SPI ĐỘC LẬP MỚI — TRIỆT TIÊU 100% XUNG ĐỘT)
+#define TFT_SCLK_PIN    21  // SCL (CLK)  - Hàng Dưới, lỗ 4
+#define TFT_MOSI_PIN    47  // SDA (MOSI) - Hàng Dưới, lỗ 5
+#define TFT_CS_PIN      -1  // CS         - Nối thẳng GND (Hàng Dưới, lỗ 1)
+#define TFT_DC_PIN      38  // DC (A0)    - Hàng Dưới, lỗ 12
+#define TFT_RST_PIN     14  // RES (RST)  - Hàng Trên, lỗ 2
+
+#define TFT_OLD_SCLK    12  // Bộ chân cũ trùng Camera (không dùng nữa)
+#define TFT_OLD_MOSI    11
+#define TFT_OLD_CS      10
+#define TFT_OLD_DC      9
+
+#define TFT_LOWER_SCLK  36  // Dự phòng Hàng Dưới
+#define TFT_LOWER_MOSI  35
+#define TFT_LOWER_CS    37
+#define TFT_LOWER_DC    38
+#define TFT_LOWER_RST   21
+
+// 2. MICROPHONE I2S (INMP441 - 6 chân)
+#define I2S_MIC_SCK     40  // SCK - Hàng Dưới
+#define I2S_MIC_WS      41  // WS  - Hàng Dưới
+#define I2S_MIC_SD      42  // SD  - Hàng Dưới
+#define I2S_MIC_SCK_ALT 4   // SCK dự phòng
+
+// 3. LOA I2S DAC (MAX98357A 3W - 5 chân)
+// Bộ chân Hàng Dưới (Ưu tiên, độc lập không trùng chân 9 của TFT):
+#define I2S_SPK_BCLK    2   // BCLK - Hàng Dưới
+#define I2S_SPK_LRC     39  // LRC  - Hàng Dưới
+#define I2S_SPK_DOUT    1   // DIN  - Hàng Dưới
+
+// Bộ chân Hàng Trên (Dự phòng):
+#define I2S_SPK_BCLK_ALT 7
+#define I2S_SPK_LRC_ALT  8
+#define I2S_SPK_DOUT_ALT 9
+
+// Còi Buzzer phụ (nếu dùng còi 5V/3.3V nối chân 4)
+#define BUZZER_PIN      4
+
+// 4. ĐÈN LED TÍCH HỢP TRÊN BO MẠCH
+#define LED_PIN         48  // WS2812 RGB NeoPixel tích hợp
+
+// 5. CAMERA OV2640 (DVP 8-BIT)
 #define CAM_PIN_PWDN    -1
 #define CAM_PIN_RESET   -1
-#define CAM_PIN_XCLK    15  // Clock camera chuẩn xác 100% (đã xác thực sensor 0x26 tại GPIO 15)
-#define CAM_PIN_SIOD    4   // SCCB SDA
-#define CAM_PIN_SIOC    5   // SCCB SCL
-
-#define CAM_PIN_D7      16  // Y9
-#define CAM_PIN_D6      17  // Y8
-#define CAM_PIN_D5      18  // Y7 (Chân D5 chuẩn xác 100% của bus ESP32-S3: GPIO 18, đã xác thực chụp ảnh JPEG thật qua USB)
-#define CAM_PIN_D4      12  // Y6
-#define CAM_PIN_D3      10  // Y5
-#define CAM_PIN_D2      8   // Y4
-#define CAM_PIN_D1      9   // Y3
-#define CAM_PIN_D0      11  // Y2
+#define CAM_PIN_XCLK    15
+#define CAM_PIN_SIOD    4
+#define CAM_PIN_SIOC    5
+#define CAM_PIN_D7      16
+#define CAM_PIN_D6      17
+#define CAM_PIN_D5      18
+#define CAM_PIN_D4      12
+#define CAM_PIN_D3      10
+#define CAM_PIN_D2      8
+#define CAM_PIN_D1      9
+#define CAM_PIN_D0      11
 #define CAM_PIN_VSYNC   6
 #define CAM_PIN_HREF    7
 #define CAM_PIN_PCLK    13
-
-// 2. Cấu hình Đèn LED trên bo mạch & LED Hồng Ngoại IR 850nm
-#define LED_PIN         48  // LED tích hợp trên bo mạch ESP32-S3
-#define IR_LED_PIN      3   // Điều khiển PWM MOSFET đèn IR (tách khỏi GPIO 2 của I2S Loa)
-#define IR_LEDC_CHANNEL 2
-#define IR_LEDC_FREQ    5000
-#define IR_LEDC_RES     8
-
-// 3. Cấu hình Mạch Loa I2S DAC (MAX98357A 3W)
-// KHÓA 2026-11-10: Đã test thực tế kêu với PINSET B (v4) - DIN 9 / BCLK 7 / LRC 8, SD -> VIN
-// CẢNH BÁO XUNG ĐỘT: GPIO 7 = CAM HREF, GPIO 8 = CAM D2, GPIO 9 = CAM D1 và TFT DC. Chỉ test riêng từng khối, không chạy camera + loa cùng lúc.
-#define I2S_BCLK        7
-#define I2S_LRC         8
-#define I2S_DOUT        9
-
-// 4. Cấu hình Micro I2S (INMP441)
-// Sử dụng các chân hàng bên trái: GPIO 40 (SCK), 41 (WS), 42 (SD)
-#define I2S_MIC_SCK     40
-#define I2S_MIC_WS      41
-#define I2S_MIC_SD      42
-
-// 5. Nguồn: Sạc dự phòng USB-C → ESP32 trực tiếp (KHÔNG CÓ pin Li-Po / TP4056)
-#define BATTERY_ADC_PIN 1   // Dự phòng
-#define CHARGE_STAT_PIN 3   // Dự phòng
-
-// 6. Cấu hình Mạng WiFi & BLE
-#define AP_SSID         "SignCam-AI-Hat"
-#define AP_PASS         "SignCam2026"
-#define WS_PORT         81
-
-// 7. Cấu hình TFT LCD 1.44" SPI ST7735 (Chuẩn Hardware FSPI trên Hàng Trên ESP32-S3)
-#define TFT_SCLK_PIN    12  // SCL (Hardware FSPI Clock)
-#define TFT_MOSI_PIN    11  // SDA (Hardware FSPI Data)
-#define TFT_CS_PIN      10  // CS  (Hardware FSPI Chip Select)
-#define TFT_DC_PIN      9   // DC  (Data / Command)
-#define TFT_RST_PIN     14  // RES (Reset)

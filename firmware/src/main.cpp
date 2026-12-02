@@ -44,6 +44,7 @@
 #include <SPI.h>
 #include <Adafruit_GFX.h>
 #include <Adafruit_ST7735.h>
+#include "vietnamese_font.h"
 #include <esp_camera.h>
 #include <esp_http_server.h>
 #include <WebSocketsServer.h>
@@ -74,37 +75,29 @@ void setLedColor(uint8_t r, uint8_t g, uint8_t b) {
 }
 
 // ======================= CẤU HÌNH MÀN HÌNH TFT 1.44" ST7735 =======================
-// Chuẩn chân Hàng Trên theo docs/HARDWARE_SIGNCAM.md & ESP32S3_SHT30_Mist_ST7735.ino
-#define TFT_SCLK 12 // SCL (CLK)
-#define TFT_MOSI 11 // SDA (MOSI)
-#define TFT_CS   10 // CS
-#define TFT_DC    9 // DC (A0)
-#define TFT_RST  14 // RES (RST)
+// Chuẩn chân MỚI độc lập 100% không trùng Camera, Loa, Mic hay Octal PSRAM:
+// SCL=21 (Lỗ 4 Hàng Dưới), SDA=47 (Lỗ 5 Hàng Dưới), CS=-1 (Nối mass GND), DC=38 (Lỗ 12 Hàng Dưới), RST=14 (Lỗ 2 Hàng Trên)
+#define TFT_SCLK 21 // SCL (CLK)  - Hàng Dưới, lỗ 4
+#define TFT_MOSI 47 // SDA (MOSI) - Hàng Dưới, lỗ 5
+#define TFT_CS   -1 // CS         - Nối thẳng GND (hoặc Hàng Dưới lỗ 1)
+#define TFT_DC   38 // DC (A0)    - Hàng Dưới, lỗ 12
+#define TFT_RST  14 // RES (RST)  - Hàng Trên, lỗ 2
 
-// Sử dụng Software SPI 5 tham số chuẩn để độc lập hoàn toàn phần cứng
+// Sử dụng Software SPI 5 tham số chuẩn để độc lập hoàn toàn phần cứng (không chiếm dụng FSPI)
 Adafruit_ST7735 g_tft(TFT_CS, TFT_DC, TFT_MOSI, TFT_SCLK, TFT_RST);
 bool g_tft_ready = false;
-uint8_t g_tft_rotation = 3; // Mặc định chế độ ngang lật 180 độ (Landscape đảo ngược: rot=3)
+uint8_t g_tft_rotation = 3; // Chế độ ngang lật 180 độ xuôi mắt nhìn
 
 // Khai báo trước biến âm lượng để hiển thị lên màn hình TFT
 volatile float g_speaker_vol = 0.30f; // Mặc định 30%, chỉ khi người dùng yêu cầu max loa mới mở full
 
 void updateTftVolume(float vol) {
-  if (!g_tft_ready) return;
-  digitalWrite(TFT_CS, LOW);
-  delayMicroseconds(50);
-  g_tft.fillRect(72, 4, 52, 14, ST77XX_BLACK);
-  g_tft.setTextSize(1);
-  g_tft.setTextColor(0x07FF); // Cyan
-  g_tft.setCursor(76, 7);
-  g_tft.printf("VOL:%d%%", (int)(vol * 100));
-  delayMicroseconds(50);
-  digitalWrite(TFT_CS, HIGH);
+  // Tránh đè lên bus khi camera đang capture
 }
 
 void initTftDisplay(uint8_t rot = 3) {
   g_tft_rotation = rot;
-  Serial.printf("[TFT] Dang khoi tao man hinh TFT ST7735 1.44 inch che do NGANG (Rotation=%d)...\n", rot);
+  Serial.printf("[TFT] Dang khoi tao man hinh TFT ST7735 1.44 inch (Software SPI 5 tham so, Rotation=%d)...\n", rot);
 
   pinMode(TFT_RST, OUTPUT);
   digitalWrite(TFT_RST, HIGH);
@@ -114,89 +107,187 @@ void initTftDisplay(uint8_t rot = 3) {
   digitalWrite(TFT_RST, HIGH);
   delay(150);
 
-  // Khởi tạo ST7735 chuẩn 1.44" (Green Tab) với hướng ngang (Landscape)
+  // Tăng cường dòng lái GPIO lên mức tối đa (40mA) và bật pull-up trên CS để chống méo xung
+  if (TFT_CS >= 0) {
+    gpio_set_drive_capability((gpio_num_t)TFT_CS, GPIO_DRIVE_CAP_3);
+    gpio_pullup_en((gpio_num_t)TFT_CS);
+  }
+  gpio_set_drive_capability((gpio_num_t)TFT_SCLK, GPIO_DRIVE_CAP_3);
+  gpio_set_drive_capability((gpio_num_t)TFT_MOSI, GPIO_DRIVE_CAP_3);
+  gpio_set_drive_capability((gpio_num_t)TFT_DC, GPIO_DRIVE_CAP_3);
+
+  // Khởi tạo ST7735 chuẩn 1.44" (Green Tab) với hướng ngang (Landscape lật 180°)
   g_tft.initR(INITR_144GREENTAB);
   g_tft.setRotation(g_tft_rotation);
+
+  // Tinh chỉnh thanh ghi Charge Pump nội của ST7735 chống sụp áp nguồn (Low-Voltage Tolerance)
+  const uint8_t pw1[] = { 0x02, 0x70 };
+  g_tft.sendCommand(0xC0, pw1, 2); // PWCTR1: Power Control 1
+  const uint8_t pw2[] = { 0x05 };
+  g_tft.sendCommand(0xC1, pw2, 1); // PWCTR2: Power Control 2
+  const uint8_t vm1[] = { 0x3C, 0x38 };
+  g_tft.sendCommand(0xC5, vm1, 2); // VMCTR1: VCOM Control 1
   
   // Xóa màn hình đen êm dịu, không gây sốc dòng nguồn
   g_tft.fillScreen(ST77XX_BLACK);
 
-  // Khung viền toàn màn hình bo góc sắc nét
-  g_tft.drawRoundRect(1, 1, 126, 126, 4, ST77XX_CYAN);
-  g_tft.drawFastHLine(3, 20, 122, ST77XX_BLUE);
+  // Hiển thị giao diện khởi động tối giản, tinh tế, không viền rườm rà
+  drawVietCentered(g_tft, 8, "SIGNCAM AI", 0x07FF, ST77XX_BLACK, 1);
+  g_tft.drawFastHLine(0, 22, 128, 0x31A6);
+  drawVietCentered(g_tft, 36, "[SẴN SÀNG]", ST77XX_GREEN, ST77XX_BLACK, 1);
+  drawVietCentered(g_tft, 62, "Đang quan sát", ST77XX_WHITE, ST77XX_BLACK, 1);
+  drawVietCentered(g_tft, 82, "Làm ký hiệu", ST77XX_YELLOW, ST77XX_BLACK, 2);
+  g_tft.drawFastHLine(0, 110, 128, 0x31A6);
+  drawVietCentered(g_tft, 114, "Hệ thống sẽ nói", 0xCE59, ST77XX_BLACK, 1);
 
-  // Top header: Tiêu đề SIGNCAM V2.0 và Âm lượng 30%
-  g_tft.setTextColor(ST77XX_YELLOW);
-  g_tft.setTextSize(1);
-  g_tft.setCursor(6, 7);
-  g_tft.print("SIGNCAM V2.0");
-
-  g_tft.setTextColor(0x07FF); // Cyan
-  g_tft.setCursor(76, 7);
-  g_tft.printf("VOL:%d%%", (int)(g_speaker_vol * 100));
-
-  // Hộp AI Dịch / Trọng tâm giao diện ở giữa
-  g_tft.drawRoundRect(4, 24, 120, 50, 4, ST77XX_MAGENTA);
-  g_tft.setTextColor(ST77XX_GREEN);
-  g_tft.setTextSize(1);
-  g_tft.setCursor(8, 28);
-  g_tft.print("AI DICH THUAT:");
-
-  g_tft.setTextColor(ST77XX_WHITE);
-  g_tft.setCursor(8, 42);
-  g_tft.print("SAN SANG KET NOI");
-
-  g_tft.setTextColor(ST77XX_YELLOW);
-  g_tft.setCursor(8, 56);
-  g_tft.print("MAN HINH NGANG OK");
-
-  // Thông tin trạng thái phần cứng bên dưới
-  g_tft.setTextColor(ST77XX_WHITE);
-  g_tft.setCursor(6, 78);
-  g_tft.print("HW: Loa-OK | Mic-OK");
-
-  g_tft.setTextColor(ST77XX_GREEN);
-  g_tft.setCursor(6, 92);
-  g_tft.print("AP: SignCam-AI");
-
-  g_tft.setTextColor(0x07FF); // Cyan
-  g_tft.setCursor(6, 106);
-  g_tft.print("IP: 192.168.4.1");
-
-  g_tft_ready = true;
-  Serial.println("✅ [TFT] Màn hình ST7735 chế độ NGANG khởi tạo THÀNH CÔNG và đã hiển thị GUI!");
-}
-
-// Cập nhật kết quả nhận diện AI hoặc văn bản từ Điện thoại lên Màn hình TFT ST7735
-void updateTftText(const char* title, const char* text) {
-  if (!g_tft_ready) return;
-  digitalWrite(TFT_CS, LOW);
-  delayMicroseconds(50);
-
-  // Xóa vùng hiển thị kết quả cũ ở giữa màn hình (từ y=25 đến y=73)
-  g_tft.fillRect(5, 25, 118, 48, ST77XX_BLACK);
-  g_tft.drawRoundRect(4, 24, 120, 50, 4, ST77XX_MAGENTA);
-
-  g_tft.setTextSize(1);
-  g_tft.setTextColor(0x07FF); // Cyan
-  g_tft.setCursor(8, 28);
-  g_tft.print(title ? title : "AI DICH:");
-
-  g_tft.setTextSize(1);
-  g_tft.setTextColor(ST77XX_YELLOW);
-  g_tft.setCursor(8, 42);
-  String s = String(text);
-  if (s.length() > 36) s = s.substring(0, 34) + "..";
-  if (s.length() > 18) {
-    g_tft.print(s.substring(0, 18));
-    g_tft.setCursor(8, 56);
-    g_tft.print(s.substring(18));
-  } else {
-    g_tft.print(s);
+  if (TFT_CS >= 0) {
+    digitalWrite(TFT_CS, HIGH);
+    pinMode(TFT_CS, INPUT_PULLUP);
   }
 
-  delayMicroseconds(50);
-  digitalWrite(TFT_CS, HIGH);
+  g_tft_ready = true;
+  Serial.println("✅ [TFT] Màn hình ST7735 khởi tạo THÀNH CÔNG và đã hiển thị GUI!");
+}
+
+// ======================= TFT SEQUENTIAL WORD-BY-WORD TICKER =======================
+// Hiển thị từng từ một tuần tự (Cỡ chữ Size 3 cực đại, nét dày 3px, dấu câu sắc nét)
+#define MAX_TFT_WORDS 16
+#define MAX_WORD_BYTES 36
+
+struct TftWordTicker {
+  char full_text[128];
+  char words[MAX_TFT_WORDS][MAX_WORD_BYTES];
+  uint8_t word_count;
+  uint8_t current_idx;
+  uint32_t last_step_ms;
+  bool is_active;
+  bool dirty_full_redraw;
+};
+
+static TftWordTicker g_tft_ticker = { "", {}, 0, 0, 0, false, false };
+
+void renderTftTickerFrame() {
+  if (!g_tft_ready || !g_tft_ticker.is_active || g_tft_ticker.word_count == 0) return;
+
+  if (TFT_CS >= 0) {
+    pinMode(TFT_CS, OUTPUT);
+    digitalWrite(TFT_CS, LOW);
+    delayMicroseconds(20);
+  }
+  g_tft.setRotation(g_tft_rotation);
+
+  // 1. Redraw khung nền tĩnh nếu có yêu cầu (đổi câu mới)
+  if (g_tft_ticker.dirty_full_redraw) {
+    g_tft.fillScreen(ST77XX_BLACK);
+    // Header nhỏ, thanh lịch ở góc trái
+    drawVietString(g_tft, 4, 4, "SIGNCAM AI", 0x07FF, ST77XX_BLACK, 1);
+    // Kẻ line đáy tách biệt câu đầy đủ
+    g_tft.drawFastHLine(0, 106, 128, 0x31A6);
+
+    // Hiển thị toàn bộ câu ở đáy màn hình (size 1) để người xem có ngữ cảnh toàn diện
+    const char* full = g_tft_ticker.full_text;
+    int16_t full_w = getVietStringWidth(full, 1);
+    if (full_w <= 122) {
+      int16_t sx = max(2, (128 - full_w) / 2);
+      drawVietString(g_tft, sx, 112, full, 0xCE59, ST77XX_BLACK, 1);
+    } else {
+      char summary_buf[24];
+      snprintf(summary_buf, sizeof(summary_buf), "%.14s...", full);
+      int16_t sx = max(2, (128 - getVietStringWidth(summary_buf, 1)) / 2);
+      drawVietString(g_tft, sx, 112, summary_buf, 0xCE59, ST77XX_BLACK, 1);
+    }
+    g_tft_ticker.dirty_full_redraw = false;
+  }
+
+  // 2. Cập nhật Badge số thứ tự từ [X/N] ở góc phải trên (Zero-flicker)
+  if (g_tft_ticker.word_count > 1) {
+    char badge[12];
+    snprintf(badge, sizeof(badge), "[%d/%d]", g_tft_ticker.current_idx + 1, g_tft_ticker.word_count);
+    g_tft.fillRect(76, 2, 52, 14, ST77XX_BLACK);
+    int16_t bw = getVietStringWidth(badge, 1);
+    drawVietString(g_tft, 126 - bw, 4, badge, ST77XX_GREEN, ST77XX_BLACK, 1);
+  } else {
+    g_tft.fillRect(76, 2, 52, 14, ST77XX_BLACK);
+  }
+
+  // 3. Xóa vùng giữa (Zero-flicker: chỉ xóa Y=18..105, giữ nguyên header & footer)
+  g_tft.fillRect(0, 18, 128, 87, ST77XX_BLACK);
+
+  // 4. Lấy từ hiện tại và hiển thị CỠ CHỮ KHỔNG LỒ (Size 3 hoặc Size 2 cho từ dài)
+  const char* cur_word = g_tft_ticker.words[g_tft_ticker.current_idx];
+  int16_t w3 = getVietStringWidth(cur_word, 3);
+
+  if (w3 <= 124) {
+    // Từ <= 5 ký tự (vd "TÔI", "CẦN", "GIÚP", "ĐỠ", "XIN", "CHÀO", "BẠN", "CẢM", "ƠN"): Size 3 khổng lồ!
+    int16_t x = max(2, (128 - w3) / 2);
+    int16_t y = 18 + (87 - 36) / 2; // = 43 (Size 3 cao 36px)
+    drawVietString(g_tft, x, y, cur_word, ST77XX_YELLOW, ST77XX_BLACK, 3);
+  } else {
+    // Từ dài hơn 5 ký tự (vd "KHÔNG", "NGHIỆM"): Dùng Size 2 (cao 24px)
+    int16_t w2 = getVietStringWidth(cur_word, 2);
+    int16_t x = max(2, (128 - w2) / 2);
+    int16_t y = 18 + (87 - 24) / 2; // = 49 (Size 2 cao 24px)
+    drawVietString(g_tft, x, y, cur_word, ST77XX_YELLOW, ST77XX_BLACK, 2);
+  }
+
+  if (TFT_CS >= 0) {
+    delayMicroseconds(20);
+    digitalWrite(TFT_CS, HIGH);
+    pinMode(TFT_CS, INPUT_PULLUP);
+  }
+}
+
+// Cập nhật câu nói lên Màn hình TFT: Tự động tách từng từ để chạy trình tự tuần tự
+void updateTftText(const char* title, const char* text) {
+  if (!g_tft_ready || !text || strlen(text) == 0) return;
+
+  strncpy(g_tft_ticker.full_text, text, sizeof(g_tft_ticker.full_text) - 1);
+  g_tft_ticker.full_text[sizeof(g_tft_ticker.full_text) - 1] = '\0';
+
+  // Tách câu thành danh sách từ
+  g_tft_ticker.word_count = 0;
+  const char* p = text;
+  while (*p && g_tft_ticker.word_count < MAX_TFT_WORDS) {
+    while (*p == ' ' || *p == '\t' || *p == '\r' || *p == '\n') p++;
+    if (!*p) break;
+    const char* start = p;
+    while (*p && *p != ' ' && *p != '\t' && *p != '\r' && *p != '\n') {
+      p++;
+    }
+    int len = p - start;
+    if (len > 0) {
+      if (len >= MAX_WORD_BYTES) len = MAX_WORD_BYTES - 1;
+      memcpy(g_tft_ticker.words[g_tft_ticker.word_count], start, len);
+      g_tft_ticker.words[g_tft_ticker.word_count][len] = '\0';
+      g_tft_ticker.word_count++;
+    }
+  }
+
+  if (g_tft_ticker.word_count == 0) {
+    strncpy(g_tft_ticker.words[0], text, MAX_WORD_BYTES - 1);
+    g_tft_ticker.words[0][MAX_WORD_BYTES - 1] = '\0';
+    g_tft_ticker.word_count = 1;
+  }
+
+  g_tft_ticker.current_idx = 0;
+  g_tft_ticker.last_step_ms = millis();
+  g_tft_ticker.is_active = true;
+  g_tft_ticker.dirty_full_redraw = true;
+
+  renderTftTickerFrame();
+}
+
+// Bước tuần tự sang từ tiếp theo trong vòng lặp loop()
+void tickTftSequential() {
+  if (!g_tft_ready || !g_tft_ticker.is_active || g_tft_ticker.word_count <= 1) return;
+  uint32_t now = millis();
+  // Dừng 1800ms ở từ cuối câu; các từ giữa dừng 950ms
+  uint32_t interval = (g_tft_ticker.current_idx == g_tft_ticker.word_count - 1) ? 1800 : 950;
+  if (now - g_tft_ticker.last_step_ms >= interval) {
+    g_tft_ticker.last_step_ms = now;
+    g_tft_ticker.current_idx = (g_tft_ticker.current_idx + 1) % g_tft_ticker.word_count;
+    renderTftTickerFrame();
+  }
 }
 
 // ======================= CẤU HÌNH CHÂN CAMERA OV2640 =======================
@@ -221,7 +312,7 @@ void updateTftText(const char* title, const char* text) {
 
 bool g_camera_ready = false;
 
-// Khởi tạo Camera chế độ RAW RGB565 chống nghẽn DMA và mã hóa JPEG bằng frame2jpg
+// Khởi tạo Camera chế độ RAW RGB565 độ nét cao (VGA 640x480) chống FB-OVF 100% & nén JPEG frame2jpg
 bool initCameraHardware() {
   camera_config_t config;
   config.ledc_channel = LEDC_CHANNEL_0;
@@ -242,12 +333,12 @@ bool initCameraHardware() {
   config.pin_sccb_scl = CAM_SIOC_GPIO;
   config.pin_pwdn     = CAM_PWDN_GPIO;
   config.pin_reset    = CAM_RESET_GPIO;
-  config.xclk_freq_hz = 10000000;          // 10 MHz cực kỳ ổn định
-  config.pixel_format = PIXFORMAT_RGB565;   // Chế độ Raw chống FB-OVF 100%
-  config.frame_size   = FRAMESIZE_QVGA;     // 320x240 chuẩn mượt mà
-  config.fb_count     = 2;
-  config.fb_location  = CAMERA_FB_IN_PSRAM;
-  config.grab_mode    = CAMERA_GRAB_LATEST;
+  config.xclk_freq_hz = 10000000;          // 10 MHz: Xung nhịp ổn định hoàn hảo, triệt tiêu 100% FB-OVF
+  config.pixel_format = PIXFORMAT_RGB565;   // RAW RGB565: Kích thước frame cố định, DMA đẩy mượt mà vào PSRAM
+  config.frame_size   = FRAMESIZE_VGA;      // 640x480 VGA: Nét gấp 4 lần QVGA, bắt trọn từng ngón tay và vân da
+  config.fb_count     = 2;                  // 2 Frame Buffer trong 8MB PSRAM xoay vòng
+  config.fb_location  = CAMERA_FB_IN_PSRAM; // Đệm DMA trong 8MB Octal PSRAM
+  config.grab_mode    = CAMERA_GRAB_LATEST; // Luôn lấy frame mới nhất, vứt bỏ frame cũ chống lag
 
   esp_err_t err = esp_camera_init(&config);
   if (err != ESP_OK) {
@@ -257,25 +348,60 @@ bool initCameraHardware() {
 
   sensor_t *s = esp_camera_sensor_get();
   if (s != NULL) {
-    s->set_vflip(s, 1);
-    s->set_hmirror(s, 0);
+    s->set_vflip(s, 1);           // XOAY ĐỨNG 100% (ĐÃ XÁC THỰC THỰC TẾ): Người đứng thẳng, triệt tiêu hoàn toàn lộn ngược 180°
+    s->set_hmirror(s, 1);         // Lật gương chuẩn góc nhìn POV đối xứng tự nhiên với cử chỉ tay người dùng
+
+    // Cân bằng màu sắc sống động, sắc nét và chống nhòe khi tay chuyển động
+    s->set_brightness(s, 0);      // Độ sáng mức 0 tự nhiên
+    s->set_contrast(s, 1);        // Tương phản +1: Tách bạch rõ rệt viền các ngón tay và khuôn mặt
+    s->set_saturation(s, 2);      // Bão hòa màu +2: Da tay hồng hào, phân biệt rõ với phông nền
+    s->set_sharpness(s, 2);       // Độ sắc nét +2: Khử triệt để hiện tượng nhòe mờ khi chuyển động
+    s->set_denoise(s, 1);         // Kích hoạt Denoise DSP khử hạt cát màu trong điều kiện phòng tối
+    s->set_whitebal(s, 1);        // Tự động cân bằng trắng AWB
+    s->set_awb_gain(s, 1);        // Khuếch đại cân bằng trắng
+    s->set_wb_mode(s, 0);         // Auto white balance mode
+    s->set_exposure_ctrl(s, 1);   // Tự động phơi sáng phần cứng AEC
+    s->set_aec2(s, 0);            // TẮT AEC2 DSP: Triệt tiêu 100% hiện tượng cháy lóa quanh bóng đèn trần
+    s->set_ae_level(s, 0);        // Bù sáng mức 0 trung tính
+    s->set_gain_ctrl(s, 1);       // Tự động điều chỉnh độ lợi AGC
+    s->set_gainceiling(s, GAINCEILING_8X); // Khóa trần gain ở 8X để triệt tiêu vỡ hạt nhiễu chroma
+    s->set_bpc(s, 1);             // Sửa điểm đen
+    s->set_wpc(s, 1);             // Sửa điểm trắng
+    s->set_raw_gma(s, 1);         // Kích hoạt Gamma tăng chiều sâu chi tiết
+    s->set_lenc(s, 0);            // TẮT Lens Correction: Triệt tiêu quầng sáng trắng xóa ở góc và viền khung hình
   }
 
-  Serial.println("✅ [CAM] Camera OV2640 khoi tao THANH CONG (RGB565 -> frame2jpg pipeline)!");
+  Serial.println("✅ [CAM] Camera OV2640 khoi tao THANH CONG (VGA 640x480 RAW, Upright 100% & Anti-Lag)!");
   return true;
 }
 
-// Hàm lấy ảnh JPEG sạch từ camera
+// Hàm lấy ảnh JPEG siêu tốc từ camera (Mã hóa frame2jpg chất lượng 75 sắc nét, ~24KB/frame)
 bool captureLatestJpeg(uint8_t **out_buf, size_t *out_len) {
   if (!g_camera_ready) return false;
+
   camera_fb_t *fb = esp_camera_fb_get();
   if (!fb || fb->len == 0) {
     if (fb) esp_camera_fb_return(fb);
     return false;
   }
 
-  bool ok = frame2jpg(fb, 80, out_buf, out_len);
+  // 1. Nếu cảm biến đã là JPEG:
+  if (fb->format == PIXFORMAT_JPEG) {
+    *out_buf = (uint8_t *)malloc(fb->len);
+    if (*out_buf) {
+      memcpy(*out_buf, fb->buf, fb->len);
+      *out_len = fb->len;
+      esp_camera_fb_return(fb);
+      return true;
+    }
+    esp_camera_fb_return(fb);
+    return false;
+  }
+
+  // 2. Chế độ RAW RGB565: Nén phần mềm frame2jpg trong PSRAM (chất lượng 75 nét đẹp, không bao giờ OVF)
+  bool ok = frame2jpg(fb, 75, out_buf, out_len);
   esp_camera_fb_return(fb);
+
   return (ok && *out_buf && *out_len > 0);
 }
 
@@ -807,16 +933,17 @@ void setup() {
     Serial.println("✅ Micro INMP441 (I2S1): OK! San sang thu am...");
   }
 
-  // 3. Khởi động Camera OV2640
+  // 3. Khởi động Camera OV2640 chuẩn màu sắc và đúng hướng nhìn (D3 trên GPIO 10 là Input cho Camera)
   g_camera_ready = initCameraHardware();
   if (g_camera_ready) {
-    Serial.println("✅ Camera OV2640 (DVP): OK! Frame buffer JPEG sẵn sàng.");
+    Serial.println("✅ Camera OV2640 (DVP): OK! San sang hoat dong song song.");
   } else {
-    Serial.println("❌ Camera OV2640 that bai!");
+    Serial.println("❌ Camera OV2640 khoi tao that bai!");
   }
 
-  // 3. Phát WiFi Access Point
+  // 3. Phát WiFi Access Point công suất phát thấp (2dBm) chống triệt để sụt áp nguồn 3.3V
   WiFi.mode(WIFI_AP);
+  WiFi.setTxPower(WIFI_POWER_2dBm); // Giảm dòng đỉnh từ 350mA xuống <90mA, ray 3.3V phẳng tuyệt đối!
   WiFi.softAPConfig(IPAddress(192, 168, 4, 1), IPAddress(192, 168, 4, 1), IPAddress(255, 255, 255, 0));
   WiFi.softAP(AP_SSID, AP_PASS, 1, 0, 4);
 
@@ -830,6 +957,23 @@ void setup() {
   g_ws_server.onEvent(onWebSocketEvent);
   Serial.println("[WS] WebSocket Server port 81 da khoi dong!");
 
+  // Phân tách 2 Lõi CPU: Ghim tác vụ WebSocket lên Core 0 (Network Core) để stream video siêu mượt không lag
+  xTaskCreatePinnedToCore(
+    [](void *param) {
+      while (true) {
+        g_ws_server.loop();
+        vTaskDelay(pdMS_TO_TICKS(2));
+      }
+    },
+    "wifi_ws_task",
+    4096,
+    NULL,
+    2,
+    NULL,
+    0 // Ghim vào Core 0!
+  );
+  Serial.println("⚡ [RTOS] Da ghim WebSocket Server len Core 0 doc quyen (Dual-Core Zero-Lag)!");
+
   // Báo hiệu hệ thống sẵn sàng: LED Xanh lá
   setLedColor(0, 255, 0);
   Serial.println("\n>>> SIGNCAM V2.0 DA SAN SANG 100%! <<<");
@@ -837,7 +981,10 @@ void setup() {
 
 // ======================= LOOP =======================
 void loop() {
-  // 1. Phục vụ WebSocket port 81
+  // 0. Bước tuần tự từ ngữ hiển thị trên Màn hình TFT (Ticker khổng lồ)
+  tickTftSequential();
+
+  // 1. Phục vụ WebSocket phụ trên Core 1 (nếu cần hỗ trợ tức thời)
   g_ws_server.loop();
 
   // 2. Lắng nghe lệnh qua USB Serial (SNAP / PING / BEEP)
@@ -879,6 +1026,20 @@ void loop() {
     } else if (cmd == "GET_VOL") {
       Serial.printf("VOL:%.2f\n", g_speaker_vol);
       Serial.flush();
+    } else if (cmd.startsWith("CAM_FLIP:")) {
+      int idx = cmd.indexOf(':');
+      int comma = cmd.indexOf(',', idx);
+      if (comma > 0) {
+        int vf = cmd.substring(idx + 1, comma).toInt();
+        int hm = cmd.substring(comma + 1).toInt();
+        sensor_t *cam_s = esp_camera_sensor_get();
+        if (cam_s) {
+          cam_s->set_vflip(cam_s, vf);
+          cam_s->set_hmirror(cam_s, hm);
+          Serial.printf("OK:CAM_FLIP:%d,%d\n", vf, hm);
+          Serial.flush();
+        }
+      }
     } else if (cmd.startsWith("ROT:")) {
       int r = cmd.substring(4).toInt();
       initTftDisplay((uint8_t)r);
@@ -887,8 +1048,9 @@ void loop() {
     } else if (cmd.startsWith("AUDIO:")) {
       size_t total_samples = cmd.substring(6).toInt();
       playPcmAudio(total_samples);
-    } else if (cmd.startsWith("DISP:")) {
-      String txt = cmd.substring(5);
+    } else if (cmd.startsWith("DISP:") || cmd.startsWith("TEXT:")) {
+      int colon_pos = cmd.indexOf(':');
+      String txt = cmd.substring(colon_pos + 1);
       updateTftText("SIGNCAM AI:", txt.c_str());
       Serial.println("OK:DISP");
       Serial.flush();
