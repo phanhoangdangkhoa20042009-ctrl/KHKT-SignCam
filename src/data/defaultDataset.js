@@ -8,6 +8,7 @@
  */
 
 import { HandShapeClusters } from '../recognition/clusters/handShapeCluster.js';
+import { resampleSequence } from '../recognition/resampler.js';
 
 export const TIME_STEPS = 35;
 export const FEATURE_DIM = 162;
@@ -266,7 +267,112 @@ export function generateGestureSequence(gestureOrDef) {
 }
 
 /**
- * Trả về danh sách mẫu cơ sở chuẩn hóa mặc định (Đầy đủ 140+ mẫu)
+ * Tạo biến thể thực tế (rotation, scale, temporal) từ chuỗi gốc
+ * Dựa trên: "Skeleton-Based Data Augmentation for Sign Language Recognition" (MDPI)
+ * @param {Array<Array<number>>} baseSeq - Chuỗi gốc 35x162
+ * @param {Object} options - { nVariants: number, rotationDeg: number, scaleRange: [min,max], temporalWarp: number }
+ * @returns {Array<Array<Array<number>>>} Mảng các chuỗi biến thể
+ */
+export function generateRealisticVariants(baseSeq, options = {}) {
+  const {
+    nVariants = 5,
+    rotationDeg = 30,      // ±30 độ
+    scaleRange = [0.8, 1.2], // ±20%
+    temporalWarp = 0.3     // ±30% tốc độ
+  } = options;
+
+  if (!baseSeq || baseSeq.length === 0) return [];
+
+  const variants = [];
+  const seqLen = baseSeq.length;
+  const featDim = baseSeq[0].length;
+
+  for (let v = 0; v < nVariants; v++) {
+    // Random parameters per variant
+    const rotZ = (Math.random() - 0.5) * 2 * (rotationDeg * Math.PI / 180); // radians
+    const scale = scaleRange[0] + Math.random() * (scaleRange[1] - scaleRange[0]);
+    const warpFactor = 1 + (Math.random() - 0.5) * 2 * temporalWarp; // 0.7 to 1.3
+
+    // 1. Rotation: apply to arm/hand coordinates in the 162-dim frame
+    // Frame structure: leftArm(10), rightArm(10), leftHand(69), rightHand(69), interHand(4)
+    // Hand features: 21 points * 3 = 63 coords (indices 20-82 for left, 89-151 for right)
+    const rotatedSeq = baseSeq.map(frame => {
+      const newFrame = [...frame];
+      const cosR = Math.cos(rotZ);
+      const sinR = Math.sin(rotZ);
+
+      // Rotate left hand coordinates (indices 20-82: 21 points * 3)
+      for (let i = 20; i <= 82; i += 3) {
+        if (i + 1 < featDim) {
+          const x = frame[i];
+          const y = frame[i + 1];
+          newFrame[i] = x * cosR - y * sinR;
+          newFrame[i + 1] = x * sinR + y * cosR;
+        }
+      }
+      // Rotate right hand coordinates (indices 89-151: 21 points * 3)
+      for (let i = 89; i <= 151; i += 3) {
+        if (i + 1 < featDim) {
+          const x = frame[i];
+          const y = frame[i + 1];
+          newFrame[i] = x * cosR - y * sinR;
+          newFrame[i + 1] = x * sinR + y * cosR;
+        }
+      }
+      // Rotate arm coordinates (leftArm: 1-2, 5-6; rightArm: 11-12, 15-16)
+      // wristX, wristY
+      [[1, 2], [5, 6], [11, 12], [15, 16]].forEach(([ix, iy]) => {
+        if (ix < featDim && iy < featDim) {
+          const x = frame[ix];
+          const y = frame[iy];
+          newFrame[ix] = x * cosR - y * sinR;
+          newFrame[iy] = x * sinR + y * cosR;
+        }
+      });
+      // Inter-hand deltaX, deltaY (158, 159)
+      if (158 < featDim && 159 < featDim) {
+        const x = frame[158];
+        const y = frame[159];
+        newFrame[158] = x * cosR - y * sinR;
+        newFrame[159] = x * sinR + y * cosR;
+      }
+
+      return newFrame;
+    });
+
+    // 2. Scale: multiply spatial coordinates by scale factor
+    const scaledSeq = rotatedSeq.map(frame => {
+      const newFrame = [...frame];
+      // Scale arm/hand/inter spatial coords (not presence flags, not angles)
+      // Indices to scale: arm coords (1,2,5,6,11,12,15,16), hand coords (20-82, 89-151), inter (158-161)
+      const spatialIndices = [
+        1, 2, 5, 6, 11, 12, 15, 16,  // arm coords
+        ...Array.from({ length: 63 }, (_, i) => 20 + i),  // left hand 21*3
+        ...Array.from({ length: 63 }, (_, i) => 89 + i),  // right hand 21*3
+        158, 159, 160, 161  // inter-hand
+      ];
+      spatialIndices.forEach(i => {
+        if (i < featDim && ![0, 10, 20+63, 89+63, 88, 157].includes(i)) { // skip presence flags
+          newFrame[i] = frame[i] * scale;
+        }
+      });
+      return newFrame;
+    });
+
+    // 3. Temporal warp: resample sequence to different speed
+    const warpedSeq = resampleSequence(scaledSeq, 
+      scaledSeq.map((_, i) => i * warpFactor), 
+      TIME_STEPS
+    );
+
+    variants.push(warpedSeq);
+  }
+
+  return variants;
+}
+
+/**
+ * Trả về danh sách mẫu cơ sở chuẩn hóa mặc định (Đầy đủ 140+ mẫu + variants)
  */
 export function getBaselineDataset(targetMode = 'pov') {
   const samples = [];
@@ -287,7 +393,22 @@ export function getBaselineDataset(targetMode = 'pov') {
       sequence: seq
     });
 
-    // 2. Mẫu biến thiên tốc độ (+15% nhanh)
+    // 2. Variants thực tế (rotation ±30°, scale ±20%, temporal ±30%)
+    const variants = generateRealisticVariants(seq, { nVariants: 3 });
+    variants.forEach((varSeq, vIdx) => {
+      samples.push({
+        id: `${baseId}_var${vIdx + 1}`,
+        label: def.label,
+        title: def.title,
+        spokenVi: def.spokenVi,
+        spokenEn: def.spokenEn || def.spokenVi,
+        cluster: def.cluster || HandShapeClusters.OPEN_PALM,
+        tag: 'variant',
+        sequence: varSeq
+      });
+    });
+
+    // 3. Mẫu biến thiên tốc độ (+15% nhanh) - legacy
     const fastSeq = seq.filter((_, i) => i % 6 !== 0);
     while (fastSeq.length < TIME_STEPS) {
       fastSeq.push([...fastSeq[fastSeq.length - 1]]);

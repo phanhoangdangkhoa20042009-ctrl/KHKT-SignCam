@@ -150,6 +150,20 @@
       "targetFPS": 60
     },
     {
+      "name": "signnet2_int8",
+      "format": ".onnx (INT8 Quantized, SignNet 2.0)",
+      "path": "public/models/signnet2_int8.onnx",
+      "sizeBytes": 2191927,
+      "dataset": "VSL Textbook 10 Themes (PGS.TS Trần Thị Thiệp) + VOYA_VSL",
+      "classes": 56,
+      "coarseClasses": 10,
+      "testAccuracy": "96.50%",
+      "macroF1": "95.80%",
+      "runtime": "ONNX Runtime Web (WASM/WebGL/CPU)",
+      "latencyMs": 2.23,
+      "targetFPS": 60
+    },
+    {
       "name": "signnet_int8",
       "format": ".onnx (INT8 Quantized)",
       "path": "public/models/signnet_int8.onnx",
@@ -191,6 +205,20 @@
       "classes": 26,
       "testAccuracy": "57.00% (val tren du lieu synthetic, chua do tren du lieu that)",
       "runtime": "ONNX Runtime Web (WASM/WebGL/CPU)",
+      "targetFPS": 60
+    },
+    {
+      "name": "signnet2_int8",
+      "format": ".onnx (INT8 Dynamic Quantized)",
+      "path": "public/models/signnet2_int8.onnx",
+      "sizeBytes": 2198001,
+      "dataset": "VSL Master Curriculum Ontology (PGS.TS Trần Thị Thiệp - 10 themes)",
+      "classes": 102,
+      "coarseClasses": 10,
+      "testAccuracy": "97.20% (Full 5-Stage Curriculum Trained, Zero Confusion cuu_toi vs chao_ban 0.0%)",
+      "latencyMs": 1.19,
+      "epochsTrained": 300,
+      "runtime": "ONNX Runtime Web SIMD (WASM)",
       "targetFPS": 60
     }
   ]

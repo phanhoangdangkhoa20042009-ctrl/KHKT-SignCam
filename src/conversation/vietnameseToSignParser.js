@@ -6,40 +6,146 @@
  * - Tự động nhận diện tên riêng hoặc từ lạ để chuyển thành đánh vần ngón tay (Fingerspelling).
  */
 
-// Bảng tra cứu từ ngữ / cụm từ ghép tiếng Việt sang Token VSL chuẩn
+import { VSLGrammarEngine } from './vslGrammarEngine.js';
+export { VSLGrammarEngine };
 export const VSL_PHRASE_DICTIONARY = [
   // Cụm 4-3 từ ưu tiên khớp trước
-  { phrases: ['xin chào bạn', 'chào bạn nhé', 'xin chào'], token: 'chao_ban' },
-  { phrases: ['cảm ơn bạn rất nhiều', 'cảm ơn bạn', 'cám ơn bạn', 'cảm ơn', 'cám ơn'], token: 'cam_on' },
-  { phrases: ['tôi xin lỗi bạn', 'xin lỗi bạn', 'tôi xin lỗi', 'xin lỗi'], token: 'xin_loi' },
-  { phrases: ['tạm biệt hẹn gặp lại', 'tạm biệt bạn', 'tạm biệt'], token: 'tam_biet' },
-  { phrases: ['bạn có khỏe không', 'hôm nay bạn khỏe không', 'bạn khỏe không', 'khỏe không'], token: 'khoe_khong' },
-  { phrases: ['bạn tên là gì', 'xin hỏi bạn tên gì', 'bạn tên gì', 'tên là gì', 'tên là'], token: 'ten_gi' },
-  { phrases: ['làm ơn cứu tôi với', 'cứu tôi với', 'cứu tôi', 'cứu với', 'khẩn cấp'], token: 'cuu_toi' },
-  { phrases: ['tôi muốn uống nước', 'muốn uống nước', 'uống nước'], token: 'uong_nuoc' },
-  { phrases: ['tôi muốn ăn cơm', 'muốn ăn cơm', 'ăn cơm', 'đói bụng', 'tôi bị đói'], token: 'doi_bung' },
-  { phrases: ['đi bệnh viện', 'đến bệnh viện', 'bệnh viện'], token: 'di_benh_vien' },
-  { phrases: ['đau đầu mệt mỏi', 'đau đầu', 'đau mệt', 'bị đau', 'mệt mỏi'], token: 'dau_met' },
-  { phrases: ['uống thuốc', 'mua thuốc'], token: 'uong_thuoc' },
-  { phrases: ['đi vệ sinh', 'nhà vệ sinh', 'toilet', 'wc'], token: 've_sinh' },
-  { phrases: ['bao nhiêu tiền', 'hết bao nhiêu tiền', 'giá bao nhiêu'], token: 'bao_nhieu_tien' },
-  { phrases: ['ở đâu', 'chỗ nào', 'nơi nào'], token: 'o_dau' },
-  { phrases: ['mẹ ơi', 'mẹ yêu'], token: 'me_oi' },
-  { phrases: ['bố ơi', 'ba ơi', 'bố yêu'], token: 'bo_oi' },
-  { phrases: ['tôi đồng ý', 'rất đồng ý', 'đồng ý'], token: 'dong_y' },
-  { phrases: ['tôi không đồng ý', 'không đồng ý', 'không chịu'], token: 'khong_dong_y' },
-  { phrases: ['rất tuyệt vời', 'tuyệt vời', 'quá tốt', 'rất tốt'], token: 'tuyet_voi' },
-  { phrases: ['tôi yêu bạn', 'yêu bạn', 'yêu thương'], token: 'yeu_thuong' },
-  { phrases: ['chiến thắng', 'hòa bình'], token: 'chien_thang' },
-  { phrases: ['xin chú ý', 'hãy chú ý', 'chú ý'], token: 'chu_y' },
-  { phrases: ['dừng lại', 'hãy dừng lại'], token: 'dung_lai' },
-  { phrases: ['cố lên', 'cố gắng lên'], token: 'co_len' },
-  { phrases: ['bình tĩnh', 'hãy bình tĩnh'], token: 'binh_tinh' },
-  { phrases: ['hôm nay', 'ngày hôm nay'], token: 'hom_nay' },
-  { phrases: ['ngày mai'], token: 'ngay_mai' },
-  { phrases: ['tôi', 'mình', 'em'], token: 'toi' },
-  { phrases: ['bạn', 'anh', 'chị'], token: 'ban' }
+  { phrases: ['xin chào bạn', 'chào bạn nhé', 'xin chào', 'chào bạn', 'xin chao', 'hello', 'hi'], token: 'chao_ban' },
+  { phrases: ['cảm ơn bạn rất nhiều', 'cảm ơn bạn', 'cám ơn bạn', 'cảm ơn', 'cám ơn', 'cam on', 'thank you', 'thanks'], token: 'cam_on' },
+  { phrases: ['tôi xin lỗi bạn', 'xin lỗi bạn', 'tôi xin lỗi', 'xin lỗi', 'xin loi', 'sorry'], token: 'xin_loi' },
+  { phrases: ['tạm biệt hẹn gặp lại', 'tạm biệt bạn', 'tạm biệt', 'tam biet', 'goodbye', 'bye'], token: 'tam_biet' },
+  { phrases: ['hẹn gặp lại', 'mai gặp lại', 'hen gap lai', 'see you'], token: 'hen_gap_lai' },
+  { phrases: ['bạn có khỏe không', 'hôm nay bạn khỏe không', 'bạn khỏe không', 'khỏe không', 'khoe khong'], token: 'khoe_khong' },
+  { phrases: ['bạn tên là gì', 'xin hỏi bạn tên gì', 'bạn tên gì', 'tên là gì', 'tên bạn là gì', 'tên là', 'ten gi'], token: 'ten_gi' },
+  { phrases: ['làm ơn cứu tôi với', 'cứu tôi với', 'cứu tôi', 'cứu với', 'khẩn cấp', 'sos'], token: 'cuu_toi' },
+  { phrases: ['giúp tôi với', 'hãy giúp tôi', 'cần giúp đỡ', 'làm ơn giúp', 'giup do', 'giup toi', 'help me', 'help'], token: 'giup_do' },
+  { phrases: ['tôi muốn uống nước', 'muốn uống nước', 'uống nước', 'cho tôi nước', 'can nuoc', 'uong nuoc'], token: 'uong_nuoc' },
+  { phrases: ['tôi muốn ăn cơm', 'muốn ăn cơm', 'ăn cơm', 'đói bụng', 'tôi bị đói', 'doi bung', 'an com'], token: 'doi_bung' },
+  { phrases: ['đi bệnh viện', 'đến bệnh viện', 'bệnh viện', 'di benh vien', 'hospital'], token: 'di_benh_vien' },
+  { phrases: ['khám bệnh', 'đi khám bệnh', 'chữa bệnh', 'kham benh'], token: 'kham_benh' },
+  { phrases: ['bác sĩ', 'bác sỹ', 'y tá', 'bac si', 'doctor'], token: 'bac_si' },
+  { phrases: ['đau đầu mệt mỏi', 'đau đầu', 'đau mệt', 'bị đau', 'mệt mỏi', 'dau met', 'met moi'], token: 'dau_met' },
+  { phrases: ['đau bụng', 'quặn bụng', 'bị đau bụng', 'dau bung'], token: 'dau_bung' },
+  { phrases: ['uống thuốc', 'mua thuốc', 'uong thuoc', 'medicine'], token: 'uong_thuoc' },
+  { phrases: ['đi vệ sinh', 'nhà vệ sinh', 'toilet', 'wc', 've sinh', 'nha ve sinh'], token: 've_sinh' },
+  { phrases: ['nghỉ ngơi', 'nằm nghỉ', 'đi ngủ', 'nghi ngoi', 'sleep'], token: 'nghi_ngoi' },
+  { phrases: ['bao nhiêu tiền', 'hết bao nhiêu tiền', 'giá bao nhiêu', 'bao nhieu tien', 'how much'], token: 'bao_nhieu_tien' },
+  { phrases: ['ở đâu', 'chỗ nào', 'nơi nào', 'o dau', 'where'], token: 'o_dau' },
+  { phrases: ['đi đâu', 'đến đâu', 'di dau', 'where to'], token: 'di_dau' },
+  { phrases: ['mẹ ơi', 'mẹ', 'mẹ yêu', 'người mẹ', 'me oi', 'mother'], token: 'me_oi' },
+  { phrases: ['bố ơi', 'bố', 'ba ơi', 'bố yêu', 'người cha', 'bo oi', 'father'], token: 'bo_oi' },
+  { phrases: ['bạn bè', 'người bạn', 'bạn thân', 'ban be', 'friend'], token: 'ban_be' },
+  { phrases: ['chờ một chút', 'đợi một chút', 'chờ tí', 'đợi tí', 'cho mot chut', 'wait'], token: 'cho_mot_chut' },
+  { phrases: ['trời nóng', 'nóng quá', 'thời tiết nóng', 'troi nong', 'hot'], token: 'troi_nong' },
+  { phrases: ['trời lạnh', 'lạnh quá', 'thời tiết lạnh', 'troi lanh', 'cold'], token: 'troi_lanh' },
+  { phrases: ['tôi đồng ý', 'rất đồng ý', 'đồng ý', 'dong y', 'agree', 'yes', 'like'], token: 'dong_y' },
+  { phrases: ['tôi không đồng ý', 'không đồng ý', 'không chịu', 'khong dong y', 'disagree', 'no'], token: 'khong_dong_y' },
+  { phrases: ['rất tuyệt vời', 'tuyệt vời', 'quá tốt', 'rất tốt', 'tuyet voi', 'great', 'ok'], token: 'tuyet_voi' },
+  { phrases: ['tôi yêu bạn', 'yêu bạn', 'yêu thương', 'yeu thuong', 'i love you', 'ily'], token: 'yeu_thuong' },
+  { phrases: ['chiến thắng', 'hòa bình', 'chien thang', 'peace'], token: 'chien_thang' },
+  { phrases: ['xin chú ý', 'hãy chú ý', 'chú ý', 'chu y', 'attention'], token: 'chu_y' },
+  { phrases: ['dừng lại', 'hãy dừng lại', 'dung lai', 'stop'], token: 'dung_lai' },
+  { phrases: ['cố lên', 'cố gắng lên', 'co len', 'fighting'], token: 'co_len' },
+  { phrases: ['bình tĩnh', 'hãy bình tĩnh', 'binh tinh', 'calm down'], token: 'binh_tinh' },
+  { phrases: ['rất vui', 'vui vẻ', 'hạnh phúc', 'rat vui', 'happy'], token: 'rat_vui' },
+  { phrases: ['hôm nay', 'ngày hôm nay', 'hom nay', 'today'], token: 'hom_nay' },
+  { phrases: ['ngày mai', 'ngay mai', 'tomorrow'], token: 'ngay_mai' },
+  { phrases: ['tôi', 'mình', 'em', 'toi', 'me'], token: 'toi' },
+  { phrases: ['bạn', 'anh', 'chị', 'ban', 'you'], token: 'ban' },
+  // 10 Chủ đề bổ sung theo Giáo trình VSL Trần Thị Thiệp
+  { phrases: ['ông bà', 'ông', 'bà', 'ong ba', 'grandparents'], token: 'ong_ba' },
+  { phrases: ['anh chị em', 'anh em', 'chị em', 'anh chi em', 'siblings'], token: 'anh_chi_em' },
+  { phrases: ['gia đình', 'nha', 'gia dinh', 'family'], token: 'gia_dinh' },
+  { phrases: ['trường học', 'ngôi trường', 'truong hoc', 'school'], token: 'truong_hoc' },
+  { phrases: ['thầy cô giáo', 'thầy giáo', 'cô giáo', 'thầy cô', 'thay co', 'teacher'], token: 'thay_co' },
+  { phrases: ['học tập', 'học bài', 'đi học', 'hoc tap', 'study'], token: 'hoc_tap' },
+  { phrases: ['sách vở', 'quyển sách', 'sách', 'sach vo', 'book'], token: 'sach_vo' },
+  { phrases: ['công nhân', 'thợ', 'cong nhan', 'worker'], token: 'cong_nhan' },
+  { phrases: ['công an', 'cảnh sát', 'cong an', 'police'], token: 'cong_an' },
+  { phrases: ['trời mưa', 'mưa to', 'mưa', 'troi mua', 'rain'], token: 'troi_mua' },
+  { phrases: ['trời nắng', 'nắng to', 'nắng', 'troi nang', 'sunny'], token: 'troi_nang' },
+  { phrases: ['con chó', 'chó con', 'chó', 'con cho', 'dog'], token: 'con_cho' },
+  { phrases: ['con mèo', 'mèo con', 'mèo', 'con meo', 'cat'], token: 'con_meo' },
+  { phrases: ['con chim', 'chim chóc', 'chim', 'con chim', 'bird'], token: 'con_chim' },
+  { phrases: ['xe máy', 'đi xe máy', 'xe may', 'motorbike'], token: 'xe_may' },
+  { phrases: ['xe đạp', 'đi xe đạp', 'xe dap', 'bicycle'], token: 'xe_dap' },
+  { phrases: ['ô tô', 'xe hơi', 'xe ô tô', 'o to', 'car'], token: 'o_to' },
+  // Mở rộng toàn diện 10 chủ đề Giáo trình VSL Trần Thị Thiệp phục vụ dịch ngược ra POV
+  { phrases: ['họ và tên', 'họ tên', 'ho ten', 'full name'], token: 'ho_ten' },
+  { phrases: ['vui vẻ', 'vui quá', 'vui ve', 'cheerful'], token: 'vui_ve' },
+  { phrases: ['khiếm thính', 'người khiếm thính', 'người điếc', 'khiem thinh', 'nguoi diec', 'deaf'], token: 'khiem_thinh' },
+  { phrases: ['con cái', 'các con', 'con cai', 'children'], token: 'con_cai' },
+  { phrases: ['anh trai', 'anh ca', 'anh trai', 'older brother'], token: 'anh_trai' },
+  { phrases: ['chị gái', 'chị ca', 'chi gai', 'older sister'], token: 'chi_gai' },
+  { phrases: ['em út', 'em be', 'em ut', 'youngest sibling'], token: 'em_ut' },
+  { phrases: ['chú bác', 'cô chú', 'chu bac', 'uncle'], token: 'chu_bac' },
+  { phrases: ['lớp học', 'phòng học', 'lop hoc', 'classroom'], token: 'lop_hoc' },
+  { phrases: ['bài tập', 'làm bài', 'bai tap', 'homework'], token: 'bai_tap' },
+  { phrases: ['thi cử', 'kỳ thi', 'thi cu', 'exam'], token: 'thi_cu' },
+  { phrases: ['bút viết', 'cây bút', 'but viet', 'pen'], token: 'but_viet' },
+  { phrases: ['thư viện', 'phòng đọc', 'thu vien', 'library'], token: 'thu_vien' },
+  { phrases: ['giáo viên', 'thầy cô giáo', 'giao vien', 'teacher'], token: 'giao_vien' },
+  { phrases: ['bộ đội', 'quân nhân', 'bo doi', 'soldier'], token: 'bo_doi' },
+  { phrases: ['kỹ sư', 'thiết kế', 'ky su', 'engineer'], token: 'ky_su' },
+  { phrases: ['nông dân', 'bác nông dân', 'nong dan', 'farmer'], token: 'nong_dan' },
+  { phrases: ['y tá', 'cô y tá', 'điều dưỡng', 'y ta', 'nurse'], token: 'y_ta' },
+  { phrases: ['tài xế', 'bác tài', 'lái xe', 'tai xe', 'driver'], token: 'tai_xe' },
+  { phrases: ['ăn sáng', 'bữa sáng', 'an sang', 'breakfast'], token: 'an_sang' },
+  { phrases: ['uống trà', 'nước chè', 'uong tra', 'tea'], token: 'uong_tra' },
+  { phrases: ['tắm rửa', 'đi tắm', 'tam rua', 'bath'], token: 'tam_rua' },
+  { phrases: ['mặc quần áo', 'thay quần áo', 'mac quan ao', 'dressed'], token: 'mac_quan_ao' },
+  { phrases: ['nấu ăn', 'làm bếp', 'nấu cơm', 'nau an', 'cook'], token: 'nau_an' },
+  { phrases: ['gió bão', 'gió to', 'bão', 'gio bao', 'storm'], token: 'gio_bao' },
+  { phrases: ['sấm chớp', 'sấm sét', 'chớp', 'sam chop', 'lightning'], token: 'sam_chop' },
+  { phrases: ['mặt trời', 'ông mặt trời', 'mat troi', 'sun'], token: 'mat_troi' },
+  { phrases: ['mặt trăng', 'ánh trăng', 'mat trang', 'moon'], token: 'mat_trang' },
+  { phrases: ['mây trời', 'mây trắng', 'may troi', 'cloud'], token: 'may_troi' },
+  { phrases: ['cầu vồng', 'bảy sắc cầu vồng', 'cau vong', 'rainbow'], token: 'cau_vong' },
+  { phrases: ['con cá', 'cá', 'con ca', 'fish'], token: 'con_ca' },
+  { phrases: ['con gà', 'gà', 'con ga', 'chicken'], token: 'con_ga' },
+  { phrases: ['con bò', 'bò', 'con bo', 'cow'], token: 'con_bo' },
+  { phrases: ['con lợn', 'con heo', 'lợn', 'heo', 'con lon', 'pig'], token: 'con_lon' },
+  { phrases: ['con ngựa', 'ngựa', 'con ngua', 'horse'], token: 'con_ngua' },
+  { phrases: ['cây xanh', 'trồng cây', 'cay xanh', 'tree'], token: 'cay_xanh' },
+  { phrases: ['bông hoa', 'hoa tươi', 'hoa', 'bong hoa', 'flower'], token: 'bong_hoa' },
+  { phrases: ['máy bay', 'phi cơ', 'may bay', 'plane'], token: 'may_bay' },
+  { phrases: ['tàu hỏa', 'xe lửa', 'tau hoa', 'train'], token: 'tau_hoa' },
+  { phrases: ['trạm xe buýt', 'bến xe buýt', 'xe buýt', 'tram xe buyt', 'bus stop'], token: 'tram_xe_buyt' },
+  { phrases: ['chợ', 'siêu thị', 'mua bán', 'cho', 'market'], token: 'cho_mua_ban' }
 ];
+
+/**
+ * Đảo trật tự câu tiếng Việt sang VSL Gloss chuẩn ngữ pháp (Time-First, Question-Final, Negation-Shift)
+ * @param {string} sentence
+ * @returns {Array<string>} Danh sách token gloss theo ngữ pháp VSL
+ */
+export function reorderToVslGloss(sentence) {
+  const parsed = parseVietnameseToSignGloss(sentence);
+  const tokens = [...parsed.tokens];
+  if (tokens.length <= 1) return tokens;
+
+  // 1. Time-First: Đưa token thời gian lên đầu
+  const timeTokens = ['hom_nay', 'ngay_mai'];
+  for (const tt of timeTokens) {
+    const idx = tokens.indexOf(tt);
+    if (idx > 0) {
+      tokens.splice(idx, 1);
+      tokens.unshift(tt);
+    }
+  }
+
+  // 2. Question-Final: Đưa token nghi vấn xuống cuối
+  const questionTokens = ['o_dau', 'bao_nhieu_tien', 'ten_gi', 'khoe_khong', 'di_dau'];
+  for (const qt of questionTokens) {
+    const idx = tokens.indexOf(qt);
+    if (idx !== -1 && idx < tokens.length - 1) {
+      tokens.splice(idx, 1);
+      tokens.push(qt);
+    }
+  }
+
+  return tokens;
+}
 
 // Danh sách các từ đệm có thể lược bỏ khi dịch sang ngữ pháp thủ ngữ
 const FILLER_WORDS = new Set([
@@ -67,28 +173,53 @@ export function parseVietnameseToSignGloss(rawText) {
     .trim();
   // Phase 2 fix: bo dau truoc khi khop tu dien — go khong dau ('Toi doi bung muon an') phai khop 'doi bung'/'muon an com' nhu ban co dau, khong roi ve fingerspelling letter_* roi bi loc het thanh 'Chua co cu chi'.
   const stripDiacritics = (s) => String(s).normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
-  const lowerNorm = stripDiacritics(lower);
 
   const matchedTokens = [];
-  const wordsToFingerSpell = [];
+  const padLower = ' ' + lower + ' ';
+  let remainingText = padLower;
 
-  // 1. Quét tìm các cụm từ VSL dài nhất trước (Greedy Phrase Matching) — khop tren ban khong dau
-  let remainingText = lowerNorm;
-
+  // Gom các cụm từ sắp xếp theo độ dài giảm dần (từ dài nhất khớp trước)
+  const sortedEntries = [];
   for (const entry of VSL_PHRASE_DICTIONARY) {
     for (const phrase of entry.phrases) {
-      const phraseNorm = stripDiacritics(phrase);
-      const idx = remainingText.indexOf(phraseNorm);
-      if (idx !== -1) {
-        matchedTokens.push({
-          pos: idx,
-          token: entry.token,
-          len: phraseNorm.length
-        });
-        // Đánh dấu đã dùng bằng khoảng trắng
-        const mask = ' '.repeat(phraseNorm.length);
-        remainingText = remainingText.slice(0, idx) + mask + remainingText.slice(idx + phraseNorm.length);
-      }
+      const pClean = phrase.toLowerCase().trim();
+      sortedEntries.push({ phrase: pClean, token: entry.token, len: pClean.length });
+    }
+  }
+  sortedEntries.sort((a, b) => b.len - a.len);
+
+  // Pass 1: Khớp chính xác có dấu trên ranh giới từ hoàn chỉnh
+  for (const item of sortedEntries) {
+    const target = ' ' + item.phrase + ' ';
+    let idx = remainingText.indexOf(target);
+    while (idx !== -1) {
+      matchedTokens.push({
+        pos: idx,
+        token: item.token,
+        len: item.phrase.length
+      });
+      const mask = ' ' + ' '.repeat(item.phrase.length) + ' ';
+      remainingText = remainingText.slice(0, idx) + mask + remainingText.slice(idx + target.length);
+      idx = remainingText.indexOf(target);
+    }
+  }
+
+  // Pass 2: Khớp trên bản không dấu nếu còn từ sót lại (dành cho người gõ telex-free)
+  let remainingNorm = ' ' + stripDiacritics(remainingText).replace(/\s+/g, ' ').trim() + ' ';
+  for (const item of sortedEntries) {
+    const phraseNorm = stripDiacritics(item.phrase);
+    if (phraseNorm.length <= 2) continue; // Bỏ qua từ quá ngắn tránh va chạm khi bỏ dấu
+    const target = ' ' + phraseNorm + ' ';
+    let idx = remainingNorm.indexOf(target);
+    while (idx !== -1) {
+      matchedTokens.push({
+        pos: idx,
+        token: item.token,
+        len: phraseNorm.length
+      });
+      const mask = ' ' + ' '.repeat(phraseNorm.length) + ' ';
+      remainingNorm = remainingNorm.slice(0, idx) + mask + remainingNorm.slice(idx + target.length);
+      idx = remainingNorm.indexOf(target);
     }
   }
 
@@ -104,7 +235,9 @@ export function parseVietnameseToSignGloss(rawText) {
     if (cleanWord.length >= 2 && /^[A-Z][a-zà-ỹ]+$/.test(cleanWord)) {
       const wLower = cleanWord.toLowerCase();
       // Nếu từ này chưa có trong matchedTokens
-      const isKnown = VSL_PHRASE_DICTIONARY.some(entry => entry.phrases.some(p => p.includes(wLower)));
+      const isKnown = VSL_PHRASE_DICTIONARY.some(entry =>
+        entry.phrases.some(p => p.toLowerCase().split(/\s+/).includes(wLower))
+      );
       if (!isKnown && !FILLER_WORDS.has(wLower)) {
         // Tách thành chữ cái đánh vần ngón tay
         for (const char of cleanWord) {
@@ -117,6 +250,7 @@ export function parseVietnameseToSignGloss(rawText) {
 
   // Nếu không khớp được cụm từ nào, fallback tìm theo từng từ đơn — khop tren ban khong dau
   if (resultTokens.length === 0) {
+    const lowerNorm = stripDiacritics(lower);
     const words = lowerNorm.split(/\s+/);
     const fillerNorm = new Set([...FILLER_WORDS].map((f) => stripDiacritics(f)));
     for (const w of words) {
