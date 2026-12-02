@@ -63,41 +63,90 @@
         </button>
       </div>
 
-      <!-- Vertical Menu List (Không kéo trượt, 1 chạm trực quan) -->
+      <!-- 8-MODE NAVIGATION (4 Groups: Translate & Avatar | Learn & Practice | Assistive | System) -->
       <nav class="sidebar-nav-list" id="sidebarNav">
-        <button class="sidebar-nav-item active" data-mode="pov-speak">
-          <span class="material-symbols-outlined nav-icon icon-cyan">record_voice_over</span>
-          <span class="nav-text">Dịch Thủ Ngữ (POV)</span>
+        <!-- GROUP 1: DỊCH & AVATAR -->
+        <div class="nav-group-header" style="padding:0.5rem 1rem 0.25rem; font-size:0.65rem; font-weight:800; color:var(--text-sub); text-transform:uppercase; letter-spacing:0.08em;">DỊCH & AVATAR</div>
+        
+        <!-- HUB 1: TRỢ LÝ DỊCH HAI CHIỀU (POV_SPEAK) -->
+        <button class="sidebar-nav-item active" data-mode="pov-speak" id="navHubTranslate" title="Dịch 2 chiều: Ký hiệu sang Loa/Màn hình Mũ & Lời nói sang Robot 3D">
+          <span class="material-symbols-outlined nav-icon icon-cyan">sync_alt</span>
+          <div class="nav-hub-text">
+            <span class="nav-text font-bold">Trợ Lý Dịch 2 Chiều</span>
+            <span class="nav-subtext">Ký Hiệu ↔ Giọng Nói</span>
+          </div>
         </button>
-        <button class="sidebar-nav-item" data-mode="pov-avatar">
+
+        <!-- HUB 2: ROBOT AVATAR KÝ HIỆU (POV_AVATAR) -->
+        <button class="sidebar-nav-item" data-mode="pov-avatar" id="navHubAvatar" title="Robot Avatar 3D thực hiện ký hiệu VSL to, rõ nét cho người khiếm thính bẩm sinh">
           <span class="material-symbols-outlined nav-icon icon-purple">smart_toy</span>
-          <span class="nav-text">Robot Avatar VSL</span>
-          <span class="nav-pill-badge">Phóng to</span>
+          <div class="nav-hub-text">
+            <span class="nav-text font-bold">Robot Avatar Ký Hiệu</span>
+            <span class="nav-subtext">Avatar 3D · Lời nói thành Ký hiệu</span>
+          </div>
         </button>
-        <button class="sidebar-nav-item" data-mode="observer">
+
+        <!-- HUB 3: QUAN SÁT ĐỐI DIỆN (OBSERVER) -->
+        <button class="sidebar-nav-item" data-mode="observer" id="navHubObserver" title="Người bình thường quan sát & dịch ngôn ngữ ký hiệu người đối diện">
           <span class="material-symbols-outlined nav-icon icon-teal">visibility</span>
-          <span class="nav-text">Quan Sát Đối Diện</span>
+          <div class="nav-hub-text">
+            <span class="nav-text font-bold">Quan Sát Đối Diện</span>
+            <span class="nav-subtext">Dịch người đối diện · Camera trước</span>
+          </div>
         </button>
-        <button class="sidebar-nav-item" data-mode="learn">
+
+        <!-- GROUP 2: HỌC & LUYỆN -->
+        <div class="nav-group-header" style="padding:0.5rem 1rem 0.25rem; font-size:0.65rem; font-weight:800; color:var(--text-sub); text-transform:uppercase; letter-spacing:0.08em;">HỌC & LUYỆN</div>
+
+        <!-- HUB 4: PHÒNG LUYỆN TẬP THỦ NGỮ VSL (LEARN) -->
+        <button class="sidebar-nav-item" data-mode="learn" id="navHubPractice" title="Học ký hiệu theo 10 chủ đề giáo trình & Luyện khẩu hình miệng">
           <span class="material-symbols-outlined nav-icon icon-amber">school</span>
-          <span class="nav-text">Học Ký Hiệu AI</span>
+          <div class="nav-hub-text">
+            <span class="nav-text font-bold">Phòng Luyện Tập VSL</span>
+            <span class="nav-subtext">Robot Mẫu & Chấm Điểm AI</span>
+          </div>
         </button>
-        <button class="sidebar-nav-item" data-mode="speech-tutor">
-          <span class="material-symbols-outlined nav-icon icon-rose">mic</span>
-          <span class="nav-text">Luyện Phát Âm</span>
-          <span class="nav-pill-badge hot">HOT 🔥</span>
+
+        <!-- HUB 5: LUYỆN PHÁT ÂM KHIẾM THÍNH (SPEECH_TUTOR) -->
+        <button class="sidebar-nav-item" data-mode="speech-tutor" id="navHubSpeechTutor" title="Luyện phát âm chuẩn bảng chữ cái, ghép từ, câu giao tiếp và thanh điệu tiếng Việt">
+          <span class="material-symbols-outlined nav-icon icon-rose">record_voice_over</span>
+          <div class="nav-hub-text">
+            <span class="nav-text font-bold">Luyện Phát Âm Khiếm Thính</span>
+            <span class="nav-subtext">Khẩu hình · Tần số · Thanh điệu</span>
+          </div>
         </button>
-        <button class="sidebar-nav-item" data-mode="blind">
-          <span class="material-symbols-outlined nav-icon icon-emerald">radar</span>
-          <span class="nav-text">Dẫn Đường Khiếm Thị</span>
+
+        <!-- GROUP 3: TRỢ NĂNG -->
+        <div class="nav-group-header" style="padding:0.5rem 1rem 0.25rem; font-size:0.65rem; font-weight:800; color:var(--text-sub); text-transform:uppercase; letter-spacing:0.08em;">TRỢ NĂNG</div>
+
+        <!-- HUB 6: TRỢ NĂNG KHIẾM THỊ (BLIND) -->
+        <button class="sidebar-nav-item" data-mode="blind" id="navHubBlind" title="Radar 180° ngày & đêm NoIR, dẫn đường và tránh vật cản bằng Audio & Haptic">
+          <span class="material-symbols-outlined nav-icon icon-green">blind</span>
+          <div class="nav-hub-text">
+            <span class="nav-text font-bold">Trợ Năng Khiếm Thị</span>
+            <span class="nav-subtext">Radar · Audio Description · Haptic</span>
+          </div>
         </button>
-        <button class="sidebar-nav-item" data-mode="hearing">
-          <span class="material-symbols-outlined nav-icon icon-indigo">hearing</span>
-          <span class="nav-text">Trợ Thính DSP</span>
+
+        <!-- HUB 7: TRỢ THÍNH LỌC ỒN (HEARING) -->
+        <button class="sidebar-nav-item" data-mode="hearing" id="navHubHearing" title="Người nghe kém kết nối tai nghe Bluetooth: Lọc tiếng ồn, tăng âm đối diện & phụ đề">
+          <span class="material-symbols-outlined nav-icon icon-blue">hearing</span>
+          <div class="nav-hub-text">
+            <span class="nav-text font-bold">Trợ Thính Lọc Ồn</span>
+            <span class="nav-subtext">Bluetooth · Khử ồn · Phụ đề</span>
+          </div>
         </button>
-        <button class="sidebar-nav-item" data-mode="settings">
+
+        <!-- GROUP 4: HỆ THỐNG -->
+        <div class="nav-group-header" style="padding:0.5rem 1rem 0.25rem; font-size:0.65rem; font-weight:800; color:var(--text-sub); text-transform:uppercase; letter-spacing:0.08em;">HỆ THỐNG</div>
+
+        <!-- HUB 8: QUẢN LÝ MŨ & THIẾT BỊ (SETTINGS) -->
+        <button class="sidebar-nav-item" data-mode="settings" id="navHubHardware" title="Quản lý Mũ ESP32, Màn hình TFT, Loa, Micro và Bluetooth">
           <span class="material-symbols-outlined nav-icon icon-slate">settings</span>
-          <span class="nav-text">Cài Đặt Chung</span>
+          <div class="nav-hub-text">
+            <span class="nav-text font-bold">Cài Đặt Hệ Thống</span>
+            <span class="nav-subtext">TFT, Loa, Mic, Bluetooth, UI</span>
+          </div>
         </button>
       </nav>
 
@@ -198,7 +247,7 @@
 
       <!-- Video Feed & Canvas Overlays -->
       <div class="video-render-container" id="videoContainer">
-        <video id="cameraVideo" autoplay playsinline muted></video>
+        <video id="cameraVideo" autoplay playsinline muted style="display:block;"></video>
         <canvas id="espCanvas" style="display:none;"></canvas>
         <canvas id="skeletonCanvas"></canvas>
 
@@ -219,9 +268,13 @@
         <button class="btn-floating-action" id="btnFlipCamera" title="Đổi camera trước / sau">
           <span class="material-symbols-outlined">flip_camera_ios</span>
         </button>
-        <button class="btn-floating-action" id="btnToggleAudio" title="Bật / Tắt âm thanh phát loa">
-          <span class="material-symbols-outlined" id="audioIcon">volume_up</span>
-        </button>
+        <div class="dock-volume-group" style="display:inline-flex; align-items:center; background:rgba(15,23,42,0.75); backdrop-filter:blur(6px); border-radius:999px; padding:2px 8px; border:1px solid rgba(255,255,255,0.15); gap:4px;">
+          <button class="btn-floating-action" id="btnToggleAudio" title="Bật / Tắt âm thanh phát loa" style="box-shadow:none; background:transparent; width:36px; height:36px;">
+            <span class="material-symbols-outlined" id="audioIcon">volume_up</span>
+          </button>
+          <input type="range" id="quickSpeakerVolSlider" min="0" max="100" step="5" value="30" style="width:70px; height:6px; cursor:pointer; accent-color:var(--accent-orange, #f97316);" title="Độ lớn loa ESP32" />
+          <span id="quickSpeakerVolBadge" style="font-size:11px; font-weight:800; color:#38bdf8; min-width:30px; text-align:right;">30%</span>
+        </div>
         <button class="btn-floating-action" id="btnToggleTranslating" title="Tạm dừng hoặc Tiếp tục dịch">
           <span class="material-symbols-outlined" id="translateIcon">pause</span>
           <span id="translateBtnText" style="display:none;">Đang Dịch Trực Tiếp</span>
@@ -760,7 +813,11 @@
       <div style="font-size:0.8rem; font-weight:700; color:#fff; margin-bottom:0.6rem;">Video Bài Giảng Phát Âm</div>
       <div class="youtube-iframe-container" style="position:relative; width:100%; aspect-ratio:16/9; background:#000; border-radius:12px; overflow:hidden; border:1px solid var(--border-glass);">
         <iframe id="speechYoutubeIframe" src="" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="width:100%; height:100%; display:none;"></iframe>
-        <div id="speechYoutubePlaceholder" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:1rem; color:var(--text-muted); font-size:0.85rem; line-height:1.5; background:#000;">Chưa có video bài giảng cho bài này.<br/>Bấm nút Gắn Link Video / Khóa Học để thêm link YouTube còn hoạt động.</div>
+        <div id="speechYoutubePlaceholder" style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:1.25rem; gap:0.75rem; background:linear-gradient(135deg,#0a0f1e 0%,#1a1040 100%); border-radius:12px;">
+          <span class="material-symbols-outlined" style="font-size:48px; color:#6366f1; opacity:0.8;">play_circle</span>
+          <div style="color:#e2e8f0; font-size:0.9rem; font-weight:600; line-height:1.4;">Chưa có video bài giảng cho bài này.</div>
+          <div style="color:#94a3b8; font-size:0.78rem; line-height:1.5;">Bấm nút <strong style="color:#818cf8;">Gắn Link Video / Khóa Học</strong><br/>để thêm link YouTube còn hoạt động.</div>
+        </div>
       </div>
     </div>
 
@@ -1369,6 +1426,59 @@
             <span>1.5x (Nhanh)</span>
           </div>
         </div>
+
+        <!-- ĐIỀU CHỈNH ĐỘ LỚN LOA ESP32 (MAX98357A) -->
+        <div class="tts-field-card tactile-bevel-tray" style="grid-column: 1 / -1; border: 1.5px solid var(--accent-orange, #f97316); background: rgba(249, 115, 22, 0.05);">
+          <div class="tts-slider-header">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="material-symbols-outlined" style="color:var(--accent-orange, #f97316); font-size:22px;" id="speakerVolIcon">volume_up</span>
+              <label class="tts-label" for="speakerVolumeSettingsSlider" style="margin-bottom:0; font-weight:800; color:var(--text-main);">ĐỘ LỚN ÂM LƯỢNG LOA ESP32 (SPEAKER VOLUME):</label>
+            </div>
+            <span id="speakerVolumeSettingsVal" class="tts-val-badge" style="background:var(--accent-orange, #f97316); color:#fff; font-weight:800;">30%</span>
+          </div>
+          <div style="margin-top:10px;">
+            <input type="range" id="speakerVolumeSettingsSlider" aria-label="Độ lớn âm lượng loa phát âm ESP32" min="0" max="100" step="5" value="30" class="dsp-range-control" style="width:100%; accent-color:var(--accent-orange, #f97316);" />
+          </div>
+          <div class="tts-scale-legend" style="margin-top:6px;">
+            <span>0% (Tắt tiếng)</span>
+            <span>30% (Êm dịu)</span>
+            <span>70% (Vừa vặn)</span>
+            <span>100% (Cực đại)</span>
+          </div>
+          <div style="display:flex; gap:8px; margin-top:12px; align-items:center; flex-wrap:wrap;">
+            <div style="display:flex; gap:6px; flex:1;">
+              <button type="button" class="btn-sub-action tactile-button-3d" id="btnVolPreset0" style="flex:1; padding:6px; font-size:12px;">🔇 0%</button>
+              <button type="button" class="btn-sub-action tactile-button-3d" id="btnVolPreset30" style="flex:1; padding:6px; font-size:12px;">30%</button>
+              <button type="button" class="btn-sub-action tactile-button-3d" id="btnVolPreset70" style="flex:1; padding:6px; font-size:12px;">70%</button>
+              <button type="button" class="btn-sub-action tactile-button-3d" id="btnVolPreset100" style="flex:1; padding:6px; font-size:12px;">100%</button>
+            </div>
+            <button type="button" class="btn-primary-action tactile-button-3d" id="btnTestSpeakerVol" style="padding:7px 14px; font-size:12px; display:inline-flex; align-items:center; gap:6px; background:linear-gradient(135deg, #f97316, #ea580c); color:#fff; border:none; border-radius:8px; cursor:pointer;">
+              <span class="material-symbols-outlined" style="font-size:16px;">volume_up</span> Thử Loa ESP32
+            </button>
+          </div>
+        </div>
+
+        <!-- ĐIỀU HƯỚNG MÀN HÌNH TFT ST7735 -->
+        <div class="tts-field-card tactile-bevel-tray" style="grid-column: 1 / -1; border: 1.5px solid var(--accent-cyan, #06b6d4); background: rgba(6, 182, 212, 0.05); margin-top: 10px;">
+          <div class="tts-slider-header">
+            <div style="display:flex; align-items:center; gap:8px;">
+              <span class="material-symbols-outlined" style="color:var(--accent-cyan, #06b6d4); font-size:22px;">screen_rotation</span>
+              <label class="tts-label" style="margin-bottom:0; font-weight:800; color:var(--text-main);">HƯỚNG XOAY MÀN HÌNH TFT ESP32 (ST7735):</label>
+            </div>
+            <span id="tftRotationValBadge" class="tts-val-badge" style="background:var(--accent-cyan, #06b6d4); color:#fff; font-weight:800;">Ngang Lật 180° (Mặc định)</span>
+          </div>
+          <div style="display:flex; gap:8px; margin-top:12px; align-items:center; flex-wrap:wrap;">
+            <div style="display:flex; gap:6px; flex:1; flex-wrap:wrap;">
+              <button type="button" class="btn-sub-action tactile-button-3d" id="btnRotPreset3" style="flex:1.3; min-width:140px; padding:6px; font-size:12px; font-weight:bold; background:rgba(6, 182, 212, 0.2); border:1px solid var(--accent-cyan, #06b6d4);">🔄 Ngang Lật 180°</button>
+              <button type="button" class="btn-sub-action tactile-button-3d" id="btnRotPreset1" style="flex:1; min-width:110px; padding:6px; font-size:12px;">Ngang Thuận (90°)</button>
+              <button type="button" class="btn-sub-action tactile-button-3d" id="btnRotPreset0" style="flex:1; min-width:100px; padding:6px; font-size:12px;">Dọc Chuẩn (0°)</button>
+              <button type="button" class="btn-sub-action tactile-button-3d" id="btnRotPreset2" style="flex:1; min-width:100px; padding:6px; font-size:12px;">Dọc Lật (180°)</button>
+            </div>
+            <button type="button" class="btn-primary-action tactile-button-3d" id="btnFlipScreen180" style="padding:7px 14px; font-size:12px; display:inline-flex; align-items:center; gap:6px; background:linear-gradient(135deg, #06b6d4, #0284c7); color:#fff; border:none; border-radius:8px; cursor:pointer;">
+              <span class="material-symbols-outlined" style="font-size:16px;">screen_rotation</span> Lật 180° Ngay
+            </button>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -1387,7 +1497,10 @@
       </div>
       <div class="settings-buttons-bank">
         <button class="phrase-chip-btn tactile-button-3d" id="btnSettingConnectBle">
-          <span class="material-symbols-outlined">bluetooth</span> Kết nối BLE Bluetooth
+          <span class="material-symbols-outlined">bluetooth</span> Kết nối BLE ESP32
+        </button>
+        <button class="phrase-chip-btn tactile-button-3d" id="btnBluetoothScan">
+          <span class="material-symbols-outlined">headphones</span> Quét Tai Nghe Bluetooth
         </button>
         <button class="phrase-chip-btn tactile-button-3d" id="btnSettingConnectEsp">
           <span class="material-symbols-outlined">wifi</span> Kết nối WiFi ESP32
@@ -1396,6 +1509,7 @@
           <span class="material-symbols-outlined">build</span> Chẩn Đoán Phần Cứng IoT
         </button>
       </div>
+      <div id="bluetoothDeviceList" style="margin-top:0.75rem;"></div>
       <div id="mobileControllerContainer" style="margin-top:1rem;"></div>
     </div>
 

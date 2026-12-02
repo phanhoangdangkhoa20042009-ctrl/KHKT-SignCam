@@ -57,6 +57,28 @@ installation_id
 **/google_accounts.json
 .firebase/
 
+# --- Artifact sinh tu dong / file nang, khong phai ma nguon ---
+# APK: phat hanh qua GitHub Release (apk-v2.9.0), khong commit 100-190MB vao git
+apk/*.apk
+# Checkpoint training + dataset tong hop (sinh lai duoc)
+data/processed/checkpoints/
+data/processed/vsl_real_templates.json
+# Giao trinh PDF scan co ban quyen (223MB) - bo qua, test tu skip khi thieu
+/*.pdf
+!/dev_kit_ESP32_ver2.pdf
+# Anh chup man hinh tam thoi
+/*.jpg
+/*.png
+/scripts/*.jpg
+/app.html.bak
+# Bao cao sinh tu dong > 1MB
+reports/FULL_5000_SYSTEM_ISSUES.json
+# HTML sinh tu dong tu SVG (4.6MB moi file)
+circuit_diagrams/index.html
+circuit_diagrams/viewer.html
+# Mau calibration (sinh moi moi lan chay spec)
+data/quality_calibration_samples.json
+
 # --- He dieu hanh / IDE ---
 .DS_Store
 Thumbs.db

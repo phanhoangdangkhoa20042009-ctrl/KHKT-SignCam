@@ -47,7 +47,10 @@ export default defineConfig({
   server: {
     host: '0.0.0.0',
     port: 5173,
-    cors: true
+    cors: true,
+    watch: {
+      ignored: ['**/firmware/**', '**/apk/**', '**/.pio/**', '**/models/**', '**/reports/**']
+    }
   },
   build: {
     chunkSizeWarningLimit: 600,

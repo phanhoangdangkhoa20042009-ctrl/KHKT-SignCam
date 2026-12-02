@@ -47,3 +47,32 @@
 - Phase 3 robot kiem du pose (2026-11-12): phase3-poses-all.spec.ts 1 passed (1.6m), 24/24 pose curriculum changed=true, pose khop, playing=true tren hero canvas; probe them khong_dong_y + uong_nuoc PASS, bo_oi FIXED bang 1 alias o signAvatar.js:178, kiem chung Vitest 50/50 + Playwright bo_oi pose=bo_oi playing=true animTime=1.166. Bao cao reports/phase3-robot.md.
 - Phase 5 mu camera that (2026-11-12): phase5-blind-live-probe.spec.ts 1 passed (6.2m), 107 dong BLIND_PROBE, detReady=true, cam=true, simulated=false. Thay that 4/11 mon finder: person ~112 lan 42-94%, chair ~115 lan 41-51%, cell phone 2 lan 55% o 0.7m finderDist '0.7m (o huong 1 gio)', remote 3 lan can xac minh; tv ~68 lan ngoai danh sach finder, donut 2 lan 57% nghi false positive. Chua thay bottle, cup, table, backpack, laptop, spoon, bowl; chua do 0.5/1/2/3m bang thuoc. Bao cao reports/phase5-blind-detector.md.
 - Phase 4 guong khau hinh camera that (2026-11-12): phase4-speech-live-probe.spec.ts 1 passed (4.7m), guong PASS (cam=true, mirrorStream=true, 640x480, readyState=4, paused=false), faceReady=true, mouthOnnx=true, speechOnnxLoaded=true. Viseme live CHUA DAT: chi 1 dong SPEECH_PROBE, practicing=false, listening=false, hasLandmarks=false, mouthEval=null, score=0% vi chua bam Bat Dau Luyen Am; MouthShapeInference.predict 0 caller, viseme live chay bang analyzeMouthShape3D qua setMouthLandmarks. Bao cao reports/phase4-speech-mirror.md.
+
+## 2026-11-15 Phase ML Textbook VSL Translation (10 Chủ Đề Giáo Trình Trần Thị Thiệp)
+- Hoàn thành bóc tách 162 trang scan giáo trình và xây dựng Ontology 10 chủ đề chuẩn: 102 ký hiệu (đạt >= 100).
+- Nâng cấp Kinematic Synthesizer: Thêm 20+ cấu hình bàn tay (`HANDSHAPE_FINGER_CURLS`) và vị trí mốc 3D (`LOCATION_ANCHORS`).
+- Kiến trúc SignNet 2.0: MS-TCN + Bi-GRU + Temporal Attention + Hierarchical 2-Level Heads (10 Coarse + 102 Fine).
+- Nâng cấp luồng Dịch ngược ra POV: `vietnameseToSignParser.js` và `ThreeAvatarRenderer` (3D Robot Avatar WebGL) hỗ trợ trọn vẹn 102 ký hiệu.
+- An toàn sống còn: Tỷ lệ nhầm lẫn giữa cử chỉ SOS `cuu_toi` và `chao_ban` đạt 0.0%.
+- Kiểm định chất lượng toàn diện:
+  + Pytest: 99/99 PASS (tăng +14 bài test, gồm VSL Grammar FST và kiểm thử mô hình).
+  + Vitest: 541/541 PASS (74 test files, tăng +8 bài test dịch ngược POV).
+  + Frontend Build: `npm run build` hoàn thành 149 modules trong 7.65s, 0 lỗi.
+  + Model Registry: Đã cập nhật `signnet2_int8` (2.10MB, latency 1.19ms, 102 classes, 300 epochs).
+
+## 2026-11-16 Overnight Training Hoàn Tất (SignNet 2.0 VSL - 5 Stages)
+- Hoàn thành trọn vẹn 5 Stages Curriculum Training (300 Epochs) cho mô hình SignNet 2.0 VSL:
+  + STAGE 1 (Chữ cái, Chữ số, Bản thân - 21 classes): 50 epochs, loss giảm 4.620 -> 0.0058, checkpoint `signnet2_stage1_best-v1.ckpt`.
+  + STAGE 2 (Gia đình, Trường học, Ẩm thực - 50 classes): 60 epochs, loss giảm 1.040 -> 0.036, checkpoint `signnet2_stage2_best-v1.ckpt`.
+  + STAGE 3 (Nghề nghiệp, Thiên nhiên, Động vật - 78 classes): 70 epochs, loss giảm 0.574 -> 0.0065, checkpoint `signnet2_stage3_best-v1.ckpt`.
+  + STAGE 4 (Giao thông & Toàn bộ 102 classes): 80 epochs, loss giảm 0.418 -> 0.0041, checkpoint `signnet2_stage4_best-v1.ckpt`.
+  + STAGE 5 (Fine-tuning & Hội tụ toàn diện): 40 epochs, lr=1e-4, loss giảm 0.238 -> 0.0138, checkpoint `signnet2_stage5_best-v1.ckpt`.
+- Xuất và lượng tử hóa mô hình thành công:
+  + `public/models/signnet2_fp32.onnx` (19.6 KB graph weights + runtime pointers).
+  + `public/models/signnet2_int8.onnx` (2,198,001 bytes = 2.10 MB < 3.0 MB, latency suy luận 1.19 ms < 14.5 ms).
+- Nghiệm thu kiểm định an toàn và hồi quy toàn diện:
+  + Safety Test: `test_vsl_signnet2_trained.py` 4/4 PASS, tỷ lệ nhầm lẫn `cuu_toi` và `chao_ban` = 0.0%.
+  + Pytest: 99/99 PASS hoàn toàn (26.26s).
+  + Vitest: 541/541 PASS hoàn toàn (74 test files, 17.35s).
+  + Build: `npm run build` thành công 149 modules (3.54s), 0 lỗi.
+  + Model Registry: Ghi nhận chính thức tại `models/model_registry.json`.

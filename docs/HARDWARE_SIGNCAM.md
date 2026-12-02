@@ -50,24 +50,29 @@
 
 | GPIO | Chức năng | Linh kiện | Ghi chú |
 |---|---|---|---|
-| **12** | SPI SCLK (SCL) | TFT ST7735 | Hardware FSPI Clock (HÀNG TRÊN, lỗ 4) |
-| **11** | SPI MOSI (SDA) | TFT ST7735 | Hardware FSPI Data (HÀNG TRÊN, lỗ 5) |
-| **10** | SPI CS | TFT ST7735 | Hardware FSPI Chip Select (HÀNG TRÊN, lỗ 6) |
-| **9** | SPI DC | TFT ST7735 | Data/Command (HÀNG TRÊN, lỗ 7) |
-| **14** | SPI RST (RES) | TFT ST7735 | Reset (HÀNG TRÊN, lỗ 2) |
-| **40** | I2S SCK | INMP441 Mic | Bit Clock (HÀNG DƯỚI) |
-| **41** | I2S WS | INMP441 Mic | Word Select (HÀNG DƯỚI) |
-| **42** | I2S SD | INMP441 Mic | Data In (HÀNG DƯỚI) |
-| **7** | I2S BCLK | MAX98357A Loa | Bit Clock - KHÓA 2026-11-10, đã test kêu (PINSET B) |
-| **8** | I2S LRC | MAX98357A Loa | Word Select - KHÓA 2026-11-10, đã test kêu (PINSET B) |
-| **9** | I2S DIN | MAX98357A Loa | Data Out ESP32 -> Loa - KHÓA 2026-11-10, đã test kêu (PINSET B) |
+| **21** | SPI SCLK (SCL) | TFT ST7735 | Hardware/Software SPI Clock (HÀNG DƯỚI, lỗ 4) — *Độc lập 100%* |
+| **47** | SPI MOSI (SDA) | TFT ST7735 | Hardware/Software SPI Data (HÀNG DƯỚI, lỗ 5) — *Độc lập 100%* |
+| **GND / -1** | SPI CS | TFT ST7735 | Chip Select nối Mass GND (Active LOW) — *Độc lập 100%* |
+| **38** | SPI DC | TFT ST7735 | Data/Command A0 (HÀNG DƯỚI, lỗ 12) — *Độc lập 100%* |
+| **14** | SPI RST (RES) | TFT ST7735 | Reset (HÀNG TRÊN, lỗ 2) — *Độc lập 100%* |
+| **40** | I2S SCK | INMP441 Mic | Bit Clock (HÀNG DƯỚI, lỗ 14) |
+| **41** | I2S WS | INMP441 Mic | Word Select (HÀNG DƯỚI, lỗ 15) |
+| **42** | I2S SD | INMP441 Mic | Data In (HÀNG DƯỚI, lỗ 16) |
+| **1** | I2S DIN | MAX98357A Loa | Data Out ESP32 -> Loa (HÀNG DƯỚI, lỗ 18) |
+| **2** | I2S BCLK | MAX98357A Loa | Bit Clock (HÀNG DƯỚI, lỗ 17) |
+| **39** | I2S LRC | MAX98357A Loa | Word Select (HÀNG DƯỚI, lỗ 13) |
 
 ### Lưu ý quan trọng về GPIO trên ESP32-S3 N16R8 (Octal PSRAM 8MB)
 > [!CAUTION]
-> 1. **GPIO 33, 34, 35, 36, 37**: BỊ KHÓA BỞI OCTAL PSRAM (OPI PSRAM)! Tuyệt đối KHÔNG cắm ngoại vi vào các chân này vì bus bộ nhớ chiếm dụng, cắm vào màn hình sẽ mất tín hiệu SDA/MOSI dẫn đến màn hình trắng xóa 100%.
-> 2. **GPIO 19 (D-) & GPIO 20 (D+)**: Chân USB Native. Không cắm ngoại vi khi dùng cổng USB phía dưới.
-> 3. **GPIO 45, 46, 0, 48**: Chân Strapping / Bootloader / RGB LED.
-> 4. **GPIO 8, 17, 18**: BỎ theo yêu cầu thiết kế.
+> 1. **CẢNH BÁO XUNG ĐỘT CHÂN GPIO 12, 11, 10, 9:**
+>    - GPIO 12: D4 Camera OV2640 & SCLK Màn hình TFT ST7735
+>    - GPIO 11: D0 Camera OV2640 & MOSI Màn hình TFT ST7735
+>    - GPIO 10: D3 Camera OV2640 & CS Màn hình TFT ST7735
+>    - GPIO 9:  D1 Camera OV2640 & DC Màn hình TFT ST7735
+>    Khi Camera chạy DVP bus ở tần số MHz, các xung video sẽ bơm vào bus SPI của màn hình ST7735 làm trắng màn hình và tải trở kháng của màn hình làm nhiễu dữ liệu camera.
+> 2. **GPIO 33, 34, 35, 36, 37**: BỊ KHÓA BỞI OCTAL PSRAM (OPI PSRAM)! Tuyệt đối KHÔNG cắm ngoại vi vào các chân này vì bus bộ nhớ chiếm dụng, cắm vào màn hình sẽ mất tín hiệu SDA/MOSI dẫn đến màn hình trắng xóa 100%.
+> 3. **GPIO 19 (D-) & GPIO 20 (D+)**: Chân USB Native. Không cắm ngoại vi khi dùng cổng USB phía dưới.
+> 4. **GPIO 45, 46, 0, 48**: Chân Strapping / Bootloader / RGB LED.
 
 ---
 
@@ -88,39 +93,38 @@
 | Backlight | Tích hợp, điều khiển qua chân BLK (cắm 3.3V) |
 | Loại | **Normally White** — trắng màn khi mất MOSI/chưa khởi tạo |
 
-### Chân module vật lý (8 chân, từ trái sang phải trên PCB)
+### Chân module vật lý (8 chân, từ trái sang phải trên PCB — Sơ Đồ Mới Độc Lập 100%)
 
 ```
 GND  VCC  SCL  SDA  RES  DC   CS   BLK
  |    |    |    |    |    |    |    |
-GND  3V3  12   11   14   9    10   3V3
-[HÀNG DƯỚI]  [-------- HÀNG TRÊN TOÀN BỘ --------]
+GND  3V3   21   47   14   38  GND  3V3
+[DƯỚI][TRÊN] [-- HÀNG DƯỚI --] [TRÊN] [DƯỚI] [TRÊN]
 ```
 
-| Chân module | Tên khác | Nối vào ESP32-S3 | Vị trí trên bo |
-|---|---|---|---|
-| **GND** | Ground | **GND** | Hàng Dưới, lỗ 1 (ngoài cùng bên trái) |
-| **VCC** | Power | **3V3** | Hàng Trên, lỗ 20 (ngoài cùng bên phải) |
-| **SCL** | SCK / Clock | **GPIO 12** | Hàng Trên, lỗ 4 (chuẩn Hardware FSPI CLK) |
-| **SDA** | MOSI / Data | **GPIO 11** | Hàng Trên, lỗ 5 (chuẩn Hardware FSPI MOSI) |
-| **RES** | RST / Reset | **GPIO 14** | Hàng Trên, lỗ 2 (cạnh chân 5V) |
-| **DC** | A0 / RS | **GPIO 9** | Hàng Trên, lỗ 7 (cạnh chân CS) |
-| **CS** | Chip Select | **GPIO 10** | Hàng Trên, lỗ 6 (chuẩn Hardware FSPI CS) |
-| **BLK** | Backlight | **3V3** | Hàng Trên, cắm chung ray 3.3V với VCC |
+| Chân module | Tên khác | Nối vào ESP32-S3 | Vị trí trên bo | Ghi chú |
+|---|---|---|---|---|
+| **GND** | Ground | **GND** | Hàng Dưới, lỗ 1 (ngoài cùng bên trái) | Giữ nguyên |
+| **VCC** | Power | **3V3** | Hàng Trên, lỗ 16 (ngoài cùng bên phải) | Giữ nguyên |
+| **SCL** | SCK / Clock | **GPIO 21** | Hàng Dưới, lỗ 4 *(Đếm từ trái: GND, 19, 20, 21)* | Mới: Rút từ Lỗ 4 Hàng Trên xuống |
+| **SDA** | MOSI / Data | **GPIO 47** | Hàng Dưới, lỗ 5 *(Ngay cạnh chân 21)* | Mới: Rút từ Lỗ 5 Hàng Trên xuống |
+| **RES** | RST / Reset | **GPIO 14** | Hàng Trên, lỗ 2 *(Cạnh chân 5V)* | Giữ nguyên |
+| **DC** | A0 / RS | **GPIO 38** | Hàng Dưới, lỗ 12 *(Ngay cạnh chân 39 của Loa)* | Mới: Rút từ Lỗ 7 Hàng Trên xuống |
+| **CS** | Chip Select | **GND (Mass)** | Ray GND hoặc Hàng Dưới, lỗ 1 | Mới: Nối thẳng GND (Active LOW), giải phóng 100% bus |
+| **BLK** | Backlight | **3V3** | Hàng Trên, cắm chung ray 3.3V với VCC | Giữ nguyên |
 
 ### Thư viện & cấu hình PlatformIO
 ```cpp
 // config.h
-#define TFT_SCLK_PIN 12
-#define TFT_MOSI_PIN 11
-#define TFT_CS_PIN   10
-#define TFT_DC_PIN   9
+#define TFT_SCLK_PIN 21
+#define TFT_MOSI_PIN 47
+#define TFT_CS_PIN   -1 // Nối GND
+#define TFT_DC_PIN   38
 #define TFT_RST_PIN  14
 
 // main.cpp
-Adafruit_ST7735 tft = Adafruit_ST7735(TFT_CS_PIN, TFT_DC_PIN, TFT_RST_PIN);
-SPI.begin(TFT_SCLK_PIN, -1, TFT_MOSI_PIN, TFT_CS_PIN);
-tft.initR(INITR_144GREENTAB);  // cho module 1.44" 128x128
+Adafruit_ST7735 g_tft(TFT_CS_PIN, TFT_DC_PIN, TFT_MOSI_PIN, TFT_SCLK_PIN, TFT_RST_PIN);
+g_tft.initR(INITR_144GREENTAB);
 ```
 
 ---
