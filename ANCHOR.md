@@ -7,6 +7,7 @@ Deploy: Firebase Hosting https://suachuadanhda-bnh.web.app — verify bằng Pla
 Git: origin/main = 6de701b (9 commit: quality-gates + calibration + APK + core/domain sync + VSL engine + Python ML + docs + firmware + models) — đã push
 Repo pack 245 MB (do dataset lon da commit); con 165 file uncommitted (162 artifact data/, 2 android/ may-specific, 1 realVslTemplates.js 17MB bat buoc giu)
 APK: Release tag apk-v2.9.0 (SignCamHat.apk 101MB) — Firebase Hosting goi Spark CAM file thuc thi nen .apk khong deploy duoc
+Goi phat hanh: Release v2.9.0 (source 64.8MB + dataset 82.4MB + models 42.9MB + MANIFEST + SHA256SUMS) — tao lai bang `node scripts/package-release.mjs`, kiem chung `node scripts/verify-release-packages.mjs` (3/3 PASS)
 Quality Gates + MediaPipe QC: src/recognition/evaluation/*.ts + src/vision/filters/*.ts — đã có test, đã fix 12 lỗi logic/syntax
 Stability = TÍNH NHẤT QUÁN hướng (net/path), không phải tốc độ: cử chỉ nhanh đều hướng → ~0.6 (cho phép), rung đảo hướng → ~0.13 (chặn, ngưỡng 0.35)
 
