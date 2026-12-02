@@ -121,7 +121,7 @@ export const MODE_CONFIGS = {
     mirrored: true,
     useHands: true,
     usePose: false,
-    useFace: true, // Cần FaceMesh / FaceLandmarker nhận diện khẩu hình môi
+    useFace: false, // Chế độ Học Ký Hiệu AI chỉ cần nhận diện bàn tay (Hand Tracking), giúp duy trì 60 FPS
     useTTS: true,
     useSTT: false,
     useAvatar: true,

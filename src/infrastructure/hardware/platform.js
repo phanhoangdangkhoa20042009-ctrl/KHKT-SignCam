@@ -26,6 +26,13 @@ export class PlatformBridge {
   }
 
   static async requestPermissions() {
+    try {
+      const ping = await fetch('http://127.0.0.1:5000/status', { signal: AbortSignal.timeout(800) });
+      if (ping.ok) {
+        return true; // ESP32-S3 đã sẵn sàng, không cần quyền webcam/mic laptop
+      }
+    } catch (_) {}
+
     if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
       try {
         await navigator.mediaDevices.getUserMedia({ video: true, audio: true });

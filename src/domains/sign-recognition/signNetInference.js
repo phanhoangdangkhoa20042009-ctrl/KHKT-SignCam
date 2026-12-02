@@ -82,7 +82,8 @@ export class SignNetInference {
 
     this.session = null;
     this.ort = options.ort || (typeof window !== 'undefined' ? window.ort : null);
-    this.modelPath = options.modelPath || '/models/signnet_int8.onnx';
+    const useSignNet2 = typeof localStorage !== 'undefined' && localStorage.getItem('signnet2_enabled') === 'true';
+    this.modelPath = options.modelPath || (useSignNet2 ? '/models/signnet2_int8.onnx' : '/models/signnet_int8.onnx');
   }
 
   /**
@@ -150,9 +151,11 @@ export class SignNetInference {
         ? new this.ort.Tensor('float32', flatData, [1, this.sequenceLength, this.featureDim])
         : { data: flatData, dims: [1, this.sequenceLength, this.featureDim], type: 'float32' };
 
-      const feeds = { landmarks: tensor };
+      const inputName = (this.session.inputNames && this.session.inputNames[0]) || 'landmarks';
+      const feeds = { [inputName]: tensor };
       const output = await this.session.run(feeds);
-      logits = output.logits.data;
+      const outTensor = output.fine_output || output.logits || Object.values(output)[0];
+      logits = outTensor.data;
     } else {
       throw new Error('[SignNetInference] ONNX model chưa sẵn sàng — không dịch bằng Mock/Fallback. Hãy chờ loadModel() hoàn tất và kiểm tra trạng thái REAL trên UI.');
     }

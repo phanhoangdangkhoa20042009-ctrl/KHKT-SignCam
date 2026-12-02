@@ -14,6 +14,7 @@ export class SpeechSpeaker {
     this.volume = 1.0;
     this.audioCtx = null;
     this.isMuted = false;
+    this.muteComputerSpeaker = true; // Ưu tiên phát qua Loa ESP32-S3 MAX98357A, tắt loa laptop
     this.lastSpokenText = '';
     this.lastSpokenTime = 0;
     this.debounceMs = 1200; // Không đọc lặp lại cùng 1 từ trong 1.2s
@@ -65,7 +66,14 @@ export class SpeechSpeaker {
    * @param {'success' | 'record' | 'beep'} type
    */
   playTone(type = 'success') {
-    if (this.isMuted || !this.audioCtx) return;
+    if (this.isMuted) return;
+    if (this.muteComputerSpeaker) {
+      try {
+        fetch('http://127.0.0.1:5000/beep').catch(() => {});
+      } catch (_) {}
+      return;
+    }
+    if (!this.audioCtx) return;
     try {
       if (this.audioCtx.state === 'suspended') this.audioCtx.resume();
 
@@ -126,6 +134,15 @@ export class SpeechSpeaker {
 
     // Phát chuông báo nhận diện thành công trước
     this.playTone('success');
+
+    // Ưu tiên phát qua Loa phần cứng ESP32-S3
+    try {
+      fetch(`http://127.0.0.1:5000/speak?text=${encodeURIComponent(text)}`).catch(() => {});
+    } catch (_) {}
+
+    if (this.muteComputerSpeaker) {
+      return; // Chặn triệt để loa laptop kêu đè lên loa ESP32
+    }
 
     if (!this.synth) return;
 

@@ -52,7 +52,8 @@ export class AvatarHeroController {
 
   initWorkspace() {
     if (!this.heroAvatarRenderer && this.dom.heroAvatarCanvas) {
-      this.heroAvatarRenderer = new SignAvatarRenderer(this.dom.heroAvatarCanvas);
+      // Phase 6: dung lai renderer main.js da tao o _initRenderers, tranh 2 wrapper/2 engine Three tren cung 1 canvas.
+      this.heroAvatarRenderer = this.app.heroAvatarRenderer || new SignAvatarRenderer(this.dom.heroAvatarCanvas);
       this.app.heroAvatarRenderer = this.heroAvatarRenderer;
     }
     if (this.dom.heroVocabGrid && !this._heroVocabInitialized) {

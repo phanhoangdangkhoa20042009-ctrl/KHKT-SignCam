@@ -362,10 +362,11 @@ export class BlindMobilityAssistant {
     if (!text) return;
     if (this.speaker && typeof this.speaker.speak === 'function') {
       this.speaker.speak(text);
-    } else if (window.speechSynthesis) {
-      const u = new SpeechSynthesisUtterance(text);
-      u.lang = 'vi-VN';
-      window.speechSynthesis.speak(u);
+    } else {
+      // Ưu tiên phát qua Loa ESP32-S3 MAX98357A, tuyệt đối không dùng loa máy tính
+      try {
+        fetch(`http://127.0.0.1:5000/speak?text=${encodeURIComponent(text)}`).catch(() => {});
+      } catch (_) {}
     }
   }
 

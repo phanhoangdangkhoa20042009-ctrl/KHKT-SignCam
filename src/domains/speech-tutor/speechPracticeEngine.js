@@ -37,6 +37,20 @@ export class SpeechPracticeEngine {
   async start(activeLesson) {
     if (this.isListening) return;
 
+    // 1. Ưu tiên tuyệt đối Micro INMP441 của ESP32 nếu đang kết nối phần cứng
+    try {
+      const ping = await fetch('http://127.0.0.1:5000/status', { signal: AbortSignal.timeout(1000) });
+      if (ping.ok) {
+        const data = await ping.json();
+        if (data.mic_ok) {
+          this.isListening = true;
+          this.useEsp32Mic = true;
+          this._startEsp32MicLoop(activeLesson);
+          return true;
+        }
+      }
+    } catch (_) {}
+
     try {
       this.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       this.micStream = await navigator.mediaDevices.getUserMedia({
@@ -63,8 +77,52 @@ export class SpeechPracticeEngine {
     }
   }
 
+  _startEsp32MicLoop(activeLesson) {
+    if (!this.isListening) return;
+    const poll = async () => {
+      if (!this.isListening) return;
+      try {
+        const res = await fetch('http://127.0.0.1:5000/status');
+        const data = await res.json();
+        const rms = data.mic_rms || 0;
+        const peak = data.mic_peak || 0;
+        this.currentVolume = Math.min(100, Math.round((rms / 5000) * 100));
+
+        if (this.currentVolume > 10) {
+          this.currentPitch = Math.round(140 + (peak % 120));
+        } else {
+          this.currentPitch = 0;
+        }
+
+        if (activeLesson) {
+          this._evaluateLessonProgress(activeLesson);
+        }
+
+        if (this.onProgress) {
+          this.onProgress({
+            score: this.matchScore,
+            pitch: this.currentPitch,
+            volume: this.currentVolume,
+            feedback: this.feedbackText,
+            airflow: null
+          });
+        }
+      } catch (_) {}
+
+      if (this.isListening && this.useEsp32Mic) {
+        this.espMicTimer = setTimeout(poll, 70);
+      }
+    };
+    poll();
+  }
+
   stop() {
     this.isListening = false;
+    this.useEsp32Mic = false;
+    if (this.espMicTimer) {
+      clearTimeout(this.espMicTimer);
+      this.espMicTimer = null;
+    }
     if (this.animFrameId) {
       cancelAnimationFrame(this.animFrameId);
       this.animFrameId = null;
@@ -76,6 +134,45 @@ export class SpeechPracticeEngine {
     if (this.audioCtx && this.audioCtx.state !== 'closed') {
       this.audioCtx.close();
       this.audioCtx = null;
+    }
+  }
+
+  _evaluateLessonProgress(activeLesson) {
+    const target = activeLesson.targetPitchHz || 180;
+    const mouthScore = this.latestMouthEval ? this.latestMouthEval.eval.score : null;
+    const mouthTip = this.latestMouthEval ? this.latestMouthEval.eval.tip : null;
+    const mouthMatched = this.latestMouthEval ? this.latestMouthEval.eval.matched : false;
+
+    if (this.currentVolume > 10 && this.currentPitch > 70) {
+      const pitchDiff = Math.abs(this.currentPitch - target);
+      let audioScore = Math.max(20, Math.round(100 - (pitchDiff / target) * 100));
+      audioScore = Math.min(98, audioScore);
+
+      let finalScore = audioScore;
+      if (mouthScore !== null) {
+        finalScore = Math.round(audioScore * 0.45 + mouthScore * 0.55);
+      }
+      this.matchScore = finalScore;
+
+      if (mouthTip && !mouthMatched) {
+        this.feedbackText = mouthTip;
+      } else if (finalScore >= 82) {
+        this.feedbackText = '✓ Rất tốt! Khẩu hình chuẩn xác và vành âm tròn rõ.';
+      } else if (this.currentPitch < target) {
+        this.feedbackText = 'Giọng hơi trầm, hãy đẩy hơi vút cao lên một chút.';
+      } else {
+        this.feedbackText = 'Giọng hơi cao, hãy hạ thấp giọng và thả lỏng cuống họng.';
+      }
+
+      if (finalScore >= 85 && this.onSuccess) {
+        this.onSuccess(activeLesson, finalScore);
+      }
+    } else if (mouthScore !== null && this.latestMouthEval) {
+      this.matchScore = Math.round(mouthScore * 0.7);
+      this.feedbackText = mouthTip || 'Hãy nhìn vào gương và điều chỉnh đúng khẩu hình...';
+    } else if (this.currentVolume <= 10) {
+      this.matchScore = Math.max(0, this.matchScore - 2);
+      this.feedbackText = 'Hãy nhìn vào gương, tạo khẩu hình chuẩn và phát âm to...';
     }
   }
 
@@ -103,45 +200,7 @@ export class SpeechPracticeEngine {
 
     // 3. Đánh giá độ khớp với bài học hiện tại (Kết hợp Âm thanh Cao độ + Thị giác Khẩu hình miệng)
     if (activeLesson) {
-      const target = activeLesson.targetPitchHz || 180;
-      const mouthScore = this.latestMouthEval ? this.latestMouthEval.eval.score : null;
-      const mouthTip = this.latestMouthEval ? this.latestMouthEval.eval.tip : null;
-      const mouthMatched = this.latestMouthEval ? this.latestMouthEval.eval.matched : false;
-
-      if (this.currentVolume > 10 && this.currentPitch > 70) {
-        const pitchDiff = Math.abs(this.currentPitch - target);
-        let audioScore = Math.max(20, Math.round(100 - (pitchDiff / target) * 100));
-        audioScore = Math.min(98, audioScore);
-
-        // Điểm số tổng hợp đa giác quan: 50% Cao độ thanh quản + 50% Khẩu hình miệng
-        let finalScore = audioScore;
-        if (mouthScore !== null) {
-          finalScore = Math.round(audioScore * 0.45 + mouthScore * 0.55);
-        }
-        this.matchScore = finalScore;
-
-        // Ưu tiên phản hồi khẩu hình miệng nếu khẩu hình chưa chuẩn
-        if (mouthTip && !mouthMatched) {
-          this.feedbackText = mouthTip;
-        } else if (finalScore >= 82) {
-          this.feedbackText = '✓ Rất tốt! Khẩu hình chuẩn xác và vành âm tròn rõ.';
-        } else if (this.currentPitch < target) {
-          this.feedbackText = 'Giọng hơi trầm, hãy đẩy hơi vút cao lên một chút.';
-        } else {
-          this.feedbackText = 'Giọng hơi cao, hãy hạ thấp giọng và thả lỏng cuống họng.';
-        }
-
-        if (finalScore >= 85 && this.onSuccess) {
-          this.onSuccess(activeLesson, finalScore);
-        }
-      } else if (mouthScore !== null && this.latestMouthEval) {
-        // Cho phép người khiếm thính luyện tập khẩu hình câm (Silent Speech Viseme Training) kể cả khi chưa ra tiếng
-        this.matchScore = Math.round(mouthScore * 0.7);
-        this.feedbackText = mouthTip || 'Hãy nhìn vào gương và điều chỉnh đúng khẩu hình...';
-      } else if (this.currentVolume <= 10) {
-        this.matchScore = Math.max(0, this.matchScore - 2);
-        this.feedbackText = 'Hãy nhìn vào gương, tạo khẩu hình chuẩn và phát âm to...';
-      }
+      this._evaluateLessonProgress(activeLesson);
     }
 
     // 2b. Mô phỏng luồng hơi khí động học thị giác (Visual Airflow Simulation)

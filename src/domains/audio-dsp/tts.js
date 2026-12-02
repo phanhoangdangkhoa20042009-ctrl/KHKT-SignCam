@@ -13,6 +13,7 @@ export class TextToSpeechEngine {
     this.pitch = 1.0;
     this.volume = 1.0;
     this.isMuted = false;
+    this.muteComputerSpeaker = true; // Mặc định tắt loa máy tính, ưu tiên phát qua Loa ESP32 (MAX98357A)
     this.currentLang = 'vi';
     this.currentVoice = null;
     this.availableVoices = [];
@@ -177,6 +178,20 @@ export class TextToSpeechEngine {
     this.unlock();
     this.stop();
 
+    // 1. Kích hoạt Loa phần cứng ESP32-S3 phát âm thanh giọng nói tiếng Việt thật
+    this._streamPcmToEsp32(cleanText);
+
+    // 2. Nếu đang chọn phát qua Loa ESP32, tắt tiếng loa máy tính để tránh loa laptop kêu đè lên
+    if (this.muteComputerSpeaker) {
+      this.isSpeaking = true;
+      setSpeechActive(true);
+      setTimeout(() => {
+        this.isSpeaking = false;
+        setSpeechActive(false);
+      }, 1500);
+      return;
+    }
+
 
     const viVoices = this.getVietnameseVoices();
 
@@ -298,6 +313,62 @@ export class TextToSpeechEngine {
         fallbackUtterance.rate = this.rate;
         this.synth.speak(fallbackUtterance);
       } catch {}
+    }
+  }
+
+  async _streamPcmToEsp32(text) {
+    if (!text || typeof window === 'undefined') return false;
+    try {
+      const clean = this._normalizeVietnameseText(text);
+      if (!clean) return false;
+      const encoded = encodeURIComponent(clean.slice(0, 150));
+      // Đi qua Python Bridge proxy tai local de tranh triet de loi CORS cua trinh duyet
+      const url = `http://127.0.0.1:5000/tts_proxy?text=${encoded}`;
+
+      const res = await fetch(url);
+      if (!res.ok) {
+        fetch(`http://127.0.0.1:5000/speak?text=${encoded}`).catch(() => {});
+        return false;
+      }
+      const arrayBuf = await res.arrayBuffer();
+
+      const AudioCtxClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtxClass) {
+        fetch(`http://127.0.0.1:5000/speak?text=${encoded}`).catch(() => {});
+        return false;
+      }
+      const audioCtx = new AudioCtxClass();
+      const decoded = await audioCtx.decodeAudioData(arrayBuf);
+
+      const targetRate = 16000;
+      const offlineCtx = new OfflineAudioContext(1, Math.ceil(decoded.duration * targetRate), targetRate);
+      const source = offlineCtx.createBufferSource();
+      source.buffer = decoded;
+      source.connect(offlineCtx.destination);
+      source.start(0);
+      const rendered = await offlineCtx.startRendering();
+      audioCtx.close().catch(() => {});
+
+      const floatSamples = rendered.getChannelData(0);
+      const pcm16 = new Int16Array(floatSamples.length);
+      for (let i = 0; i < floatSamples.length; i++) {
+        let s = floatSamples[i] * 0.90; // Biên độ chuẩn 0.90 chống vỡ tiếng và rè loa MAX98357A
+        pcm16[i] = Math.max(-32768, Math.min(32767, Math.round(s * 32767)));
+      }
+
+      await fetch('http://127.0.0.1:5000/play_pcm', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/octet-stream' },
+        body: pcm16.buffer
+      });
+      return true;
+    } catch (e) {
+      console.warn('Lỗi stream PCM âm thanh xuống ESP32, fallback server speak:', e);
+      try {
+        const clean = this._normalizeVietnameseText(text);
+        fetch(`http://127.0.0.1:5000/speak?text=${encodeURIComponent(clean.slice(0, 150))}`).catch(() => {});
+      } catch (_) {}
+      return false;
     }
   }
 

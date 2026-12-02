@@ -84,7 +84,8 @@ body.theme-bright {
   position: absolute;
   border-radius: 50%;
   filter: blur(70px);
-  animation: floatBlobs 20s infinite alternate ease-in-out;
+  /* Phase 6: tat animation floatBlobs — blur 70px + transform moi frame gay repaint toan viewport (42 -> 60 FPS khi an ambient). Giu blob tinh de giu giao dien, blur chi ve 1 lan. */
+  animation: none;
 }
 
 .blob-1 {
@@ -101,8 +102,6 @@ body.theme-bright {
   background: linear-gradient(135deg, #A18CD1 0%, #FBC2EB 100%);
   top: 40%;
   right: -120px;
-  animation-delay: -5s;
-  animation-duration: 25s;
 }
 
 .blob-3 {
@@ -111,14 +110,6 @@ body.theme-bright {
   background: linear-gradient(135deg, #84FAB0 0%, #8FD3F4 100%);
   bottom: -90px;
   left: 30%;
-  animation-delay: -10s;
-  animation-duration: 22s;
-}
-
-@keyframes floatBlobs {
-  0% { transform: translate(0, 0) scale(1); }
-  50% { transform: translate(40px, 35px) scale(1.08); }
-  100% { transform: translate(-30px, 50px) scale(0.95); }
 }
 
 /* Header tươi sáng và thanh thoát */
@@ -149,9 +140,10 @@ body.theme-bright .obstacle-threat-card {
   border: 1px solid var(--border-glass);
   box-shadow: var(--shadow-clay);
   border-radius: var(--radius-lg);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
+  transform: translateZ(0); /* GPU layer promotion */
 }
 
 body.theme-bright .glass-panel:hover,

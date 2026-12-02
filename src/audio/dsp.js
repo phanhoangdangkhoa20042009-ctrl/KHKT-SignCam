@@ -51,6 +51,20 @@ export class HearingDspEngine {
   async start() {
     if (this.isActive) return;
 
+    // Ưu tiên kiểm tra Micro INMP441 của ESP32 qua Hardware Bridge
+    try {
+      const ping = await fetch('http://127.0.0.1:5000/status', { signal: AbortSignal.timeout(800) });
+      if (ping.ok) {
+        const data = await ping.json();
+        if (data.mic_ok) {
+          this.useEsp32Mic = true;
+          this.isActive = true;
+          console.log('✓ [HearingDspEngine] Đã kích hoạt Micro INMP441 ESP32-S3 (không sử dụng mic laptop)');
+          return;
+        }
+      }
+    } catch (_) {}
+
     const AudioContextClass = window.AudioContext || window.webkitAudioContext;
     this.audioCtx = new AudioContextClass();
 

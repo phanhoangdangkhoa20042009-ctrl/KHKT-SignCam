@@ -28,6 +28,7 @@ test.describe('Phase B - FPS headed tren may that', () => {
     await page.goto('/app/hoc-ky-hieu');
     await expect(page.locator('#workspaceTutor')).toBeVisible({ timeout: 55000 });
     await page.waitForTimeout(3000);
+    await page.screenshot({ path: 'reports/baseline-learn.png' });
     const r = await measureFrameTimes(page, 5000);
     const meter = await page.locator('#fpsMeter').textContent().catch(() => '');
     console.log('FPS_HEADED_LEARN=' + JSON.stringify(r) + ' FPSMETER=' + meter);
@@ -42,6 +43,17 @@ test.describe('Phase B - FPS headed tren may that', () => {
     const r = await measureFrameTimes(page, 5000);
     const meter = await page.locator('#fpsMeter').textContent().catch(() => '');
     console.log('FPS_HEADED_SPEECH=' + JSON.stringify(r) + ' FPSMETER=' + meter);
+    expect(r.frames).toBeGreaterThan(0);
+  });
+
+  test('robot-avatar FPS headed 5s', async ({ page }) => {
+    test.setTimeout(120000);
+    await page.goto('/app/robot-avatar');
+    await expect(page.locator('#workspaceAvatarHero')).toBeVisible({ timeout: 55000 });
+    await page.waitForTimeout(3000);
+    await page.screenshot({ path: 'reports/baseline-avatar.png' });
+    const r = await measureFrameTimes(page, 5000);
+    console.log('FPS_HEADED_AVATAR=' + JSON.stringify(r));
     expect(r.frames).toBeGreaterThan(0);
   });
 });

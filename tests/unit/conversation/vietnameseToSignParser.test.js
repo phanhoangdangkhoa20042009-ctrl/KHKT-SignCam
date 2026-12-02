@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { parseVietnameseToSignGloss, parseSignGlossToVietnamese } from '@/conversation/vietnameseToSignParser.js';
+import { parseVietnameseToSignGloss, parseSignGlossToVietnamese, reorderToVslGloss } from '@/conversation/vietnameseToSignParser.js';
 
 describe('VietnameseToSignParser - Bộ phân tích ngữ pháp tiếng Việt sang VSL Gloss', () => {
   it('phân tích câu chào hỏi và xã giao cơ bản thành chuỗi VSL tokens', () => {
@@ -80,5 +80,86 @@ describe('VSL-to-Text Grammar FST Parser (Ý tưởng 16)', () => {
     expect(emptyRes.text).toBe('');
     const singleRes = parseSignGlossToVietnamese(['chao_ban']);
     expect(singleRes.text).toContain('Xin chào');
+  });
+
+  it('nhận diện các từ vựng mới trong 10 chủ đề giáo trình Trần Thị Thiệp', () => {
+    const res = parseVietnameseToSignGloss('Hôm nay tôi đi học bằng xe máy gặp thầy cô giáo và bạn bè');
+    expect(res.tokens).toContain('hom_nay');
+    expect(res.tokens).toContain('xe_may');
+    expect(res.tokens).toContain('thay_co');
+    expect(res.tokens).toContain('ban_be');
+  });
+
+  it('đảo trật tự câu theo chuẩn VSL FST (reorderToVslGloss: Time-First & Question-Final)', () => {
+    const tokens = reorderToVslGloss('Tôi đi bệnh viện vào hôm nay ở đâu');
+    // hom_nay phải đứng đầu, o_dau phải đứng cuối
+    expect(tokens[0]).toBe('hom_nay');
+    expect(tokens[tokens.length - 1]).toBe('o_dau');
+  });
+
+  it('dịch ngược POV Chủ đề 3 (Gia đình): nhận diện con cái, anh trai, chị gái, em út, chú bác', () => {
+    const res = parseVietnameseToSignGloss('Bố mẹ yêu thương con cái cùng anh trai chị gái em út');
+    expect(res.tokens).toContain('bo_oi');
+    expect(res.tokens).toContain('me_oi');
+    expect(res.tokens).toContain('con_cai');
+    expect(res.tokens).toContain('anh_trai');
+    expect(res.tokens).toContain('chi_gai');
+    expect(res.tokens).toContain('em_ut');
+  });
+
+  it('dịch ngược POV Chủ đề 4 (Trường học): nhận diện lớp học, bài tập, thi cử, bút viết, thư viện', () => {
+    const res = parseVietnameseToSignGloss('Học sinh đến lớp học làm bài tập và chuẩn bị thi cử trong thư viện');
+    expect(res.tokens).toContain('lop_hoc');
+    expect(res.tokens).toContain('bai_tap');
+    expect(res.tokens).toContain('thi_cu');
+    expect(res.tokens).toContain('thu_vien');
+  });
+
+  it('dịch ngược POV Chủ đề 5 (Nghề nghiệp): nhận diện giáo viên, bộ đội, kỹ sư, nông dân, y tá, tài xế', () => {
+    const res = parseVietnameseToSignGloss('Cô giáo viên cùng chú bộ đội, bác nông dân và cô y tá');
+    expect(res.tokens).toContain('giao_vien');
+    expect(res.tokens).toContain('bo_doi');
+    expect(res.tokens).toContain('nong_dan');
+    expect(res.tokens).toContain('y_ta');
+  });
+
+  it('dịch ngược POV Chủ đề 6 (Sinh hoạt): nhận diện ăn sáng, uống trà, tắm rửa, mặc quần áo, nấu ăn', () => {
+    const res = parseVietnameseToSignGloss('Buổi sáng tôi ăn sáng uống trà rồi tắm rửa mặc quần áo');
+    expect(res.tokens).toContain('an_sang');
+    expect(res.tokens).toContain('uong_tra');
+    expect(res.tokens).toContain('tam_rua');
+    expect(res.tokens).toContain('mac_quan_ao');
+  });
+
+  it('dịch ngược POV Chủ đề 7 (Thiên nhiên): nhận diện gió bão, sấm chớp, mặt trời, mặt trăng, cầu vồng', () => {
+    const res = parseVietnameseToSignGloss('Trời mưa to có gió bão sấm chớp rồi xuất hiện mặt trời và cầu vồng');
+    expect(res.tokens).toContain('gio_bao');
+    expect(res.tokens).toContain('sam_chop');
+    expect(res.tokens).toContain('mat_troi');
+    expect(res.tokens).toContain('cau_vong');
+  });
+
+  it('dịch ngược POV Chủ đề 8 (Động vật & Cây cỏ): nhận diện con cá, con gà, con bò, con lợn, con ngựa, cây xanh', () => {
+    const res = parseVietnameseToSignGloss('Con cá bơi lội, con gà gáy sáng, con bò con ngựa trên bãi cỏ cây xanh');
+    expect(res.tokens).toContain('con_ca');
+    expect(res.tokens).toContain('con_ga');
+    expect(res.tokens).toContain('con_bo');
+    expect(res.tokens).toContain('con_ngua');
+    expect(res.tokens).toContain('cay_xanh');
+  });
+
+  it('dịch ngược POV Chủ đề 9 (Giao thông): nhận diện máy bay, tàu hỏa, trạm xe buýt, chợ', () => {
+    const res = parseVietnameseToSignGloss('Đi máy bay hoặc tàu hỏa đến trạm xe buýt rồi đi chợ');
+    expect(res.tokens).toContain('may_bay');
+    expect(res.tokens).toContain('tau_hoa');
+    expect(res.tokens).toContain('tram_xe_buyt');
+    expect(res.tokens).toContain('cho_mua_ban');
+  });
+
+  it('dịch ngược POV Chủ đề 2 & 10: nhận diện họ tên, khiếm thính và bình tĩnh', () => {
+    const res = parseVietnameseToSignGloss('Tôi tên là họ tên người khiếm thính hãy bình tĩnh');
+    expect(res.tokens).toContain('ho_ten');
+    expect(res.tokens).toContain('khiem_thinh');
+    expect(res.tokens).toContain('binh_tinh');
   });
 });

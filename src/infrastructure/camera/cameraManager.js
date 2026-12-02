@@ -22,7 +22,7 @@ export class CameraManager {
 
     // Đọc trạng thái lật thủ công nếu có
     const savedFlip = localStorage.getItem('signcam_camera_flip');
-    this.isFlipped = savedFlip !== null ? (savedFlip === 'true') : true;
+    this.isFlipped = savedFlip !== null ? (savedFlip === 'true') : false;
 
     this.activeDeviceId = null;
 
@@ -95,6 +95,12 @@ export class CameraManager {
       return this._startEsp32Stream();
     }
 
+    if (sourceType === CameraSourceType.ESP32_USB) {
+      this.isFlipped = false;
+      this._applyVideoMirroring();
+      return this._startUsbStream();
+    }
+
     const isUserFacing = sourceType === CameraSourceType.WEBCAM_USER;
     // Tự động gán hướng lật phù hợp nếu chưa người dùng chưa ghi đè thủ công
     const savedFlip = localStorage.getItem('signcam_camera_flip');
@@ -106,9 +112,9 @@ export class CameraManager {
     const constraints = {
       audio: false,
       video: {
-        width: { ideal: 640 },
-        height: { ideal: 480 },
-        frameRate: { ideal: 60, min: 30 }
+        width: { ideal: 1920 },
+        height: { ideal: 1080 },
+        frameRate: { ideal: 60, ideal: 30 }
       }
     };
 
@@ -130,6 +136,75 @@ export class CameraManager {
       console.error('Không thể truy cập camera:', err);
       throw err;
     }
+  }
+
+  _startUsbStream() {
+    this.isFlipped = false;
+    this._applyVideoMirroring();
+
+    return new Promise((resolve) => {
+      this._isStreaming = true;
+      this.isEspConnected = true;
+
+      if (this.canvas) {
+        this.canvas.style.display = 'block';
+        if (!this.canvas.width || this.canvas.width < 100) {
+          this.canvas.width = 320;
+          this.canvas.height = 240;
+        }
+      }
+      if (this.video) this.video.style.display = 'none';
+
+      // 1. Tạo Image stream từ MJPEG endpoint
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.src = 'http://127.0.0.1:5000/stream.mjpg';
+      this.usbImg = img;
+
+      let frameDrawn = false;
+
+      const render = () => {
+        if (!this._isStreaming || this.sourceType !== CameraSourceType.ESP32_USB) return;
+        try {
+          if (img.naturalWidth > 0 && img.naturalHeight > 0) {
+            if (this.canvas.width !== img.naturalWidth || this.canvas.height !== img.naturalHeight) {
+              this.canvas.width = img.naturalWidth;
+              this.canvas.height = img.naturalHeight;
+            }
+            this.ctx.drawImage(img, 0, 0);
+            frameDrawn = true;
+          }
+        } catch (e) {}
+        requestAnimationFrame(render);
+      };
+      requestAnimationFrame(render);
+
+      // 2. Kích hoạt frame tức thì từ /snapshot để chống màn hình đen
+      const snapImg = new Image();
+      snapImg.crossOrigin = 'anonymous';
+      snapImg.onload = () => {
+        if (this.canvas && snapImg.naturalWidth > 0) {
+          if (this.canvas.width !== snapImg.naturalWidth) {
+            this.canvas.width = snapImg.naturalWidth;
+            this.canvas.height = snapImg.naturalHeight;
+          }
+          this.ctx.drawImage(snapImg, 0, 0);
+        }
+      };
+      snapImg.src = 'http://127.0.0.1:5000/snapshot?t=' + Date.now();
+
+      // 3. Khong spam snapshot de bao ve bus UART va SPI khong bi nghen
+
+      try {
+        if (this.canvas.captureStream && this.video) {
+          this.stream = this.canvas.captureStream(60);
+          this.video.srcObject = this.stream;
+          this.video.play().catch(() => {});
+        }
+      } catch (e) {}
+
+      resolve(true);
+    });
   }
 
   _startEsp32Stream() {

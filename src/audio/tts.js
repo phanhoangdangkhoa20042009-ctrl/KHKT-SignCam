@@ -11,8 +11,10 @@ export class TextToSpeechEngine {
     this.synth = typeof window !== 'undefined' ? window.speechSynthesis : null;
     this.rate = 0.95; // Tốc độ 0.95x giúp phát âm tiếng Việt tròn vành, không bị nuốt dấu
     this.pitch = 1.0;
-    this.volume = 1.0;
+    const savedVol = (typeof localStorage !== 'undefined') ? localStorage.getItem('signcam_speaker_volume') : null;
+    this.volume = savedVol !== null ? Math.max(0.0, Math.min(1.0, parseFloat(savedVol))) : 0.30;
     this.isMuted = false;
+    this.muteComputerSpeaker = true; // Mặc định tắt loa máy tính, ưu tiên phát qua Loa ESP32 (MAX98357A)
     this.currentLang = 'vi';
     this.currentVoice = null;
     this.availableVoices = [];
@@ -120,6 +122,18 @@ export class TextToSpeechEngine {
     this.rate = Math.max(0.6, Math.min(1.5, Number(rate) || 0.95));
   }
 
+  setVolume(vol) {
+    const v = Number(vol);
+    const clamped = isNaN(v) ? 1.0 : Math.max(0.0, Math.min(1.0, v));
+    this.volume = clamped;
+    try {
+      if (typeof localStorage !== 'undefined') {
+        localStorage.setItem('signcam_speaker_volume', clamped.toString());
+      }
+      fetch('http://127.0.0.1:5000/volume?val=' + Math.round(clamped * 100)).catch(() => {});
+    } catch (_) {}
+  }
+
   unlock() {
     if (this.isUnlocked) return;
     try {
@@ -177,6 +191,22 @@ export class TextToSpeechEngine {
     this.unlock();
     this.stop();
 
+    // 1. Gửi kết quả dịch lên Màn hình TFT ST7735 của ESP32-S3
+    this.updateEsp32Display(cleanText);
+
+    // 2. Kích hoạt Loa phần cứng ESP32-S3 phát âm thanh giọng nói tiếng Việt thật
+    this._streamPcmToEsp32(cleanText);
+
+    // 3. Nếu đang chọn phát qua Loa ESP32, tắt tiếng loa máy tính để tránh loa laptop kêu đè lên
+    if (this.muteComputerSpeaker) {
+      this.isSpeaking = true;
+      setSpeechActive(true);
+      setTimeout(() => {
+        this.isSpeaking = false;
+        setSpeechActive(false);
+      }, 1500);
+      return;
+    }
 
     const viVoices = this.getVietnameseVoices();
 
@@ -298,6 +328,94 @@ export class TextToSpeechEngine {
         fallbackUtterance.rate = this.rate;
         this.synth.speak(fallbackUtterance);
       } catch {}
+    }
+  }
+
+  updateEsp32Display(text) {
+    if (!text || typeof window === 'undefined') return;
+    try {
+      const host = (window.location.hostname && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1')
+        ? window.location.hostname
+        : (localStorage.getItem('signcam_hardware_host') || '127.0.0.1');
+
+      // Chuyển sang không dấu để font ST7735 hiển thị chuẩn ASCII
+      const asciiText = text.normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .replace(/đ/g, 'd').replace(/Đ/g, 'D')
+        .toUpperCase();
+      const encoded = encodeURIComponent(asciiText.slice(0, 36));
+
+      // 1. Gửi qua Hardware Bridge (cổng 5000)
+      fetch(`http://${host}:5000/display?text=${encoded}`).catch(() => {});
+      // 2. Gửi thẳng ESP32 SoftAP (cổng 80) nếu đang kết nối trực tiếp WiFi SignCam-AI
+      fetch(`http://192.168.4.1/display?text=${encoded}`, { signal: AbortSignal.timeout(600) }).catch(() => {});
+    } catch (e) {}
+  }
+
+  async _streamPcmToEsp32(text) {
+    if (!text || typeof window === 'undefined') return false;
+    try {
+      const clean = this._normalizeVietnameseText(text);
+      if (!clean) return false;
+      const encoded = encodeURIComponent(clean.slice(0, 150));
+
+      const host = (window.location.hostname && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1')
+        ? window.location.hostname
+        : (localStorage.getItem('signcam_hardware_host') || '127.0.0.1');
+
+      // Đi qua Python Bridge proxy tai local de tranh triet de loi CORS cua trinh duyet
+      const url = `http://${host}:5000/tts_proxy?text=${encoded}`;
+
+      const res = await fetch(url);
+      if (!res.ok) {
+        // Fallback: yeu cau Python Bridge tu phat truc tiep xuong ESP32
+        fetch(`http://${host}:5000/speak?text=${encoded}`).catch(() => {});
+        return false;
+      }
+      const arrayBuf = await res.arrayBuffer();
+
+      const AudioCtxClass = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtxClass) {
+        fetch(`http://${host}:5000/speak?text=${encoded}`).catch(() => {});
+        return false;
+      }
+      const audioCtx = new AudioCtxClass();
+      const decoded = await audioCtx.decodeAudioData(arrayBuf);
+
+      const targetRate = 16000;
+      const offlineCtx = new OfflineAudioContext(1, Math.ceil(decoded.duration * targetRate), targetRate);
+      const source = offlineCtx.createBufferSource();
+      source.buffer = decoded;
+      source.connect(offlineCtx.destination);
+      source.start(0);
+      const rendered = await offlineCtx.startRendering();
+      audioCtx.close().catch(() => {});
+
+      const floatSamples = rendered.getChannelData(0);
+      const pcm16 = new Int16Array(floatSamples.length);
+      const volScale = (this.volume !== undefined ? this.volume : 1.0);
+      for (let i = 0; i < floatSamples.length; i++) {
+        let s = floatSamples[i] * 0.90 * volScale; // Biên độ chuẩn 0.90 kết hợp độ lớn âm lượng loa MAX98357A
+        pcm16[i] = Math.max(-32768, Math.min(32767, Math.round(s * 32767)));
+      }
+
+      await fetch(`http://${host}:5000/play_pcm`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/octet-stream' },
+        body: pcm16.buffer
+      });
+      return true;
+    } catch (e) {
+      console.warn('Lỗi stream PCM âm thanh xuống ESP32, fallback server speak:', e);
+      try {
+        const host = (window.location.hostname && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1')
+          ? window.location.hostname
+          : (localStorage.getItem('signcam_hardware_host') || '127.0.0.1');
+        const clean = this._normalizeVietnameseText(text);
+        const volParam = (this.volume !== undefined ? this.volume : 1.0);
+        fetch(`http://${host}:5000/speak?text=${encodeURIComponent(clean.slice(0, 150))}&vol=${volParam}`).catch(() => {});
+      } catch (_) {}
+      return false;
     }
   }
 

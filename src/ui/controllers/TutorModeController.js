@@ -19,7 +19,8 @@ export class TutorModeController {
 
   initWorkspace() {
     if (!this.tutorAvatarRenderer && this.dom.tutorAvatarCanvas) {
-      this.tutorAvatarRenderer = new SignAvatarRenderer(this.dom.tutorAvatarCanvas);
+      // Phase 6: dung lai renderer main.js da tao o _initRenderers, tranh 2 wrapper/2 engine Three tren cung 1 canvas.
+      this.tutorAvatarRenderer = this.app.tutorAvatarRenderer || new SignAvatarRenderer(this.dom.tutorAvatarCanvas);
       this.app.tutorAvatarRenderer = this.tutorAvatarRenderer;
     }
 

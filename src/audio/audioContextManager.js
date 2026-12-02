@@ -138,8 +138,8 @@ export class SharedAudioContextManager {
     // Xây dựng cây Bus âm thanh (Gain Sub-buses)
     try {
       const master = this.ctx.createGain();
-      master.gain.setValueAtTime(1.0, this.ctx.currentTime || 0);
-      master.connect(this.ctx.destination);
+      // Mặc định triệt tiêu 100% loa máy tính - âm thanh chỉ xuất qua Loa MAX98357A của ESP32-S3
+      master.gain.setValueAtTime(0.0, this.ctx.currentTime || 0);
       this.buses.set('master', master);
 
       const subBuses = ['speech', 'sonar', 'guardian', 'tones', 'dsp'];

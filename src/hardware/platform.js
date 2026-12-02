@@ -26,14 +26,8 @@ export class PlatformBridge {
   }
 
   static async requestPermissions() {
-    if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-      try {
-        await navigator.mediaDevices.getUserMedia({ video: true, audio: true });
-        return true;
-      } catch {
-        return false;
-      }
-    }
-    return false;
+    // 100% sử dụng phần cứng ESP32-S3 (Camera OV2640, Loa MAX98357A, Micro INMP441)
+    // Tuyệt đối không yêu cầu quyền camera/mic của máy tính
+    return true;
   }
 }
