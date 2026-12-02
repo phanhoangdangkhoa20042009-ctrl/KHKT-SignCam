@@ -79,6 +79,9 @@ circuit_diagrams/viewer.html
 # Mau calibration (sinh moi moi lan chay spec)
 data/quality_calibration_samples.json
 
+# Goi phat hanh (sinh ra boi scripts/package-release.mjs -> khong commit zip)
+release/
+
 # --- He dieu hanh / IDE ---
 .DS_Store
 Thumbs.db

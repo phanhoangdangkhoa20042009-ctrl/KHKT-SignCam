@@ -1,0 +1,56 @@
+{
+  "version": "2.9.0",
+  "note": "Khai bao 3 goi phat hanh. Khong dua: PDF giao trinh (ban quyen), checkpoint, log training, APK (da co release rieng apk-v2.9.0).",
+  "packages": [
+    {
+      "name": "source",
+      "output": "signcam-source-v2.9.0.zip",
+      "description": "Source code day du: app web Vite/JS, model, app Android (Capacitor), firmware ESP32-S3, scripts, tests, docs",
+      "includes": [
+        "src", "public/models", "scripts", "tests", "docs", "reports", "notebooks",
+        "models/model_registry.json",
+        "data/external", "data/interim",
+        "data/raw/sample_sign_raw_landmarks.json",
+        "data/processed/baseline_vsl_vocabulary.json",
+        "android/app/src/main", "android/app/build.gradle", "android/build.gradle",
+        "android/settings.gradle", "android/capacitor.settings.gradle", "android/gradle",
+        "android/gradlew", "android/gradlew.bat", "android/gradle.properties",
+        "firmware/src", "firmware/include", "firmware/platformio.ini",
+        "package.json", "package-lock.json", "vite.config.js",
+        "index.html", "app.html", "spa.html", "landing.html", "capacitor.config.json",
+        "playwright.config.ts", "playwright.prod.config.ts", "playwright.calibration.config.ts",
+        "tsconfig.typecheck.json", "AGENTS.md", "GEMINI.md", "README.md"
+      ],
+      "excludes": [
+        "android/app/src/main/assets/public", "android/build", "android/.gradle",
+        "android/app/build", "firmware/backups",
+        "reports/FULL_5000_SYSTEM_ISSUES.json",
+        "reports/figures/index.html", "reports/figures/viewer.html",
+        "**/__pycache__/**", "**/*.log"
+      ]
+    },
+    {
+      "name": "dataset",
+      "output": "signcam-dataset-v2.9.0.zip",
+      "description": "Dataset he thong dich ngon ngu ky hieu VSL: templates/centroids VSL that, feature train/test npz, landmark dataset raw, nhan, metadata, bigram/trigram, mau VSL co ban",
+      "includes": [
+        "data/processed", "data/raw", "data/external", "data/interim",
+        "src/data/defaultDataset.js", "models/model_registry.json",
+        "docs/RELEASE-v2.9.0.md"
+      ],
+      "excludes": [
+        "data/processed/checkpoints", "data/processed/lightning_logs",
+        "data/processed/lightning_checkpoints",
+        "data/processed/audio_esc50_samples", "data/processed/donate_a_cry_samples",
+        "**/*.wav", "**/*.mp3", "**/*.log", "**/*.logl", "**/__pycache__/**"
+      ]
+    },
+    {
+      "name": "models",
+      "output": "signcam-models-v2.9.0.zip",
+      "description": "Model chay offline: MediaPipe task (hand/pose/face/gesture), ONNX (signnet2/mouthnet/audionet), avatar VRM, model registry",
+      "includes": ["public/models", "models"],
+      "excludes": ["**/*.log"]
+    }
+  ]
+}
