@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
 test('WCAG 2.2 AA accessibility audit on POV_SPEAK', async ({ page }) => {
-  await page.goto('http://localhost:5173/app');
+  await page.goto('/app');
   await page.click('button[data-mode="pov-speak"]');
   await page.waitForTimeout(1000);
 
@@ -17,7 +17,7 @@ test('WCAG 2.2 AA accessibility audit on POV_SPEAK', async ({ page }) => {
 });
 
 test('Keyboard navigation works (Spacebar for blind mode)', async ({ page }) => {
-  await page.goto('http://localhost:5173/app');
+  await page.goto('/app');
   await page.click('button[data-mode="blind"]');
   await page.waitForTimeout(500);
 
