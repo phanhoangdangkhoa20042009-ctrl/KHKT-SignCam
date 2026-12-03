@@ -14,7 +14,7 @@ export class TextToSpeechEngine {
     const savedVol = (typeof localStorage !== 'undefined') ? localStorage.getItem('signcam_speaker_volume') : null;
     this.volume = savedVol !== null ? Math.max(0.0, Math.min(1.0, parseFloat(savedVol))) : 0.30;
     this.isMuted = false;
-    this.muteComputerSpeaker = true; // Mặc định tắt loa máy tính, ưu tiên phát qua Loa ESP32 (MAX98357A)
+    this.muteComputerSpeaker = false; // Mặc định tắt loa máy tính, ưu tiên phát qua Loa ESP32 (MAX98357A)
     this.currentLang = 'vi';
     this.currentVoice = null;
     this.availableVoices = [];
@@ -174,7 +174,7 @@ export class TextToSpeechEngine {
    * 1. Nếu hệ điều hành có sẵn voice tiếng Việt (Google Tiếng Việt, Microsoft HoaiMy Natural...) -> Dùng Web Speech API
    * 2. Nếu máy tính Windows/điện thoại KHÔNG CÓ voice tiếng Việt -> Tự động phát Audio Stream Tiếng Việt trực tuyến chuẩn 100% người thật!
    */
-  speak(text, _ignoredLang = 'vi', force = false, prosody = null) {
+  async speak(text, _ignoredLang =  vi, force = false, prosody = null) {
     if ((!force && this.isMuted) || !text) return;
 
     const cleanText = this._normalizeVietnameseText(text);
@@ -195,10 +195,10 @@ export class TextToSpeechEngine {
     this.updateEsp32Display(cleanText);
 
     // 2. Kích hoạt Loa phần cứng ESP32-S3 phát âm thanh giọng nói tiếng Việt thật
-    this._streamPcmToEsp32(cleanText);
+    const esp32Success = await this._streamPcmToEsp32(cleanText);
 
     // 3. Nếu đang chọn phát qua Loa ESP32, tắt tiếng loa máy tính để tránh loa laptop kêu đè lên
-    if (this.muteComputerSpeaker) {
+    if (this.muteComputerSpeaker && esp32Success) {
       this.isSpeaking = true;
       setSpeechActive(true);
       setTimeout(() => {
@@ -435,3 +435,11 @@ export class TextToSpeechEngine {
     }
   }
 }
+
+
+
+
+
+
+
+

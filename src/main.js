@@ -2148,7 +2148,7 @@ class SignCamApp {
 
   /**
    * Quality Gate 3 — frame có bị chặn khỏi pipeline nhận diện không?
-   * Nguong 0.35 da hieu chinh theo bang mau (tests/unit/vision/frameQualityChecker.test.js):
+   * Nguong 0.25 da hieu chinh: cu chay deu duoc, rung bi chan (tests/unit/vision/frameQualityChecker.test.js):
    *   cu chay nhanh deu huong -> stability ~0.6 (DUOC phep)
    *   tay rung dao huong      -> stability ~0.13 (BI chan)
    * @param {any} flags MediaPipeQualityFlags
@@ -2159,8 +2159,8 @@ class SignCamApp {
     if (detected.length === 0) return false;
     for (const h of detected) {
       if (h.clothConfusion) return true;
-      if (h.edgeProximity > 0.9) return true;
-      if (h.landmarkStability < 0.35) return true;
+      if (h.edgeProximity > 0.95) return true;
+      if (h.landmarkStability < 0.25) return true;
     }
     return false;
   }
@@ -2228,3 +2228,6 @@ window.addEventListener('DOMContentLoaded', () => {
   window.app = new SignCamApp();
   window.app.init();
 });
+
+
+

@@ -1,0 +1,17 @@
+++ b/.gemini/settings.json
+{
+  "context": {
+    "fileName": ["AGENTS.md", "GEMINI.md", "CLAUDE.md"]
+  },
+  "skills": {
+    "directory": ".agents/skills",
+    "autoLoad": true
+  },
+  "mcpServers": {
+    "playwright": { "command": "npx", "args": ["-y", "@playwright/mcp"] },
+    "context7": { "command": "npx", "args": ["-y", "upstash/context7"] },
+    "serena": { "command": "npx", "args": ["-y", "serena"] },
+    "blender": { "command": "npx", "args": ["-y", "mcp-for-blender"] },
+    "sceneview": { "command": "npx", "args": ["-y", "sceneview-mcp"] }
+  }
+}

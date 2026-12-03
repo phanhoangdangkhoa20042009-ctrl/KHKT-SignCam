@@ -1,0 +1,14 @@
+++ b/.claude/settings.json
+{
+  "context": { "files": ["AGENTS.md", "CLAUDE.md"] },
+  "hooks": {
+    "preToolUse": ".claude/hooks/pre_tool_use.sh",
+    "postToolUse": ".claude/hooks/post_tool_use.sh",
+    "stop": ".claude/hooks/stop.sh"
+  },
+  "mcpServers": {
+    "playwright": { "command": "npx", "args": ["-y", "@playwright/mcp"] },
+    "context7": { "command": "npx", "args": ["-y", "upstash/context7"] },
+    "serena": { "command": "npx", "args": ["-y", "serena"] }
+  }
+}

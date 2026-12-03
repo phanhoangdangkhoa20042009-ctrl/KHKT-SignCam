@@ -1,0 +1,25 @@
+++ b/.cline/settings.json
+{
+  "context": {
+    "files": ["AGENTS.md", "GEMINI.md", "CLAUDE.md"],
+    "rulesDir": ".cline/rules"
+  },
+  "skills": {
+    "directory": ".cline/skills",
+    "autoLoad": true,
+    "skillListingBudgetFraction": 0.01
+  },
+  "hooks": {
+    "preToolUse": ".cline/hooks/pre_tool_use.sh",
+    "postToolUse": ".cline/hooks/post_tool_use.sh",
+    "stop": ".cline/hooks/stop.sh"
+  },
+  "mcpServers": {
+    "playwright": { "command": "npx", "args": ["-y", "@playwright/mcp"] },
+    "context7": { "command": "npx", "args": ["-y", "upstash/context7"] },
+    "serena": { "command": "npx", "args": ["-y", "serena"] },
+    "blender": { "command": "npx", "args": ["-y", "mcp-for-blender"] },
+    "sceneview": { "command": "npx", "args": ["-y", "sceneview-mcp"] },
+    "ros": { "command": "npx", "args": ["-y", "ros-mcp-server"] }
+  }
+}

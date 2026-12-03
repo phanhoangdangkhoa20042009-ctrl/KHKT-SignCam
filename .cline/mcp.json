@@ -1,0 +1,11 @@
+++ b/.cline/mcp.json
+{
+  "mcpServers": {
+    "playwright": { "command": "npx", "args": ["-y", "@playwright/mcp"] },
+    "context7": { "command": "npx", "args": ["-y", "upstash/context7"] },
+    "serena": { "command": "npx", "args": ["-y", "serena"] },
+    "blender": { "command": "npx", "args": ["-y", "mcp-for-blender"] },
+    "sceneview": { "command": "npx", "args": ["-y", "sceneview-mcp"] },
+    "ros": { "command": "npx", "args": ["-y", "ros-mcp-server"] }
+  }
+}

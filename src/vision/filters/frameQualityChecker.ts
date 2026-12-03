@@ -69,9 +69,9 @@ export class FrameQualityChecker {
     const wrist = landmarks[0];
     // edgeProximity: 0 = tay xa mep khung hinh, 1 = tay ap sat mep.
     // Cong thuc cu bi dao nguoc (tay o giua khung lai ra 1.0 = "sat mep").
-    const distanceToEdge = Math.min(wrist.x, 1 - wrist.x, wrist.y, 1 - wrist.y);
+    const distanceToEdge = Math.min(wrist.x, 1 - wrist.x, wrist.y, 1 - wrist.y); // 0 at edge, 0.5 at center
     const edgeThreshold = Math.max(0.01, this.config.edgeProximityThreshold);
-    const edgeProximity = Math.max(0, Math.min(1, 1 - distanceToEdge / edgeThreshold));
+    const edgeProximity = Math.max(0, Math.min(1, 1 - distanceToEdge / edgeThreshold)); // FIXED: 1 = at edge, 0 = center
     const clothConfusion = this.config.clothConfusionEnabled
       ? this.detectClothConfusion(landmarks)
       : false;
@@ -175,3 +175,4 @@ export class FrameQualityChecker {
     this.missingFrames.set('right', 0);
   }
 }
+
