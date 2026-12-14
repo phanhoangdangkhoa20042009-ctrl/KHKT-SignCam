@@ -9,6 +9,7 @@ import {
   EXTENDED_SPEECH_LESSONS,
   enrichLessonPedagogy
 } from './curriculum/extendedLessons.js';
+import { sanitizeHttpUrl } from '../utils/securitySanitizer.js';
 
 export const SpeechCategories = {
   ALPHABET: { id: 'alphabet', title: 'Bảng Chữ Cái (29 Chữ)', icon: 'font_download', color: 'purple' },
@@ -914,17 +915,21 @@ export class SpeechCurriculumManager {
       const custom = localStorage.getItem('signcam_speech_lessons');
       if (custom) {
         const parsed = JSON.parse(custom);
+        if (!parsed || typeof parsed !== 'object') return SPEECH_LESSONS;
         return SPEECH_LESSONS.map(l => {
           const found = parsed[l.id];
-          if (!found) return l;
-          const validCustomYt = isLiveSpeechYoutubeUrl(found.youtubeUrl);
+          if (!found || typeof found !== 'object') return l;
+          const safeCustomYt = sanitizeHttpUrl(found.youtubeUrl, '');
+          const validCustomYt = Boolean(safeCustomYt) && isLiveSpeechYoutubeUrl(safeCustomYt);
+          const safeCustomVideo = sanitizeHttpUrl(found.videoUrl, '');
+          const safeCustomCourse = sanitizeHttpUrl(found.courseUrl, '');
           return {
             ...l,
-            ...found,
-            youtubeUrl: validCustomYt ? found.youtubeUrl : l.youtubeUrl,
-            videoUrl: validCustomYt && found.videoUrl ? found.videoUrl : l.videoUrl,
-            videoTitle: found.videoTitle || l.videoTitle,
-            videoSource: found.videoSource || l.videoSource
+            youtubeUrl: validCustomYt ? safeCustomYt : l.youtubeUrl,
+            videoUrl: validCustomYt && safeCustomVideo ? safeCustomVideo : l.videoUrl,
+            courseUrl: safeCustomCourse || l.courseUrl,
+            videoTitle: typeof found.videoTitle === 'string' && found.videoTitle ? found.videoTitle : l.videoTitle,
+            videoSource: typeof found.videoSource === 'string' && found.videoSource ? found.videoSource : l.videoSource
           };
         });
       }
@@ -953,7 +958,12 @@ export class SpeechCurriculumManager {
       let store = {};
       const raw = localStorage.getItem('signcam_speech_lessons');
       if (raw) store = JSON.parse(raw);
-      store[lessonId] = { youtubeUrl, courseUrl };
+      const safeYoutubeUrl = sanitizeHttpUrl(youtubeUrl, '');
+      const safeCourseUrl = sanitizeHttpUrl(courseUrl, '');
+      store[lessonId] = {
+        youtubeUrl: safeYoutubeUrl,
+        courseUrl: safeCourseUrl
+      };
       localStorage.setItem('signcam_speech_lessons', JSON.stringify(store));
       return true;
     } catch (e) {

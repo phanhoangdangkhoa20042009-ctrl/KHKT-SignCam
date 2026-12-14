@@ -29,6 +29,10 @@ import {
   LipSyncPlayer,
   getRestPoseForLesson
 } from '../../speechTutor/mouth3d/index.js';
+import {
+  sanitizeHttpUrl,
+  sanitizeYouTubeEmbedUrl
+} from '../../utils/securitySanitizer.js';
 
 const DIFFICULTY_LABELS = Object.freeze({
   1: 'Dễ',
@@ -190,41 +194,30 @@ export function resolveSpeechVideoInfo(lesson, origin) {
     const effectiveRaw =
       fallbackStart > 0 ? `${rawUrl}${rawUrl.includes('?') ? '&' : '?'}start=${fallbackStart}` : rawUrl;
     const startSec = parsedStart > 0 ? parsedStart : fallbackStart;
-    const embedUrl = buildSafeYoutubeEmbedUrl(effectiveRaw, origin);
+    const embedUrl = sanitizeYouTubeEmbedUrl(buildSafeYoutubeEmbedUrl(effectiveRaw, origin));
     const tQuery = startSec > 0 ? `&t=${startSec}s` : '';
+    const safeWatchUrl = sanitizeHttpUrl(rawWatchUrl, '');
     const watchMatchesId =
-      rawWatchUrl.includes('youtube.com/watch') && extractYoutubeVideoId(rawWatchUrl) === ytId;
+      safeWatchUrl.includes('youtube.com/watch') && extractYoutubeVideoId(safeWatchUrl) === ytId;
     return {
       hasVideo: Boolean(embedUrl),
       isYoutube: true,
       embedUrl,
-      directUrl: watchMatchesId ? rawWatchUrl : `https://www.youtube.com/watch?v=${ytId}${tQuery}`,
+      directUrl: watchMatchesId ? safeWatchUrl : `https://www.youtube.com/watch?v=${ytId}${tQuery}`,
       videoTitle,
       videoSource: videoSource || 'YouTube Phát Âm Tiếng Việt',
       videoStatus: videoStatus || 'KHOP_NOI_DUNG'
     };
   }
 
-  if (!/^https?:\/\//i.test(rawUrl)) {
-    return {
-      hasVideo: false,
-      isYoutube: false,
-      embedUrl: '',
-      directUrl: '',
-      videoTitle,
-      videoSource,
-      videoStatus: 'CHUA_CO_VIDEO'
-    };
-  }
-
   return {
-    hasVideo: true,
+    hasVideo: false,
     isYoutube: false,
-    embedUrl: rawUrl,
-    directUrl: rawWatchUrl || rawUrl,
+    embedUrl: '',
+    directUrl: '',
     videoTitle,
     videoSource,
-    videoStatus: videoStatus || 'KHOP_NOI_DUNG'
+    videoStatus: 'CHUA_CO_VIDEO'
   };
 }
 
@@ -290,8 +283,9 @@ export class SpeechTutorController {
   _syncDirectYoutubeLink(directUrl) {
     const directYtLink = this._getDirectYoutubeLinkEl();
     if (!directYtLink) return;
-    if (directUrl) {
-      directYtLink.href = directUrl;
+    const safeDirectUrl = sanitizeHttpUrl(directUrl, '');
+    if (safeDirectUrl) {
+      directYtLink.href = safeDirectUrl;
       if (directYtLink.style) {
         directYtLink.style.opacity = '';
         directYtLink.style.pointerEvents = '';
@@ -397,9 +391,11 @@ export class SpeechTutorController {
       const onIframeLoad = () => {
         if (!iframe.src || this._videoFallbackActive) return;
         try {
-          const targetOrigin = iframe.src.startsWith('https://www.youtube-nocookie.com')
+          const safeSrc = sanitizeYouTubeEmbedUrl(iframe.src);
+          if (!safeSrc) return;
+          const targetOrigin = safeSrc.startsWith('https://www.youtube-nocookie.com/')
             ? 'https://www.youtube-nocookie.com'
-            : '*';
+            : 'https://www.youtube.com';
           iframe.contentWindow?.postMessage?.(JSON.stringify({ event: 'listening' }), targetOrigin);
         } catch {}
       };
@@ -1486,16 +1482,18 @@ export class SpeechTutorController {
 
     // Video & external link - hỗ trợ cả youtubeUrl & videoUrl đã kiểm chứng, chuẩn hóa sang youtube-nocookie embed + fallback an toàn
     const videoInfo = resolveSpeechVideoInfo(lesson);
-    this._activeVideoDirectUrl = videoInfo.directUrl || '';
+    const safeEmbedUrl = sanitizeYouTubeEmbedUrl(videoInfo.embedUrl);
+    const safeDirectUrl = sanitizeHttpUrl(videoInfo.directUrl, '');
+    this._activeVideoDirectUrl = safeDirectUrl;
 
-    if (!videoInfo.hasVideo) {
+    if (!videoInfo.hasVideo || !safeEmbedUrl) {
       this._showVideoFallback('missing', { directUrl: '' });
     } else if (isNavigatorOffline()) {
-      this._showVideoFallback('offline', { directUrl: videoInfo.directUrl });
+      this._showVideoFallback('offline', { directUrl: safeDirectUrl });
     } else {
       this._videoFallbackActive = false;
       if (this.dom.speechYoutubeIframe) {
-        this.dom.speechYoutubeIframe.src = videoInfo.embedUrl;
+        this.dom.speechYoutubeIframe.src = safeEmbedUrl;
         this.dom.speechYoutubeIframe.title = videoInfo.videoTitle
           ? `Video bài giảng phát âm: ${videoInfo.videoTitle}`
           : `Video bài giảng phát âm ${lesson.title || ''}`;
@@ -1512,7 +1510,7 @@ export class SpeechTutorController {
         if (speechYtPlaceholder.style) speechYtPlaceholder.style.display = 'none';
         speechYtPlaceholder.hidden = true;
       }
-      this._syncDirectYoutubeLink(videoInfo.directUrl);
+      this._syncDirectYoutubeLink(safeDirectUrl);
     }
 
     const speechVideoCaptionEl = typeof document !== 'undefined' ? document.getElementById('speechVideoTitleCaption') : null;
@@ -1530,7 +1528,7 @@ export class SpeechTutorController {
     }
 
     if (this.dom.speechLinkExternalCourse) {
-      this.dom.speechLinkExternalCourse.href = lesson.courseUrl || videoInfo.directUrl || '#';
+      this.dom.speechLinkExternalCourse.href = sanitizeHttpUrl(lesson.courseUrl, '') || safeDirectUrl || '#';
     }
 
     // Cập nhật mô hình miệng 3D ngay sang rest pose chuẩn của bài học mới
@@ -1620,21 +1618,38 @@ export class SpeechTutorController {
   saveEditModal() {
     if (!this.activeSpeechLesson) return;
     let ytLink = String(this.dom.inputYoutubeLink?.value || '').trim();
-    const courseLink = String(this.dom.inputCourseLink?.value || '').trim();
+    const rawCourseLink = String(this.dom.inputCourseLink?.value || '').trim();
+    let safeCourseLink = '';
 
     if (ytLink) {
       const vidId = extractYoutubeVideoId(ytLink);
-      if (vidId) {
-        if (DEAD_YOUTUBE_IDS.has(vidId)) {
-          this.app?.showToast?.('⚠️ Link video YouTube này đã hỏng hoặc không hỗ trợ nhúng. Vui lòng chọn video khác.');
-          return false;
-        }
-        const startSec = parseYoutubeStartSeconds(ytLink);
-        ytLink = `https://www.youtube-nocookie.com/embed/${vidId}?autoplay=0&rel=0${startSec > 0 ? `&start=${startSec}` : ''}`;
+      if (!vidId) {
+        this.app?.showToast?.('⚠️ Chỉ hỗ trợ link video YouTube hợp lệ (youtube.com hoặc youtu.be).');
+        return false;
+      }
+      if (DEAD_YOUTUBE_IDS.has(vidId)) {
+        this.app?.showToast?.('⚠️ Link video YouTube này đã hỏng hoặc không hỗ trợ nhúng. Vui lòng chọn video khác.');
+        return false;
+      }
+      const startSec = parseYoutubeStartSeconds(ytLink);
+      ytLink = sanitizeYouTubeEmbedUrl(
+        `https://www.youtube-nocookie.com/embed/${vidId}?autoplay=0&rel=0${startSec > 0 ? `&start=${startSec}` : ''}`
+      );
+      if (!ytLink) {
+        this.app?.showToast?.('⚠️ Link nhúng YouTube không hợp lệ.');
+        return false;
       }
     }
 
-    SpeechCurriculumManager.saveCustomLessonLink(this.activeSpeechLesson.id, ytLink, courseLink);
+    if (rawCourseLink) {
+      safeCourseLink = sanitizeHttpUrl(rawCourseLink, '');
+      if (!safeCourseLink) {
+        this.app?.showToast?.('⚠️ Link khóa học không hợp lệ (chỉ chấp nhận http:// hoặc https://).');
+        return false;
+      }
+    }
+
+    SpeechCurriculumManager.saveCustomLessonLink(this.activeSpeechLesson.id, ytLink, safeCourseLink);
     const all = SpeechCurriculumManager.getLessons();
     const updated = all.find(l => l.id === this.activeSpeechLesson.id) || this.activeSpeechLesson;
     this.activeSpeechLesson = ytLink ? { ...updated, isCustomVideo: true } : updated;

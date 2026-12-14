@@ -5,6 +5,7 @@
  */
 
 import { GRAMMAR_RULES } from '../conversation/sentenceBuilder.js';
+import { escapeHtml } from '../utils/securitySanitizer.js';
 
 export class VocabExplorer {
   constructor(containerId = 'vocabExplorerContainer', options = {}) {
@@ -175,26 +176,36 @@ export class VocabExplorer {
     }
 
     if (filtered.length === 0) {
-      grid.innerHTML = `
-        <div class="vocab-empty-notice">
-          <span class="material-symbols-outlined" style="font-size:32px; color:var(--text-sub);">search_off</span>
-          <div>Không tìm thấy câu phù hợp với từ khóa "${this.searchQuery}". Hãy thử tìm từ khác.</div>
-        </div>
-      `;
+      grid.textContent = '';
+      const notice = document.createElement('div');
+      notice.className = 'vocab-empty-notice';
+
+      const icon = document.createElement('span');
+      icon.className = 'material-symbols-outlined';
+      icon.style.fontSize = '32px';
+      icon.style.color = 'var(--text-sub)';
+      icon.textContent = 'search_off';
+
+      const msg = document.createElement('div');
+      msg.textContent = `Không tìm thấy câu phù hợp với từ khóa "${this.searchQuery}". Hãy thử tìm từ khác.`;
+
+      notice.appendChild(icon);
+      notice.appendChild(msg);
+      grid.appendChild(notice);
       return;
     }
 
     grid.innerHTML = filtered.map(item => `
-      <div class="vocab-sentence-card ${item.urgency === 'high' ? 'urgent' : ''}" data-id="${item.id}">
+      <div class="vocab-sentence-card ${item.urgency === 'high' ? 'urgent' : ''}" data-id="${escapeHtml(item.id)}">
         <div class="vocab-card-top">
           <span class="vocab-cat-tag">
-            <span class="material-symbols-outlined" style="font-size:12px;">${item.catIcon}</span>
-            ${item.category}
+            <span class="material-symbols-outlined" style="font-size:12px;">${escapeHtml(item.catIcon)}</span>
+            ${escapeHtml(item.category)}
           </span>
-          <span class="vocab-gesture-tag">Cử chỉ: ${item.pattern.join(' + ')}</span>
+          <span class="vocab-gesture-tag">Cử chỉ: ${escapeHtml(item.pattern.join(' + '))}</span>
         </div>
         <div class="vocab-card-body">
-          <div class="vocab-card-text">"${item.sentence}"</div>
+          <div class="vocab-card-text">"${escapeHtml(item.sentence)}"</div>
         </div>
         <div class="vocab-card-actions">
           <button class="vocab-btn-action btn-speak" data-text="${encodeURIComponent(item.sentence)}" title="Nghe phát âm chuẩn tiếng Việt">

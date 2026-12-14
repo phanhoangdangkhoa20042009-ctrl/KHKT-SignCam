@@ -112,17 +112,26 @@ export class MobileControllerUI {
         const results = await ESP32Controller.scanNetwork();
         const panel = $('mc-scan-results');
         panel.style.display = 'block';
+        panel.textContent = '';
         if (results.length === 0) {
-          panel.innerHTML = '<div class="mc-empty-msg">Không tìm thấy thiết bị nào</div>';
+          const emptyMsg = document.createElement('div');
+          emptyMsg.className = 'mc-empty-msg';
+          emptyMsg.textContent = 'Không tìm thấy thiết bị nào';
+          panel.appendChild(emptyMsg);
         } else {
-          panel.innerHTML = results.map(d => `
-            <button type="button" class="mc-found-device" data-ip="${d.ip}">📡 ${d.name || 'SignCam'} — ${d.ip}</button>
-          `).join('');
-          panel.querySelectorAll('.mc-found-device').forEach(btn => {
+          results.forEach(d => {
+            const safeIp = String(d?.ip ?? '');
+            const safeName = String(d?.name || 'SignCam');
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'mc-found-device';
+            btn.dataset.ip = safeIp;
+            btn.textContent = `📡 ${safeName} — ${safeIp}`;
             btn.onclick = () => {
               $('mc-ip-input').value = btn.dataset.ip;
               $('mc-connect-btn').click();
             };
+            panel.appendChild(btn);
           });
         }
       } finally {
@@ -207,13 +216,33 @@ export class MobileControllerUI {
   _updateDeviceStatus(data) {
     const el = document.getElementById('mc-device-status');
     if (!el) return;
-    el.innerHTML = `
-      <div>🌡️ Nhiệt độ: <strong class="mc-stat-val">${data.temp ?? '--'}°C</strong></div>
-      <div>💾 Heap: <strong class="mc-stat-val">${((data.heap ?? 0)/1024).toFixed(0)} KB</strong></div>
-      <div>📶 WiFi RSSI: <strong class="mc-stat-val">${data.rssi ?? '--'} dBm</strong></div>
-      <div>⏱️ Uptime: <strong class="mc-stat-val">${data.uptime ?? '--'}s</strong></div>
-      <div>📷 Camera: <strong class="${data.cam_ok ? 'mc-stat-ok' : 'mc-stat-err'}">${data.cam_ok ? 'OK' : 'Lỗi'}</strong></div>
-    `;
+    const formatNum = (val) => {
+      if (val === null || val === undefined || val === '') return '--';
+      const num = Number(val);
+      return Number.isFinite(num) ? String(num) : '--';
+    };
+    const heapNum = Number(data?.heap);
+    const heapKb = Number.isFinite(heapNum) ? (heapNum / 1024).toFixed(0) : '0';
+    const camOk = Boolean(data?.cam_ok);
+
+    const rows = [
+      { label: '🌡️ Nhiệt độ: ', value: `${formatNum(data?.temp)}°C`, cls: 'mc-stat-val' },
+      { label: '💾 Heap: ', value: `${heapKb} KB`, cls: 'mc-stat-val' },
+      { label: '📶 WiFi RSSI: ', value: `${formatNum(data?.rssi)} dBm`, cls: 'mc-stat-val' },
+      { label: '⏱️ Uptime: ', value: `${formatNum(data?.uptime)}s`, cls: 'mc-stat-val' },
+      { label: '📷 Camera: ', value: camOk ? 'OK' : 'Lỗi', cls: camOk ? 'mc-stat-ok' : 'mc-stat-err' }
+    ];
+
+    el.textContent = '';
+    rows.forEach(({ label, value, cls }) => {
+      const row = document.createElement('div');
+      row.appendChild(document.createTextNode(label));
+      const strong = document.createElement('strong');
+      strong.className = cls;
+      strong.textContent = value;
+      row.appendChild(strong);
+      el.appendChild(row);
+    });
   }
 
   destroy() {

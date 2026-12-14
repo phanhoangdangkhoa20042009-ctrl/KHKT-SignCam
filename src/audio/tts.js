@@ -5,6 +5,7 @@
  */
 
 import { setSpeechActive, audioContextManager } from './audioContextManager.js';
+import { isAllowedLocalHardwareHost } from '../utils/securitySanitizer.js';
 
 export const DEFAULT_TTS_VOLUME = 0.85;
 export const TTS_VOLUME_STORAGE_KEY = 'signcam_speaker_volume';
@@ -29,28 +30,17 @@ export function getEsp32WsTextSender() {
   return _sharedEsp32WsTextSender;
 }
 
-function _isValidIpv4(host) {
-  const parts = host.split('.');
-  if (parts.length !== 4) return false;
-  return parts.every((part) => {
-    if (!/^\d{1,3}$/.test(part)) return false;
-    if (part.length > 1 && part.startsWith('0')) return false;
-    const n = Number(part);
-    return n >= 0 && n <= 255;
-  });
+function _isPrivateOrLocalHost(host) {
+  return isAllowedLocalHardwareHost(host);
 }
 
-function _isPrivateOrLocalHost(host) {
-  if (typeof host !== 'string') return false;
-  const h = host.trim().toLowerCase();
-  if (!h) return false;
-  if (h === 'localhost' || h === '127.0.0.1') return true;
-  if (/^[a-z0-9-]{1,63}\.local$/.test(h)) return true;
-  if (!_isValidIpv4(h)) return false;
-  if (/^192\.168\.\d+\.\d+$/.test(h)) return true;
-  if (/^10\.\d+\.\d+\.\d+$/.test(h)) return true;
-  if (/^172\.(1[6-9]|2\d|3[01])\.\d+\.\d+$/.test(h)) return true;
-  return false;
+function _buildHardwareBridgeBaseUrl(host) {
+  if (!isAllowedLocalHardwareHost(host)) return null;
+  const trimmed = String(host).trim();
+  if (trimmed === '::1' || trimmed === '[::1]') return 'http://[::1]:5000';
+  if (/^\[::1\]:\d+$/.test(trimmed)) return `http://${trimmed}`;
+  if (trimmed.includes(':')) return `http://${trimmed}`;
+  return `http://${trimmed}:5000`;
 }
 
 function _extractLocalHost(rawValue) {
@@ -436,10 +426,13 @@ export class TextToSpeechEngine {
 
   _resolveHardwareBridgeHost() {
     const saved = _safeGetItem('signcam_hardware_host');
-    if (saved && saved.trim()) return saved.trim();
+    if (saved && saved.trim()) {
+      const candidate = saved.trim();
+      return isAllowedLocalHardwareHost(candidate) ? candidate : null;
+    }
     if (typeof window !== 'undefined' && window.location && window.location.protocol === 'http:') {
-      const h = window.location.hostname || '';
-      if (/^(127\.0\.0\.1|localhost|192\.168\.\d+\.\d+|10\.\d+\.\d+\.\d+|172\.(1[6-9]|2\d|3[01])\.\d+\.\d+)$/.test(h)) {
+      const h = (window.location.hostname || '').trim();
+      if (h && isAllowedLocalHardwareHost(h)) {
         return h;
       }
     }
@@ -453,8 +446,10 @@ export class TextToSpeechEngine {
     try {
       _safeSetItem(TTS_VOLUME_STORAGE_KEY, clamped.toString());
       if (this._canUseLocalHardwareBridge()) {
-        const host = this._resolveHardwareBridgeHost();
-        fetch(`http://${host}:5000/volume?val=${Math.round(clamped * 100)}`).catch(() => {});
+        const baseUrl = _buildHardwareBridgeBaseUrl(this._resolveHardwareBridgeHost());
+        if (baseUrl) {
+          fetch(`${baseUrl}/volume?val=${Math.round(clamped * 100)}`).catch(() => {});
+        }
       }
     } catch (_) {}
   }
@@ -975,9 +970,9 @@ export class TextToSpeechEngine {
 
       // Hỗ trợ tương thích ngược Hardware Bridge nội bộ (cổng 5000) nếu không chọn directOnly
       if (!options?.directOnly) {
-        const host = this._resolveHardwareBridgeHost();
-        if (_isPrivateOrLocalHost(host)) {
-          fetch(`http://${host}:5000/display?text=${encoded}`).catch(() => {});
+        const baseUrl = _buildHardwareBridgeBaseUrl(this._resolveHardwareBridgeHost());
+        if (baseUrl) {
+          fetch(`${baseUrl}/display?text=${encoded}`).catch(() => {});
         }
       }
       return true;
@@ -988,40 +983,46 @@ export class TextToSpeechEngine {
 
   async _streamPcmToEsp32(text) {
     if (!text || !this._canUseLocalHardwareBridge()) return false;
+    const baseUrl = _buildHardwareBridgeBaseUrl(this._resolveHardwareBridgeHost());
+    if (!baseUrl) return false;
     try {
       const clean = this._normalizeVietnameseText(text);
       if (!clean) return false;
       const encoded = encodeURIComponent(clean.slice(0, 150));
 
-      const host = this._resolveHardwareBridgeHost();
-
       // Đi qua Python Bridge proxy tai local de tranh triet de loi CORS cua trinh duyet
-      const url = `http://${host}:5000/tts_proxy?text=${encoded}`;
+      const url = `${baseUrl}/tts_proxy?text=${encoded}`;
 
       const res = await fetch(url);
       if (!res.ok) {
         // Fallback: yeu cau Python Bridge tu phat truc tiep xuong ESP32
-        fetch(`http://${host}:5000/speak?text=${encoded}`).catch(() => {});
+        fetch(`${baseUrl}/speak?text=${encoded}`).catch(() => {});
         return false;
       }
       const arrayBuf = await res.arrayBuffer();
 
       const AudioCtxClass = window.AudioContext || window.webkitAudioContext;
       if (!AudioCtxClass) {
-        fetch(`http://${host}:5000/speak?text=${encoded}`).catch(() => {});
+        fetch(`${baseUrl}/speak?text=${encoded}`).catch(() => {});
         return false;
       }
       const audioCtx = new AudioCtxClass();
-      const decoded = await audioCtx.decodeAudioData(arrayBuf);
+      let rendered;
+      try {
+        const decoded = await audioCtx.decodeAudioData(arrayBuf);
 
-      const targetRate = 16000;
-      const offlineCtx = new OfflineAudioContext(1, Math.ceil(decoded.duration * targetRate), targetRate);
-      const source = offlineCtx.createBufferSource();
-      source.buffer = decoded;
-      source.connect(offlineCtx.destination);
-      source.start(0);
-      const rendered = await offlineCtx.startRendering();
-      audioCtx.close().catch(() => {});
+        const targetRate = 16000;
+        const offlineCtx = new OfflineAudioContext(1, Math.ceil(decoded.duration * targetRate), targetRate);
+        const source = offlineCtx.createBufferSource();
+        source.buffer = decoded;
+        source.connect(offlineCtx.destination);
+        source.start(0);
+        rendered = await offlineCtx.startRendering();
+      } finally {
+        if (typeof audioCtx.close === 'function') {
+          Promise.resolve(audioCtx.close()).catch(() => {});
+        }
+      }
 
       const floatSamples = rendered.getChannelData(0);
       const pcm16 = new Int16Array(floatSamples.length);
@@ -1031,7 +1032,7 @@ export class TextToSpeechEngine {
         pcm16[i] = Math.max(-32768, Math.min(32767, Math.round(s * 32767)));
       }
 
-      await fetch(`http://${host}:5000/play_pcm`, {
+      await fetch(`${baseUrl}/play_pcm`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/octet-stream' },
         body: pcm16.buffer
@@ -1040,10 +1041,12 @@ export class TextToSpeechEngine {
     } catch (e) {
       if (this._canUseLocalHardwareBridge()) {
         try {
-          const host = this._resolveHardwareBridgeHost();
-          const clean = this._normalizeVietnameseText(text);
-          const volParam = (this.volume !== undefined ? this.volume : 1.0);
-          fetch(`http://${host}:5000/speak?text=${encodeURIComponent(clean.slice(0, 150))}&vol=${volParam}`).catch(() => {});
+          const fallbackBaseUrl = _buildHardwareBridgeBaseUrl(this._resolveHardwareBridgeHost());
+          if (fallbackBaseUrl) {
+            const clean = this._normalizeVietnameseText(text);
+            const volParam = (this.volume !== undefined ? this.volume : 1.0);
+            fetch(`${fallbackBaseUrl}/speak?text=${encodeURIComponent(clean.slice(0, 150))}&vol=${volParam}`).catch(() => {});
+          }
         } catch (_) {}
       }
       return false;

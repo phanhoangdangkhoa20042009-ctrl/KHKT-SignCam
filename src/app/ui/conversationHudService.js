@@ -162,30 +162,25 @@ export class ConversationHudService {
     const customList = this.getCustomChips();
     const allChips = [
       ...quickList.map(v => ({ id: v.id, vi: v.vi, en: v.en })),
-      ...customList
+      ...(Array.isArray(customList) ? customList : [])
     ];
 
     const isEn = getLanguage() === 'en';
-    app.dom.quickChipsRow.innerHTML = allChips.map(v => `
-      <button class="phrase-chip-btn" data-id="${v.id}" data-vi="${v.vi}" data-en="${v.en || v.vi}">
-        ${isEn ? (v.en || v.vi) : v.vi}
-      </button>
-    `).join('') + `<button class="phrase-chip-btn" style="border-color:var(--primary-cyan); color:var(--primary-cyan);" id="btnAddCustomChip">+ ${isEn ? 'Add' : 'Thêm'}</button>`;
+    const row = app.dom.quickChipsRow;
+    row.textContent = '';
 
-    const btnAdd = document.getElementById('btnAddCustomChip');
-    if (btnAdd) {
-      btnAdd.addEventListener('click', () => {
-        if (app.dom.customChipModal) {
-          app.dom.customChipModal.classList.add('active');
-          if (app.dom.customChipInput) {
-            app.dom.customChipInput.value = '';
-            app.dom.customChipInput.focus();
-          }
-        }
-      });
-    }
-
-    app.dom.quickChipsRow.querySelectorAll('.phrase-chip-btn[data-vi]').forEach(btn => {
+    allChips.forEach(v => {
+      if (!v || typeof v !== 'object') return;
+      const viText = String(v.vi ?? '');
+      const enText = String(v.en || viText);
+      const chipId = String(v.id ?? '');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'phrase-chip-btn';
+      btn.dataset.id = chipId;
+      btn.dataset.vi = viText;
+      btn.dataset.en = enText;
+      btn.textContent = isEn ? enText : viText;
       btn.addEventListener('click', () => {
         const isEnglish = getLanguage() === 'en';
         const textToSay = isEnglish ? (btn.dataset.en || btn.dataset.vi) : btn.dataset.vi;
@@ -200,7 +195,26 @@ export class ConversationHudService {
           }
         }
       });
+      row.appendChild(btn);
     });
+
+    const btnAdd = document.createElement('button');
+    btnAdd.type = 'button';
+    btnAdd.className = 'phrase-chip-btn';
+    btnAdd.id = 'btnAddCustomChip';
+    btnAdd.style.borderColor = 'var(--primary-cyan)';
+    btnAdd.style.color = 'var(--primary-cyan)';
+    btnAdd.textContent = `+ ${isEn ? 'Add' : 'Thêm'}`;
+    btnAdd.addEventListener('click', () => {
+      if (app.dom.customChipModal) {
+        app.dom.customChipModal.classList.add('active');
+        if (app.dom.customChipInput) {
+          app.dom.customChipInput.value = '';
+          app.dom.customChipInput.focus();
+        }
+      }
+    });
+    row.appendChild(btnAdd);
   }
 
   addDialogueItem(sender, text, isSigner = true) {
@@ -264,13 +278,18 @@ export class ConversationHudService {
     const app = this.app;
     if (!app.dom.predictChipsRow) return;
     const suggestions = ConversationalPredictor.getSuggestions(lastToken);
-    app.dom.predictChipsRow.innerHTML = suggestions.map(s => `
-      <button class="predict-chip" data-token="${s.token}" data-text="${s.text}">
-        <span>${s.text}</span>
-      </button>
-    `).join('');
+    const row = app.dom.predictChipsRow;
+    row.textContent = '';
 
-    app.dom.predictChipsRow.querySelectorAll('.predict-chip').forEach(btn => {
+    suggestions.forEach(s => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'predict-chip';
+      btn.dataset.token = String(s.token ?? '');
+      btn.dataset.text = String(s.text ?? '');
+      const span = document.createElement('span');
+      span.textContent = String(s.text ?? '');
+      btn.appendChild(span);
       btn.addEventListener('click', () => {
         const text = btn.dataset.text;
         const token = btn.dataset.token;
@@ -279,6 +298,7 @@ export class ConversationHudService {
         app.sentenceBuilder.addToken(token);
         this.updatePredictions(token);
       });
+      row.appendChild(btn);
     });
   }
 }

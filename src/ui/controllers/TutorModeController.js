@@ -14,21 +14,17 @@ import {
 import { VslGestureCoach } from '../../learning/coach/index.js';
 import { SpeechCurriculumManager } from '../../speechTutor/speechCurriculum.js';
 import { fireCelebrationConfetti } from '../effects/confettiCelebration.js';
+import {
+  escapeHtml,
+  sanitizeHttpUrl,
+  sanitizeYouTubeEmbedUrl
+} from '../../utils/securitySanitizer.js';
 
 const CUSTOM_LINKS_STORAGE_KEY = 'signcam_custom_curriculum_links';
 
 function formatVslStars(count) {
   const n = Math.max(0, Math.min(3, Math.floor(Number(count) || 0)));
   return n > 0 ? '★'.repeat(n) : '';
-}
-
-function escapeHtml(text) {
-  return String(text ?? '')
-    .replace(/&/g, '&amp;')
-    .replace(/</g, '&lt;')
-    .replace(/>/g, '&gt;')
-    .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#39;');
 }
 
 function normalizeSearch(text) {
@@ -189,41 +185,30 @@ export function resolveLessonVideoInfo(lesson, origin) {
     const effectiveRaw =
       fallbackStart > 0 ? `${rawUrl}${rawUrl.includes('?') ? '&' : '?'}start=${fallbackStart}` : rawUrl;
     const startSec = parsedStart > 0 ? parsedStart : fallbackStart;
-    const embedUrl = buildSafeYoutubeEmbedUrl(effectiveRaw, origin);
+    const embedUrl = sanitizeYouTubeEmbedUrl(buildSafeYoutubeEmbedUrl(effectiveRaw, origin));
     const tQuery = startSec > 0 ? `&t=${startSec}s` : '';
+    const safeWatchUrl = sanitizeHttpUrl(rawWatchUrl, '');
     const watchMatchesId =
-      rawWatchUrl.includes('youtube.com/watch') && extractYoutubeVideoId(rawWatchUrl) === ytId;
+      safeWatchUrl.includes('youtube.com/watch') && extractYoutubeVideoId(safeWatchUrl) === ytId;
     return {
       hasVideo: Boolean(embedUrl),
       isYoutube: true,
       embedUrl,
-      directUrl: watchMatchesId ? rawWatchUrl : `https://www.youtube.com/watch?v=${ytId}${tQuery}`,
+      directUrl: watchMatchesId ? safeWatchUrl : `https://www.youtube.com/watch?v=${ytId}${tQuery}`,
       videoTitle,
       videoSource: videoSource || 'YouTube VSL',
       videoStatus: videoStatus || 'KHOP_NOI_DUNG'
     };
   }
 
-  if (!/^https?:\/\//i.test(rawUrl)) {
-    return {
-      hasVideo: false,
-      isYoutube: false,
-      embedUrl: '',
-      directUrl: '',
-      videoTitle,
-      videoSource,
-      videoStatus: 'CHUA_CO_VIDEO'
-    };
-  }
-
   return {
-    hasVideo: true,
+    hasVideo: false,
     isYoutube: false,
-    embedUrl: rawUrl,
-    directUrl: rawWatchUrl || rawUrl,
+    embedUrl: '',
+    directUrl: '',
     videoTitle,
     videoSource,
-    videoStatus: videoStatus || 'KHOP_NOI_DUNG'
+    videoStatus: 'CHUA_CO_VIDEO'
   };
 }
 
@@ -278,8 +263,9 @@ export class TutorModeController {
   _syncDirectYoutubeLink(directUrl) {
     const directYtLink = this._getDirectYoutubeLinkEl();
     if (!directYtLink) return;
-    if (directUrl) {
-      directYtLink.href = directUrl;
+    const safeDirectUrl = sanitizeHttpUrl(directUrl, '');
+    if (safeDirectUrl) {
+      directYtLink.href = safeDirectUrl;
       if (directYtLink.style) {
         directYtLink.style.opacity = '';
         directYtLink.style.pointerEvents = '';
@@ -391,9 +377,11 @@ export class TutorModeController {
       const onIframeLoad = () => {
         if (!iframe.src || this._videoFallbackActive) return;
         try {
-          const targetOrigin = iframe.src.startsWith('https://www.youtube-nocookie.com')
+          const safeSrc = sanitizeYouTubeEmbedUrl(iframe.src);
+          if (!safeSrc) return;
+          const targetOrigin = safeSrc.startsWith('https://www.youtube-nocookie.com/')
             ? 'https://www.youtube-nocookie.com'
-            : '*';
+            : 'https://www.youtube.com';
           iframe.contentWindow?.postMessage?.(JSON.stringify({ event: 'listening' }), targetOrigin);
         } catch {}
       };
@@ -466,15 +454,16 @@ export class TutorModeController {
     return VslCurriculumMaster.getUnifiedCurriculum(core).map(lesson => {
       const savedCustomYt = String(customLinks[lesson.id]?.youtubeUrl || '').trim();
       const savedYtId = extractYoutubeVideoId(savedCustomYt);
-      const validCustomYt = savedCustomYt && (!savedYtId || !LEGACY_DEAD_YT_IDS.has(savedYtId)) ? savedCustomYt : '';
+      const validCustomYt = savedYtId && !LEGACY_DEAD_YT_IDS.has(savedYtId) ? sanitizeHttpUrl(savedCustomYt, '') : '';
       const mergedYoutube = validCustomYt || lesson.youtubeUrl || lesson.videoUrl || '';
+      const safeCustomCourse = sanitizeHttpUrl(customLinks[lesson.id]?.courseUrl, '');
       return {
         ...lesson,
         youtubeUrl: mergedYoutube,
         videoUrl: validCustomYt ? validCustomYt : (lesson.videoUrl || mergedYoutube),
         videoTitle: lesson.videoTitle || '',
         videoSource: lesson.videoSource || '',
-        courseUrl: customLinks[lesson.id]?.courseUrl || lesson.courseUrl || '',
+        courseUrl: safeCustomCourse || sanitizeHttpUrl(lesson.courseUrl, ''),
         ...(validCustomYt ? { isCustomVideo: true } : {})
       };
     });
@@ -1339,16 +1328,18 @@ export class TutorModeController {
     }
 
     const videoInfo = resolveLessonVideoInfo(lesson);
-    this._activeVideoDirectUrl = videoInfo.directUrl || '';
+    const safeEmbedUrl = sanitizeYouTubeEmbedUrl(videoInfo.embedUrl);
+    const safeDirectUrl = sanitizeHttpUrl(videoInfo.directUrl, '');
+    this._activeVideoDirectUrl = safeDirectUrl;
 
-    if (!videoInfo.hasVideo) {
+    if (!videoInfo.hasVideo || !safeEmbedUrl) {
       this._showVideoFallback('missing', { directUrl: '', lesson });
     } else if (isNavigatorOffline()) {
-      this._showVideoFallback('offline', { directUrl: videoInfo.directUrl, lesson });
+      this._showVideoFallback('offline', { directUrl: safeDirectUrl, lesson });
     } else {
       this._videoFallbackActive = false;
       if (this.dom.lessonYoutubeIframe) {
-        this.dom.lessonYoutubeIframe.src = videoInfo.embedUrl;
+        this.dom.lessonYoutubeIframe.src = safeEmbedUrl;
         this.dom.lessonYoutubeIframe.title = videoInfo.videoTitle
           ? `Video bài giảng VSL: ${videoInfo.videoTitle}`
           : `Video bài giảng ký hiệu ${lesson.title || ''}`;
@@ -1365,7 +1356,7 @@ export class TutorModeController {
         if (ytPlaceholder.style) ytPlaceholder.style.display = 'none';
         ytPlaceholder.hidden = true;
       }
-      this._syncDirectYoutubeLink(videoInfo.directUrl);
+      this._syncDirectYoutubeLink(safeDirectUrl);
     }
 
     const videoMetaEl = typeof document !== 'undefined' ? document.getElementById('lessonVideoMetaCaption') : null;
@@ -1382,7 +1373,7 @@ export class TutorModeController {
       }
     }
     if (this.dom.linkExternalCourse) {
-      const courseHref = lesson.courseUrl || videoInfo.directUrl || '#';
+      const courseHref = sanitizeHttpUrl(lesson.courseUrl, '') || safeDirectUrl || '#';
       this.dom.linkExternalCourse.href = courseHref;
     }
 
@@ -1442,21 +1433,38 @@ export class TutorModeController {
     }
     if (!this.activeLesson) return;
     let ytLink = String(this.dom.inputYoutubeLink?.value || '').trim();
-    const courseLink = String(this.dom.inputCourseLink?.value || '').trim();
+    const rawCourseLink = String(this.dom.inputCourseLink?.value || '').trim();
+    let safeCourseLink = '';
 
     if (ytLink) {
       const vidId = extractYoutubeVideoId(ytLink);
-      if (vidId) {
-        if (DEAD_YOUTUBE_IDS.has(vidId)) {
-          this.app?.showToast?.('⚠️ Link video YouTube này đã hỏng hoặc không hỗ trợ nhúng. Vui lòng chọn video khác.');
-          return false;
-        }
-        const startSec = parseYoutubeStartSeconds(ytLink);
-        ytLink = `https://www.youtube-nocookie.com/embed/${vidId}?autoplay=0&rel=0${startSec > 0 ? `&start=${startSec}` : ''}`;
+      if (!vidId) {
+        this.app?.showToast?.('⚠️ Chỉ hỗ trợ link video YouTube hợp lệ (youtube.com hoặc youtu.be).');
+        return false;
+      }
+      if (DEAD_YOUTUBE_IDS.has(vidId)) {
+        this.app?.showToast?.('⚠️ Link video YouTube này đã hỏng hoặc không hỗ trợ nhúng. Vui lòng chọn video khác.');
+        return false;
+      }
+      const startSec = parseYoutubeStartSeconds(ytLink);
+      ytLink = sanitizeYouTubeEmbedUrl(
+        `https://www.youtube-nocookie.com/embed/${vidId}?autoplay=0&rel=0${startSec > 0 ? `&start=${startSec}` : ''}`
+      );
+      if (!ytLink) {
+        this.app?.showToast?.('⚠️ Link nhúng YouTube không hợp lệ.');
+        return false;
       }
     }
 
-    SignCurriculumManager.saveCustomLinks(this.activeLesson.id, ytLink, courseLink);
+    if (rawCourseLink) {
+      safeCourseLink = sanitizeHttpUrl(rawCourseLink, '');
+      if (!safeCourseLink) {
+        this.app?.showToast?.('⚠️ Link khóa học không hợp lệ (chỉ chấp nhận http:// hoặc https://).');
+        return false;
+      }
+    }
+
+    SignCurriculumManager.saveCustomLinks(this.activeLesson.id, ytLink, safeCourseLink);
     this.activeLesson = this.getLessonById(this.activeLesson.id);
     this.loadTutorLesson(this.activeLesson);
 

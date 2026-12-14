@@ -560,10 +560,23 @@ export class SettingsController {
           });
           const listEl = document.getElementById('bluetoothDeviceList');
           if (listEl && device) {
-            listEl.innerHTML = `<div style="padding:0.5rem 0.75rem; background:rgba(34,197,94,0.1); border:1px solid rgba(34,197,94,0.3); border-radius:8px; color:var(--accent-green, #22c55e); display:flex; align-items:center; gap:8px;">
-              <span class="material-symbols-outlined">check_circle</span>
-              <span>Đã chọn thiết bị: <strong>${device.name || device.id}</strong></span>
-            </div>`;
+            listEl.textContent = '';
+            const card = document.createElement('div');
+            card.style.cssText = 'padding:0.5rem 0.75rem; background:rgba(34,197,94,0.1); border:1px solid rgba(34,197,94,0.3); border-radius:8px; color:var(--accent-green, #22c55e); display:flex; align-items:center; gap:8px;';
+
+            const icon = document.createElement('span');
+            icon.className = 'material-symbols-outlined';
+            icon.textContent = 'check_circle';
+
+            const labelSpan = document.createElement('span');
+            labelSpan.appendChild(document.createTextNode('Đã chọn thiết bị: '));
+            const strong = document.createElement('strong');
+            strong.textContent = String(device.name || device.id || 'Bluetooth');
+            labelSpan.appendChild(strong);
+
+            card.appendChild(icon);
+            card.appendChild(labelSpan);
+            listEl.appendChild(card);
           }
           this.app.showToast(`✓ Đã kết nối thiết bị: ${device.name || 'Bluetooth'}`);
         } catch (e) {
