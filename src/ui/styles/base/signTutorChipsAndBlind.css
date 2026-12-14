@@ -1,0 +1,342 @@
+.score-tray-feedback {
+  font-size: 0.82rem;
+  color: var(--text-main);
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.doodle-progress-track {
+  width: 100%;
+  height: 10px;
+  background: rgba(148, 163, 184, 0.22);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.doodle-progress-track.thin {
+  height: 8px;
+}
+
+.doodle-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0284C7, #16A34A);
+  border-radius: 999px;
+  transition: width 0.14s ease;
+}
+
+.doodle-progress-fill.speech-score-gradient {
+  background: linear-gradient(90deg, #DC2626, #D97706, #16A34A);
+}
+
+.doodle-progress-fill.fill-cyan {
+  background: linear-gradient(90deg, #0284C7, #38BDF8);
+}
+
+.doodle-progress-fill.fill-green {
+  background: linear-gradient(90deg, #15803D, #22C55E);
+}
+
+.doodle-progress-fill.fill-purple {
+  background: linear-gradient(90deg, #6D28D9, #A855F7);
+}
+
+.doodle-progress-fill.fill-amber {
+  background: linear-gradient(90deg, #D97706, #16A34A);
+}
+
+.doodle-mini-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.24rem 0.65rem;
+  border-radius: 999px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-glass);
+  color: var(--text-main);
+}
+
+.quiz-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  border-bottom: 1.5px dashed var(--border-glass);
+  padding-bottom: 0.7rem;
+}
+
+.quiz-metrics-row {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.quiz-body-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.quiz-question-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.quiz-question-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--primary-cyan);
+}
+
+.quiz-prompt-text {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.45;
+}
+
+.quiz-hint-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  background: rgba(245, 158, 11, 0.12);
+  border-left: 4px solid #D97706;
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-main);
+  line-height: 1.45;
+}
+
+.quiz-footer-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.quiz-status-text {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--primary-cyan);
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.quiz-actions-row {
+  display: flex;
+  gap: 0.45rem;
+  flex-wrap: wrap;
+}
+
+@media (max-width: 1080px) {
+  #workspaceTutor {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hero-canvas-wrapper {
+  min-height: 500px;
+}
+
+#workspaceTutor .avatar-canvas-wrapper {
+  min-height: 360px;
+}
+
+.tutor-steps-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.tutor-step-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-size: 0.8rem;
+  background: rgba(255, 255, 255, 0.03);
+  padding: 0.55rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-glass);
+  line-height: 1.42;
+}
+
+.tutor-step-badge {
+  background: rgba(139, 92, 246, 0.2);
+  color: var(--accent-purple);
+  font-weight: 800;
+  font-size: 0.7rem;
+  padding: 0.16rem 0.5rem;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+/* Curriculum Chips in Tutor */
+.curriculum-chip-btn {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid var(--border-glass);
+  color: var(--text-main);
+  min-height: 36px;
+  padding: 0.38rem 0.85rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  flex: 0 0 auto;
+  transition: all 0.2s;
+}
+
+.curriculum-chip-btn.active {
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.25), rgba(16, 185, 129, 0.3));
+  border-color: var(--primary-cyan);
+  color: #fff;
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.3);
+}
+
+/* ==========================================================================
+   WORKSPACE 3: BLIND MOBILITY (DẪN ĐƯỜNG KHIẾM THỊ)
+   ========================================================================== */
+#workspaceBlind {
+  display: grid;
+  grid-template-columns: minmax(0, 58fr) minmax(0, 42fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.blind-radar-stage,
+.blind-info-column {
+  min-width: 0;
+}
+
+.blind-radar-stage > * {
+  min-width: 0;
+}
+
+.view-switch-group {
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.view-switch-group .mode-tab-btn {
+  flex: 1 1 auto;
+  min-width: 0;
+  white-space: normal;
+}
+
+.blind-env-group {
+  min-width: 0;
+}
+
+@media (max-width: 1080px) {
+  #workspaceBlind {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ==========================================================================
+   MODAL & TOAST
+   ========================================================================== */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 100;
+  background: rgba(0, 0, 0, 0.75);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-overlay.active {
+  display: flex;
+}
+
+.modal-card {
+  background: #0F131D;
+  border: 1px solid var(--border-glass-bright);
+  border-radius: 22px;
+  width: 90%;
+  max-width: 540px;
+  padding: 1.5rem;
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.85);
+  max-height: 85vh;
+  overflow-y: auto;
+}
+
+.app-toast {
+  position: fixed;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  max-width: min(92vw, 560px);
+  background: rgba(15, 19, 29, 0.95);
+  border: 1px solid var(--primary-cyan);
+  color: #fff;
+  padding: 0.65rem 1.25rem;
+  border-radius: 20px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px var(--primary-glow);
+  z-index: 999;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s ease;
+  opacity: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.app-toast.show {
+  transform: translateX(-50%) translateY(0);
+  opacity: 1;
+}
+
+/* Phase 3 E6: desktop dua toast len top, khong che telemetry/nut duoi cung. Mobile giu bottom tren Bottom Nav (responsive.css:105-118). */
+@media (min-width: 768px) {
+  .app-toast {
+    top: 4.5rem;
+    bottom: auto;
+    transform: translateX(-50%) translateY(-100px);
+  }
+  .app-toast.show {
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+#appToastText {
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+
+.studio-progress-track {
+  width: 100%;
+  height: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 4px;
+  overflow: hidden;
+  margin: 0.75rem 0;
+}
+
+.studio-progress-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-cyan), var(--accent-purple));
+  transition: width 0.05s linear;
+}
+

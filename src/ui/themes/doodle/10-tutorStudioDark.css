@@ -1,0 +1,317 @@
+/* ==========================================================================
+   22B. DARK / CHALKBOARD OVERRIDES FOR TUTOR & SPEECH TUTOR (WCAG AAA)
+   ========================================================================== */
+html.dark .studio-header-bar,
+html.dark .tutor-selector-strip,
+html.dark .doodle-studio-card,
+html.dark .tutor-avatar-card,
+html.dark .youtube-player-card,
+html.dark .webcam-practice-card,
+html.dark .vsl-quiz-card,
+body.theme-dark .studio-header-bar,
+body.theme-dark .tutor-selector-strip,
+body.theme-dark .doodle-studio-card,
+body.theme-dark .tutor-avatar-card,
+body.theme-dark .youtube-player-card,
+body.theme-dark .webcam-practice-card,
+body.theme-dark .vsl-quiz-card,
+body.theme-chalkboard .studio-header-bar,
+body.theme-chalkboard .tutor-selector-strip,
+body.theme-chalkboard .doodle-studio-card,
+body.theme-chalkboard .tutor-avatar-card,
+body.theme-chalkboard .youtube-player-card,
+body.theme-chalkboard .webcam-practice-card,
+body.theme-chalkboard .vsl-quiz-card {
+  background-color: #21262D !important;
+  border-color: #475569 !important;
+  box-shadow: 0 5px 0 #0D1117, 0 10px 20px rgba(0, 0, 0, 0.45) !important;
+  color: #F8FAFC !important;
+}
+
+html.dark .studio-card-title,
+html.dark .speech-hero-title,
+html.dark .selector-strip-title,
+html.dark .studio-subhead-label,
+html.dark .studio-coach-title,
+html.dark .speech-pacer-phase,
+html.dark .speech-sub-label,
+html.dark .score-tray-feedback,
+html.dark .quiz-prompt-text,
+html.dark .speech-pillar-head,
+html.dark .speech-hold-head,
+body.theme-dark .studio-card-title,
+body.theme-dark .speech-hero-title,
+body.theme-dark .selector-strip-title,
+body.theme-dark .studio-subhead-label,
+body.theme-dark .studio-coach-title,
+body.theme-dark .speech-pacer-phase,
+body.theme-dark .speech-sub-label,
+body.theme-dark .score-tray-feedback,
+body.theme-dark .quiz-prompt-text,
+body.theme-dark .speech-pillar-head,
+body.theme-dark .speech-hold-head,
+body.theme-chalkboard .studio-card-title,
+body.theme-chalkboard .speech-hero-title,
+body.theme-chalkboard .selector-strip-title,
+body.theme-chalkboard .studio-subhead-label,
+body.theme-chalkboard .studio-coach-title,
+body.theme-chalkboard .speech-pacer-phase,
+body.theme-chalkboard .speech-sub-label,
+body.theme-chalkboard .score-tray-feedback,
+body.theme-chalkboard .quiz-prompt-text,
+body.theme-chalkboard .speech-pillar-head,
+body.theme-chalkboard .speech-hold-head {
+  color: #F8FAFC !important;
+}
+
+html.dark .studio-card-sub,
+html.dark .speech-hero-sample,
+html.dark .speech-pacer-cue,
+html.dark .speech-sub-caption,
+html.dark .video-desc-caption,
+html.dark .speech-badges-tray,
+html.dark .speech-pitch-readout,
+html.dark .score-tray-label,
+body.theme-dark .studio-card-sub,
+body.theme-dark .speech-hero-sample,
+body.theme-dark .speech-pacer-cue,
+body.theme-dark .speech-sub-caption,
+body.theme-dark .video-desc-caption,
+body.theme-dark .speech-badges-tray,
+body.theme-dark .speech-pitch-readout,
+body.theme-dark .score-tray-label,
+body.theme-chalkboard .studio-card-sub,
+body.theme-chalkboard .speech-hero-sample,
+body.theme-chalkboard .speech-pacer-cue,
+body.theme-chalkboard .speech-sub-caption,
+body.theme-chalkboard .video-desc-caption,
+body.theme-chalkboard .speech-badges-tray,
+body.theme-chalkboard .speech-pitch-readout,
+body.theme-chalkboard .score-tray-label {
+  color: #CBD5E1 !important;
+}
+
+html.dark .stat-pill-xp,
+body.theme-dark .stat-pill-xp,
+body.theme-chalkboard .stat-pill-xp {
+  background-color: #14532D !important;
+  color: #DCFCE7 !important;
+  border-color: #22C55E !important;
+}
+
+html.dark .stat-pill-streak,
+body.theme-dark .stat-pill-streak,
+body.theme-chalkboard .stat-pill-streak {
+  background-color: #78350F !important;
+  color: #FEF3C7 !important;
+  border-color: #F59E0B !important;
+}
+
+html.dark .stat-pill-goal,
+body.theme-dark .stat-pill-goal,
+body.theme-chalkboard .stat-pill-goal {
+  background-color: #0C4A6E !important;
+  color: #E0F2FE !important;
+  border-color: #38BDF8 !important;
+}
+
+html.dark .stat-pill-badge,
+body.theme-dark .stat-pill-badge,
+body.theme-chalkboard .stat-pill-badge {
+  background-color: #4C1D95 !important;
+  color: #F3E8FF !important;
+  border-color: #A855F7 !important;
+}
+
+html.dark .tutor-search-input,
+body.theme-dark .tutor-search-input,
+body.theme-chalkboard .tutor-search-input {
+  background-color: #0F172A !important;
+  color: #F8FAFC !important;
+  border-color: #475569 !important;
+}
+
+html.dark .tutor-search-input::placeholder,
+body.theme-dark .tutor-search-input::placeholder,
+body.theme-chalkboard .tutor-search-input::placeholder {
+  color: #94A3B8 !important;
+}
+
+html.dark .tutor-count-badge,
+html.dark .video-meta-caption,
+html.dark .doodle-mini-pill,
+html.dark .speech-badge-pill,
+body.theme-dark .tutor-count-badge,
+body.theme-dark .video-meta-caption,
+body.theme-dark .doodle-mini-pill,
+body.theme-dark .speech-badge-pill,
+body.theme-chalkboard .tutor-count-badge,
+body.theme-chalkboard .video-meta-caption,
+body.theme-chalkboard .doodle-mini-pill,
+body.theme-chalkboard .speech-badge-pill {
+  background-color: #161B22 !important;
+  color: #E0F2FE !important;
+  border-color: #38BDF8 !important;
+}
+
+html.dark .tutor-topic-pill,
+body.theme-dark .tutor-topic-pill,
+body.theme-chalkboard .tutor-topic-pill {
+  background-color: #161B22 !important;
+  color: #F8FAFC !important;
+  border-color: #475569 !important;
+}
+
+html.dark .tutor-topic-pill.active,
+body.theme-dark .tutor-topic-pill.active,
+body.theme-chalkboard .tutor-topic-pill.active {
+  background-color: #0C4A6E !important;
+  color: #E0F2FE !important;
+  border-color: #38BDF8 !important;
+}
+
+html.dark .avatar-controls-strip,
+html.dark .tutor-speed-mirror-bar,
+html.dark .doodle-score-tray,
+html.dark .speech-breakdown-tray,
+html.dark .speech-sub-box,
+html.dark .speech-target-hero-bar,
+html.dark .studio-coach-panel,
+body.theme-dark .avatar-controls-strip,
+body.theme-dark .tutor-speed-mirror-bar,
+body.theme-dark .doodle-score-tray,
+body.theme-dark .speech-breakdown-tray,
+body.theme-dark .speech-sub-box,
+body.theme-dark .speech-target-hero-bar,
+body.theme-dark .studio-coach-panel,
+body.theme-chalkboard .avatar-controls-strip,
+body.theme-chalkboard .tutor-speed-mirror-bar,
+body.theme-chalkboard .doodle-score-tray,
+body.theme-chalkboard .speech-breakdown-tray,
+body.theme-chalkboard .speech-sub-box,
+body.theme-chalkboard .speech-target-hero-bar,
+body.theme-chalkboard .studio-coach-panel {
+  background-color: #161B22 !important;
+  border-color: #475569 !important;
+  color: #F8FAFC !important;
+}
+
+html.dark .tutor-step-row,
+html.dark .tutor-micro-step-btn,
+html.dark .speech-micro-step-btn,
+html.dark .studio-coach-feedback-box,
+body.theme-dark .tutor-step-row,
+body.theme-dark .tutor-micro-step-btn,
+body.theme-dark .speech-micro-step-btn,
+body.theme-dark .studio-coach-feedback-box,
+body.theme-chalkboard .tutor-step-row,
+body.theme-chalkboard .tutor-micro-step-btn,
+body.theme-chalkboard .speech-micro-step-btn,
+body.theme-chalkboard .studio-coach-feedback-box {
+  background-color: #21262D !important;
+  border-color: #475569 !important;
+  color: #F8FAFC !important;
+}
+
+html.dark .tutor-micro-step-btn.active,
+html.dark .speech-micro-step-btn.active,
+body.theme-dark .tutor-micro-step-btn.active,
+body.theme-dark .speech-micro-step-btn.active,
+body.theme-chalkboard .tutor-micro-step-btn.active,
+body.theme-chalkboard .speech-micro-step-btn.active {
+  background-color: #0C4A6E !important;
+  border-color: #38BDF8 !important;
+  color: #FFFFFF !important;
+}
+
+html.dark .studio-coach-headline,
+body.theme-dark .studio-coach-headline,
+body.theme-chalkboard .studio-coach-headline {
+  color: #A5F3FC !important;
+}
+
+html.dark .studio-coach-headline[data-tone="celebrate"],
+html.dark .studio-coach-headline[data-tone="scaffold_celebrate"],
+body.theme-dark .studio-coach-headline[data-tone="celebrate"],
+body.theme-dark .studio-coach-headline[data-tone="scaffold_celebrate"],
+body.theme-chalkboard .studio-coach-headline[data-tone="celebrate"],
+body.theme-chalkboard .studio-coach-headline[data-tone="scaffold_celebrate"] {
+  color: #6EE7B7 !important;
+}
+
+html.dark .studio-coach-headline[data-tone="gentle_scaffold"],
+body.theme-dark .studio-coach-headline[data-tone="gentle_scaffold"],
+body.theme-chalkboard .studio-coach-headline[data-tone="gentle_scaffold"] {
+  color: #FDE68A !important;
+}
+
+html.dark .studio-coach-tip,
+body.theme-dark .studio-coach-tip,
+body.theme-chalkboard .studio-coach-tip {
+  color: #E2E8F0 !important;
+}
+
+html.dark .speech-anatomy-card,
+html.dark .speech-cue-card,
+html.dark .speech-pacer-panel,
+html.dark .quiz-hint-banner,
+body.theme-dark .speech-anatomy-card,
+body.theme-dark .speech-cue-card,
+body.theme-dark .speech-pacer-panel,
+body.theme-dark .quiz-hint-banner,
+body.theme-chalkboard .speech-anatomy-card,
+body.theme-chalkboard .speech-cue-card,
+body.theme-chalkboard .speech-pacer-panel,
+body.theme-chalkboard .quiz-hint-banner {
+  background-color: #161B22 !important;
+  border-color: #475569 !important;
+  color: #F8FAFC !important;
+}
+
+html.dark .speech-anatomy-head,
+html.dark .speech-anatomy-body,
+html.dark .speech-cue-head,
+html.dark .speech-cue-body,
+body.theme-dark .speech-anatomy-head,
+body.theme-dark .speech-anatomy-body,
+body.theme-dark .speech-cue-head,
+body.theme-dark .speech-cue-body,
+body.theme-chalkboard .speech-anatomy-head,
+body.theme-chalkboard .speech-anatomy-body,
+body.theme-chalkboard .speech-cue-head,
+body.theme-chalkboard .speech-cue-body {
+  color: #F8FAFC !important;
+}
+
+html.dark .link-youtube-pill,
+body.theme-dark .link-youtube-pill,
+body.theme-chalkboard .link-youtube-pill {
+  background-color: #7F1D1D !important;
+  color: #FEE2E2 !important;
+  border-color: #F87171 !important;
+}
+
+html.dark .link-course-pill,
+body.theme-dark .link-course-pill,
+body.theme-chalkboard .link-course-pill {
+  background-color: #0C4A6E !important;
+  color: #E0F2FE !important;
+  border-color: #38BDF8 !important;
+}
+
+html.dark .score-tray-value,
+html.dark .speech-score-big,
+body.theme-dark .score-tray-value,
+body.theme-dark .speech-score-big,
+body.theme-chalkboard .score-tray-value,
+body.theme-chalkboard .speech-score-big {
+  color: #38BDF8 !important;
+}
+
+html.dark .viseme-mouth-container,
+body.theme-dark .viseme-mouth-container,
+body.theme-chalkboard .viseme-mouth-container {
+  background: #0F172A !important;
+  border-color: #38BDF8 !important;
+}
+

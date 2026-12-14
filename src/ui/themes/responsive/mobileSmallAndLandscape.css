@@ -1,0 +1,163 @@
+/* ==========================================================================
+   COMPACT PHONE (<= 480px)
+   ========================================================================== */
+@media (max-width: 480px) {
+  body.theme-doodle-skeuomorphic .app-topbar,
+  body .app-topbar {
+    padding: 0.4rem 0.6rem !important;
+  }
+
+  #mobileBottomNav.mobile-bottom-nav {
+    padding: 0.25rem 8px env(safe-area-inset-bottom, 0px) 8px;
+    gap: 8px;
+  }
+
+  .rot-preset-btn,
+  .rot-preset-btn.rot-preset-primary,
+  #btnRotPreset1.rot-preset-btn {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+  }
+
+  #btnFlipScreen180.tft-flip-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   DUAL-PANE MOBILE TABS (<= 420px): "Mẫu" <-> "Thực hành" on learn & speech-tutor
+   ========================================================================== */
+@media (max-width: 420px) {
+  #mobileTutorModeTabs.mobile-tutor-tabs,
+  #mobileSpeechModeTabs.mobile-speech-tabs {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    margin: 0.25rem 0;
+    background: #EFE7D8;
+    padding: 0.35rem;
+    border-radius: 14px;
+    border: 2px solid #263D5B;
+    box-shadow: inset 0 2px 4px rgba(38, 61, 91, 0.12);
+  }
+
+  #workspaceTutor:not(.tutor-tab-practice) .tutor-right-column {
+    display: none;
+  }
+  #workspaceTutor.tutor-tab-practice .tutor-left-column {
+    display: none;
+  }
+
+  #workspaceSpeechTutor:not(.speech-tab-practice) .speech-studio-right,
+  #workspaceSpeechTutor:not(.speech-tab-practice) .speech-card-mirror {
+    display: none;
+  }
+  #workspaceSpeechTutor.speech-tab-practice .speech-card-model,
+  #workspaceSpeechTutor.speech-tab-practice .speech-anatomy-collapse,
+  #workspaceSpeechTutor.speech-tab-practice .speech-waveform-collapse,
+  #workspaceSpeechTutor.speech-tab-practice .speech-video-collapse {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   MÀN HÌNH SIÊU NHỎ (<= 380px — 360x640)
+   Keep 44x44 touch targets and >= 12px (0.75rem) bottom nav labels
+   ========================================================================== */
+@media (max-width: 380px) {
+  body .app-topbar .page-title {
+    font-size: 0.94rem !important;
+  }
+  #mobileBottomNav .mobile-nav-btn {
+    padding: 0.25rem 0.05rem;
+  }
+  #mobileBottomNav .mobile-nav-icon {
+    font-size: 20px;
+  }
+  #mobileBottomNav .mobile-nav-label {
+    font-size: 0.75rem;
+  }
+  .trans-main-text {
+    font-size: 1.35rem !important;
+  }
+  .speech-dual-station-grid {
+    grid-template-columns: 1fr !important; /* Màn hình quá hẹp thì xếp 1 cột */
+  }
+}
+
+/* ==========================================================================
+   LANDSCAPE MOBILE (e.g. 667x375 — compact chrome, toast clear of center)
+   ========================================================================== */
+@media (max-width: 1024px) and (orientation: landscape) and (max-height: 500px) {
+  :root {
+    --topbar-h: 44px;
+    --bottom-nav-h: 52px;
+  }
+
+  body.theme-doodle-skeuomorphic .app-topbar,
+  body .app-topbar {
+    min-height: 44px;
+    padding: 0.25rem 0.65rem !important;
+  }
+
+  body .main-viewport {
+    padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 12px);
+  }
+
+  #mobileBottomNav.mobile-bottom-nav {
+    height: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
+    padding: 0.15rem 0.5rem env(safe-area-inset-bottom, 0px) 0.5rem;
+  }
+
+  #mobileBottomNav .mobile-nav-btn {
+    flex-direction: row;
+    gap: 0.3rem;
+    min-height: 44px;
+    max-width: 140px;
+    padding: 0.2rem 0.45rem;
+  }
+
+  #mobileBottomNav .mobile-nav-icon-wrap {
+    width: 26px;
+    height: 26px;
+  }
+
+  #mobileBottomNav .mobile-nav-icon {
+    font-size: 18px;
+  }
+
+  body .app-toast {
+    top: auto;
+    bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 6px);
+    max-width: min(420px, calc(100vw - 24px));
+    padding: 0.4rem 0.85rem;
+    font-size: 0.78rem;
+  }
+
+  body .modal-card {
+    max-height: calc(100dvh - 1.25rem);
+    padding: 0.85rem 1rem 1.25rem;
+  }
+
+  .hero-canvas-wrapper.hero-canvas-stage {
+    min-height: 190px;
+  }
+
+  .hero-canvas-wrapper.hero-canvas-stage #heroAvatarCanvas {
+    min-height: 190px;
+    height: 50dvh;
+    max-height: 220px;
+  }
+
+  body .video-render-container {
+    max-height: 52dvh;
+  }
+
+  #workspaceBlind .blind-camera-stage,
+  #workspaceBlind .blind-radar-stage-box {
+    height: 46dvh;
+    min-height: 170px;
+  }
+}

@@ -1,0 +1,247 @@
+/* ==========================================================================
+   20. CURRICULUM CHIPS (GIÁO TRÌNH VSL) TACTILE BUTTONS
+   ========================================================================== */
+body.theme-doodle-skeuomorphic .curriculum-chip-btn {
+  background-color: #FFFFFF !important;
+  border: 2px solid var(--ink-primary) !important;
+  box-shadow: 0 3px 0 var(--ink-primary) !important;
+  color: var(--ink-primary) !important;
+  font-weight: 700 !important;
+  border-radius: 99px !important;
+  padding: 0.45rem 0.95rem !important;
+  transition: all 0.08s ease !important;
+}
+
+body.theme-doodle-skeuomorphic .curriculum-chip-btn:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 0 var(--ink-primary) !important;
+}
+
+body.theme-doodle-skeuomorphic .curriculum-chip-btn.active {
+  background-color: #FEF3C7 !important;
+  color: #B45309 !important;
+  border-color: var(--ink-primary) !important;
+  box-shadow: inset 0 2px 4px rgba(38, 61, 91, 0.25) !important;
+  transform: translateY(2px) !important;
+}
+
+html.dark body.theme-doodle-skeuomorphic .curriculum-chip-btn,
+body.theme-chalkboard .curriculum-chip-btn,
+body.theme-dark .curriculum-chip-btn {
+  background-color: #2D333B !important;
+  border-color: #64748B !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 3px 0 #0D1117 !important;
+}
+
+html.dark body.theme-doodle-skeuomorphic .curriculum-chip-btn.active,
+body.theme-chalkboard .curriculum-chip-btn.active,
+body.theme-dark .curriculum-chip-btn.active {
+  background-color: #1E3A5F !important;
+  border-color: #38BDF8 !important;
+  color: #38BDF8 !important;
+}
+
+/* ==========================================================================
+   21. UNIVERSAL DARK MODE TACTILE BUTTONS & ICONS HIGH-CONTRAST SYSTEM
+   Fixes all washed-out / white-on-white buttons and invisible icons in dark mode
+   ========================================================================== */
+html.dark .btn-floating-action,
+body.theme-chalkboard .btn-floating-action,
+body.theme-dark .btn-floating-action,
+html.dark .btn-icon-chip,
+body.theme-chalkboard .btn-icon-chip,
+body.theme-dark .btn-icon-chip,
+html.dark #btnOpenSettings,
+body.theme-chalkboard #btnOpenSettings,
+body.theme-dark #btnOpenSettings,
+html.dark #btnSpeakCurrent,
+body.theme-chalkboard #btnSpeakCurrent,
+body.theme-dark #btnSpeakCurrent {
+  background-color: #21262D !important;
+  border: 2px solid #475569 !important;
+  color: #38BDF8 !important;
+  box-shadow: 0 3px 0 #0D1117 !important;
+}
+
+html.dark .btn-floating-action .material-symbols-outlined,
+body.theme-chalkboard .btn-floating-action .material-symbols-outlined,
+body.theme-dark .btn-floating-action .material-symbols-outlined,
+html.dark .btn-icon-chip .material-symbols-outlined,
+body.theme-chalkboard .btn-icon-chip .material-symbols-outlined,
+body.theme-dark .btn-icon-chip .material-symbols-outlined,
+html.dark #btnOpenSettings .material-symbols-outlined,
+body.theme-chalkboard #btnOpenSettings .material-symbols-outlined,
+body.theme-dark #btnOpenSettings .material-symbols-outlined,
+html.dark #btnSpeakCurrent .material-symbols-outlined,
+body.theme-chalkboard #btnSpeakCurrent .material-symbols-outlined,
+body.theme-dark #btnSpeakCurrent .material-symbols-outlined {
+  color: #38BDF8 !important;
+}
+
+html.dark .hero-ctrl-btn,
+body.theme-chalkboard .hero-ctrl-btn,
+body.theme-dark .hero-ctrl-btn,
+html.dark .hero-speed-btn,
+body.theme-chalkboard .hero-speed-btn,
+body.theme-dark .hero-speed-btn,
+html.dark .speed-btn,
+body.theme-chalkboard .speed-btn,
+body.theme-dark .speed-btn {
+  background-color: #21262D !important;
+  border: 2px solid #475569 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 3px 0 #0D1117 !important;
+}
+
+html.dark .hero-ctrl-btn span,
+body.theme-chalkboard .hero-ctrl-btn span,
+body.theme-dark .hero-ctrl-btn span,
+html.dark .hero-ctrl-btn .material-symbols-outlined,
+body.theme-chalkboard .hero-ctrl-btn .material-symbols-outlined,
+body.theme-dark .hero-ctrl-btn .material-symbols-outlined {
+  color: #FFFFFF !important;
+}
+
+html.dark .hero-ctrl-btn.primary,
+body.theme-chalkboard .hero-ctrl-btn.primary,
+body.theme-dark .hero-ctrl-btn.primary,
+html.dark .hero-speed-btn.active,
+body.theme-chalkboard .hero-speed-btn.active,
+body.theme-dark .hero-speed-btn.active,
+html.dark .speed-btn.active,
+body.theme-chalkboard .speed-btn.active,
+body.theme-dark .speed-btn.active {
+  background: linear-gradient(135deg, #0284C7, #2563EB) !important;
+  border-color: #38BDF8 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 2px 0 #0C4A6E, inset 0 1px 2px rgba(255,255,255,0.2) !important;
+}
+
+html.dark .hero-ctrl-btn.primary span,
+body.theme-chalkboard .hero-ctrl-btn.primary span,
+body.theme-dark .hero-ctrl-btn.primary span,
+html.dark .hero-ctrl-btn.primary .material-symbols-outlined,
+body.theme-chalkboard .hero-ctrl-btn.primary .material-symbols-outlined,
+body.theme-dark .hero-ctrl-btn.primary .material-symbols-outlined {
+  color: #FFFFFF !important;
+}
+
+html.dark .phrase-chip-btn,
+body.theme-chalkboard .phrase-chip-btn,
+body.theme-dark .phrase-chip-btn,
+html.dark .quick-speech-chip,
+body.theme-chalkboard .quick-speech-chip,
+body.theme-dark .quick-speech-chip,
+html.dark .quick-reply-btn,
+body.theme-chalkboard .quick-reply-btn,
+body.theme-dark .quick-reply-btn,
+html.dark .predict-chip,
+body.theme-chalkboard .predict-chip,
+body.theme-dark .predict-chip {
+  background-color: #21262D !important;
+  border: 2px solid #475569 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 3px 0 #0D1117 !important;
+  font-weight: 700 !important;
+}
+
+html.dark .phrase-chip-btn:hover,
+body.theme-chalkboard .phrase-chip-btn:hover,
+body.theme-dark .phrase-chip-btn:hover,
+html.dark .predict-chip:hover,
+body.theme-chalkboard .predict-chip:hover,
+body.theme-dark .predict-chip:hover {
+  background-color: #2D333B !important;
+  border-color: #38BDF8 !important;
+  color: #38BDF8 !important;
+  transform: translateY(-1px) !important;
+}
+
+html.dark .phrase-chip-btn .material-symbols-outlined,
+body.theme-chalkboard .phrase-chip-btn .material-symbols-outlined,
+body.theme-dark .phrase-chip-btn .material-symbols-outlined {
+  color: #38BDF8 !important;
+}
+
+/* Mobile Bottom Nav & Drawer Dark Mode Enhancements */
+html.dark .mobile-bottom-nav,
+body.theme-dark .mobile-bottom-nav,
+body.theme-chalkboard .mobile-bottom-nav {
+  background-color: #161B22 !important;
+  border-top-color: #38BDF8 !important;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.5) !important;
+}
+
+html.dark .mobile-nav-btn,
+body.theme-dark .mobile-nav-btn,
+body.theme-chalkboard .mobile-nav-btn {
+  color: #8B949E !important;
+}
+
+html.dark .mobile-nav-btn.active,
+body.theme-dark .mobile-nav-btn.active,
+body.theme-chalkboard .mobile-nav-btn.active {
+  color: #38BDF8 !important;
+}
+
+html.dark .mobile-nav-btn.active .mobile-nav-icon-wrap,
+body.theme-dark .mobile-nav-btn.active .mobile-nav-icon-wrap,
+body.theme-chalkboard .mobile-nav-btn.active .mobile-nav-icon-wrap {
+  background: #21262D !important;
+  border-color: #38BDF8 !important;
+  box-shadow: 0 2px 0 #0C4A6E !important;
+  color: #38BDF8 !important;
+}
+
+html.dark .btn-mobile-menu-toggle,
+body.theme-dark .btn-mobile-menu-toggle,
+body.theme-chalkboard .btn-mobile-menu-toggle,
+html.dark .btn-sidebar-close-mobile,
+body.theme-dark .btn-sidebar-close-mobile,
+body.theme-chalkboard .btn-sidebar-close-mobile {
+  background-color: #21262D !important;
+  border-color: #38BDF8 !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 3px 0 #0D1117 !important;
+}
+
+html.dark .app-sidebar,
+body.theme-dark .app-sidebar,
+body.theme-chalkboard .app-sidebar {
+  background-color: #161B22 !important;
+  border-right-color: #38BDF8 !important;
+}
+
+html.dark .mobile-subtabs-bar,
+body.theme-dark .mobile-subtabs-bar,
+body.theme-chalkboard .mobile-subtabs-bar {
+  background-color: #21262D !important;
+  border-color: #38BDF8 !important;
+}
+
+html.dark .mobile-subtab-btn,
+body.theme-dark .mobile-subtab-btn,
+body.theme-chalkboard .mobile-subtab-btn {
+  color: #8B949E !important;
+}
+
+html.dark .mobile-subtab-btn.active,
+body.theme-dark .mobile-subtab-btn.active,
+body.theme-chalkboard .mobile-subtab-btn.active {
+  background-color: #30363D !important;
+  color: #38BDF8 !important;
+  border-color: #38BDF8 !important;
+  box-shadow: 0 2px 0 #0C4A6E !important;
+}
+
+html.dark .speech-card-model,
+body.theme-dark .speech-card-model,
+body.theme-chalkboard .speech-card-model,
+html.dark .speech-card-mirror,
+body.theme-dark .speech-card-mirror,
+body.theme-chalkboard .speech-card-mirror {
+  background-color: #161B22 !important;
+  border-color: #38BDF8 !important;
+}
+

@@ -1,0 +1,311 @@
+/* ==========================================================================
+   PHASE 2: MOBILE TOUCH TARGETS, TYPOGRAPHY, PERFORMANCE & REDUCED MOTION
+   Strictly scoped to <=1024px / prefers-reduced-motion so Desktop >=1025px
+   stays 100% pixel-identical to baseline.
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  /* 1. Touch-safe 44px hit-area for range sliders */
+  body.theme-doodle-skeuomorphic .dock-volume-slider,
+  body.theme-doodle-skeuomorphic .dsp-range-control,
+  .dsp-range-control,
+  #mc-quality-slider {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 44px;
+    min-height: 44px;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    padding: 16px 0;
+    margin: 0;
+    cursor: pointer;
+    box-sizing: border-box;
+    touch-action: pan-y;
+  }
+
+  body.theme-doodle-skeuomorphic .dock-volume-slider::-webkit-slider-runnable-track,
+  body.theme-doodle-skeuomorphic .dsp-range-control::-webkit-slider-runnable-track,
+  .dsp-range-control::-webkit-slider-runnable-track,
+  #mc-quality-slider::-webkit-slider-runnable-track {
+    height: 8px;
+    border-radius: 999px;
+    background: #E2E8F0;
+    border: 1.5px solid #1E293B;
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.2);
+  }
+
+  body.theme-doodle-skeuomorphic .dock-volume-slider::-moz-range-track,
+  body.theme-doodle-skeuomorphic .dsp-range-control::-moz-range-track,
+  .dsp-range-control::-moz-range-track,
+  #mc-quality-slider::-moz-range-track {
+    height: 8px;
+    border-radius: 999px;
+    background: #E2E8F0;
+    border: 1.5px solid #1E293B;
+    box-shadow: inset 0 1px 2px rgba(15, 23, 42, 0.2);
+  }
+
+  body.theme-doodle-skeuomorphic .dsp-range-control::-webkit-slider-thumb,
+  .dsp-range-control::-webkit-slider-thumb,
+  #mc-quality-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 28px;
+    height: 28px;
+    margin-top: -10px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, #E2E8F0 50%, #94A3B8 100%);
+    border: 2.5px solid #1E293B;
+    box-shadow: 0 3px 0 #1E293B;
+  }
+
+  body.theme-doodle-skeuomorphic .dock-volume-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 26px;
+    height: 26px;
+    margin-top: -10px;
+    border-radius: 50%;
+    background: #0284C7;
+    border: 2px solid #1E293B;
+    box-shadow: 0 2px 0 #0C4A6E;
+  }
+
+  body.theme-doodle-skeuomorphic .dsp-range-control::-moz-range-thumb,
+  .dsp-range-control::-moz-range-thumb,
+  #mc-quality-slider::-moz-range-thumb {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, #E2E8F0 50%, #94A3B8 100%);
+    border: 2.5px solid #1E293B;
+    box-shadow: 0 3px 0 #1E293B;
+  }
+
+  body.theme-doodle-skeuomorphic .dock-volume-slider::-moz-range-thumb {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: #0284C7;
+    border: 2px solid #1E293B;
+    box-shadow: 0 2px 0 #0C4A6E;
+  }
+
+  html.dark .dsp-range-control::-webkit-slider-runnable-track,
+  html.dark .dock-volume-slider::-webkit-slider-runnable-track,
+  body.theme-chalkboard .dsp-range-control::-webkit-slider-runnable-track,
+  body.theme-chalkboard .dock-volume-slider::-webkit-slider-runnable-track {
+    background: #334155;
+    border-color: #94A3B8;
+  }
+
+  html.dark .dsp-range-control::-moz-range-track,
+  html.dark .dock-volume-slider::-moz-range-track,
+  body.theme-chalkboard .dsp-range-control::-moz-range-track,
+  body.theme-chalkboard .dock-volume-slider::-moz-range-track {
+    background: #334155;
+    border-color: #94A3B8;
+  }
+
+  /* 2. Minimum 12px (0.75rem) readable typography across mobile/tablet */
+  .dsp-gain-needle,
+  .dsp-chip-active,
+  body.theme-doodle-skeuomorphic .dock-volume-badge,
+  .mc-label,
+  .mc-action-sub,
+  .washi-tape,
+  .washi-tape.card-tape-header,
+  .dsp-slider-scale,
+  .dsp-slider-scale span,
+  .dsp-tech-spec,
+  .dsp-status-pill,
+  .tts-label {
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 768px) {
+  /* 3. Mobile scroll performance: disable fixed bg repaint & ambient mesh */
+  body.theme-doodle-skeuomorphic {
+    background-attachment: scroll !important;
+    --card-physical-shadow: 3px 3px 0 #1E293B;
+    --card-viewfinder-shadow: 3px 3px 0 #1E293B;
+  }
+
+  body.theme-doodle-skeuomorphic .ambient-mesh-canvas,
+  .ambient-mesh-canvas {
+    display: none;
+  }
+
+  .washi-tape {
+    backdrop-filter: none;
+  }
+
+  /* Lightweight 1-layer doodle shadows on mobile */
+  body.theme-doodle-skeuomorphic .settings-section-card,
+  body.theme-doodle-skeuomorphic .dsp-console-chassis,
+  body.theme-doodle-skeuomorphic .avatar-hero-card,
+  body.theme-doodle-skeuomorphic .avatar-panel,
+  body.theme-doodle-skeuomorphic .vsl-quiz-card,
+  body.theme-doodle-skeuomorphic .audio-sign-tutor-card,
+  body.theme-doodle-skeuomorphic .camera-floating-toolbar,
+  body.theme-doodle-skeuomorphic .modal-dialog,
+  body.theme-doodle-skeuomorphic .modal-card,
+  body.theme-doodle-skeuomorphic .app-toast,
+  body.theme-doodle-skeuomorphic .toast-notification {
+    box-shadow: 3px 3px 0 #1E293B !important;
+  }
+
+  html.dark body.theme-doodle-skeuomorphic .settings-section-card,
+  html.dark body.theme-doodle-skeuomorphic .dsp-console-chassis,
+  html.dark body.theme-doodle-skeuomorphic .dsp-module-card,
+  html.dark body.theme-doodle-skeuomorphic .workspace-card,
+  html.dark body.theme-doodle-skeuomorphic .glass-panel,
+  html.dark body.theme-doodle-skeuomorphic .bento-card,
+  html.dark body.theme-doodle-skeuomorphic .voiceover-box,
+  html.dark body.theme-doodle-skeuomorphic .app-sidebar,
+  html.dark body.theme-doodle-skeuomorphic .app-topbar,
+  body.theme-chalkboard .vsl-quiz-card {
+    box-shadow: 3px 3px 0 #0D1117 !important;
+  }
+
+  /* 4. Unpin DSP top tape banner so it never clips or wraps 3 lines */
+  .dsp-tape-label {
+    position: static;
+    display: inline-block;
+    top: auto;
+    left: auto;
+    margin-bottom: 8px;
+    transform: none;
+    font-size: 0.75rem;
+    max-width: 100%;
+    line-height: 1.35;
+  }
+
+  .dsp-tape-label .material-symbols-outlined {
+    vertical-align: middle;
+    margin-right: 4px;
+  }
+}
+
+@media (max-width: 480px) {
+  /* 5. Single-column mobile grids & >=44px/48px touch controls */
+  .settings-lang-deck,
+  .settings-theme-deck,
+  .settings-tts-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .settings-font-deck {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .settings-font-deck .setting-font-btn {
+    min-width: 0;
+    width: 100%;
+    min-height: 44px;
+  }
+
+  .mc-input-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  #mc-ip-input,
+  .mc-input,
+  #mc-scan-btn,
+  .mc-scan-btn {
+    width: 100%;
+    min-height: 44px;
+  }
+
+  #mc-connect-btn,
+  .mc-connect-btn {
+    min-height: 48px;
+  }
+
+  .mc-res-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .mc-res-btn {
+    min-height: 44px;
+  }
+
+  .mc-actions-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .mc-action-tile,
+  .mc-disconnect-btn {
+    min-height: 48px;
+  }
+
+  .dsp-console-chassis {
+    padding: 1.25rem 1rem;
+  }
+
+  .dsp-console-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .dsp-slider-scale {
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    font-size: 0.75rem;
+  }
+
+  .dsp-slider-scale span {
+    font-size: 0.75rem;
+  }
+
+  /* Hide purely decorative corner screw studs on narrow phones */
+  .screw-stud {
+    display: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .mc-header {
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .mc-status-text {
+    margin-left: 0;
+  }
+}
+
+@media (max-width: 360px) {
+  .mc-res-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+
+

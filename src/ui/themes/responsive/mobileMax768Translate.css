@@ -1,0 +1,313 @@
+@media (max-width: 768px) {
+  /* 5. WORKSPACE 1: DỊCH THỦ NGỮ (POV / OBSERVER) — KHÔNG GHI ĐÈ display:none KHI ĐANG Ở TAB KHÁC */
+  #workspaceTranslate:not([style*="display: none"]):not([style*="display:none"]) {
+    display: flex !important;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 0.65rem;
+    width: 100%;
+  }
+
+  /* Mobile-only 2-pill switcher: [POV | Đối Diện] */
+  .mobile-translate-mode-switch {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    margin-bottom: 0.5rem;
+    padding: 4px;
+    background: #EFE7D8;
+    border: 2px solid #263D5B;
+    border-radius: 14px;
+  }
+  .mobile-translate-mode-btn {
+    flex: 1 1 0;
+    min-height: 44px;
+    min-width: 44px;
+    border-radius: 10px;
+    border: 1.5px solid transparent;
+    background: transparent;
+    color: #334155;
+    font-size: 0.85rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mobile-translate-mode-btn.active {
+    background: #FFFFFF;
+    color: #0C4A6E;
+    border-color: #263D5B;
+    box-shadow: 0 2px 0 #263D5B;
+  }
+
+  body.theme-doodle-skeuomorphic .camera-stage,
+  body .camera-stage {
+    width: 100%;
+    border-radius: 18px;
+    padding: 0.65rem;
+    border: 2.5px solid #263D5B;
+    box-shadow: 0 4px 0 #263D5B, 0 8px 18px rgba(38, 61, 91, 0.1);
+  }
+
+  body .camera-hud-top {
+    position: static;
+    margin-bottom: 0.45rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  body .hud-badge {
+    padding: 0.25rem 0.55rem;
+  }
+
+  /* Khung Video: 16:9 bình thường, tự giãn an toàn khi hiện thẻ xin quyền camera */
+  body.theme-doodle-skeuomorphic .video-render-container,
+  body .video-render-container {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    min-height: 200px;
+    max-height: 240px;
+    border-radius: 12px;
+    border: 2px solid #263D5B;
+    position: relative;
+    background: #020408;
+    overflow: hidden;
+  }
+
+  body .video-render-container:has(.signcam-media-perm-overlay[style*="display: flex"]),
+  body .student-camera-wrapper:has(.signcam-media-perm-overlay[style*="display: flex"]),
+  body .speech-mirror-video-box:has(.signcam-media-perm-overlay[style*="display: flex"]),
+  body #blindCameraStageContainer:has(.signcam-media-perm-overlay[style*="display: flex"]) {
+    aspect-ratio: auto;
+    min-height: 260px;
+    height: auto;
+    max-height: none;
+  }
+
+  /* Nút điều khiển Camera: Flow độc lập ngay dưới khung video, không bao giờ đè permission card */
+  body.theme-doodle-skeuomorphic .camera-floating-toolbar,
+  body .camera-floating-toolbar {
+    position: static;
+    margin: 0.65rem auto 0.35rem !important;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px !important;
+    width: 100% !important;
+    max-width: 100%;
+    background: #FFFFFF;
+    border: 2px solid #263D5B;
+    border-radius: 16px !important;
+    padding: 0.5rem 0.6rem !important;
+    box-shadow: 0 4px 0 #263D5B, 0 6px 14px rgba(38, 61, 91, 0.12);
+  }
+
+  body.theme-doodle-skeuomorphic .btn-floating-action,
+  body .btn-floating-action {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 12px !important;
+    border: 2px solid #263D5B;
+    box-shadow: 0 3px 0 #263D5B;
+    background: #FFFFFF;
+  }
+  body .btn-floating-action:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #263D5B;
+  }
+
+  /* Dải thông số AI Telemetry: Lưới 2x2 gọn gàng */
+  body.theme-doodle-skeuomorphic .camera-telemetry-strip,
+  body .camera-telemetry-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+    gap: 0.45rem;
+    padding: 0.5rem 0.6rem;
+    margin-top: 0.35rem !important;
+    border-radius: 12px;
+    background: #F4EEDF;
+    border: 1.5px solid #263D5B;
+  }
+  body .strip-item {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0.3rem;
+    background: rgba(255, 255, 255, 0.72);
+    border-radius: 8px;
+  }
+  body .strip-label {
+    line-height: 1.25;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    word-break: break-word;
+  }
+  body .strip-val {
+    font-size: 0.82rem;
+    font-weight: 800;
+    white-space: normal;
+    overflow: visible;
+    word-break: break-word;
+  }
+
+  /* Bảng Dịch Thuật & Phản Hồi */
+  body .translation-panel {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  /* Thẻ Phụ Đề Thông Minh (Live Subtitle Banner) nằm ngay dưới camera */
+  body .translation-card {
+    padding: 0.75rem 0.85rem;
+    border-radius: 16px;
+    border: 2.5px solid #263D5B;
+    box-shadow: 0 4px 0 #263D5B, 0 8px 18px rgba(38, 61, 91, 0.1);
+    background: #FFFFFF;
+  }
+
+  body .trans-card-header {
+    margin-bottom: 0.25rem;
+  }
+  body .trans-main-text {
+    font-size: 1.5rem;
+    font-weight: 900;
+    line-height: 1.25;
+    padding: 0.15rem 0;
+    color: #263D5B;
+  }
+  body .trans-sub-text {
+    font-size: 0.78rem;
+    margin-bottom: 0.25rem;
+  }
+
+  body .sentence-box {
+    margin-top: 0.45rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 12px;
+  }
+  body .predict-section,
+  body .trans-metrics-row {
+    display: none;
+  }
+
+  /* THANH MOBILE SUBTABS: 1 Chạm chuyển nhanh không cần lướt lên xuống */
+  #mobileTranslateSubtabs.mobile-subtabs-bar {
+    display: flex;
+    gap: 8px;
+    margin: 0.2rem 0;
+    background: #EFE7D8;
+    padding: 0.35rem;
+    border-radius: 14px;
+    border: 2px solid #263D5B;
+    box-shadow: inset 0 2px 4px rgba(38, 61, 91, 0.12);
+  }
+
+  body .mobile-subtab-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    padding: 0.5rem 0.35rem;
+    border-radius: 10px;
+    font-weight: 800;
+    color: #334155;
+    border: 1.5px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  body .mobile-subtab-btn span.material-symbols-outlined {
+    font-size: 16px;
+  }
+  body .mobile-subtab-btn.active {
+    background: #FFFFFF;
+    color: #263D5B;
+    border: 1.5px solid #263D5B;
+    box-shadow: 0 2px 0 #263D5B;
+  }
+
+  /* Trạng thái hiển thị theo Subtabs trên Mobile */
+  #workspaceTranslate:not(.subtab-chat-active):not(.subtab-kinetic-active) #cardQuickChipsSection {
+    display: block;
+  }
+  #workspaceTranslate:not(.subtab-chat-active):not(.subtab-kinetic-active) #cardDialogueLog .dialogue-list,
+  #workspaceTranslate:not(.subtab-chat-active):not(.subtab-kinetic-active) #cardDialogueLog .dialogue-header,
+  #workspaceTranslate:not(.subtab-chat-active):not(.subtab-kinetic-active) #cardKineticWaveform,
+  #workspaceTranslate:not(.subtab-chat-active):not(.subtab-kinetic-active) #avatarPanel {
+    display: none;
+  }
+
+  #workspaceTranslate.subtab-chat-active #cardDialogueLog {
+    display: block;
+  }
+  #workspaceTranslate.subtab-chat-active #cardDialogueLog .dialogue-list,
+  #workspaceTranslate.subtab-chat-active #cardDialogueLog .dialogue-header {
+    display: flex;
+  }
+  #workspaceTranslate.subtab-chat-active #cardQuickChipsSection,
+  #workspaceTranslate.subtab-chat-active #cardKineticWaveform,
+  #workspaceTranslate.subtab-chat-active #avatarPanel {
+    display: none;
+  }
+
+  #workspaceTranslate.subtab-kinetic-active #cardKineticWaveform {
+    display: block;
+  }
+  #workspaceTranslate.subtab-kinetic-active #cardDialogueLog,
+  #workspaceTranslate.subtab-kinetic-active #avatarPanel {
+    display: none;
+  }
+
+  /* Các cụm từ 1-chạm */
+  body .quick-chips-section {
+    padding: 0.65rem 0.75rem;
+    background: #FFFFFF;
+    border-radius: 16px;
+    border: 2px solid #263D5B;
+    box-shadow: 0 3px 0 #263D5B;
+  }
+  body .chips-row {
+    display: flex;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding-bottom: 0.25rem;
+    scrollbar-width: none;
+  }
+  .chips-row::-webkit-scrollbar { display: none; }
+  body .phrase-chip-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: 0.78rem;
+    padding: 0.5rem 0.85rem;
+    min-height: 44px;
+  }
+
+  body .dialogue-card {
+    padding: 0.75rem;
+    border-radius: 16px;
+    border: 2px solid #263D5B;
+    box-shadow: 0 3px 0 #263D5B;
+  }
+  body .dialogue-list {
+    max-height: 180px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+}

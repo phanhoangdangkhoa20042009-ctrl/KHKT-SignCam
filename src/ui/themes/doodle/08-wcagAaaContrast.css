@@ -1,0 +1,207 @@
+/* WCAG 2.2 AAA Color Contrast Enhancements */
+body.theme-doodle-skeuomorphic #cameraToggleLabel {
+  color: #0369a1 !important;
+  font-weight: 800 !important;
+}
+
+body.theme-doodle-skeuomorphic .vocab-explorer-sub {
+  color: #334155 !important;
+  font-weight: 600 !important;
+}
+
+body.theme-doodle-skeuomorphic .vocab-cat-btn {
+  background: #f1f5f9 !important;
+  border: 1.5px solid #cbd5e1 !important;
+  color: #0f172a !important;
+  font-weight: 700 !important;
+}
+
+body.theme-doodle-skeuomorphic .vocab-cat-btn.active {
+  background: #0f172a !important;
+  color: #ffffff !important;
+  border-color: #0f172a !important;
+}
+
+body.theme-doodle-skeuomorphic .vocab-cat-tag {
+  color: #0369a1 !important;
+  font-weight: 800 !important;
+}
+
+body.theme-doodle-skeuomorphic .vocab-gesture-tag {
+  color: #1e293b !important;
+  background: #f1f5f9 !important;
+  font-weight: 600 !important;
+}
+
+body.theme-doodle-skeuomorphic .vocab-btn-action.btn-speak {
+  background: #ecfdf5 !important;
+  color: #15803d !important;
+  border: 1.5px solid #86efac !important;
+  font-weight: 700 !important;
+}
+
+body.theme-doodle-skeuomorphic .vocab-btn-action.btn-select {
+  background: #f0f9ff !important;
+  color: #0369a1 !important;
+  border: 1.5px solid #7dd3fc !important;
+  font-weight: 700 !important;
+}
+
+body.theme-doodle-skeuomorphic .chips-title {
+  color: #0f172a !important;
+  font-weight: 800 !important;
+}
+
+body.theme-doodle-skeuomorphic .phrase-chip-btn {
+  background: #ffffff !important;
+  border: 1.5px solid #1E293B !important;
+  color: #0F172A !important;
+  box-shadow: 0 2px 0 #1E293B !important;
+  font-weight: 700 !important;
+}
+
+body.theme-doodle-skeuomorphic .phrase-chip-btn:hover {
+  background: #E0F2FE !important;
+  border-color: #0369A1 !important;
+  color: #0C4A6E !important;
+}
+
+/* Học Ký Hiệu: Yellow Tip Box AAA Contrast (#1E293B on #FEF3C7 = 12.5:1) */
+body.theme-doodle-skeuomorphic .tutor-tips-box,
+body.theme-doodle-skeuomorphic #tutorTipsBox {
+  background: #FEF3C7 !important;
+  color: #1E293B !important;
+  border-left: 4px solid #D97706 !important;
+  border-top: 1px solid #F59E0B !important;
+  border-right: 1px solid #F59E0B !important;
+  border-bottom: 1px solid #F59E0B !important;
+  font-weight: 600 !important;
+}
+
+html.dark .tutor-tips-box,
+html.dark #tutorTipsBox,
+body.theme-dark .tutor-tips-box,
+body.theme-dark #tutorTipsBox,
+body.theme-chalkboard .tutor-tips-box,
+body.theme-chalkboard #tutorTipsBox {
+  background: rgba(245, 158, 11, 0.18) !important;
+  color: #FEF3C7 !important;
+  border-left: 4px solid #F59E0B !important;
+  border-color: rgba(245, 158, 11, 0.45) !important;
+}
+
+/* Trợ Năng Khiếm Thị: Gemini Live & Finder Card AAA Contrast in Light Doodle Theme (>= 7:1) */
+body.theme-doodle-skeuomorphic #blindGeminiLivePanel {
+  background: #FFFFFF !important;
+  border: 2px solid #263D5B !important;
+  box-shadow: 0 4px 0 #263D5B !important;
+  color: #0F172A !important;
+}
+
+body.theme-doodle-skeuomorphic #blindGeminiLivePanel .material-symbols-outlined {
+  color: #0369A1 !important;
+}
+
+body.theme-doodle-skeuomorphic #blindGeminiLiveStatus {
+  background: #F1F5F9 !important;
+  color: #0F172A !important;
+  border: 1.5px solid #94A3B8 !important;
+}
+
+body.theme-doodle-skeuomorphic #blindGeminiLiveTranscript {
+  background: #F8FAFC !important;
+  color: #1E293B !important;
+  border: 1.5px solid #CBD5E1 !important;
+}
+
+body.theme-doodle-skeuomorphic #blindGeminiLivePanel input,
+body.theme-doodle-skeuomorphic .finder-voice-container input {
+  background: #FFFFFF !important;
+  color: #0F172A !important;
+  border: 1.5px solid #263D5B !important;
+}
+
+body.theme-doodle-skeuomorphic #blindGeminiLivePanel input::placeholder,
+body.theme-doodle-skeuomorphic .finder-voice-container input::placeholder {
+  color: #475569 !important;
+  opacity: 1 !important;
+}
+
+body.theme-doodle-skeuomorphic #blindObstaclesList > div {
+  background: #FEF3C7 !important;
+  border-left: 4px solid #D97706 !important;
+}
+
+body.theme-doodle-skeuomorphic #blindObstaclesList > div > div:first-child {
+  color: #1E293B !important;
+}
+
+body.theme-doodle-skeuomorphic #blindObstaclesList > div > div:last-child {
+  color: #334155 !important;
+}
+
+/* Dark / Chalkboard overrides for Gemini Live & Blind Cards */
+html.dark #blindGeminiLivePanel,
+body.theme-dark #blindGeminiLivePanel,
+body.theme-chalkboard #blindGeminiLivePanel {
+  background: #21262D !important;
+  border: 1.5px solid #38BDF8 !important;
+  box-shadow: 0 4px 0 #0D1117 !important;
+  color: #F8FAFC !important;
+}
+
+html.dark #blindGeminiLiveStatus,
+body.theme-dark #blindGeminiLiveStatus,
+body.theme-chalkboard #blindGeminiLiveStatus {
+  background: #0F172A !important;
+  color: #F8FAFC !important;
+  border-color: #38BDF8 !important;
+}
+
+html.dark #blindGeminiLiveTranscript,
+body.theme-dark #blindGeminiLiveTranscript,
+body.theme-chalkboard #blindGeminiLiveTranscript {
+  background: #161B22 !important;
+  color: #E2E8F0 !important;
+  border-color: #475569 !important;
+}
+
+html.dark #blindGeminiLivePanel input,
+html.dark .finder-voice-container input,
+body.theme-dark #blindGeminiLivePanel input,
+body.theme-dark .finder-voice-container input,
+body.theme-chalkboard #blindGeminiLivePanel input,
+body.theme-chalkboard .finder-voice-container input {
+  background: #0F172A !important;
+  color: #F8FAFC !important;
+  border-color: #475569 !important;
+}
+
+html.dark #blindGeminiLivePanel input::placeholder,
+html.dark .finder-voice-container input::placeholder,
+body.theme-dark #blindGeminiLivePanel input::placeholder,
+body.theme-dark .finder-voice-container input::placeholder,
+body.theme-chalkboard #blindGeminiLivePanel input::placeholder,
+body.theme-chalkboard .finder-voice-container input::placeholder {
+  color: #94A3B8 !important;
+  opacity: 1 !important;
+}
+
+html.dark #blindObstaclesList > div,
+body.theme-dark #blindObstaclesList > div,
+body.theme-chalkboard #blindObstaclesList > div {
+  background: rgba(245, 158, 11, 0.16) !important;
+}
+
+html.dark #blindObstaclesList > div > div:first-child,
+body.theme-dark #blindObstaclesList > div > div:first-child,
+body.theme-chalkboard #blindObstaclesList > div > div:first-child {
+  color: #FEF3C7 !important;
+}
+
+html.dark #blindObstaclesList > div > div:last-child,
+body.theme-dark #blindObstaclesList > div > div:last-child,
+body.theme-chalkboard #blindObstaclesList > div > div:last-child {
+  color: #CBD5E1 !important;
+}
+

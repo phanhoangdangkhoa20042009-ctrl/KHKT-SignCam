@@ -1,0 +1,336 @@
+/* ==========================================================================
+   24. ROUND 7 QA SPOT FIXES (100% WCAG AA+/AAA LIGHT + DARK + ESP32 WIDGET)
+   ========================================================================== */
+
+/* 24A. Primary CTA #0369A1 (5.93:1 with #FFFFFF) in Dark Chalkboard too */
+html.dark .btn-primary,
+html.dark .btn-primary-action,
+html.dark .hero-ctrl-btn.primary,
+html.dark .speech-cat-tabs-strip .candy-card.active,
+html.dark #workspaceBlind .mode-tab-btn.active,
+body.theme-dark .btn-primary,
+body.theme-dark .btn-primary-action,
+body.theme-dark .hero-ctrl-btn.primary,
+body.theme-dark .speech-cat-tabs-strip .candy-card.active,
+body.theme-dark #workspaceBlind .mode-tab-btn.active,
+body.theme-chalkboard .btn-primary,
+body.theme-chalkboard .btn-primary-action,
+body.theme-chalkboard .hero-ctrl-btn.primary,
+body.theme-chalkboard .speech-cat-tabs-strip .candy-card.active,
+body.theme-chalkboard #workspaceBlind .mode-tab-btn.active {
+  background: #0369A1 !important;
+  background-color: #0369A1 !important;
+  color: #FFFFFF !important;
+  border-color: #38BDF8 !important;
+}
+
+/* 24B. Dark / Chalkboard HUD badges (#tutorWebcamStatus) & Quiz text (>= 10:1) */
+html.dark .hud-badge,
+html.dark #tutorWebcamStatus,
+body.theme-dark .hud-badge,
+body.theme-dark #tutorWebcamStatus,
+body.theme-chalkboard .hud-badge,
+body.theme-chalkboard #tutorWebcamStatus {
+  background-color: #451A03 !important;
+  color: #FDE68A !important;
+  border: 1.5px solid #D97706 !important;
+  box-shadow: 0 2px 0 #0D1117 !important;
+}
+
+html.dark #quizQuestionTitle,
+html.dark #quizStatusFeedback,
+html.dark .quiz-question-title,
+html.dark .quiz-status-text,
+body.theme-dark #quizQuestionTitle,
+body.theme-dark #quizStatusFeedback,
+body.theme-dark .quiz-question-title,
+body.theme-dark .quiz-status-text,
+body.theme-chalkboard #quizQuestionTitle,
+body.theme-chalkboard #quizStatusFeedback,
+body.theme-chalkboard .quiz-question-title,
+body.theme-chalkboard .quiz-status-text {
+  color: #7DD3FC !important;
+}
+
+/* 24C. Spot Contrast Fixes: Blind HUD nearest label, Speech waveform legends, Settings Mod 08 link */
+#blindCameraGuidanceOverlay #blindNearestObjectLabel,
+#blindNearestObjectLabel {
+  color: #7DD3FC !important;
+}
+
+body.theme-doodle-skeuomorphic .legend-target {
+  color: #15803D !important;
+}
+
+body.theme-doodle-skeuomorphic .legend-live {
+  color: #0369A1 !important;
+}
+
+html.dark .legend-target,
+body.theme-dark .legend-target,
+body.theme-chalkboard .legend-target {
+  color: #4ADE80 !important;
+}
+
+html.dark .legend-live,
+body.theme-dark .legend-live,
+body.theme-chalkboard .legend-live {
+  color: #7DD3FC !important;
+}
+
+body.theme-doodle-skeuomorphic .settings-guide-link,
+body.theme-doodle-skeuomorphic #settingsConnectionGuideCard a {
+  color: #0369A1 !important;
+  text-decoration: underline !important;
+  font-weight: 800 !important;
+}
+
+html.dark .settings-guide-link,
+html.dark #settingsConnectionGuideCard a,
+body.theme-dark .settings-guide-link,
+body.theme-dark #settingsConnectionGuideCard a,
+body.theme-chalkboard .settings-guide-link,
+body.theme-chalkboard #settingsConnectionGuideCard a {
+  color: #7DD3FC !important;
+}
+
+/* 24D. Settings Module 06 ESP32 SignCam Controller Widget (.mc-root — Light Doodle + Dark Chalkboard) */
+.mc-root {
+  font-family: var(--font-family);
+  background-color: #FAF7F0;
+  color: #0F172A;
+  border: 2px solid #1E293B;
+  border-radius: 16px;
+  box-shadow: 0 4px 0 #1E293B;
+  padding: 1rem;
+  width: 100%;
+  max-width: 560px;
+}
+
+.mc-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 0.85rem;
+}
+
+.mc-status-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background-color: #64748B;
+  flex-shrink: 0;
+  border: 1.5px solid #1E293B;
+}
+
+.mc-title {
+  font-size: 1rem;
+  font-weight: 900;
+  color: #0F172A;
+}
+
+.mc-status-text {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #334155;
+  margin-left: auto;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  background-color: #FFFFFF;
+  border: 1.5px solid #1E293B;
+}
+
+.mc-card {
+  background-color: #FFFFFF;
+  border: 1.5px solid #1E293B;
+  border-radius: 12px;
+  padding: 0.85rem;
+  margin-bottom: 0.75rem;
+  color: #0F172A;
+}
+
+.mc-label {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #334155;
+  display: block;
+  margin-bottom: 0.45rem;
+  letter-spacing: 0.03em;
+}
+
+.mc-input-row {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.mc-input {
+  flex: 1 1 180px;
+  min-height: 42px;
+  background-color: #FAF7F0;
+  border: 2px solid #1E293B;
+  border-radius: 10px;
+  color: #0F172A;
+  padding: 0.5rem 0.75rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.mc-input::placeholder {
+  color: #475569;
+  opacity: 1;
+}
+
+.mc-scan-btn {
+  min-height: 42px;
+  background-color: #FFFFFF;
+  border: 2px solid #1E293B;
+  box-shadow: 0 2px 0 #1E293B;
+  border-radius: 10px;
+  color: #0F172A;
+  padding: 0.5rem 0.9rem;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.mc-scan-btn:hover {
+  background-color: #E0F2FE;
+  color: #0C4A6E;
+}
+
+.mc-connect-btn {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 0.65rem;
+  background-color: #0369A1;
+  border: 2px solid #1E293B;
+  box-shadow: 0 3px 0 #0C4A6E;
+  border-radius: 10px;
+  color: #FFFFFF;
+  padding: 0.65rem 1rem;
+  font-size: 0.9rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.mc-connect-btn:hover {
+  background-color: #075985;
+}
+
+.mc-scan-results {
+  margin-top: 0.5rem;
+}
+
+.mc-empty-msg {
+  color: #475569;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.mc-found-device {
+  display: block;
+  width: 100%;
+  text-align: left;
+  background-color: #E0F2FE;
+  border: 1.5px solid #0369A1;
+  border-radius: 8px;
+  color: #0C4A6E;
+  padding: 0.55rem 0.75rem;
+  margin-top: 0.4rem;
+  cursor: pointer;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.mc-stream-panel {
+  padding: 0;
+  overflow: hidden;
+}
+
+.mc-stream-header {
+  padding: 0.6rem 0.85rem;
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: #334155;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1.5px solid #CBD5E1;
+}
+
+.mc-stream-res {
+  color: #14532D;
+  background-color: #DCFCE7;
+  border: 1px solid #15803D;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+}
+
+.mc-stream-img {
+  width: 100%;
+  display: block;
+  background: #0F172A;
+}
+
+.mc-res-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.4rem;
+}
+
+.mc-res-btn {
+  min-height: 38px;
+  background-color: #FAF7F0;
+  border: 1.5px solid #1E293B;
+  border-radius: 8px;
+  color: #0F172A;
+  padding: 0.45rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.mc-res-btn.active {
+  background-color: #0369A1;
+  color: #FFFFFF;
+  border-color: #0F172A;
+}
+
+.mc-actions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  margin-bottom: 0.75rem;
+}
+
+.mc-action-tile {
+  background-color: #FFFFFF;
+  border: 2px solid #1E293B;
+  box-shadow: 0 3px 0 #1E293B;
+  border-radius: 12px;
+  color: #0F172A;
+  padding: 0.85rem 0.5rem;
+  cursor: pointer;
+  font-size: 1.2rem;
+  font-weight: 800;
+  text-align: center;
+}
+
+.mc-action-tile.mc-action-danger {
+  background-color: #FEE2E2;
+  border-color: #B91C1C;
+  color: #7F1D1D;
+}
+
+.mc-action-sub {
+  font-size: 0.74rem;
+  font-weight: 800;
+  color: #334155;
+  margin-top: 0.25rem;
+}
+
+.mc-action-tile.mc-action-danger .mc-action-sub {
+  color: #7F1D1D;
+}
+

@@ -1,0 +1,181 @@
+@media (max-width: 768px) {
+  /* 8. WORKSPACE: BLIND (TALKBACK-FIRST ORDERING + COMPACT MEDIA + ZERO OVERFLOW) */
+  #workspaceBlind:not([style*="display: none"]):not([style*="display:none"]) {
+    display: flex !important;
+    flex-direction: column;
+    padding: 0.65rem;
+    gap: 0.75rem;
+    width: 100%;
+  }
+
+  #workspaceBlind .blind-radar-stage {
+    order: 1;
+    padding: 0.85rem !important;
+    gap: 0.75rem !important;
+  }
+
+  #workspaceBlind .blind-info-column {
+    order: 2;
+    gap: 0.75rem !important;
+  }
+
+  /* Visual reordering inside .blind-radar-stage: Primary Actions + Env/SOS first, Camera/Radar below */
+  #workspaceBlind .blind-primary-actions-grid {
+    order: 1;
+  }
+  #workspaceBlind .blind-stage-topbar {
+    order: 2;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem !important;
+  }
+  #workspaceBlind .blind-controls-wrap {
+    order: 1;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  #workspaceBlind .blind-env-group {
+    order: 1;
+    margin-bottom: 0 !important;
+  }
+  #workspaceBlind .blind-env-group > button {
+    flex: 1 1 calc(50% - 10px);
+    justify-content: center;
+  }
+  #workspaceBlind #btnBlindSosAlarm {
+    order: 2;
+  }
+  #workspaceBlind .view-switch-group {
+    order: 3;
+    flex-wrap: wrap;
+    justify-content: stretch;
+  }
+  #workspaceBlind .view-switch-group > button {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  #workspaceBlind #btnBlindDayMode,
+  #workspaceBlind #btnBlindNightMode {
+    order: 4;
+    width: 100%;
+    justify-content: center;
+  }
+  #workspaceBlind .blind-modules-collapse {
+    order: 5;
+  }
+  #workspaceBlind .blind-title-block {
+    order: 6;
+  }
+  #workspaceBlind #blindDisplayWrapper {
+    order: 3;
+    min-height: 200px;
+  }
+
+  #workspaceBlind .blind-camera-stage,
+  #workspaceBlind .blind-radar-stage-box {
+    height: clamp(200px, 34dvh, 280px);
+  }
+
+  #blindRadarCanvas {
+    width: 100%;
+    height: 100%;
+    max-height: 280px;
+  }
+
+  #workspaceBlind .warning-cards-container,
+  #workspaceBlind .gemini-live-finder-card,
+  #workspaceBlind .finder-voice-container,
+  #workspaceBlind .audio-sign-tutor-card {
+    padding: 0.9rem !important;
+  }
+
+  #workspaceBlind .blind-input-row button {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  /* 9. WORKSPACE: HEARING (DSP) */
+  #workspaceHearing {
+    padding: 0.65rem;
+    width: 100%;
+  }
+
+  body .dsp-console-chassis {
+    padding: 1rem 0.85rem;
+  }
+
+  body .dsp-tape-label {
+    position: static;
+    transform: none;
+    margin: 0 auto 0.75rem;
+    width: fit-content;
+    max-width: 100%;
+    text-align: center;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  body .dsp-modules-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  /* 10. WORKSPACE: SETTINGS */
+  #workspaceSettings {
+    padding: 0.65rem;
+    gap: 0.85rem;
+    width: 100%;
+  }
+
+  body .settings-section-card {
+    padding: 1rem 0.85rem;
+  }
+
+  body .card-tape-header {
+    position: static;
+    transform: none;
+    display: inline-flex;
+    margin-bottom: 0.65rem;
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  body .settings-tts-grid,
+  body .settings-theme-deck,
+  body .settings-lang-deck {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  body .settings-font-deck {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  body .settings-camera-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  body .settings-buttons-bank {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  body .settings-buttons-bank > button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  #mobileControllerContainer .mc-res-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  #mobileControllerContainer .mc-actions-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+}

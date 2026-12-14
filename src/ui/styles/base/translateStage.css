@@ -1,0 +1,185 @@
+/* ==========================================================================
+   MAIN DASHBOARDS & WORKSPACES
+   ========================================================================== */
+.main-dashboard {
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 1.25rem;
+  min-height: 0;
+  min-width: 0;
+}
+
+/* Workspace 1: Split stage */
+#workspaceTranslate {
+  display: grid;
+  grid-template-columns: minmax(0, 60fr) minmax(0, 40fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+
+@media (max-width: 1023px) {
+  #workspaceTranslate {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Camera stage */
+.camera-stage {
+  position: relative;
+  background: #020408;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-glass);
+  overflow: hidden;
+  box-shadow: var(--shadow-glass);
+  display: flex;
+  flex-direction: column;
+}
+
+.camera-hud-top {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  right: 1rem;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.hud-badge {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: var(--radius-pill);
+  background: rgba(7, 11, 20, 0.75);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border-glass);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.video-render-container {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  max-height: 450px;
+  background: #020408;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+#cameraVideo, #espCanvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: center;
+}
+
+#skeletonCanvas {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* Camera Control Dock (Nằm ngay dưới video, không che lấp tầm nhìn bàn tay và mặt) */
+.camera-floating-toolbar {
+  position: relative;
+  margin: 0.65rem auto 0.45rem;
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  background: var(--bg-surface, rgba(15, 19, 29, 0.95));
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-pill);
+  border: 2px solid var(--border-glass-bright, rgba(255, 255, 255, 0.2));
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+  width: fit-content;
+}
+
+.btn-floating-action {
+  background: transparent;
+  border: none;
+  color: var(--text-main);
+  padding: 0.45rem;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.btn-floating-action:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--primary-cyan);
+}
+
+.btn-primary-action {
+  background: linear-gradient(135deg, var(--primary-cyan), var(--accent-purple));
+  color: #070B14;
+  font-weight: 700;
+  font-size: 0.82rem;
+  padding: 0.55rem 1.25rem;
+  border-radius: var(--radius-pill);
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  box-shadow: 0 0 20px var(--primary-glow);
+  transition: all 0.25s;
+}
+
+.btn-primary-action:hover {
+  transform: scale(1.03);
+  filter: brightness(1.12);
+}
+
+.camera-telemetry-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  background: rgba(11, 15, 23, 0.95);
+  border-top: 1px solid var(--border-glass);
+  padding: 0.85rem 1rem;
+}
+
+.strip-item {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--border-glass);
+  padding: 0 0.85rem;
+}
+
+.strip-item:last-child {
+  border-right: none;
+}
+
+.strip-label {
+  font-size: 0.68rem;
+  color: var(--text-sub);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.strip-val {
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-top: 0.15rem;
+}
+

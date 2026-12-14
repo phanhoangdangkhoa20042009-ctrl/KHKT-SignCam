@@ -1,0 +1,27 @@
+/* ==========================================================================
+   TABLET & MÀN HÌNH VỪA (769px - 1024px)
+   ========================================================================== */
+@media (max-width: 1024px) and (min-width: 769px) {
+  .app-sidebar {
+    width: 220px;
+    min-width: 220px;
+    padding: 1rem 0.75rem;
+  }
+
+  .sidebar-nav-item {
+    font-size: 0.8rem;
+    padding: 0.55rem 0.65rem;
+    min-height: 44px;
+  }
+
+  #workspaceTranslate {
+    grid-template-columns: 58% 42% !important;
+    gap: 1rem !important;
+    padding: 1rem !important;
+  }
+
+  .speech-dual-station-grid {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 1rem !important;
+  }
+}

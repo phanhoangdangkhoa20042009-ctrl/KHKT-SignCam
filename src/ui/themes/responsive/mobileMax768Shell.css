@@ -1,0 +1,363 @@
+/* ==========================================================================
+   SMARTPHONE & MÀN HÌNH NHỎ (<= 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  /* 1. PHÂN TẦNG Z-INDEX TRIỆT TIÊU 100% LỖI ĐÈ, CHE KHUẤT */
+  body .modal-overlay {
+    z-index: var(--z-modal);
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+  }
+  body .modal-overlay.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  body .modal-card {
+    width: 92vw;
+    max-width: 440px;
+    max-height: 82vh;
+    max-height: 82dvh;
+    padding: 1.25rem 1rem 2.5rem 1rem; /* Đệm chân rộng, không bao giờ bị cắt nút */
+    border-radius: 20px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  /* Toast hệ thống: Luôn nổi cao nhất trên Bottom Nav */
+  body .app-toast {
+    position: fixed;
+    top: auto;
+    bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 12px);
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    z-index: var(--z-toast);
+    width: calc(100vw - 24px);
+    max-width: calc(100vw - 24px);
+    border-radius: 18px;
+    white-space: normal;
+    text-overflow: clip;
+    overflow: visible;
+  }
+  body .app-toast.show {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* Ẩn các ốc vít trang trí đè lên nhãn trên mobile */
+  body.theme-doodle-skeuomorphic .camera-stage::before,
+  body.theme-doodle-skeuomorphic .camera-stage::after,
+  .card-screw-tl, .card-screw-tr, .card-screw-bl, .card-screw-br {
+    display: none !important;
+  }
+
+  /* 2. KHUNG SƯỜN & MOBILE DRAWER */
+  body .app-shell {
+    display: block;
+    width: 100%;
+    max-width: 100vw;
+    min-height: 100vh;
+    min-height: 100dvh;
+    position: relative;
+    overflow-x: hidden;
+  }
+
+  body .app-sidebar#appSidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 84vw;
+    max-width: 320px;
+    height: 100vh;
+    height: 100dvh;
+    z-index: var(--z-drawer);
+    transform: translateX(-105%);
+    transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+    box-shadow: 8px 0 28px rgba(38, 61, 91, 0.25);
+    padding: 1.15rem 1rem;
+    background: #FAF7F0;
+    border-right: 3px solid #263D5B;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+  body .app-sidebar#appSidebar.mobile-open {
+    transform: translateX(0);
+  }
+
+  #btnCloseSidebarMobile.btn-sidebar-close-mobile {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    margin-left: auto;
+    border-radius: 10px;
+    background: #FFFFFF;
+    border: 2px solid #263D5B;
+    box-shadow: 0 3px 0 #263D5B;
+    color: #263D5B;
+    cursor: pointer;
+  }
+
+  /* Mobile status & home-link strip inside drawer */
+  .sidebar-mobile-status {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: 12px;
+    background: rgba(38, 61, 91, 0.06);
+    border: 1.5px solid rgba(38, 61, 91, 0.2);
+    font-size: 0.78rem;
+    line-height: 1.35;
+  }
+  .sidebar-mobile-status a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    padding: 0.35rem 0.65rem;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  body .mobile-sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: var(--z-backdrop);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  body .mobile-sidebar-backdrop.active {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  body .main-viewport {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: visible;
+    padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 16px);
+  }
+
+  /* 3. TOPBAR HEADER GỌN GÀNG 1 HÀNG */
+  body.theme-doodle-skeuomorphic .app-topbar,
+  body .app-topbar {
+    padding: 0.45rem 0.75rem !important;
+    min-height: 52px;
+    flex-wrap: nowrap;
+    gap: 8px;
+    position: sticky;
+    top: 0;
+    z-index: var(--z-topbar);
+  }
+
+  #btnMobileMenuToggle.btn-mobile-menu-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 10px;
+    background: #FFFFFF;
+    border: 2px solid #263D5B;
+    box-shadow: 0 3px 0 #263D5B;
+    color: #263D5B;
+    cursor: pointer;
+  }
+
+  body .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 0;
+    flex: 1;
+  }
+
+  body .app-topbar .page-title {
+    font-size: 1rem !important;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  body .topbar-titles {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+  }
+  body .page-subtitle {
+    display: none;
+  }
+
+  body .topbar-right {
+    gap: 0.5rem;
+    flex-shrink: 0;
+  }
+  body .topbar-right .chip-stat,
+  body .topbar-right a[href="/"],
+  body .topbar-right a[href="./index.html"] {
+    display: none;
+  }
+
+  /* 4. TACTILE MOBILE BOTTOM NAV */
+  #mobileBottomNav.mobile-bottom-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
+    padding: 0.25rem 8px env(safe-area-inset-bottom, 0px) 8px;
+    gap: 8px;
+    background: #FAF7F0;
+    border-top: 2.5px solid #263D5B;
+    box-shadow: 0 -4px 16px rgba(38, 61, 91, 0.12);
+    z-index: var(--z-bottom-nav);
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.22s ease, opacity 0.2s ease;
+  }
+
+  #mobileBottomNav .mobile-nav-btn {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    min-height: 48px;
+    min-width: 44px;
+    max-width: 84px;
+    background: transparent;
+    border: none;
+    padding: 0.25rem 0.15rem;
+    cursor: pointer;
+    color: #526581;
+    font-family: var(--font-family);
+    border-radius: 12px;
+    position: relative;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #mobileBottomNav .mobile-nav-icon-wrap {
+    width: 34px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+  }
+
+  #mobileBottomNav .mobile-nav-icon {
+    font-size: 22px;
+  }
+  #mobileBottomNav .mobile-nav-label {
+    font-size: 0.75rem;
+    font-weight: 800;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  #mobileBottomNav .mobile-nav-badge-hot {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    font-size: 0.75rem;
+    line-height: 1;
+  }
+
+  #mobileBottomNav .mobile-nav-btn.active {
+    color: #0369A1;
+  }
+  #mobileBottomNav .mobile-nav-btn.active .mobile-nav-icon-wrap {
+    background: #E0F2FE;
+    border: 2px solid #0369A1;
+    box-shadow: 0 3px 0 #075985;
+    transform: translateY(-2px);
+    color: #0C4A6E;
+  }
+
+  /* 4B. VIRTUAL KEYBOARD SAFE MODE (.kb-open) & iOS AUTO-ZOOM PREVENTION */
+  body.kb-open #mobileBottomNav {
+    transform: translateY(110%);
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  body.kb-open .main-viewport {
+    padding-bottom: 16px;
+  }
+
+  body.kb-open .modal-card {
+    max-height: calc(var(--vvh, 100dvh) - 1.5rem);
+    overflow-y: auto;
+  }
+
+  input[type="text"],
+  input[type="search"],
+  input[type="url"],
+  input[type="password"],
+  select,
+  textarea {
+    font-size: max(16px, 1rem) !important;
+  }
+
+  /* 4C. TIER-3 MOBILE COLLAPSIBLE ACCORDION (<details.mobile-collapse-group>) */
+  .mobile-collapse-group {
+    border: 2px solid #263D5B;
+    border-radius: 14px;
+    background: #FAF7F0;
+    padding: 0.25rem 0.65rem;
+    margin-top: 0.45rem;
+  }
+  .mobile-collapse-group[open] {
+    padding-bottom: 0.65rem;
+  }
+  .mobile-collapse-group > .mobile-collapse-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0.45rem 0.25rem;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #263D5B;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+  }
+  .mobile-collapse-group > .mobile-collapse-summary::-webkit-details-marker {
+    display: none;
+  }
+  .mobile-collapse-group > .mobile-collapse-summary::after {
+    content: '▸';
+    font-size: 1rem;
+    font-weight: 900;
+    transition: transform 0.18s ease;
+    flex-shrink: 0;
+  }
+  .mobile-collapse-group[open] > .mobile-collapse-summary::after {
+    transform: rotate(90deg);
+  }
+}

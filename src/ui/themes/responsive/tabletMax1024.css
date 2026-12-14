@@ -1,0 +1,351 @@
+/* ==========================================================================
+   TABLET & MOBILE SHARED TOUCH TARGETS & SINGLE-ROW TOPBAR (<= 1024px)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  body {
+    font-size: max(14px, 0.95rem);
+  }
+
+  body .app-topbar {
+    min-height: 52px;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  #btnMobileMenuToggle,
+  #btnOpenSettings,
+  #btnCloseSidebarMobile {
+    min-width: 44px;
+    min-height: 44px;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+
+  .app-sidebar .nav-group-header {
+    font-size: 0.75rem !important;
+  }
+
+  /* --- Shared Touch Targets (>= 44x44px) & Spacing (>= 8px) across ALL 8 Modes --- */
+  #btnSpeakCurrent,
+  #btnFlipCamera,
+  #btnToggleAudio,
+  #btnToggleTranslating,
+  #btnToggleLeftHanded,
+  #btnClearHistory,
+  .mobile-subtab-btn,
+  .hero-speed-btn,
+  #btnHeroPrevStep,
+  #btnHeroPlayPause,
+  #btnHeroNextStep,
+  #btnHeroReplay,
+  #btnTranslateToAvatar,
+  #btnMicAvatarTranslate,
+  #heroCategoryTabs > button,
+  #heroVocabGrid > button,
+  a#linkDirectYoutube,
+  a#linkExternalCourse,
+  #btnTutorPrevStep,
+  #btnTutorNextStep,
+  #btnTutorPlayPause,
+  #btnTutorReplay,
+  #btnTutorMirrorToggle,
+  #btnEditLessonLink,
+  #btnTutorCompletePractice,
+  #btnQuizSkip,
+  #btnQuizRestart,
+  .curriculum-chip-btn,
+  .tutor-topic-pill,
+  .tutor-speed-btn,
+  #curriculumSearchInput,
+  a#speechLinkDirectYoutube,
+  a#speechLinkExternalCourse,
+  #btnMouthViewFront,
+  #btnMouthViewSide35,
+  #btnSpeechWatchSlow,
+  #btnEditSpeechLessonLink,
+  #btnSpeechJumpToSign,
+  #btnSpeechNextRecommended,
+  #btnPlayPhonemeAudio,
+  #btnSpeechPlaySlow,
+  #selectSpeechPacerPreset,
+  #btnSpeechPacerToggle,
+  #btnToggleSpeechPractice,
+  #btnBlindViewCamera,
+  #btnBlindViewRadar,
+  #btnBlindViewSplit,
+  #btnBlindDayMode,
+  #btnBlindNightMode,
+  #btnBlindSaveEsp32Ip,
+  #btnBlindSaveGeminiApiKey,
+  #btnTriggerHapticPulse,
+  #btnToggleHighContrast,
+  #btnNextBlindLesson2,
+  #btnStopFindObject,
+  .finder-quick-chip,
+  #inputBlindLiveTarget,
+  #inputBlindEsp32Ip,
+  #inputBlindGeminiApiKey,
+  #inputTargetObject,
+  #btnFlipScreen180,
+  #btnVolPreset0,
+  #btnVolPreset30,
+  #btnVolPreset70,
+  #btnVolPreset100,
+  #btnRotPreset0,
+  #btnRotPreset1,
+  #btnRotPreset2,
+  #btnRotPreset3,
+  #btnTestSpeakerVol,
+  #selectVoiceSettings,
+  #workspaceSettings .phrase-chip-btn,
+  #workspaceSettings .btn-font-scale,
+  #workspaceSettings .setting-font-btn,
+  #workspaceSettings .hero-ctrl-btn,
+  #workspaceSettings .btn-primary-action,
+  #workspaceSettings #btnInstallPwa,
+  #workspaceSettings #btnBluetoothScan,
+  #mobileControllerContainer input,
+  #mobileControllerContainer button {
+    min-width: 44px;
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+
+  #btnToggleAudio.dock-audio-toggle-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  #btnQuickAudioUnlock.dock-quick-audio-unlock {
+    width: auto !important;
+    min-width: 44px;
+    min-height: 44px;
+    height: auto;
+    padding: 0 12px;
+    white-space: nowrap;
+  }
+
+  /* Range sliders & checkboxes >= 44px hit height on touch screens */
+  #quickSpeakerVolSlider,
+  #hearingGainSlider,
+  #speechRateSettingsSlider,
+  #speakerVolumeSettingsSlider {
+    min-height: 44px;
+    min-width: 72px;
+    padding: 10px 0;
+    box-sizing: border-box;
+  }
+
+  #toggleTtsOnlineFallback.signcam-tts-fallback-checkbox {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 10px;
+    box-sizing: border-box;
+    margin-top: 0;
+  }
+
+  a#linkDirectYoutube,
+  a#linkExternalCourse,
+  a#speechLinkDirectYoutube,
+  a#speechLinkExternalCourse,
+  a.settings-guide-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 6px 12px;
+  }
+
+  /* Enforce >= 8px gaps across all interactive groups on <= 1024px */
+  body.theme-doodle-skeuomorphic .dock-volume-group,
+  body .dock-volume-group,
+  .camera-floating-toolbar,
+  .chips-row,
+  .hero-speed-pills,
+  #heroCategoryTabs,
+  .hero-vocab-grid,
+  .hero-controls-bar > div:first-child,
+  .hero-nlp-input-row,
+  .studio-header-actions,
+  #curriculumTopicTabs,
+  .curriculum-chips-scroll,
+  .tutor-transport-group,
+  .avatar-controls-strip,
+  .tutor-speed-pills,
+  .tutor-speed-mirror-bar,
+  .video-card-links,
+  .quiz-actions-row,
+  .speech-hero-audio-actions,
+  .speech-mouth-toolbar,
+  .speech-pacer-controls,
+  body.theme-doodle-skeuomorphic #workspaceBlind .view-switch-group,
+  body #workspaceBlind .view-switch-group,
+  .vol-preset-group,
+  .rot-preset-group,
+  .settings-font-deck,
+  .settings-theme-deck,
+  .settings-lang-deck,
+  .settings-buttons-bank {
+    gap: 10px !important;
+  }
+
+  /* Avatar Hero speed pills move cleanly out of canvas flow on <= 1024px */
+  .hero-canvas-wrapper.hero-canvas-stage {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    height: auto;
+    min-height: 0;
+    padding-bottom: 10px;
+  }
+
+  .hero-canvas-wrapper.hero-canvas-stage #heroAvatarCanvas {
+    height: clamp(320px, 48dvh, 440px);
+  }
+
+  .hero-speed-pills {
+    position: static;
+    top: auto;
+    right: auto;
+    margin-top: 8px;
+    padding: 0 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+
+  /* --- BLIND MODE AAA PRIMARY TOUCH TARGETS (>= 56px, gap >= 10px) --- */
+  #btnSpeakEnvironment,
+  #btnBlindThreeZoneScan,
+  #btnBlindGeminiLive,
+  #btnBlindEnvVoice,
+  #btnBlindSosAlarm,
+  #btnStartFindObject,
+  #btnBlindLiveTargetSubmit,
+  #btnSpeakLesson2,
+  #btnBlindEnvStreet,
+  #btnBlindEnvHome,
+  #btnBlindEnvPublic,
+  #btnBlindEnvQuiet {
+    min-height: 56px !important;
+    min-width: 56px !important;
+    padding: 0.75rem 1rem !important;
+    font-size: 0.95rem !important;
+    font-weight: 800;
+  }
+
+  body #workspaceBlind #btnBlindSosAlarm {
+    background: #991B1B !important;
+    color: #FFFFFF !important;
+    border: 2px solid #7F1D1D !important;
+    box-shadow: 0 4px 0 #450A0A !important;
+    width: 100%;
+    justify-content: center;
+  }
+
+  #workspaceBlind .blind-radar-stage > div.blind-primary-actions-grid,
+  .blind-primary-actions-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px;
+  }
+
+  #workspaceBlind .blind-env-group,
+  #workspaceBlind .blind-controls-wrap,
+  #workspaceBlind .blind-input-row,
+  #workspaceBlind .finder-voice-container > div {
+    gap: 10px !important;
+  }
+
+  #workspaceBlind .blind-input-row {
+    flex-wrap: wrap;
+  }
+
+  #workspaceBlind .blind-input-row input {
+    min-width: 0;
+    flex: 1 1 180px;
+  }
+
+  /* --- LIVE SUBTITLES >= 18px (1.125rem) ON <= 1024px --- */
+  #detectedText {
+    font-size: max(1.35rem, 1.125rem);
+  }
+
+  #sentenceFullText,
+  #heroPhraseHintText,
+  #blindVoiceTranscript,
+  #blindGeminiLiveTranscript {
+    font-size: 1.125rem !important;
+    line-height: 1.45;
+  }
+
+  /* --- ZERO VISIBLE TEXT < 12px (0.75rem) ACROSS ALL 8 MODES ON <= 1024px --- */
+  .topbar-right .chip-stat,
+  #fpsMeter,
+  .hud-badge,
+  #cameraSourceLabel,
+  #activeHandLabel,
+  #sentenceUrgencyBadge,
+  #quickSpeakerVolBadge,
+  #transStatusTag,
+  .sentence-box-header,
+  .sentence-box-header span,
+  .strip-label,
+  .mobile-subtab-btn,
+  #tutorPoseBadge,
+  #tutorWebcamStatus,
+  .tutor-step-badge,
+  .doodle-stat-pill,
+  .micro-step-desc,
+  .score-tray-label,
+  .doodle-link-pill,
+  .studio-card-sub,
+  .doodle-mini-pill,
+  .doodle-mini-pill strong,
+  #quizProgressRatio,
+  .candy-badge,
+  .speech-mirror-oval span,
+  .speech-pacer-kicker,
+  .speech-sub-caption,
+  .speech-anatomy-head,
+  .legend-target,
+  .legend-live,
+  .speech-cue-head,
+  .dsp-gain-needle,
+  .dsp-chip-active,
+  .dsp-tech-spec,
+  .dsp-tape-label,
+  .dsp-slider-scale,
+  .dsp-slider-scale span,
+  .card-tape-header,
+  .tts-scale-legend,
+  .tts-scale-legend span,
+  label.tts-label,
+  #mobileControllerContainer .mc-label,
+  #workspaceBlind .blind-sub-caption,
+  #workspaceBlind .blind-tech-disclaimer,
+  #workspaceBlind .hud-badge,
+  #workspaceBlind .hud-badge span,
+  #workspaceBlind .hud-badge strong,
+  #blindNearestObjectLabel,
+  #workspaceBlind .blind-status-pill,
+  #workspaceBlind .blind-detector-chip,
+  #workspaceBlind .mode-tab-btn,
+  #workspaceBlind .finder-quick-chip,
+  #btnNextBlindLesson2,
+  #workspaceBlind code,
+  #workspaceBlind .warning-cards-container div,
+  #workspaceBlind .gemini-live-finder-card span,
+  #workspaceBlind .gemini-live-finder-card div,
+  #workspaceBlind .finder-voice-container span {
+    font-size: max(0.75rem, 12px) !important;
+  }
+
+  #workspaceBlind #blindVoiceTranscript,
+  #workspaceBlind #blindGeminiLiveTranscript {
+    font-size: 1.125rem !important;
+  }
+}

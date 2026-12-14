@@ -1,8 +1,17 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
 import { SpeechTutorController } from '@/ui/controllers/SpeechTutorController.js';
 import { SpeechCurriculumManager } from '@/speechTutor/speechCurriculum.js';
 import { getRestPoseForLesson } from '@/speechTutor/mouth3d/index.js';
+
+function readCssWithImports(entryPath) {
+  const dir = dirname(entryPath);
+  const raw = readFileSync(entryPath, 'utf8');
+  return raw.replace(/@import\s+['"]([^'"]+)['"]\s*;/g, (_, rel) =>
+    readCssWithImports(resolve(dir, rel))
+  );
+}
 
 function createFakeElement(tag = 'div', attrs = {}) {
   const classes = new Set();
@@ -299,7 +308,7 @@ describe('SpeechTutor 3D Mouth & Lip-Sync Integration', () => {
   it('app.html, DomRegistry.js, and src/ui/styles/index.css declare all 3D mouth controls and styles', () => {
     const html = readFileSync('app.html', 'utf8');
     const registry = readFileSync('src/core/state/DomRegistry.js', 'utf8');
-    const css = readFileSync('src/ui/styles/index.css', 'utf8');
+    const css = readCssWithImports('src/ui/styles/index.css');
 
     const ids = [
       'speechMouth3dHost',

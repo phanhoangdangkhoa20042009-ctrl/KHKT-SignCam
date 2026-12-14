@@ -1,0 +1,359 @@
+/* ==========================================================================
+   22. HỌC KÝ HIỆU (#workspaceTutor) & LUYỆN PHÁT ÂM (#workspaceSpeechTutor)
+       SKEUOMORPHIC DOODLE STUDIO — WCAG AAA CONTRAST (LIGHT + DARK)
+   ========================================================================== */
+
+/* Light Doodle Studio Cards & Header Bars */
+body.theme-doodle-skeuomorphic .studio-header-bar,
+body.theme-doodle-skeuomorphic .tutor-selector-strip,
+body.theme-doodle-skeuomorphic .doodle-studio-card,
+body.theme-doodle-skeuomorphic .tutor-avatar-card,
+body.theme-doodle-skeuomorphic .youtube-player-card,
+body.theme-doodle-skeuomorphic .webcam-practice-card,
+body.theme-doodle-skeuomorphic .vsl-quiz-card {
+  background-color: #FFFFFF !important;
+  border: 2.5px solid #1E293B !important;
+  box-shadow: 0 5px 0 #1E293B, 0 10px 20px rgba(30, 41, 59, 0.1) !important;
+  color: #1E293B !important;
+}
+
+body.theme-doodle-skeuomorphic .studio-card-title,
+body.theme-doodle-skeuomorphic .speech-hero-title,
+body.theme-doodle-skeuomorphic .quiz-prompt-text,
+body.theme-doodle-skeuomorphic .speech-pacer-phase,
+body.theme-doodle-skeuomorphic .speech-sub-label,
+body.theme-doodle-skeuomorphic .score-tray-feedback {
+  color: #1E293B !important;
+}
+
+body.theme-doodle-skeuomorphic .studio-card-sub,
+body.theme-doodle-skeuomorphic .speech-hero-sample,
+body.theme-doodle-skeuomorphic .speech-pacer-cue,
+body.theme-doodle-skeuomorphic .speech-sub-caption,
+body.theme-doodle-skeuomorphic .video-desc-caption,
+body.theme-doodle-skeuomorphic .speech-badges-tray,
+body.theme-doodle-skeuomorphic .speech-pitch-readout {
+  color: #334155 !important;
+}
+
+body.theme-doodle-skeuomorphic .selector-strip-title,
+body.theme-doodle-skeuomorphic .studio-subhead-label,
+body.theme-doodle-skeuomorphic .studio-coach-title,
+body.theme-doodle-skeuomorphic .speech-pacer-kicker,
+body.theme-doodle-skeuomorphic .quiz-question-title,
+body.theme-doodle-skeuomorphic .quiz-status-text {
+  color: #0F172A !important;
+}
+
+/* Top Gamification Pastel Pills — WCAG AAA (>= 12:1 dark ink #1E293B on soft pastel) */
+body.theme-doodle-skeuomorphic .doodle-stat-pill {
+  color: #1E293B !important;
+  border: 2px solid #1E293B !important;
+  box-shadow: 0 2px 0 #1E293B !important;
+}
+
+body.theme-doodle-skeuomorphic .stat-pill-xp {
+  background-color: #DCFCE7 !important;
+}
+
+body.theme-doodle-skeuomorphic .stat-pill-streak {
+  background-color: #FEF3C7 !important;
+}
+
+body.theme-doodle-skeuomorphic .stat-pill-goal {
+  background-color: #E0F2FE !important;
+}
+
+body.theme-doodle-skeuomorphic .stat-pill-badge {
+  background-color: #F3E8FF !important;
+}
+
+body.theme-doodle-skeuomorphic .tutor-action-review {
+  background-color: #FEF3C7 !important;
+  color: #1E293B !important;
+  border: 2px solid #1E293B !important;
+  box-shadow: 0 3px 0 #1E293B !important;
+}
+
+body.theme-doodle-skeuomorphic .tutor-action-bridge {
+  background-color: #F3E8FF !important;
+  color: #1E293B !important;
+  border: 2px solid #1E293B !important;
+  box-shadow: 0 3px 0 #1E293B !important;
+}
+
+body.theme-doodle-skeuomorphic .btn-edit-video-link {
+  background-color: #FAF7F0 !important;
+  color: #1E293B !important;
+  border: 2px solid #1E293B !important;
+  box-shadow: 0 2px 0 #1E293B !important;
+}
+
+/* Search Input, Count Badge & Topic Pills */
+body.theme-doodle-skeuomorphic .tutor-search-input {
+  background-color: #FAF7F0 !important;
+  color: #1E293B !important;
+  border: 2px solid #1E293B !important;
+  box-shadow: inset 1px 2px 3px rgba(30, 41, 59, 0.1) !important;
+}
+
+body.theme-doodle-skeuomorphic .tutor-search-input::placeholder {
+  color: #475569 !important;
+  opacity: 1 !important;
+}
+
+body.theme-doodle-skeuomorphic .tutor-count-badge {
+  background-color: #E0F2FE !important;
+  color: #1E293B !important;
+  border: 2px solid #1E293B !important;
+  box-shadow: 0 2px 0 #1E293B !important;
+}
+
+body.theme-doodle-skeuomorphic .tutor-topic-pill {
+  background-color: #FAF7F0 !important;
+  color: #1E293B !important;
+  border: 1.5px solid #1E293B !important;
+  box-shadow: 0 2px 0 #1E293B !important;
+}
+
+body.theme-doodle-skeuomorphic .tutor-topic-pill.active {
+  background-color: #1E293B !important;
+  color: #FFFFFF !important;
+  border-color: #1E293B !important;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Playback Dock, Speed Pills & Mirror Button */
+body.theme-doodle-skeuomorphic .avatar-controls-strip,
+body.theme-doodle-skeuomorphic .tutor-speed-mirror-bar {
+  background-color: #F4EEDF !important;
+  border: 2px solid #1E293B !important;
+  box-shadow: inset 1px 2px 4px rgba(30, 41, 59, 0.12) !important;
+}
+
+body.theme-doodle-skeuomorphic .tutor-avatar-stage,
+body.theme-doodle-skeuomorphic .doodle-video-frame,
+body.theme-doodle-skeuomorphic .doodle-camera-frame,
+body.theme-doodle-skeuomorphic .waveform-canvas-box {
+  border: 2.5px solid #1E293B !important;
+  box-shadow: 0 3px 0 #1E293B !important;
+}
+
+body.theme-doodle-skeuomorphic .speed-btn {
+  background-color: #FFFFFF !important;
+  color: #1E293B !important;
+  border: 2px solid #1E293B !important;
+  box-shadow: 0 2px 0 #1E293B !important;
+}
+
+body.theme-doodle-skeuomorphic .speed-btn.active {
+  background-color: #FEF3C7 !important;
+  color: #1E293B !important;
+  border-color: #1E293B !important;
+  box-shadow: inset 0 2px 4px rgba(30, 41, 59, 0.25) !important;
+}
+
+body.theme-doodle-skeuomorphic .tutor-mirror-btn.active {
+  background-color: #E0F2FE !important;
+  color: #1E293B !important;
+  border-color: #1E293B !important;
+  box-shadow: inset 0 2px 4px rgba(30, 41, 59, 0.22) !important;
+}
+
+/* 3-Step Guide & Coach Panel (Light Doodle AAA) */
+body.theme-doodle-skeuomorphic .tutor-step-row {
+  background-color: #FAF7F0 !important;
+  border: 1.5px solid #1E293B !important;
+  color: #1E293B !important;
+  font-weight: 600 !important;
+}
+
+body.theme-doodle-skeuomorphic .tutor-step-badge {
+  background-color: #E0F2FE !important;
+  color: #1E293B !important;
+  border: 1.5px solid #1E293B !important;
+}
+
+body.theme-doodle-skeuomorphic .studio-coach-panel {
+  background-color: #FAF7F0 !important;
+  border: 2px solid #1E293B !important;
+  box-shadow: 0 4px 0 #1E293B !important;
+}
+
+body.theme-doodle-skeuomorphic .tutor-micro-step-btn,
+body.theme-doodle-skeuomorphic .speech-micro-step-btn {
+  background-color: #FFFFFF !important;
+  border: 2px solid #1E293B !important;
+  color: #1E293B !important;
+  box-shadow: 0 3px 0 #1E293B !important;
+}
+
+body.theme-doodle-skeuomorphic .tutor-micro-step-btn.active,
+body.theme-doodle-skeuomorphic .speech-micro-step-btn.active {
+  background-color: #E0F2FE !important;
+  border-color: #1E293B !important;
+  color: #0F172A !important;
+  box-shadow: inset 0 2px 4px rgba(30, 41, 59, 0.2) !important;
+}
+
+body.theme-doodle-skeuomorphic .studio-coach-feedback-box {
+  background-color: #FFFFFF !important;
+  border: 2px solid #1E293B !important;
+  box-shadow: 0 2px 0 #1E293B !important;
+}
+
+body.theme-doodle-skeuomorphic .studio-coach-headline {
+  color: #0C4A6E !important;
+}
+
+body.theme-doodle-skeuomorphic .studio-coach-headline[data-tone="celebrate"],
+body.theme-doodle-skeuomorphic .studio-coach-headline[data-tone="scaffold_celebrate"] {
+  color: #14532D !important;
+}
+
+body.theme-doodle-skeuomorphic .studio-coach-headline[data-tone="gentle_scaffold"] {
+  color: #92400E !important;
+}
+
+body.theme-doodle-skeuomorphic .studio-coach-tip {
+  color: #1E293B !important;
+}
+
+/* Video Links, Captions, Score Trays & Quiz */
+body.theme-doodle-skeuomorphic .link-youtube-pill {
+  background-color: #FEE2E2 !important;
+  color: #1E293B !important;
+  border: 2px solid #1E293B !important;
+  box-shadow: 0 2px 0 #1E293B !important;
+}
+
+body.theme-doodle-skeuomorphic .link-course-pill {
+  background-color: #E0F2FE !important;
+  color: #1E293B !important;
+  border: 2px solid #1E293B !important;
+  box-shadow: 0 2px 0 #1E293B !important;
+}
+
+body.theme-doodle-skeuomorphic .video-meta-caption {
+  background-color: #E0F2FE !important;
+  color: #1E293B !important;
+  border: 1.5px solid #1E293B !important;
+}
+
+body.theme-doodle-skeuomorphic .doodle-score-tray,
+body.theme-doodle-skeuomorphic .speech-breakdown-tray,
+body.theme-doodle-skeuomorphic .speech-sub-box {
+  background-color: #F4EEDF !important;
+  border: 2px solid #1E293B !important;
+  color: #1E293B !important;
+}
+
+body.theme-doodle-skeuomorphic .score-tray-label {
+  color: #334155 !important;
+}
+
+body.theme-doodle-skeuomorphic .score-tray-value,
+body.theme-doodle-skeuomorphic .speech-score-big {
+  color: #0F172A !important;
+}
+
+body.theme-doodle-skeuomorphic .doodle-mini-pill,
+body.theme-doodle-skeuomorphic .speech-badge-pill {
+  background-color: #FAF7F0 !important;
+  color: #1E293B !important;
+  border: 1.5px solid #1E293B !important;
+}
+
+body.theme-doodle-skeuomorphic .quiz-hint-banner {
+  background-color: #FEF3C7 !important;
+  color: #1E293B !important;
+  border: 1.5px solid #1E293B !important;
+  border-left: 4px solid #D97706 !important;
+}
+
+/* Speech Tutor Light Doodle Specifics */
+body.theme-doodle-skeuomorphic .speech-target-hero-bar {
+  background-color: #FAF7F0 !important;
+  border: 2px solid #1E293B !important;
+  box-shadow: inset 1px 2px 4px rgba(30, 41, 59, 0.1) !important;
+}
+
+body.theme-doodle-skeuomorphic .speech-cat-tabs-strip .candy-card {
+  border: 2px solid #1E293B !important;
+  box-shadow: 0 3px 0 #1E293B !important;
+}
+
+body.theme-doodle-skeuomorphic .speech-cat-tabs-strip .candy-card.active {
+  outline: 3px solid #1E293B !important;
+  box-shadow: 0 0 0 5px #FEF08A, 0 5px 0 #1E293B !important;
+  transform: translateY(-2px);
+}
+
+body.theme-doodle-skeuomorphic .viseme-mouth-container {
+  background: #FAF7F0 !important;
+  border: 2px solid #1E293B !important;
+}
+
+body.theme-doodle-skeuomorphic .speech-mirror-video-box {
+  border: 2px solid #1E293B !important;
+}
+
+body.theme-doodle-skeuomorphic .speech-anatomy-card {
+  border: 2px solid #1E293B !important;
+  box-shadow: 0 2px 0 #1E293B !important;
+  color: #1E293B !important;
+}
+
+body.theme-doodle-skeuomorphic .speech-anatomy-card.anatomy-mouth {
+  background-color: #E0F2FE !important;
+  border-left: 5px solid #0284C7 !important;
+}
+
+body.theme-doodle-skeuomorphic .speech-anatomy-card.anatomy-tongue {
+  background-color: #F3E8FF !important;
+  border-left: 5px solid #7C3AED !important;
+}
+
+body.theme-doodle-skeuomorphic .speech-anatomy-card.anatomy-vibration {
+  background-color: #DCFCE7 !important;
+  border-left: 5px solid #16A34A !important;
+}
+
+body.theme-doodle-skeuomorphic .speech-anatomy-head,
+body.theme-doodle-skeuomorphic .speech-anatomy-body {
+  color: #1E293B !important;
+}
+
+body.theme-doodle-skeuomorphic .speech-pacer-panel {
+  background-color: #E0F2FE !important;
+  border: 2px solid #1E293B !important;
+  box-shadow: 0 3px 0 #1E293B !important;
+}
+
+body.theme-doodle-skeuomorphic .speech-pillar-head,
+body.theme-doodle-skeuomorphic .speech-hold-head {
+  color: #1E293B !important;
+}
+
+body.theme-doodle-skeuomorphic .speech-cue-card {
+  border: 2px solid #1E293B !important;
+  box-shadow: 0 2px 0 #1E293B !important;
+}
+
+body.theme-doodle-skeuomorphic .speech-cue-card.cue-breathCue {
+  background-color: #E0F2FE !important;
+}
+
+body.theme-doodle-skeuomorphic .speech-cue-card.cue-tactileCue {
+  background-color: #DCFCE7 !important;
+}
+
+body.theme-doodle-skeuomorphic .speech-cue-card.cue-commonMistake {
+  background-color: #FEF3C7 !important;
+}
+
+body.theme-doodle-skeuomorphic .speech-cue-head,
+body.theme-doodle-skeuomorphic .speech-cue-body {
+  color: #1E293B !important;
+}
+

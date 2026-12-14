@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
 import { describe, it, expect, vi } from 'vitest';
 
 vi.mock('@/ui/effects/confettiCelebration.js', () => ({
@@ -41,6 +42,14 @@ function createMockSvgElement() {
       return attrs.get(name) ?? null;
     }
   };
+}
+
+function readCssWithImports(entryPath) {
+  const dir = dirname(entryPath);
+  const raw = readFileSync(entryPath, 'utf8');
+  return raw.replace(/@import\s+['"]([^'"]+)['"]\s*;/g, (_, rel) =>
+    readCssWithImports(resolve(dir, rel))
+  );
 }
 
 describe('realisticMouthRenderer — Mô hình miệng giải phẫu chuẩn ngữ âm Tiếng Việt', () => {
@@ -287,7 +296,7 @@ describe('realisticMouthRenderer — Mô hình miệng giải phẫu chuẩn ng�
 
     it('app.html và src/ui/styles/index.css đồng bộ viewBox 400×260 và chiều cao 245px cho hai khung đối chiếu', () => {
       const html = readFileSync('app.html', 'utf8');
-      const css = readFileSync('src/ui/styles/index.css', 'utf8');
+      const css = readCssWithImports('src/ui/styles/index.css');
 
       expect(html).toContain('id="speechVisemeSvg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid meet"');
       expect(css).toMatch(/\.viseme-mouth-container\s*\{[^}]*height:\s*245px;/s);

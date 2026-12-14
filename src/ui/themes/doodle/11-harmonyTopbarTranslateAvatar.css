@@ -1,0 +1,241 @@
+/* ==========================================================================
+   23. SITE-WIDE COLOR PALETTE & WCAG CONTRAST HARMONY (ALL 8 TABS + MODALS)
+   Eliminates all legacy dark/neon leaks on Light Doodle & keeps Dark Chalkboard crisp
+   ========================================================================== */
+
+/* --- 23A. TOPBAR & SIDEBAR HARMONY --- */
+body.theme-doodle-skeuomorphic .chip-version-pill {
+  background-color: #E0F2FE !important;
+  color: #0C4A6E !important;
+  border: 1.5px solid #0369A1 !important;
+  font-weight: 800 !important;
+}
+
+body.theme-doodle-skeuomorphic .chip-khkt-link {
+  background-color: #FEF3C7 !important;
+  color: #78350F !important;
+  border: 1.5px solid #B45309 !important;
+  font-weight: 800 !important;
+}
+
+body.theme-doodle-skeuomorphic .nav-group-header {
+  color: #475569 !important;
+}
+
+body.theme-doodle-skeuomorphic .sidebar-nav-item .icon-cyan { color: #0284C7 !important; }
+body.theme-doodle-skeuomorphic .sidebar-nav-item .icon-purple { color: #6D28D9 !important; }
+body.theme-doodle-skeuomorphic .sidebar-nav-item .icon-teal { color: #0F766E !important; }
+body.theme-doodle-skeuomorphic .sidebar-nav-item .icon-amber { color: #B45309 !important; }
+body.theme-doodle-skeuomorphic .sidebar-nav-item .icon-rose { color: #B91C1C !important; }
+body.theme-doodle-skeuomorphic .sidebar-nav-item .icon-green { color: #15803D !important; }
+body.theme-doodle-skeuomorphic .sidebar-nav-item .icon-blue { color: #1D4ED8 !important; }
+body.theme-doodle-skeuomorphic .sidebar-nav-item .icon-slate { color: #334155 !important; }
+
+/* --- 23B. DỊCH POV & QUAN SÁT (#workspaceTranslate) --- */
+body.theme-doodle-skeuomorphic .translation-card,
+body.theme-doodle-skeuomorphic .waveform-card,
+body.theme-doodle-skeuomorphic .avatar-panel {
+  background-color: #FFFFFF !important;
+  border: 2px solid #1E293B !important;
+  box-shadow: 0 4px 0 #1E293B, 0 8px 16px rgba(15, 23, 42, 0.08) !important;
+  color: #0F172A !important;
+}
+
+body.theme-doodle-skeuomorphic .trans-status-tag {
+  background-color: #DCFCE7 !important;
+  color: #14532D !important;
+  border: 1.5px solid #15803D !important;
+  font-weight: 800 !important;
+}
+
+body.theme-doodle-skeuomorphic .trans-sub-text,
+body.theme-doodle-skeuomorphic .waveform-header {
+  color: #334155 !important;
+}
+
+body.theme-doodle-skeuomorphic #detectedText {
+  color: #0F172A !important;
+  text-decoration-color: #0284C7 !important;
+}
+
+body.theme-doodle-skeuomorphic .dock-volume-group {
+  display: inline-flex;
+  align-items: center;
+  background-color: #F4EEDF !important;
+  border: 1.5px solid #1E293B !important;
+  border-radius: 999px;
+  padding: 2px 10px 2px 4px;
+  gap: 6px;
+}
+
+body.theme-doodle-skeuomorphic .dock-volume-slider {
+  width: 72px;
+  height: 6px;
+  cursor: pointer;
+  accent-color: #0284C7;
+}
+
+body.theme-doodle-skeuomorphic .dock-volume-badge {
+  font-size: 11px;
+  font-weight: 800;
+  color: #0F172A !important;
+  min-width: 30px;
+  text-align: right;
+}
+
+body.theme-doodle-skeuomorphic .sentence-box {
+  margin-top: 0.75rem;
+  padding: 0.75rem 0.9rem !important;
+  background-color: #E0F2FE !important;
+  border: 1.5px solid #0369A1 !important;
+  border-radius: 14px !important;
+}
+
+body.theme-doodle-skeuomorphic .sentence-box-header {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #0C4A6E !important;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+body.theme-doodle-skeuomorphic .sentence-urgency-pill {
+  background-color: #DCFCE7 !important;
+  color: #14532D !important;
+  border: 1px solid #15803D !important;
+  font-size: 0.68rem;
+  font-weight: 800;
+  padding: 0.15rem 0.5rem;
+  border-radius: 999px;
+}
+
+body.theme-doodle-skeuomorphic .sentence-full-text {
+  font-size: 0.94rem;
+  font-weight: 700;
+  color: #0F172A !important;
+  line-height: 1.45;
+}
+
+body.theme-doodle-skeuomorphic .gauge-circle {
+  background-color: #FFFFFF !important;
+  border-color: #0284C7 !important;
+  color: #0F172A !important;
+  font-weight: 900 !important;
+}
+
+body.theme-doodle-skeuomorphic .predict-chip {
+  background-color: #FFFDF8 !important;
+  border: 1.5px solid #1E293B !important;
+  color: #0F172A !important;
+  box-shadow: 0 2px 0 #1E293B !important;
+  font-weight: 700 !important;
+}
+
+body.theme-doodle-skeuomorphic .predict-chip:hover {
+  background-color: #E0F2FE !important;
+  color: #0C4A6E !important;
+}
+
+/* Camera stage overlay HUDs stay dark-slate with crisp white text over live video */
+#cameraStandbyOverlay,
+#blindCameraGuidanceOverlay,
+#blindVisionStatusBadge,
+#blindDetectedCountBadge {
+  color: #F8FAFC !important;
+}
+
+body.theme-doodle-skeuomorphic #blindCameraStageContainer .hud-badge,
+body.theme-doodle-skeuomorphic #blindRadarStageContainer .hud-badge {
+  background-color: rgba(15, 23, 42, 0.92) !important;
+  color: #F8FAFC !important;
+  border: 1.5px solid #38BDF8 !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35) !important;
+}
+
+body.theme-doodle-skeuomorphic #blindCameraStageContainer #safetyLevelBadge {
+  background-color: #FEF3C7 !important;
+  color: #78350F !important;
+  border: 1.5px solid #B45309 !important;
+}
+
+/* --- 23C. ROBOT AVATAR 3D (#workspaceAvatarHero) --- */
+body.theme-doodle-skeuomorphic .avatar-hero-card {
+  background-color: #FFFFFF !important;
+  border: 2.5px solid #1E293B !important;
+  box-shadow: 0 5px 0 #1E293B, 0 12px 24px rgba(15, 23, 42, 0.1) !important;
+  color: #0F172A !important;
+}
+
+body.theme-doodle-skeuomorphic .hero-pose-pill {
+  background-color: #E0F2FE !important;
+  border: 2px solid #0369A1 !important;
+  color: #0C4A6E !important;
+  font-weight: 800 !important;
+}
+
+body.theme-doodle-skeuomorphic .hero-canvas-wrapper {
+  background: radial-gradient(circle at 50% 45%, #1E293B, #0F172A 85%) !important;
+  border: 2.5px solid #1E293B !important;
+  box-shadow: 0 4px 0 #1E293B !important;
+}
+
+body.theme-doodle-skeuomorphic .hero-controls-bar,
+body.theme-doodle-skeuomorphic .hero-nlp-box {
+  background-color: #FAF7F0 !important;
+  border: 2px solid #1E293B !important;
+  border-radius: 16px !important;
+  padding: 0.85rem 1.1rem !important;
+  box-shadow: inset 1px 2px 3px rgba(15, 23, 42, 0.08) !important;
+}
+
+.hero-nlp-title {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--primary-cyan);
+  margin-bottom: 0.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.hero-nlp-input-row {
+  display: flex;
+  gap: 0.55rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+body.theme-doodle-skeuomorphic .hero-phrase-hint {
+  color: #334155 !important;
+  font-weight: 600 !important;
+}
+
+/* Unified Doodle Text Inputs & Modal Inputs */
+.doodle-text-input {
+  width: 100%;
+  flex: 1 1 220px;
+  min-height: 44px;
+  padding: 0.6rem 0.9rem;
+  border-radius: 12px;
+  border: 2px solid #1E293B;
+  background-color: #FFFFFF;
+  color: #0F172A;
+  font-size: 0.88rem;
+  font-weight: 600;
+  outline: none;
+}
+
+.doodle-text-input::placeholder {
+  color: #475569;
+  opacity: 1;
+}
+
+.doodle-text-input:focus-visible {
+  outline: 3px solid #0284C7;
+  outline-offset: 2px;
+}
+

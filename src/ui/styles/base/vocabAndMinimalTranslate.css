@@ -1,0 +1,285 @@
+/* ==========================================================================
+   VOCAB EXPLORER (KHO TỪ ĐIỂN VSL TRỰC QUAN DƯỚI CAMERA)
+   ========================================================================== */
+.vocab-explorer-deck {
+  margin-top: 1rem;
+  background: var(--bg-glass-card);
+  border: 1px solid var(--border-glass);
+  border-radius: 18px;
+  padding: 1rem 1.15rem;
+  box-shadow: var(--shadow-clay);
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.vocab-explorer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  border-bottom: 1px solid var(--border-glass);
+  padding-bottom: 0.65rem;
+}
+
+.vocab-explorer-title-box {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.vocab-explorer-heading {
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: var(--text-main);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.vocab-explorer-sub {
+  font-size: 0.7rem;
+  color: var(--text-sub);
+}
+
+.vocab-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: rgba(0, 0, 0, 0.15);
+  border: 1px solid var(--border-glass);
+  border-radius: var(--radius-pill);
+  padding: 0.35rem 0.75rem;
+  width: 240px;
+}
+
+.vocab-search-input {
+  background: transparent;
+  border: none;
+  outline: none;
+  font-size: 0.75rem;
+  color: var(--text-main);
+  width: 100%;
+}
+.vocab-search-input::placeholder {
+  color: var(--text-sub);
+}
+
+.vocab-category-chips {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  overflow-x: auto;
+  padding-bottom: 0.25rem;
+  scrollbar-width: none;
+}
+.vocab-category-chips::-webkit-scrollbar {
+  display: none;
+}
+
+.vocab-cat-btn {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-glass);
+  color: var(--text-sub);
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+
+.vocab-cat-btn:hover {
+  background: rgba(14, 165, 233, 0.15);
+  color: var(--primary-cyan);
+  border-color: var(--primary-cyan);
+}
+
+.vocab-cat-btn.active {
+  background: var(--primary-cyan);
+  color: #070B14;
+  font-weight: 700;
+  border-color: var(--primary-cyan);
+  box-shadow: 0 0 12px rgba(14, 165, 233, 0.35);
+}
+
+.vocab-cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 0.65rem;
+  max-height: 280px;
+  overflow-y: auto;
+  padding-right: 0.35rem;
+  scrollbar-width: thin;
+}
+
+.vocab-sentence-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-glass);
+  border-radius: 12px;
+  padding: 0.65rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  transition: all 0.2s;
+}
+
+.vocab-sentence-card:hover {
+  transform: translateY(-2px);
+  border-color: rgba(14, 165, 233, 0.4);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.vocab-sentence-card.urgent {
+  border-color: rgba(239, 68, 68, 0.4);
+  background: rgba(239, 68, 68, 0.05);
+}
+
+.vocab-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.64rem;
+}
+
+.vocab-cat-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  color: var(--primary-cyan);
+  font-weight: 700;
+}
+
+.vocab-gesture-tag {
+  color: var(--text-sub);
+  font-size: 0.62rem;
+  background: rgba(255, 255, 255, 0.06);
+  padding: 0.1rem 0.4rem;
+  border-radius: 4px;
+}
+
+.vocab-card-text {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-main);
+  line-height: 1.35;
+}
+
+.vocab-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 0.35rem;
+  border-top: 1px dashed rgba(255, 255, 255, 0.08);
+}
+
+.vocab-btn-action {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 0.3rem 0.45rem;
+  border-radius: 6px;
+  cursor: pointer;
+  border: none;
+  transition: all 0.15s;
+}
+
+.vocab-btn-action.btn-speak {
+  background: rgba(16, 185, 129, 0.15);
+  color: var(--accent-green);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+.vocab-btn-action.btn-speak:hover {
+  background: rgba(16, 185, 129, 0.3);
+}
+
+.vocab-btn-action.btn-select {
+  background: rgba(14, 165, 233, 0.15);
+  color: var(--primary-cyan);
+  border: 1px solid rgba(14, 165, 233, 0.3);
+}
+.vocab-btn-action.btn-select:hover {
+  background: rgba(14, 165, 233, 0.3);
+}
+
+.vocab-empty-notice {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 1.5rem;
+  color: var(--text-sub);
+  font-size: 0.78rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+/* ================================================================
+   CHẾ ĐỘ DỊCH TỐI GIẢN (POV · NÓI & QUAN SÁT ĐỐI DIỆN)
+   Chỉ hiển thị Camera Full HD 1080p và Chữ phụ đề lớn những gì cần nói
+================================================================ */
+#workspaceTranslate.clean-subtitle-mode {
+  grid-template-columns: minmax(0, 60fr) minmax(0, 40fr);
+  max-width: 1480px;
+  margin: 0 auto;
+  align-items: start;
+}
+
+@media (max-width: 1023px) {
+  #workspaceTranslate.clean-subtitle-mode {
+    grid-template-columns: 1fr;
+  }
+}
+
+#workspaceTranslate.clean-subtitle-mode #vocabExplorerContainer,
+#workspaceTranslate.clean-subtitle-mode #cardKineticWaveform,
+#workspaceTranslate.clean-subtitle-mode #avatarPanel,
+#workspaceTranslate.clean-subtitle-mode #cardDialogueLog,
+#workspaceTranslate.clean-subtitle-mode #mobileTranslateSubtabs,
+#workspaceTranslate.clean-subtitle-mode .predict-section,
+#workspaceTranslate.clean-subtitle-mode .trans-metrics-row,
+#workspaceTranslate.clean-subtitle-mode .camera-telemetry-strip {
+  display: none !important;
+}
+
+#workspaceTranslate.clean-subtitle-mode .translation-panel {
+  margin-top: 0;
+  width: 100%;
+}
+
+@media (max-width: 1023px) {
+  #workspaceTranslate.clean-subtitle-mode .translation-panel {
+    margin-top: 0.75rem;
+  }
+}
+
+#workspaceTranslate.clean-subtitle-mode .translation-card {
+  background: var(--bg-surface, #FFFFFF);
+  border: 2px solid var(--ink-primary, #1E293B);
+  border-radius: 20px;
+  padding: 1.35rem 1.5rem;
+  text-align: left;
+  box-shadow: var(--card-physical-shadow, 0 4px 0 #1E293B);
+}
+
+#workspaceTranslate.clean-subtitle-mode .trans-main-text {
+  font-size: 1.95rem;
+  font-weight: 900;
+  color: var(--ink-primary, #0F172A);
+  line-height: 1.25;
+  margin-bottom: 0.45rem;
+  letter-spacing: -0.01em;
+}
+
+#workspaceTranslate.clean-subtitle-mode #sentenceFullText {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink-primary, #0F172A);
+  line-height: 1.45;
+}

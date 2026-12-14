@@ -1,0 +1,125 @@
+.mc-device-status {
+  font-size: 0.8rem;
+  color: #334155;
+  line-height: 1.7;
+}
+
+.mc-stat-val {
+  color: #0F172A;
+}
+
+.mc-stat-ok {
+  color: #15803D;
+}
+
+.mc-stat-err {
+  color: #B91C1C;
+}
+
+.mc-disconnect-btn {
+  width: 100%;
+  min-height: 42px;
+  margin-top: 0.5rem;
+  background-color: #FEE2E2;
+  border: 2px solid #B91C1C;
+  border-radius: 10px;
+  color: #7F1D1D;
+  padding: 0.6rem;
+  font-size: 0.86rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+/* Dark Chalkboard Parity for ESP32 SignCam Controller Widget */
+html.dark .mc-root,
+body.theme-dark .mc-root,
+body.theme-chalkboard .mc-root {
+  background-color: #161B22;
+  color: #F8FAFC;
+  border-color: #475569;
+  box-shadow: 0 4px 0 #0D1117;
+}
+
+html.dark .mc-title,
+html.dark .mc-stat-val,
+body.theme-dark .mc-title,
+body.theme-dark .mc-stat-val,
+body.theme-chalkboard .mc-title,
+body.theme-chalkboard .mc-stat-val {
+  color: #F8FAFC;
+}
+
+html.dark .mc-status-text,
+html.dark .mc-card,
+html.dark .mc-action-tile,
+body.theme-dark .mc-status-text,
+body.theme-dark .mc-card,
+body.theme-dark .mc-action-tile,
+body.theme-chalkboard .mc-status-text,
+body.theme-chalkboard .mc-card,
+body.theme-chalkboard .mc-action-tile {
+  background-color: #21262D;
+  color: #F8FAFC;
+  border-color: #475569;
+}
+
+html.dark .mc-label,
+html.dark .mc-stream-header,
+html.dark .mc-action-sub,
+html.dark .mc-device-status,
+html.dark .mc-empty-msg,
+body.theme-dark .mc-label,
+body.theme-dark .mc-stream-header,
+body.theme-dark .mc-action-sub,
+body.theme-dark .mc-device-status,
+body.theme-dark .mc-empty-msg,
+body.theme-chalkboard .mc-label,
+body.theme-chalkboard .mc-stream-header,
+body.theme-chalkboard .mc-action-sub,
+body.theme-chalkboard .mc-device-status,
+body.theme-chalkboard .mc-empty-msg {
+  color: #CBD5E1;
+}
+
+html.dark .mc-input,
+html.dark .mc-scan-btn,
+html.dark .mc-res-btn,
+body.theme-dark .mc-input,
+body.theme-dark .mc-scan-btn,
+body.theme-dark .mc-res-btn,
+body.theme-chalkboard .mc-input,
+body.theme-chalkboard .mc-scan-btn,
+body.theme-chalkboard .mc-res-btn {
+  background-color: #0F172A;
+  color: #F8FAFC;
+  border-color: #475569;
+}
+
+html.dark .mc-res-btn.active,
+html.dark .mc-connect-btn,
+body.theme-dark .mc-res-btn.active,
+body.theme-dark .mc-connect-btn,
+body.theme-chalkboard .mc-res-btn.active,
+body.theme-chalkboard .mc-connect-btn {
+  background-color: #0369A1;
+  color: #FFFFFF;
+  border-color: #38BDF8;
+}
+
+html.dark .mc-action-tile.mc-action-danger,
+html.dark .mc-disconnect-btn,
+body.theme-dark .mc-action-tile.mc-action-danger,
+body.theme-dark .mc-disconnect-btn,
+body.theme-chalkboard .mc-action-tile.mc-action-danger,
+body.theme-chalkboard .mc-disconnect-btn {
+  background-color: #7F1D1D;
+  color: #FEE2E2;
+  border-color: #F87171;
+}
+
+html.dark .mc-action-tile.mc-action-danger .mc-action-sub,
+body.theme-dark .mc-action-tile.mc-action-danger .mc-action-sub,
+body.theme-chalkboard .mc-action-tile.mc-action-danger .mc-action-sub {
+  color: #FEE2E2;
+}
+

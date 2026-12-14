@@ -1,0 +1,266 @@
+/* ==========================================================================
+   APP SHELL & SIDEBAR NAVIGATION (luyentu.com style)
+   ========================================================================== */
+.app-shell {
+  display: flex;
+  width: 100vw;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow-x: hidden;
+}
+
+.app-sidebar {
+  width: 250px;
+  min-width: 250px;
+  background: var(--bg-surface);
+  border-right: 1px solid var(--border-glass);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  height: 100dvh;
+  overflow-y: auto;
+  padding: 1.25rem 0.95rem;
+  z-index: 50;
+  box-shadow: 2px 0 16px rgba(0, 0, 0, 0.04);
+}
+
+.sidebar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--border-glass);
+  margin-bottom: 1rem;
+}
+
+.brand-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-main);
+  letter-spacing: -0.02em;
+}
+
+.brand-subtitle {
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: var(--primary-cyan);
+  background: rgba(34, 211, 238, 0.12);
+  padding: 0.1rem 0.45rem;
+  border-radius: 99px;
+  display: inline-block;
+  margin-top: 0.15rem;
+}
+
+.sidebar-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  flex: 1;
+}
+
+.sidebar-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border-radius: 14px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  font-family: var(--font-family);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  text-align: left;
+}
+
+.sidebar-nav-item:hover {
+  background: rgba(34, 211, 238, 0.08);
+  color: var(--text-main);
+  transform: translateX(3px);
+}
+
+.sidebar-nav-item.active {
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.15), rgba(139, 92, 246, 0.15));
+  color: var(--primary-cyan);
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(34, 211, 238, 0.15);
+}
+
+.nav-icon {
+  font-size: 20px;
+}
+.icon-cyan { color: #0284c7; }
+.icon-purple { color: #8b5cf6; }
+.icon-teal { color: #0d9488; }
+.icon-amber { color: #f59e0b; }
+.icon-rose { color: #f43f5e; }
+.icon-emerald { color: #10b981; }
+.icon-indigo { color: #6366f1; }
+.icon-slate { color: #64748b; }
+
+.nav-hub-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.25;
+}
+.font-bold {
+  font-weight: 700 !important;
+}
+.nav-subtext {
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  opacity: 0.85;
+}
+.sidebar-nav-item.active .nav-subtext {
+  color: var(--primary-cyan);
+  opacity: 0.95;
+}
+
+.nav-pill-badge {
+  margin-left: auto;
+  font-size: 0.62rem;
+  font-weight: 700;
+  padding: 0.15rem 0.45rem;
+  border-radius: 99px;
+  background: rgba(139, 92, 246, 0.15);
+  color: var(--accent-purple);
+}
+
+.nav-pill-badge.hot {
+  background: linear-gradient(135deg, #ef4444, #f43f5e);
+  color: #fff;
+}
+
+.sidebar-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-glass);
+}
+
+.sidebar-action-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  width: 100%;
+  padding: 0.55rem 0.85rem;
+  border-radius: 12px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid var(--border-glass);
+}
+
+.cam-toggle-btn {
+  background: rgba(34, 211, 238, 0.1);
+  color: var(--primary-cyan);
+  border-color: rgba(34, 211, 238, 0.3);
+}
+.cam-toggle-btn.paused {
+  background: rgba(239, 68, 68, 0.1);
+  color: var(--accent-rose);
+  border-color: rgba(239, 68, 68, 0.3);
+}
+
+.sidebar-font-scaler {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.35rem 0.5rem;
+  background: var(--bg-surface-high);
+  border-radius: 12px;
+  border: 1px solid var(--border-glass);
+}
+.font-scaler-label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-sub);
+}
+.font-btns-group {
+  display: flex;
+  gap: 0.2rem;
+}
+.btn-font-scale {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-main);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s ease;
+}
+.btn-font-scale:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+.btn-font-scale.active {
+  background: var(--primary-cyan);
+  color: #fff;
+  box-shadow: 0 2px 6px rgba(34, 211, 238, 0.4);
+}
+
+.sidebar-quick-row {
+  display: flex;
+  gap: 0.5rem;
+}
+.sidebar-chip-toggle {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.35rem;
+  padding: 0.45rem;
+  border-radius: 10px;
+  background: var(--bg-surface-high);
+  border: 1px solid var(--border-glass);
+  color: var(--text-main);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.sidebar-chip-toggle:hover {
+  border-color: var(--primary-cyan);
+}
+
+.sidebar-profile-card {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.55rem 0.75rem;
+  background: var(--bg-surface-high);
+  border-radius: 12px;
+  border: 1px solid var(--border-glass);
+}
+.profile-avatar {
+  color: var(--accent-purple);
+  display: flex;
+  align-items: center;
+}
+.profile-name {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+.profile-coins {
+  font-size: 0.68rem;
+  color: var(--text-sub);
+}
+

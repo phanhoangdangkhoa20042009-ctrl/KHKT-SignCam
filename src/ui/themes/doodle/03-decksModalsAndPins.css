@@ -1,0 +1,183 @@
+/* 7. RIGHT INTELLIGENCE DECK — HAND-SKETCHED NOTEBOOK */
+body.theme-doodle-skeuomorphic .workspace-card,
+body.theme-doodle-skeuomorphic .glass-panel,
+body.theme-doodle-skeuomorphic .bento-card,
+body.theme-doodle-skeuomorphic .radar-card,
+body.theme-doodle-skeuomorphic .voiceover-box {
+  background-color: #FFFFFF !important;
+  border: 2.5px solid var(--ink-primary) !important;
+  border-radius: 16px !important;
+  box-shadow: var(--card-physical-shadow) !important;
+  position: relative !important;
+}
+
+/* Live Translated Sentence Box — Taped Index Card */
+body.theme-doodle-skeuomorphic .voiceover-box {
+  background-color: #FFFFFF !important;
+  border: 2.5px solid var(--ink-primary) !important;
+  transform: rotate(0.4deg);
+}
+
+body.theme-doodle-skeuomorphic .voiceover-box::before {
+  content: 'BẢN DỊCH VSL';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-1deg);
+  width: 120px;
+  height: 22px;
+  background: rgba(254, 240, 138, 0.9);
+  border-left: 2px dashed rgba(180, 140, 60, 0.6);
+  border-right: 2px dashed rgba(180, 140, 60, 0.6);
+  box-shadow: 0 1px 3px rgba(0,0,0,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  color: #78350F;
+  letter-spacing: 0.05em;
+  z-index: 5;
+}
+
+body.theme-doodle-skeuomorphic #detectedText {
+  font-family: var(--font-display) !important;
+  font-weight: 900 !important;
+  color: var(--ink-primary) !important;
+  font-size: 1.55rem !important;
+  line-height: 1.35 !important;
+  text-decoration: underline;
+  text-decoration-style: wavy;
+  text-decoration-color: var(--accent-orange);
+  text-decoration-thickness: 2px;
+}
+
+/* Quick Speech Reply Doodle Push-Chips */
+body.theme-doodle-skeuomorphic .quick-speech-chip,
+body.theme-doodle-skeuomorphic .quick-reply-btn {
+  background-color: #FEF9C3 !important;
+  border: 2px solid var(--ink-primary) !important;
+  box-shadow: 0 3px 0 var(--ink-primary) !important;
+  border-radius: 12px !important;
+  color: var(--ink-primary) !important;
+  font-weight: 800 !important;
+  font-size: 0.85rem !important;
+  transition: all 0.08s ease !important;
+}
+
+body.theme-doodle-skeuomorphic .quick-speech-chip:hover,
+body.theme-doodle-skeuomorphic .quick-reply-btn:hover {
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 0 var(--ink-primary) !important;
+  background-color: #FEF08A !important;
+}
+
+body.theme-doodle-skeuomorphic .quick-speech-chip:active,
+body.theme-doodle-skeuomorphic .quick-reply-btn:active {
+  transform: translateY(2px) !important;
+  box-shadow: 0 1px 0 var(--ink-primary) !important;
+}
+
+/* 8. SPEECH TUTOR & LEARN MODES (PRACTICE DECK) */
+body.theme-doodle-skeuomorphic .tutor-gauge-circle {
+  filter: drop-shadow(0 4px 0 rgba(38, 61, 91, 0.2));
+}
+
+body.theme-doodle-skeuomorphic .guide-step-card {
+  background-color: #FFFFFF !important;
+  border: 2px solid var(--ink-primary) !important;
+  box-shadow: 0 3px 0 var(--ink-primary) !important;
+  border-radius: 12px !important;
+}
+
+body.theme-doodle-skeuomorphic .guide-step-card.active {
+  background-color: #E0F2FE !important;
+  border: 2.5px solid var(--ink-primary) !important;
+  box-shadow: inset 0 2px 4px rgba(38, 61, 91, 0.15), 0 1px 0 #FFF !important;
+}
+
+/* 9. BLIND ASSIST & SENSOR RADAR */
+body.theme-doodle-skeuomorphic .radar-card {
+  background-color: #FAF7F0 !important;
+  border: 3px solid var(--ink-primary) !important;
+  background-image: 
+    radial-gradient(circle, rgba(38,61,91,0.12) 1px, transparent 1px) !important;
+  background-size: 16px 16px !important;
+}
+
+body.theme-doodle-skeuomorphic .obstacle-threat-card {
+  background-color: #FEE2E2 !important;
+  border: 2px solid var(--accent-rose) !important;
+  box-shadow: 0 4px 0 var(--accent-rose) !important;
+  color: #7F1D1D !important;
+  border-radius: 12px !important;
+}
+
+/* 10. MODAL DIALOGS — INVENTOR'S BLUEPRINT SCHEMATIC */
+body.theme-doodle-skeuomorphic .modal-dialog {
+  background-color: #FAF7F0 !important;
+  border: 4px solid var(--ink-primary) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 16px 0 var(--ink-primary), 0 24px 48px rgba(38, 61, 91, 0.35) !important;
+}
+
+body.theme-doodle-skeuomorphic .modal-header {
+  border-bottom: 2px dashed rgba(38, 61, 91, 0.3) !important;
+}
+
+/* 11. TOAST NOTIFICATIONS — ROTATED STICKER NOTE */
+body.theme-doodle-skeuomorphic .toast-notification {
+  background-color: #FEF08A !important;
+  border: 2px solid var(--ink-primary) !important;
+  color: var(--ink-primary) !important;
+  box-shadow: 0 6px 0 var(--ink-primary), 0 8px 16px rgba(0,0,0,0.15) !important;
+  border-radius: 12px !important;
+  font-family: var(--font-sketch) !important;
+  font-size: 1.15rem !important;
+  font-weight: 700 !important;
+  transform: rotate(-1.5deg);
+}
+
+/* 12. RESPONSIVE TOUCH & MOBILE OPTIMIZATIONS */
+@media (max-width: 768px) {
+  body.theme-doodle-skeuomorphic .tactile-button-3d,
+  body.theme-doodle-skeuomorphic .btn-primary,
+  body.theme-doodle-skeuomorphic .sidebar-nav-item {
+    box-shadow: 0 3px 0 var(--ink-primary) !important;
+  }
+  body.theme-doodle-skeuomorphic .tactile-button-3d:active,
+  body.theme-doodle-skeuomorphic .btn-primary:active,
+  body.theme-doodle-skeuomorphic .sidebar-nav-item:active {
+    transform: translateY(2px) !important;
+    box-shadow: 0 1px 0 var(--ink-primary) !important;
+  }
+}
+
+/* ==========================================================================
+   13. CORNER SCREW STUDS & WASHI TAPE PINS
+   ========================================================================== */
+.card-screw-tl { position: absolute; top: 12px; left: 14px; z-index: 3; }
+.card-screw-tr { position: absolute; top: 12px; right: 14px; z-index: 3; }
+.card-screw-bl { position: absolute; bottom: 12px; left: 14px; z-index: 3; }
+.card-screw-br { position: absolute; bottom: 12px; right: 14px; z-index: 3; }
+
+.dsp-screw-tl { position: absolute; top: 16px; left: 16px; z-index: 3; }
+.dsp-screw-tr { position: absolute; top: 16px; right: 16px; z-index: 3; }
+.dsp-screw-bl { position: absolute; bottom: 16px; left: 16px; z-index: 3; }
+.dsp-screw-br { position: absolute; bottom: 16px; right: 16px; z-index: 3; }
+
+.card-tape-header {
+  position: absolute;
+  top: -11px;
+  left: 36px;
+  padding: 3px 14px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  transform: rotate(-1deg);
+  z-index: 4;
+  border-radius: 2px;
+}
+

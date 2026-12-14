@@ -1,0 +1,251 @@
+/* --- 23H. DARK / CHALKBOARD HARMONY OVERRIDES --- */
+html.dark body.theme-doodle-skeuomorphic,
+body.theme-chalkboard,
+body.theme-dark {
+  --bg-glass-1: #21262D !important;
+  --bg-glass-2: #21262D !important;
+  --bg-glass-card: #21262D !important;
+  --border-glass: #475569 !important;
+  --border-glass-bright: #64748B !important;
+  --primary-cyan: #38BDF8 !important;
+  --accent-green: #4ADE80 !important;
+  --accent-amber: #FBBF24 !important;
+  --accent-rose: #FB7185 !important;
+  --accent-purple: #C084FC !important;
+  --accent-orange: #FB923C !important;
+}
+
+html.dark .btn-primary,
+html.dark .btn-primary-action,
+html.dark .hero-ctrl-btn.primary,
+body.theme-dark .btn-primary,
+body.theme-dark .btn-primary-action,
+body.theme-dark .hero-ctrl-btn.primary,
+body.theme-chalkboard .btn-primary,
+body.theme-chalkboard .btn-primary-action,
+body.theme-chalkboard .hero-ctrl-btn.primary {
+  background: #0284C7 !important;
+  background-color: #0284C7 !important;
+  color: #FFFFFF !important;
+  border: 2px solid #38BDF8 !important;
+  box-shadow: 0 3px 0 #0C4A6E !important;
+}
+
+html.dark .translation-card,
+html.dark .waveform-card,
+html.dark .avatar-panel,
+html.dark .avatar-hero-card,
+html.dark .blind-radar-stage,
+html.dark .warning-cards-container,
+html.dark .finder-voice-container,
+html.dark .audio-sign-tutor-card,
+html.dark .modal-card,
+body.theme-dark .translation-card,
+body.theme-dark .waveform-card,
+body.theme-dark .avatar-panel,
+body.theme-dark .avatar-hero-card,
+body.theme-dark .blind-radar-stage,
+body.theme-dark .warning-cards-container,
+body.theme-dark .finder-voice-container,
+body.theme-dark .audio-sign-tutor-card,
+body.theme-dark .modal-card,
+body.theme-chalkboard .translation-card,
+body.theme-chalkboard .waveform-card,
+body.theme-chalkboard .avatar-panel,
+body.theme-chalkboard .avatar-hero-card,
+body.theme-chalkboard .blind-radar-stage,
+body.theme-chalkboard .warning-cards-container,
+body.theme-chalkboard .finder-voice-container,
+body.theme-chalkboard .audio-sign-tutor-card,
+body.theme-chalkboard .modal-card {
+  background-color: #21262D !important;
+  border-color: #475569 !important;
+  color: #F8FAFC !important;
+}
+
+html.dark .doodle-text-input,
+body.theme-dark .doodle-text-input,
+body.theme-chalkboard .doodle-text-input {
+  background-color: #0F172A !important;
+  color: #F8FAFC !important;
+  border-color: #475569 !important;
+}
+
+html.dark .doodle-text-input::placeholder,
+body.theme-dark .doodle-text-input::placeholder,
+body.theme-chalkboard .doodle-text-input::placeholder {
+  color: #94A3B8 !important;
+}
+
+html.dark .sentence-box,
+html.dark .hero-controls-bar,
+html.dark .hero-nlp-box,
+html.dark .blind-active-modules-bar,
+html.dark .settings-hardware-subcard,
+body.theme-dark .sentence-box,
+body.theme-dark .hero-controls-bar,
+body.theme-dark .hero-nlp-box,
+body.theme-dark .blind-active-modules-bar,
+body.theme-dark .settings-hardware-subcard,
+body.theme-chalkboard .sentence-box,
+body.theme-chalkboard .hero-controls-bar,
+body.theme-chalkboard .hero-nlp-box,
+body.theme-chalkboard .blind-active-modules-bar,
+body.theme-chalkboard .settings-hardware-subcard {
+  background-color: #161B22 !important;
+  border-color: #475569 !important;
+  color: #F8FAFC !important;
+}
+
+html.dark .sentence-box-header,
+html.dark .guide-heading-info,
+body.theme-dark .sentence-box-header,
+body.theme-dark .guide-heading-info,
+body.theme-chalkboard .sentence-box-header,
+body.theme-chalkboard .guide-heading-info {
+  color: #38BDF8 !important;
+}
+
+html.dark .guide-heading-warm,
+body.theme-dark .guide-heading-warm,
+body.theme-chalkboard .guide-heading-warm {
+  color: #FBBF24 !important;
+}
+
+html.dark .sentence-full-text,
+html.dark .modal-card h3,
+body.theme-dark .sentence-full-text,
+body.theme-dark .modal-card h3,
+body.theme-chalkboard .sentence-full-text,
+body.theme-chalkboard .modal-card h3 {
+  color: #F8FAFC !important;
+}
+
+html.dark .blind-status-pill.pill-info,
+body.theme-dark .blind-status-pill.pill-info,
+body.theme-chalkboard .blind-status-pill.pill-info {
+  background-color: #0C4A6E !important;
+  color: #E0F2FE !important;
+  border-color: #38BDF8 !important;
+}
+
+html.dark .blind-status-pill.pill-warning,
+body.theme-dark .blind-status-pill.pill-warning,
+body.theme-chalkboard .blind-status-pill.pill-warning {
+  background-color: #78350F !important;
+  color: #FEF3C7 !important;
+  border-color: #F59E0B !important;
+}
+
+html.dark .blind-status-pill.pill-success,
+html.dark .blind-detector-chip.is-enabled,
+body.theme-dark .blind-status-pill.pill-success,
+body.theme-dark .blind-detector-chip.is-enabled,
+body.theme-chalkboard .blind-status-pill.pill-success,
+body.theme-chalkboard .blind-detector-chip.is-enabled {
+  background-color: #14532D !important;
+  color: #DCFCE7 !important;
+  border-color: #22C55E !important;
+}
+
+html.dark .blind-detector-chip.is-disabled,
+body.theme-dark .blind-detector-chip.is-disabled,
+body.theme-chalkboard .blind-detector-chip.is-disabled {
+  background-color: #1E293B !important;
+  color: #CBD5E1 !important;
+  border-color: #475569 !important;
+}
+
+html.dark .blind-status-pill.pill-voice,
+body.theme-dark .blind-status-pill.pill-voice,
+body.theme-chalkboard .blind-status-pill.pill-voice {
+  background-color: #4C1D95 !important;
+  color: #F3E8FF !important;
+  border-color: #A855F7 !important;
+}
+
+html.dark .speech-cat-tabs-strip .candy-card,
+body.theme-dark .speech-cat-tabs-strip .candy-card,
+body.theme-chalkboard .speech-cat-tabs-strip .candy-card {
+  background: #161B22 !important;
+  color: #F8FAFC !important;
+  border: 2px solid #475569 !important;
+  box-shadow: 0 3px 0 #0D1117 !important;
+}
+
+html.dark .speech-cat-tabs-strip .candy-card-title,
+html.dark .speech-cat-tabs-strip .candy-card-icon,
+body.theme-dark .speech-cat-tabs-strip .candy-card-title,
+body.theme-dark .speech-cat-tabs-strip .candy-card-icon,
+body.theme-chalkboard .speech-cat-tabs-strip .candy-card-title,
+body.theme-chalkboard .speech-cat-tabs-strip .candy-card-icon {
+  color: #F8FAFC !important;
+}
+
+html.dark .speech-cat-tabs-strip .candy-card-sub,
+body.theme-dark .speech-cat-tabs-strip .candy-card-sub,
+body.theme-chalkboard .speech-cat-tabs-strip .candy-card-sub {
+  color: #CBD5E1 !important;
+}
+
+html.dark .speech-cat-tabs-strip .candy-badge,
+body.theme-dark .speech-cat-tabs-strip .candy-badge,
+body.theme-chalkboard .speech-cat-tabs-strip .candy-badge {
+  background: #21262D !important;
+  color: #38BDF8 !important;
+  border-color: #38BDF8 !important;
+}
+
+html.dark .speech-cat-tabs-strip .candy-card.active,
+body.theme-dark .speech-cat-tabs-strip .candy-card.active,
+body.theme-chalkboard .speech-cat-tabs-strip .candy-card.active {
+  background: #0284C7 !important;
+  border-color: #38BDF8 !important;
+  color: #FFFFFF !important;
+}
+
+html.dark .app-toast,
+body.theme-dark .app-toast,
+body.theme-chalkboard .app-toast {
+  background-color: #1E293B !important;
+  color: #F8FAFC !important;
+  border-color: #38BDF8 !important;
+}
+
+html.dark #workspaceBlind .mode-tab-btn,
+body.theme-dark #workspaceBlind .mode-tab-btn,
+body.theme-chalkboard #workspaceBlind .mode-tab-btn {
+  background-color: #161B22 !important;
+  color: #F8FAFC !important;
+  border: 1.5px solid #475569 !important;
+}
+
+html.dark #workspaceBlind .mode-tab-btn.active,
+body.theme-dark #workspaceBlind .mode-tab-btn.active,
+body.theme-chalkboard #workspaceBlind .mode-tab-btn.active {
+  background: #0284C7 !important;
+  color: #FFFFFF !important;
+  border-color: #38BDF8 !important;
+}
+
+html.dark .dock-volume-group,
+body.theme-dark .dock-volume-group,
+body.theme-chalkboard .dock-volume-group {
+  background-color: #161B22 !important;
+  border-color: #475569 !important;
+}
+
+html.dark .dock-volume-badge,
+body.theme-dark .dock-volume-badge,
+body.theme-chalkboard .dock-volume-badge {
+  color: #38BDF8 !important;
+}
+
+html.dark #settingsConnectionGuideCard code,
+body.theme-dark #settingsConnectionGuideCard code,
+body.theme-chalkboard #settingsConnectionGuideCard code {
+  background-color: #0F172A;
+  color: #38BDF8;
+  border-color: #475569;
+}
+

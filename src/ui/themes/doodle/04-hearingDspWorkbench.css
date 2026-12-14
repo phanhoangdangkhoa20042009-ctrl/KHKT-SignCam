@@ -1,0 +1,297 @@
+/* ==========================================================================
+   14. ANALOG DSP HEARING ASSIST WORKBENCH (#workspaceHearing)
+   ========================================================================== */
+#workspaceHearing {
+  display: flex;
+  flex-direction: column;
+  padding: 1.5rem 1.25rem;
+  max-width: 920px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.dsp-console-chassis {
+  background: #FFFFFF;
+  border: 3px solid var(--ink-primary);
+  border-radius: 24px;
+  box-shadow: 0 8px 0 var(--ink-primary), 0 16px 32px rgba(38, 61, 91, 0.16);
+  padding: 2.25rem 2rem 2rem 2rem;
+  position: relative;
+  width: 100%;
+}
+
+.dsp-tape-label {
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  transform: translateX(-50%) rotate(0.4deg);
+  padding: 4px 18px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #78350F;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  z-index: 5;
+}
+
+.dsp-console-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px dashed rgba(38, 61, 91, 0.25);
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.dsp-header-left {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.dsp-analog-badge {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(135deg, #10B981, #059669);
+  border: 2px solid var(--ink-primary);
+  box-shadow: 0 4px 0 var(--ink-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FFFFFF;
+  flex-shrink: 0;
+}
+
+.dsp-console-title {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: var(--ink-primary);
+  margin-bottom: 0.2rem;
+}
+
+.dsp-console-subtitle {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  line-height: 1.4;
+}
+
+.dsp-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.4rem 0.85rem;
+  background: #DCFCE7;
+  border: 1.5px solid #16A34A;
+  border-radius: 99px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #166534;
+  box-shadow: 0 2px 0 #16A34A;
+}
+
+.dsp-status-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #16A34A;
+  box-shadow: 0 0 8px #16A34A;
+  animation: pulse 1.6s infinite;
+}
+
+.dsp-slider-chassis {
+  background-color: var(--bg-tray);
+  border: 2px solid var(--ink-primary);
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.5rem;
+  box-shadow: inset 2px 3px 6px rgba(38, 61, 91, 0.16), 0 1px 0 #FFFFFF;
+}
+
+.dsp-slider-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.dsp-slider-label {
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.dsp-gain-display {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: #FFFFFF;
+  border: 2px solid var(--ink-primary);
+  border-radius: 8px;
+  padding: 0.25rem 0.75rem;
+  box-shadow: 0 2px 0 var(--ink-primary);
+}
+
+.dsp-gain-needle {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.dsp-gain-value {
+  font-family: var(--font-mono);
+  font-size: 1.25rem;
+  font-weight: 900;
+  color: #16A34A;
+}
+
+.dsp-range-wrapper {
+  padding: 0.5rem 0;
+}
+
+.dsp-range-control {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 12px;
+  background: #E2E8F0;
+  border: 2px solid var(--ink-primary);
+  border-radius: 99px;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.25);
+  outline: none;
+  margin: 0.5rem 0;
+  cursor: pointer;
+}
+
+.dsp-range-control::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #FFFFFF 0%, #E2E8F0 50%, #94A3B8 100%);
+  border: 2.5px solid var(--ink-primary);
+  box-shadow: 0 4px 0 var(--ink-primary), 0 6px 12px rgba(0, 0, 0, 0.2);
+  cursor: grab;
+  transition: transform 0.08s ease;
+}
+
+.dsp-range-control::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+
+.dsp-range-control::-webkit-slider-thumb:active {
+  transform: scale(0.95);
+  cursor: grabbing;
+  box-shadow: 0 1px 0 var(--ink-primary);
+}
+
+.dsp-slider-scale {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin-top: 0.35rem;
+}
+
+.dsp-modules-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (max-width: 768px) {
+  .dsp-modules-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dsp-module-card {
+  background: #FFFFFF;
+  border: 2px solid var(--ink-primary);
+  border-radius: 16px;
+  padding: 1.25rem;
+  box-shadow: 0 4px 0 var(--ink-primary);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.dsp-module-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.dsp-module-title {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 800;
+  color: var(--ink-primary);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.dsp-chip-active {
+  background: #DCFCE7;
+  color: #166534;
+  border: 1.5px solid #16A34A;
+  border-radius: 99px;
+  font-size: 0.65rem;
+  font-weight: 800;
+  padding: 0.15rem 0.55rem;
+  font-family: var(--font-mono);
+  box-shadow: 0 1px 0 #16A34A;
+}
+
+.dsp-module-desc {
+  font-size: 0.82rem;
+  color: var(--ink-muted);
+  line-height: 1.45;
+}
+
+.dsp-tech-spec {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--ink-primary);
+  background: #F8FAFC;
+  border: 1px dashed rgba(38, 61, 91, 0.35);
+  border-radius: 8px;
+  padding: 0.4rem 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.dsp-doodle-tip {
+  background: #FEF9C3;
+  border: 2px solid var(--ink-primary);
+  border-radius: 12px;
+  padding: 0.85rem 1rem;
+  box-shadow: 0 3px 0 var(--ink-primary);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #78350F;
+  line-height: 1.45;
+}
+
