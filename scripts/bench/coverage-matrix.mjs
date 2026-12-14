@@ -1,6 +1,6 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
-import { getBaselineDataset } from '../src/data/defaultDataset.js';
-import { VSL_161_LABELS } from '../src/domains/sign-recognition/signNetInference.js';
+import { getBaselineDataset } from '../../src/data/defaultDataset.js';
+import { VSL_161_LABELS } from '../../src/domains/sign-recognition/signNetInference.js';
 
 const STATIC_LABELS = ['chao_ban', 'tuyet_voi', 'dong_y', 'khong_dong_y', 'yeu_thuong', 'chien_thang', 'goi_cho_toi', 'chu_y'];
 const base = getBaselineDataset('pov');

@@ -1,4 +1,5 @@
 import os
+from pathlib import Path
 from PIL import Image, ImageFont, ImageDraw
 
 VIET_CHARS = (
@@ -51,7 +52,7 @@ for ch in VIET_CHARS:
 # Sort vietnamese glyphs by codepoint for fast binary search
 sorted_viet = sorted(viet_glyphs.items(), key=lambda x: x[0])
 
-out_path = os.path.abspath("firmware/include/vietnamese_font.h")
+out_path = str(Path(__file__).resolve().parents[2] / "firmware" / "include" / "vietnamese_font.h")
 
 with open(out_path, "w", encoding="utf-8") as f:
     f.write("""#pragma once

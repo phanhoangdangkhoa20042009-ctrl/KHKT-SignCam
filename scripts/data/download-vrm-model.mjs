@@ -1,6 +1,6 @@
 /**
  * Download VRM humanoid model from working sources
- * Usage: node scripts/download-vrm-model.mjs
+ * Usage: node scripts/data/download-vrm-model.mjs
  */
 
 import https from 'https';
@@ -12,7 +12,7 @@ import { fileURLToPath } from 'url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const VRM_DIR = path.join(__dirname, '..', 'public', 'models', 'avatar', 'vrm');
+const VRM_DIR = path.join(__dirname, '..', '..', 'public', 'models', 'avatar', 'vrm');
 const VRM_PATH = path.join(VRM_DIR, 'base.vrm');
 
 // Verified working VRM humanoid model URLs (correct GitHub raw paths)

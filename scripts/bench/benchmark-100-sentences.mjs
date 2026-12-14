@@ -8,8 +8,8 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { parseVietnameseToSignGloss } from '../src/conversation/vietnameseToSignParser.js';
-import { ThreeAvatarRenderer } from '../src/avatar/threeAvatarRenderer.js';
+import { parseVietnameseToSignGloss } from '../../src/conversation/vietnameseToSignParser.js';
+import { ThreeAvatarRenderer } from '../../src/avatar/threeAvatarRenderer.js';
 
 export const BENCHMARK_CATEGORIES = [
   { id: 'greetings_social', name: '1. Chào hỏi & Xã giao' },

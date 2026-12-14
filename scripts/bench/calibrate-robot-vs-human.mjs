@@ -8,15 +8,15 @@
  * `data/interim/vid33/*.npz` matched via `data/processed/local_33_videos_captions.json`.
  *
  * Usage:
- *   node scripts/calibrate-robot-vs-human.mjs --snapshot=before
- *   node scripts/calibrate-robot-vs-human.mjs --snapshot=after
+ *   node scripts/bench/calibrate-robot-vs-human.mjs --snapshot=before
+ *   node scripts/bench/calibrate-robot-vs-human.mjs --snapshot=after
  */
 
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import * as THREE from 'three';
-import { ThreeAvatarRenderer } from '../src/avatar/threeAvatarRenderer.js';
+import { ThreeAvatarRenderer } from '../../src/avatar/threeAvatarRenderer.js';
 
 const ROOT = process.cwd();
 const CAPTIONS_PATH = path.join(ROOT, 'data', 'processed', 'local_33_videos_captions.json');

@@ -11,7 +11,7 @@
  *   - Tier 3: Recognition trigger latency @ 30fps & 60fps + False-Positive & Quality Gate 3 safety suite
  *
  * Usage:
- *   node scripts/benchmark-3tier-latency.mjs [--out <path-to-json>]
+ *   node scripts/bench/benchmark-3tier-latency.mjs [--out <path-to-json>]
  */
 
 import fs from 'node:fs';
@@ -19,22 +19,22 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import esbuild from 'esbuild';
 
-import { PrimarySignerTracker } from '../src/vision/primarySignerTracker.js';
-import { FrameSource } from '../src/vision/frameSource.js';
-import { SkeletonRenderer } from '../src/ui/render/skeletonRenderer.js';
-import { CameraManager, CameraSourceType } from '../src/camera/cameraManager.js';
-import { extractPovFrameVector } from '../src/recognition/features/povFeatures.js';
-import { extractObserverFrameVector } from '../src/recognition/features/observerFeatures.js';
-import { calculateMotionEnergy, MotionSegmenter } from '../src/recognition/segmenter.js';
-import { DtwGestureClassifier } from '../src/recognition/dtwClassifier.js';
-import { PovPipeline } from '../src/recognition/pipelines/povPipeline.js';
-import { ObserverPipeline } from '../src/recognition/pipelines/observerPipeline.js';
-import { GestureSpamGuard } from '../src/utils/gestureSpamGuard.js';
-import { getBaselineDataset, VOCABULARY_DEFINITIONS } from '../src/data/defaultDataset.js';
+import { PrimarySignerTracker } from '../../src/vision/primarySignerTracker.js';
+import { FrameSource } from '../../src/vision/frameSource.js';
+import { SkeletonRenderer } from '../../src/ui/render/skeletonRenderer.js';
+import { CameraManager, CameraSourceType } from '../../src/camera/cameraManager.js';
+import { extractPovFrameVector } from '../../src/recognition/features/povFeatures.js';
+import { extractObserverFrameVector } from '../../src/recognition/features/observerFeatures.js';
+import { calculateMotionEnergy, MotionSegmenter } from '../../src/recognition/segmenter.js';
+import { DtwGestureClassifier } from '../../src/recognition/dtwClassifier.js';
+import { PovPipeline } from '../../src/recognition/pipelines/povPipeline.js';
+import { ObserverPipeline } from '../../src/recognition/pipelines/observerPipeline.js';
+import { GestureSpamGuard } from '../../src/utils/gestureSpamGuard.js';
+import { getBaselineDataset, VOCABULARY_DEFINITIONS } from '../../src/data/defaultDataset.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const REPO_ROOT = path.resolve(__dirname, '..');
+const REPO_ROOT = path.resolve(__dirname, '../..');
 
 // -------------------- CLI ARGS --------------------
 function parseArgs(argv) {

@@ -1,7 +1,7 @@
 /**
  * 🧪 SignCam DevTools Automated Test Runner (CDP & DOM Protocol Engine)
  * Tự động kiểm tra toàn bộ 40 chỉ số chất lượng của hệ sinh thái SignCam v2.9
- * Thực thi: node scripts/run-devtools-audit.mjs [--url=https://suachuadanhda-bnh.web.app/spa]
+ * Thực thi: node scripts/ops/run-devtools-audit.mjs [--url=https://suachuadanhda-bnh.web.app/spa]
  */
 
 import http from 'http';
@@ -12,7 +12,7 @@ import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
-const ROOT_DIR = path.resolve(__dirname, '..');
+const ROOT_DIR = path.resolve(__dirname, '../..');
 
 const TARGET_URL = process.argv.find(arg => arg.startsWith('--url='))?.split('=')[1] || 'https://suachuadanhda-bnh.web.app/spa';
 

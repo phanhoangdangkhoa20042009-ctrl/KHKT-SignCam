@@ -1,14 +1,15 @@
 /**
  * Kiem chung goi phat hanh: giai nen -> build -> test -> load dataset.
- * Usage: node scripts/verify-release-packages.mjs
+ * Usage: node scripts/build/verify-release-packages.mjs
  * Exit 0 = tat ca goi PASS, exit 1 = co goi FAIL.
  */
 import { existsSync, readFileSync, statSync, mkdirSync, rmSync, readdirSync } from 'node:fs';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { tmpdir } from 'node:os';
 import { execFileSync } from 'node:child_process';
 
-const root = process.cwd();
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const outDir = join(root, 'release');
 const cfg = JSON.parse(readFileSync(join(root, 'scripts/release-components.json'), 'utf8'));
 const workRoot = join(tmpdir(), 'signcam-release-verify');

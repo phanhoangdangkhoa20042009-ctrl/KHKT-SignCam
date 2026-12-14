@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Curated Skill Installer for KHKT-SignCam
-// Run: node scripts/install-skills.mjs
+// Run: node scripts/ops/install-skills.mjs
 // Installs Global Core (global) + Domain Packs (project .agents/skills/)
 
 import { execSync } from 'child_process';

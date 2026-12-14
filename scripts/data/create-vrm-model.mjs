@@ -1,6 +1,6 @@
 /**
  * Create a minimal VRM humanoid model programmatically
- * Usage: node scripts/create-vrm-model.mjs
+ * Usage: node scripts/data/create-vrm-model.mjs
  */
 
 import fs from 'fs';
@@ -13,7 +13,7 @@ import { GLTFExporter } from 'three/examples/jsm/exporters/GLTFExporter.js';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const VRM_DIR = path.join(__dirname, '..', 'public', 'models', 'avatar', 'vrm');
+const VRM_DIR = path.join(__dirname, '..', '..', 'public', 'models', 'avatar', 'vrm');
 const VRM_PATH = path.join(VRM_DIR, 'base.vrm');
 
 async function createMinimalVRM() {
@@ -186,7 +186,7 @@ function createBodyMesh() {
 
 async function main() {
   try {
-    const VRM_DIR = path.join(__dirname, '..', 'public', 'models', 'avatar', 'vrm');
+    const VRM_DIR = path.join(__dirname, '..', '..', 'public', 'models', 'avatar', 'vrm');
     const VRM_PATH = path.join(VRM_DIR, 'base.vrm');
     
     if (!fs.existsSync(VRM_DIR)) {

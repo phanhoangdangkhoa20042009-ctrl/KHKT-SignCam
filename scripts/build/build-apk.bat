@@ -1,12 +1,13 @@
 @echo off
 chcp 65001 > nul
+pushd "%~dp0..\.."
 echo ========================================================
 echo   🤖 SIGNCAM v2.9 - TRÌNH ĐÓNG GÓI TỰ ĐỘNG ANDROID APK
 echo ========================================================
 echo.
 
 echo [1/4] Đang đồng bộ thư viện WASM nội bộ...
-call node scripts/copy-wasm.mjs
+call node scripts/build/copy-wasm.mjs
 
 echo.
 echo [2/4] Đang build ứng dụng Web sạch (Vite Build)...
@@ -47,4 +48,5 @@ if exist "android\gradlew.bat" (
 
 echo.
 echo Hoàn tất quy trình!
+popd
 pause

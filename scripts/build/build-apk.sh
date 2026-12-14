@@ -1,12 +1,13 @@
 #!/bin/bash
 set -e
+cd "$(dirname "$0")/../.."
 
 echo "========================================================"
 echo "  🤖 SIGNCAM v2.9 - AUTOMATIC ANDROID APK BUILD SCRIPT"
 echo "========================================================"
 
 echo "[1/3] Copying MediaPipe WASM..."
-node scripts/copy-wasm.mjs
+node scripts/build/copy-wasm.mjs
 
 echo "[2/3] Building Web assets..."
 npm run build

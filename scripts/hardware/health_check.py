@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 health_check.py — SignCam ESP32-S3 Health Check
-Chạy: python scripts/health_check.py
+Chạy: python scripts/hardware/health_check.py
 Kiểm tra toàn bộ 4 thiết bị trong 5 giây, in kết quả rõ ràng.
 """
 

@@ -10,6 +10,7 @@ import sys
 import time
 import os
 import io
+from pathlib import Path
 
 try:
     import serial
@@ -21,7 +22,7 @@ from PIL import Image
 
 PORT = "COM11"
 BAUD = 115200
-OUTPUT_IMG = "circuit_diagrams/esp32s3_capture_com11.jpg"
+OUTPUT_IMG = str(Path(__file__).resolve().parents[2] / "circuit_diagrams" / "esp32s3_capture_com11.jpg")
 
 def main():
     sys.stdout.reconfigure(encoding="utf-8")

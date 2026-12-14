@@ -1,7 +1,8 @@
 from PIL import Image
+from pathlib import Path
 import os
 
-base = r'd:\Dowload\KHKT\public'
+base = str(Path(__file__).resolve().parents[2] / 'public')
 src_path = os.path.join(base, 'profile.png')
 if not os.path.exists(src_path):
     src_path = os.path.join(base, 'icons', 'icon-512.png')

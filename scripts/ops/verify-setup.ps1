@@ -1,9 +1,9 @@
 # verify-setup.ps1 - Kiem chung toan ven KHKT SignCam
-# Chay tu root project: powershell -ExecutionPolicy Bypass -File scripts/verify-setup.ps1
+# Chay tu root project: powershell -ExecutionPolicy Bypass -File scripts/ops/verify-setup.ps1
 param([switch]$SkipTests)
 $ErrorActionPreference = 'Stop'
 $env:Path = [System.Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [System.Environment]::GetEnvironmentVariable('Path','User')
-$root = Split-Path -Parent $PSScriptRoot
+$root = Split-Path -Parent (Split-Path -Parent $PSScriptRoot)
 Write-Host '1. Kiem tra cong cu'
 node --version
 npm --version
@@ -32,9 +32,14 @@ if ($missing.Count -gt 0) { Write-Host 'Danh sach thieu:'; $missing | ForEach-Ob
 if ($badHash.Count -gt 0) { Write-Host 'Danh sach sai hash:'; $badHash | ForEach-Object { Write-Host $_ }; throw 'MANIFEST FAIL - sai hash' }
 Write-Host 'MANIFEST PASS'
 if (-not $SkipTests) {
+Push-Location $root
+try {
 Write-Host '3. Chay Vitest'
 npx vitest run
 Write-Host '4. Chay pytest'
 pytest src/khkt_signcam/
+} finally {
+Pop-Location
+}
 }
 Write-Host 'VERIFY PASS'

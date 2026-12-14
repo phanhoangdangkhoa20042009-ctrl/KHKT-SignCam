@@ -5,12 +5,14 @@
   "description": "SignCam AI - Vietnamese Sign Language & Arm Gesture Recognition System",
   "scripts": {
     "dev": "vite --host 0.0.0.0 --port 5173",
-    "prebuild": "node scripts/copy-wasm.mjs",
+    "prebuild": "node scripts/build/copy-wasm.mjs && node scripts/build/sync-spa-html.mjs --check",
     "build": "vite build",
+    "check:html": "node scripts/build/sync-spa-html.mjs --check",
+    "sync:html": "node scripts/build/sync-spa-html.mjs --write",
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc -p tsconfig.typecheck.json",
-    "postinstall": "node scripts/copy-wasm.mjs"
+    "postinstall": "node scripts/build/copy-wasm.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^8.5.2",

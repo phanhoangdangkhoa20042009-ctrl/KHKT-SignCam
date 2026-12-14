@@ -1,6 +1,9 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
-const detSrc = readFileSync('src/domains/blind-assist/detector/InfraredObjectDetector.js', 'utf8');
-const mobSrc = readFileSync('src/domains/blind-assist/mobilityAssistant.js', 'utf8');
+import { dirname, join, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const detSrc = readFileSync(join(REPO_ROOT, 'src/domains/blind-assist/detector/InfraredObjectDetector.js'), 'utf8');
+const mobSrc = readFileSync(join(REPO_ROOT, 'src/domains/blind-assist/mobilityAssistant.js'), 'utf8');
 const start = detSrc.indexOf('OBJECT_LABELS_VN = {');
 const end = detSrc.indexOf('\n};', start);
 const block = detSrc.slice(start, end);
@@ -28,6 +31,6 @@ for (const l of simLabels) { lines.push('| ' + l + ' | ' + (inCoco(l) ? 'CO' : '
 lines.push('');
 lines.push('## CHUA DAT');
 for (const l of uncovered) lines.push('- ' + l);
-mkdirSync('reports', { recursive: true });
-writeFileSync('reports/phase5-coco-matrix.md', lines.join('\n'));
+mkdirSync(join(REPO_ROOT, 'reports'), { recursive: true });
+writeFileSync(join(REPO_ROOT, 'reports/phase5-coco-matrix.md'), lines.join('\n'));
 console.log('COCO_SUMMARY=' + JSON.stringify(summary));

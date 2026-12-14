@@ -5,7 +5,7 @@ import serial
 
 COM_PORT = 'COM8'
 BAUD_RATE = 921600
-PCM_FILE = 'scripts/test_sample.pcm'
+PCM_FILE = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'test_sample.pcm')
 
 def main():
     if not os.path.exists(PCM_FILE):

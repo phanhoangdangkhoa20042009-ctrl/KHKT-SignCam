@@ -2,7 +2,7 @@
 """
 capture_boot_log.py — Lưu boot log ESP32-S3 vào file
 Chạy NGAY SAU KHI nạp firmware để bắt log khởi động.
-Dùng: python scripts/capture_boot_log.py
+Dùng: python scripts/hardware/capture_boot_log.py
 """
 
 import serial
