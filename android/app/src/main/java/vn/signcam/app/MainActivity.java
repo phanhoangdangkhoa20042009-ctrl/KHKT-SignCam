@@ -8,6 +8,7 @@ import android.content.pm.PackageManager;
 import android.net.ConnectivityManager;
 import android.net.Network;
 import android.net.NetworkCapabilities;
+import android.net.Uri;
 import android.os.Bundle;
 import android.os.SystemClock;
 import android.speech.tts.TextToSpeech;
@@ -64,6 +65,7 @@ public class MainActivity extends BridgeActivity {
     private final AtomicLong utteranceCounter = new AtomicLong(0L);
 
     private final Deque<PendingWebPermission> pendingPermissionQueue = new ArrayDeque<>();
+    private PendingWebPermission activePermissionRequest = null;
     private boolean isPermissionRequestInFlight = false;
     private long lastUnhandledBackMs = 0L;
 
@@ -138,17 +140,22 @@ public class MainActivity extends BridgeActivity {
             new OnBackPressedCallback(true) {
                 @Override
                 public void handleOnBackPressed() {
+                    if (isDestroyed() || isFinishing()) {
+                        return;
+                    }
                     WebView webView = getActiveWebView();
                     if (webView == null) {
                         handleUnhandledBack(null);
                         return;
                     }
                     webView.evaluateJavascript(BACK_HANDLER_JS, result -> {
-                        if ("true".equals(result)) {
-                            lastUnhandledBackMs = 0L;
-                            return;
+                        if (!isDestroyed() && !isFinishing()) {
+                            if ("true".equals(result)) {
+                                lastUnhandledBackMs = 0L;
+                                return;
+                            }
+                            handleUnhandledBack(webView);
                         }
-                        handleUnhandledBack(webView);
                     });
                 }
             }
@@ -281,8 +288,48 @@ public class MainActivity extends BridgeActivity {
         super.onDestroy();
     }
 
+    static boolean isAllowedWebViewOrigin(Uri origin) {
+        if (origin == null || origin.getUserInfo() != null) {
+            return false;
+        }
+        String scheme = origin.getScheme();
+        String host = origin.getHost();
+        if (scheme == null || host == null) {
+            return false;
+        }
+        String normalizedScheme = scheme.toLowerCase(Locale.ROOT);
+        String normalizedHost = host.toLowerCase(Locale.ROOT);
+        int port = origin.getPort();
+        if ("https".equals(normalizedScheme)) {
+            if (port != -1 && port != 443) {
+                return false;
+            }
+            return (
+                "localhost".equals(normalizedHost)
+                    || "suachuadanhda-bnh.web.app".equals(normalizedHost)
+            );
+        }
+        if ("capacitor".equals(normalizedScheme)) {
+            return port == -1 && "localhost".equals(normalizedHost);
+        }
+        return false;
+    }
+
+    private void resolvePermissionRequestWithFilter(PermissionRequest request) {
+        String[] grantedResources = filterGrantedResources(request.getResources());
+        if (grantedResources.length > 0) {
+            safeGrant(request, grantedResources);
+        } else {
+            safeDeny(request);
+        }
+    }
+
     private void enqueueWebViewPermissionRequest(PermissionRequest request) {
         if (request == null) {
+            return;
+        }
+        if (!isAllowedWebViewOrigin(request.getOrigin())) {
+            safeDeny(request);
             return;
         }
         String[] resources = request.getResources();
@@ -292,10 +339,14 @@ public class MainActivity extends BridgeActivity {
         }
 
         Set<String> requiredPermissions = collectRequiredAndroidPermissions(resources);
+        if (requiredPermissions.isEmpty()) {
+            safeDeny(request);
+            return;
+        }
         List<String> missingPermissions = collectMissingAndroidPermissions(requiredPermissions);
 
         if (missingPermissions.isEmpty()) {
-            safeGrant(request, resources);
+            resolvePermissionRequestWithFilter(request);
             return;
         }
 
@@ -304,20 +355,23 @@ public class MainActivity extends BridgeActivity {
     }
 
     private void pumpNextPermissionRequest() {
-        if (isPermissionRequestInFlight) {
+        if (isDestroyed() || isFinishing()) {
+            return;
+        }
+        if (isPermissionRequestInFlight || activePermissionRequest != null) {
             return;
         }
         while (!pendingPermissionQueue.isEmpty()) {
-            PendingWebPermission head = pendingPermissionQueue.peekFirst();
-            if (head == null) {
+            PendingWebPermission next = pendingPermissionQueue.pollFirst();
+            if (next == null) {
                 break;
             }
-            List<String> missing = collectMissingAndroidPermissions(head.requiredPermissions);
+            List<String> missing = collectMissingAndroidPermissions(next.requiredPermissions);
             if (missing.isEmpty()) {
-                pendingPermissionQueue.pollFirst();
-                safeGrant(head.request, head.request.getResources());
+                resolvePermissionRequestWithFilter(next.request);
                 continue;
             }
+            activePermissionRequest = next;
             isPermissionRequestInFlight = true;
             ActivityCompat.requestPermissions(
                 this,
@@ -332,6 +386,9 @@ public class MainActivity extends BridgeActivity {
         if (request == null) {
             return;
         }
+        if (activePermissionRequest != null && activePermissionRequest.request == request) {
+            activePermissionRequest = null;
+        }
         Iterator<PendingWebPermission> it = pendingPermissionQueue.iterator();
         while (it.hasNext()) {
             if (it.next().request == request) {
@@ -341,6 +398,10 @@ public class MainActivity extends BridgeActivity {
     }
 
     private void clearPendingPermissionRequests() {
+        if (activePermissionRequest != null) {
+            safeDeny(activePermissionRequest.request);
+            activePermissionRequest = null;
+        }
         while (!pendingPermissionQueue.isEmpty()) {
             PendingWebPermission pending = pendingPermissionQueue.pollFirst();
             if (pending != null) {
@@ -359,14 +420,10 @@ public class MainActivity extends BridgeActivity {
         if (requestCode == REQ_CODE_WEBVIEW_PERMISSIONS) {
             runOnUiThread(() -> {
                 isPermissionRequestInFlight = false;
-                PendingWebPermission resolved = pendingPermissionQueue.pollFirst();
+                PendingWebPermission resolved = activePermissionRequest;
+                activePermissionRequest = null;
                 if (resolved != null) {
-                    String[] grantedResources = filterGrantedResources(resolved.request.getResources());
-                    if (grantedResources.length > 0) {
-                        safeGrant(resolved.request, grantedResources);
-                    } else {
-                        safeDeny(resolved.request);
-                    }
+                    resolvePermissionRequestWithFilter(resolved.request);
                 }
                 pumpNextPermissionRequest();
             });
@@ -414,8 +471,6 @@ public class MainActivity extends BridgeActivity {
                 if (hasPermission(Manifest.permission.RECORD_AUDIO)) {
                     granted.add(res);
                 }
-            } else {
-                granted.add(res);
             }
         }
         return granted.toArray(new String[0]);

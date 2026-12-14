@@ -23,6 +23,7 @@ const MAX_REQUEST_BODY_BYTES = 4096;
 
 const NEW_SESSION_EXPIRE_MS = 60 * 1000;
 const SESSION_EXPIRE_MS = 15 * 60 * 1000;
+const UPSTREAM_FETCH_TIMEOUT_MS = 10000;
 
 // Fallback isolate-local limiter when native Cloudflare `ratelimits` binding is not attached (e.g. local dev)
 const FALLBACK_RATE_LIMIT_MAX = 10;
@@ -65,6 +66,8 @@ function baseSecurityHeaders(extraHeaders = {}) {
   return {
     'Cache-Control': 'no-store',
     'Pragma': 'no-cache',
+    'X-Content-Type-Options': 'nosniff',
+    'X-Frame-Options': 'DENY',
     ...extraHeaders,
   };
 }
@@ -324,8 +327,19 @@ export default {
           'x-goog-api-key': apiKey,
         },
         body: JSON.stringify(upstreamPayload),
+        signal: AbortSignal.timeout(UPSTREAM_FETCH_TIMEOUT_MS),
       });
-    } catch {
+    } catch (err) {
+      if (err?.name === 'TimeoutError' || err?.name === 'AbortError') {
+        return jsonResponse(
+          {
+            error: 'UPSTREAM_TIMEOUT',
+            message: 'Dịch vụ cấp Ephemeral Token của Google phản hồi quá thời gian cho phép.',
+          },
+          504,
+          corsHeaders
+        );
+      }
       return jsonResponse(
         {
           error: 'TOKEN_MINT_FAILED',
