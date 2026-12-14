@@ -251,9 +251,9 @@ def train_signnet_v4(
     labels_list = [str(meta[k]["name"]) for k in sorted_ids]
     labels_vi_map = {str(meta[k]["name"]): str(meta[k].get("label_vi", "")) for k in sorted_ids}
 
-    with np.load(train_npz, allow_pickle=True) as tr, \
-         np.load(val_npz, allow_pickle=True) as va, \
-         np.load(test_npz, allow_pickle=True) as te:
+    with np.load(train_npz, allow_pickle=False) as tr, \
+         np.load(val_npz, allow_pickle=False) as va, \
+         np.load(test_npz, allow_pickle=False) as te:
         x_tr = tr["sequences"].astype(np.float32)
         y_tr = tr["labels"].astype(np.int64)
         s_tr = tr["signer_ids"]
@@ -529,9 +529,9 @@ def evaluate_and_deploy_candidate(
     deploy_if_improved: bool = True,
 ) -> Dict[str, Any]:
     _assert_zero_leakage(str(train_npz), str(val_npz), str(test_npz), require_group_ids=True)
-    with np.load(train_npz, allow_pickle=True) as tr, \
-         np.load(val_npz, allow_pickle=True) as va, \
-         np.load(test_npz, allow_pickle=True) as te:
+    with np.load(train_npz, allow_pickle=False) as tr, \
+         np.load(val_npz, allow_pickle=False) as va, \
+         np.load(test_npz, allow_pickle=False) as te:
         x_tr, y_tr, s_tr = tr["sequences"].astype(np.float32), tr["labels"].astype(np.int64), tr["signer_ids"]
         x_va, y_va, s_va = va["sequences"].astype(np.float32), va["labels"].astype(np.int64), va["signer_ids"]
         x_te, y_te, s_te = te["sequences"].astype(np.float32), te["labels"].astype(np.int64), te["signer_ids"]

@@ -112,7 +112,7 @@ def test_raw_youtube_dir_has_gitignore():
 
 
 def _sample_observer_seq() -> np.ndarray:
-    with np.load(ROOT / "data/processed/online_vsl_train.npz", allow_pickle=True) as d:
+    with np.load(ROOT / "data/processed/online_vsl_train.npz", allow_pickle=False) as d:
         return d["sequences"][0].astype(np.float32)
 
 
@@ -244,8 +244,8 @@ def test_clean_templates_metadata_and_zero_leakage():
     assert meta["seqLen"] == 35
     assert meta["featureDim"] == 162
 
-    with np.load(ROOT / "data/processed/online_vsl_val.npz", allow_pickle=True) as va, \
-         np.load(ROOT / "data/processed/online_vsl_test.npz", allow_pickle=True) as te:
+    with np.load(ROOT / "data/processed/online_vsl_val.npz", allow_pickle=False) as va, \
+         np.load(ROOT / "data/processed/online_vsl_test.npz", allow_pickle=False) as te:
         holdout_signers = set(str(x) for x in va["signer_ids"].tolist()) | set(str(x) for x in te["signer_ids"].tolist())
         holdout_videos = set(str(x) for x in va["video_ids"].tolist()) | set(str(x) for x in te["video_ids"].tolist())
 
@@ -317,7 +317,7 @@ def test_public_signnet_vsl_onnx_runs_observer_and_pov():
 
 
 def test_dual_view_vsl_dataset_shapes():
-    with np.load(ROOT / "data/processed/online_vsl_train.npz", allow_pickle=True) as tr:
+    with np.load(ROOT / "data/processed/online_vsl_train.npz", allow_pickle=False) as tr:
         ds = DualViewVSLDataset(
             tr["sequences"][:4],
             tr["labels"][:4],

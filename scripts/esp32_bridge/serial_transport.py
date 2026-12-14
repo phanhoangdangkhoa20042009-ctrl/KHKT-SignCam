@@ -8,6 +8,7 @@ Phụ thuộc: pyserial (tùy chọn khi import), numpy (tùy chọn cho DualEng
 from __future__ import annotations
 
 from dataclasses import dataclass, field
+import re
 import threading
 import time
 from typing import Any, Optional, Tuple
@@ -30,6 +31,45 @@ BAUD_RATE = 921600
 ON_DEMAND_CAPTURE_WINDOW_S = 4.0
 MIN_JPEG_BYTES = 500
 JPEG_SOI_MARKER = b"\xff\xd8"
+MAX_DISPLAY_LENGTH = 120
+_DISPLAY_CONTROL_CHARS_RE = re.compile(r"[\r\n\x00-\x1f\x7f]+")
+VALID_ROTATIONS = (0, 1, 2, 3)
+
+
+def sanitize_display_text(text: Any, max_len: int = MAX_DISPLAY_LENGTH) -> str:
+    """Loại bỏ toàn bộ ký tự điều khiển ASCII (chống UART injection) và giới hạn độ dài."""
+    if text is None:
+        return ""
+    cleaned = _DISPLAY_CONTROL_CHARS_RE.sub("", str(text)).strip()
+    if len(cleaned) > max_len:
+        cleaned = cleaned[:max_len]
+    return cleaned
+
+
+def parse_binary_flag(value: Any, name: str = "flag") -> int:
+    """Xác thực cờ nhị phân nghiêm ngặt thuộc {0, 1}, từ chối ký tự thừa hoặc newline."""
+    if isinstance(value, bool):
+        raise ValueError(f"{name} must be 0 or 1")
+    if isinstance(value, int):
+        if value in (0, 1):
+            return value
+        raise ValueError(f"{name} must be 0 or 1")
+    if isinstance(value, str) and value in ("0", "1"):
+        return int(value)
+    raise ValueError(f"{name} must be 0 or 1")
+
+
+def parse_rotation(value: Any) -> int:
+    """Xác thực góc xoay TFT ST7735 nghiêm ngặt thuộc {0, 1, 2, 3}."""
+    if isinstance(value, bool):
+        raise ValueError("rotation must be an integer in {0, 1, 2, 3}")
+    if isinstance(value, int):
+        if value in VALID_ROTATIONS:
+            return value
+        raise ValueError("rotation must be an integer in {0, 1, 2, 3}")
+    if isinstance(value, str) and value in ("0", "1", "2", "3"):
+        return int(value)
+    raise ValueError("rotation must be an integer in {0, 1, 2, 3}")
 
 
 def _init_dual_engine() -> Optional[Any]:
@@ -135,16 +175,18 @@ def send_serial_command(payload: bytes, state: BridgeState = bridge_state) -> bo
 
 
 def send_display(text: str, state: BridgeState = bridge_state) -> bool:
-    """Hiển thị chuỗi văn bản lên màn hình TFT ST7735 qua lệnh DISP."""
-    if not text:
+    """Hiển thị chuỗi văn bản lên màn hình TFT ST7735 qua lệnh DISP (đã làm sạch chống UART injection)."""
+    clean_text = sanitize_display_text(text)
+    if not clean_text:
         return False
-    return send_serial_command(f"DISP:{text}\n".encode("utf-8", errors="ignore"), state)
+    return send_serial_command(f"DISP:{clean_text}\n".encode("utf-8", errors="ignore"), state)
 
 
-def send_rotation(rotation: int, state: BridgeState = bridge_state) -> bool:
+def send_rotation(rotation: Any, state: BridgeState = bridge_state) -> bool:
     """Cập nhật góc xoay màn hình ST7735 (0..3) và gửi lệnh ROT."""
-    state.tft_rotation = rotation
-    return send_serial_command(f"ROT:{rotation}\n".encode("ascii"), state)
+    rot = parse_rotation(rotation)
+    state.tft_rotation = rot
+    return send_serial_command(f"ROT:{rot}\n".encode("ascii"), state)
 
 
 def send_volume(raw_volume: float, state: BridgeState = bridge_state) -> float:
@@ -155,9 +197,11 @@ def send_volume(raw_volume: float, state: BridgeState = bridge_state) -> float:
     return state.speaker_volume
 
 
-def send_cam_flip(vflip: str, hmirror: str, state: BridgeState = bridge_state) -> bool:
-    """Gửi cấu hình lật dọc/gương ngang camera OV2640 qua lệnh CAM_FLIP."""
-    return send_serial_command(f"CAM_FLIP:{vflip},{hmirror}\n".encode("ascii"), state)
+def send_cam_flip(vflip: Any, hmirror: Any, state: BridgeState = bridge_state) -> bool:
+    """Gửi cấu hình lật dọc/gương ngang camera OV2640 qua lệnh CAM_FLIP (chỉ nhận 0 hoặc 1)."""
+    vf = parse_binary_flag(vflip, "vflip")
+    hm = parse_binary_flag(hmirror, "hmirror")
+    return send_serial_command(f"CAM_FLIP:{vf},{hm}\n".encode("ascii"), state)
 
 
 def send_beep(state: BridgeState = bridge_state) -> bool:
@@ -263,9 +307,18 @@ def serial_worker(state: BridgeState = bridge_state) -> None:
         # để bảo vệ bus SPI màn hình ST7735 không bị trắng
         should_capture = (time.time() - state.last_camera_req_time) < ON_DEMAND_CAPTURE_WINDOW_S
         if not should_capture:
+            line = b""
             try:
-                line = state.ser.readline()
-                _update_mic_from_line(line, state)
+                with state.lock:
+                    conn = state.ser
+                    if (
+                        conn is not None
+                        and conn.is_open
+                        and getattr(conn, "in_waiting", 0) > 0
+                    ):
+                        line = conn.readline()
+                if line:
+                    _update_mic_from_line(line, state)
             except Exception:
                 pass
             time.sleep(0.04)

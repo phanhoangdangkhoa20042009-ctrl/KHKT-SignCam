@@ -37,9 +37,9 @@ def verify_train_only_disjoint(
     val_npz: Path,
     test_npz: Path,
 ) -> Dict[str, Any]:
-    with np.load(train_npz, allow_pickle=True) as tr, \
-         np.load(val_npz, allow_pickle=True) as va, \
-         np.load(test_npz, allow_pickle=True) as te:
+    with np.load(train_npz, allow_pickle=False) as tr, \
+         np.load(val_npz, allow_pickle=False) as va, \
+         np.load(test_npz, allow_pickle=False) as te:
         tr_s = set(str(x) for x in tr["signer_ids"].tolist())
         va_s = set(str(x) for x in va["signer_ids"].tolist())
         te_s = set(str(x) for x in te["signer_ids"].tolist())
@@ -89,7 +89,7 @@ def build_clean_templates(
     name_to_vi = {c["name"]: c["label_vi"] for c in class_list}
     name_to_idx = {c["name"]: c["class_index"] for c in class_list}
 
-    with np.load(train_npz, allow_pickle=True) as tr:
+    with np.load(train_npz, allow_pickle=False) as tr:
         seqs = tr["sequences"].astype(np.float32)
         labels = tr["labels"].astype(np.int64)
         label_names = [str(x) for x in tr["label_names"].tolist()]

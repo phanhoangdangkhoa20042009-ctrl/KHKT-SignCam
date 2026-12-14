@@ -9,16 +9,22 @@ from __future__ import annotations
 
 from pathlib import Path
 import subprocess
+import tempfile
+import threading
 import time
 from typing import Optional
 
 from .serial_transport import BridgeState, bridge_state
 
 
+REPO_ROOT = Path(__file__).resolve().parents[2]
 PCM_CHUNK_SIZE = 512
 PCM_CHUNK_DELAY_S = 0.014
 AUDIO_READY_TIMEOUT_S = 0.4
 AUDIO_DONE_TIMEOUT_S = 6.0
+
+_SYNTHESIS_SEMAPHORE = threading.Semaphore(1)
+_AUDIO_STATE_LOCK = threading.Lock()
 
 
 def _wait_for_serial_token(conn, token: str, timeout_s: float, poll_delay_s: float) -> bool:
@@ -39,7 +45,10 @@ def play_pcm_buffer(pcm_data: bytes, state: BridgeState = bridge_state) -> bool:
     if conn is None or not conn.is_open or num_samples <= 0:
         return False
 
-    state.is_playing_audio = True
+    with _AUDIO_STATE_LOCK:
+        active = getattr(state, "_audio_active_count", 0) + 1
+        setattr(state, "_audio_active_count", active)
+        state.is_playing_audio = True
     try:
         with state.lock:
             conn.reset_input_buffer()
@@ -61,7 +70,11 @@ def play_pcm_buffer(pcm_data: bytes, state: BridgeState = bridge_state) -> bool:
             _wait_for_serial_token(conn, "DONE:AUDIO", AUDIO_DONE_TIMEOUT_S, 0.02)
             conn.reset_input_buffer()
     finally:
-        state.is_playing_audio = False
+        with _AUDIO_STATE_LOCK:
+            active = max(0, getattr(state, "_audio_active_count", 1) - 1)
+            setattr(state, "_audio_active_count", active)
+            if active == 0:
+                state.is_playing_audio = False
     return True
 
 
@@ -74,17 +87,35 @@ def synthesize_text_to_pcm(
     """Chuyển văn bản sang bộ đệm PCM 16-bit thông qua script Node decode_mp3_to_pcm.cjs."""
     if not text:
         return None
-    pcm_file = (temp_pcm_path or Path("scripts/temp_speech.pcm")).resolve()
-    script_file = decoder_script or Path("scripts/decode_mp3_to_pcm.cjs")
-
-    ret = subprocess.run(
-        ["node", str(script_file), text, str(pcm_file)],
-        capture_output=True,
-        text=True,
-        timeout=timeout_s,
+    script_file = (
+        decoder_script
+        if decoder_script is not None
+        else (REPO_ROOT / "scripts" / "decode_mp3_to_pcm.cjs")
     )
-    if ret.returncode == 0 and pcm_file.exists():
-        return pcm_file.read_bytes()
 
-    print(f"[SPEAK CMD FAIL] {ret.stderr}")
-    return None
+    cleanup_temp = temp_pcm_path is None
+    if temp_pcm_path is None:
+        with tempfile.NamedTemporaryFile(suffix=".pcm", delete=False) as tmp_file:
+            pcm_file = Path(tmp_file.name).resolve()
+    else:
+        pcm_file = temp_pcm_path.resolve()
+
+    try:
+        with _SYNTHESIS_SEMAPHORE:
+            ret = subprocess.run(
+                ["node", str(script_file), text, str(pcm_file)],
+                capture_output=True,
+                text=True,
+                timeout=timeout_s,
+            )
+            if ret.returncode == 0 and pcm_file.exists():
+                return pcm_file.read_bytes()
+
+            print(f"[SPEAK CMD FAIL] {ret.stderr}")
+            return None
+    finally:
+        if cleanup_temp:
+            try:
+                pcm_file.unlink(missing_ok=True)
+            except OSError:
+                pass

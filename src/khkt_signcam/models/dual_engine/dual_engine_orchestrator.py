@@ -50,13 +50,15 @@ class DualEngineOrchestrator:
 
     def set_mode(self, mode: str) -> None:
         """Chuyển đổi chế độ hoạt động: POV, FRONTAL, hoặc AUTO_HYBRID."""
+        if mode not in ("POV", "FRONTAL", "AUTO_HYBRID"):
+            raise ValueError(
+                f"Invalid mode {mode!r}. Expected one of: 'POV', 'FRONTAL', 'AUTO_HYBRID'."
+            )
         with self._lock:
-            if mode in ("POV", "FRONTAL", "AUTO_HYBRID"):
-                self.active_mode = mode
-                # Làm sạch đệm khi đổi chế độ để tránh nhiễm đặc trưng chéo
-                self.pov_frame_buffer.clear()
-                self.skeleton_sequence_buffer.clear()
             self.active_mode = mode
+            # Làm sạch đệm khi đổi chế độ để tránh nhiễm đặc trưng chéo
+            self.pov_frame_buffer.clear()
+            self.skeleton_sequence_buffer.clear()
 
     def process_pov_frame(self, frame_tensor: np.ndarray) -> Optional[Dict[str, Any]]:
         """

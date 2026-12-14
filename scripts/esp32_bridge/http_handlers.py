@@ -8,11 +8,14 @@ Phụ thuộc: scripts.esp32_bridge.serial_transport, scripts.esp32_bridge.audio
 from __future__ import annotations
 
 from http.server import BaseHTTPRequestHandler
+import hmac
+import ipaddress
 import json
 import os
 from pathlib import Path
+import threading
 import time
-from typing import Any, Dict, List
+from typing import Any, Dict, FrozenSet, List, Optional
 import urllib.parse
 
 try:
@@ -27,10 +30,16 @@ from .gemini_token_proxy import (
     GeminiTokenProxy,
     ProxyResponse,
     default_token_proxy,
+    get_allowed_origins,
+    is_loopback_ip,
+    load_proxy_env,
 )
 from .serial_transport import (
     BridgeState,
     bridge_state,
+    parse_binary_flag,
+    parse_rotation,
+    sanitize_display_text,
     send_beep,
     send_cam_flip,
     send_display,
@@ -39,7 +48,47 @@ from .serial_transport import (
 )
 
 
+REPO_ROOT = Path(__file__).resolve().parents[2]
 DASHBOARD_HTML_PATH = Path(__file__).resolve().parent / "dashboard.html"
+
+MAX_CONTROL_BODY_BYTES = 16 * 1024  # 16 KB
+MAX_PCM_BODY_BYTES = 2 * 1024 * 1024  # 2 MB
+MAX_TTS_TEXT_LENGTH = 200
+MAX_TTS_RESPONSE_BYTES = 512 * 1024  # 512 KB
+MAX_STREAM_CLIENTS = 4
+
+BRIDGE_EXTRA_ALLOWED_ORIGINS: FrozenSet[str] = frozenset(
+    {
+        "http://localhost:5000",
+        "http://127.0.0.1:5000",
+        "https://localhost",
+        "capacitor://localhost",
+    }
+)
+
+_STREAM_CLIENTS_SEM = threading.Semaphore(MAX_STREAM_CLIENTS)
+
+
+class _PayloadTooLargeError(Exception):
+    """Ngoại lệ nội bộ báo hiệu Content-Length vượt quá giới hạn an toàn."""
+
+
+def _is_private_lan_ip(client_ip: Optional[str]) -> bool:
+    """Kiểm tra địa chỉ IP client thuộc dải LAN nội bộ (RFC1918 / ULA)."""
+    if not client_ip or not isinstance(client_ip, str):
+        return False
+    clean_ip = client_ip.strip()
+    if clean_ip.startswith("[") and clean_ip.endswith("]"):
+        clean_ip = clean_ip[1:-1]
+    if "%" in clean_ip:
+        clean_ip = clean_ip.split("%", 1)[0]
+    try:
+        addr = ipaddress.ip_address(clean_ip)
+    except ValueError:
+        return False
+    if isinstance(addr, ipaddress.IPv6Address) and addr.ipv4_mapped is not None:
+        addr = addr.ipv4_mapped
+    return bool(addr.is_private and not addr.is_unspecified)
 
 
 def load_dashboard_html(path: Path = DASHBOARD_HTML_PATH) -> str:
@@ -72,10 +121,10 @@ def _translate_simulated_gesture(gesture: str) -> Dict[str, str]:
 
 def _resolve_apk_path() -> Path:
     """Tìm tệp Android APK khả dụng theo thứ tự ưu tiên thư mục phát hành rồi debug."""
-    primary = Path("apk/SignCamAI-debug.apk").resolve()
+    primary = (REPO_ROOT / "apk/SignCamAI-debug.apk").resolve()
     if primary.exists():
         return primary
-    return Path("android/app/build/outputs/apk/debug/app-debug.apk").resolve()
+    return (REPO_ROOT / "android/app/build/outputs/apk/debug/app-debug.apk").resolve()
 
 
 class RequestHandler(BaseHTTPRequestHandler):
@@ -84,10 +133,33 @@ class RequestHandler(BaseHTTPRequestHandler):
     state: BridgeState = bridge_state
     token_proxy: GeminiTokenProxy = default_token_proxy
 
+    def _get_bridge_allowed_origins(self) -> FrozenSet[str]:
+        env = load_proxy_env(
+            environ=getattr(self.token_proxy, "environ", None),
+            env_file_path=getattr(self.token_proxy, "env_file_path", None),
+        )
+        return get_allowed_origins(env) | BRIDGE_EXTRA_ALLOWED_ORIGINS
+
+    def _get_normalized_origin(self) -> str:
+        headers = getattr(self, "headers", None)
+        if headers is None:
+            return ""
+        raw = headers.get("Origin")
+        if not raw or not isinstance(raw, str):
+            return ""
+        return raw.strip().rstrip("/")
+
     def send_cors_headers(self) -> None:
-        self.send_header("Access-Control-Allow-Origin", "*")
+        origin = self._get_normalized_origin()
+        if not origin:
+            return
+        if origin not in self._get_bridge_allowed_origins():
+            return
+        self.send_header("Access-Control-Allow-Origin", origin)
+        self.send_header("Vary", "Origin")
         self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
-        self.send_header("Access-Control-Allow-Headers", "*")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization, X-SignCam-Client")
+        self.send_header("Access-Control-Allow-Private-Network", "true")
 
     def _send_json(
         self,
@@ -96,27 +168,127 @@ class RequestHandler(BaseHTTPRequestHandler):
         *,
         ensure_ascii: bool = True,
         utf8_header: bool = False,
+        include_cors: bool = True,
+        extra_headers: Optional[Dict[str, str]] = None,
     ) -> None:
         content_type = "application/json; charset=utf-8" if utf8_header else "application/json"
-        self.send_response(status)
-        self.send_cors_headers()
-        self.send_header("Content-Type", content_type)
-        self.end_headers()
         body = json.dumps(payload, ensure_ascii=ensure_ascii).encode("utf-8")
+        self.send_response(status)
+        if include_cors:
+            self.send_cors_headers()
+        if extra_headers:
+            for k, v in extra_headers.items():
+                self.send_header(k, v)
+        self.send_header("Content-Type", content_type)
+        self.send_header("Content-Length", str(len(body)))
+        self.end_headers()
         self.wfile.write(body)
 
-    def _send_empty(self, status: int) -> None:
+    def _send_empty(self, status: int, *, include_cors: bool = True) -> None:
         self.send_response(status)
-        self.send_cors_headers()
+        if include_cors:
+            self.send_cors_headers()
+        self.send_header("Content-Length", "0")
         self.end_headers()
 
-    def _read_body_bytes(self) -> bytes:
+    def _check_bridge_access(
+        self,
+        *,
+        state_changing: bool = False,
+        loopback_only: bool = False,
+    ) -> bool:
+        """Kiểm tra loopback/LAN + bearer token + Origin allowlist + chống CSRF cross-site."""
+        client_ip = self._get_client_ip()
+        server = getattr(self, "server", None)
+        lan_bind = bool(getattr(server, "lan_bind", False))
+        lan_token = getattr(server, "lan_token", None)
+
+        if not is_loopback_ip(client_ip):
+            if loopback_only or not lan_bind:
+                self._send_json(
+                    {
+                        "error": "LOOPBACK_ONLY",
+                        "message": "Cầu nối ESP32 chỉ chấp nhận kết nối từ loopback (127.0.0.1 / ::1).",
+                    },
+                    status=403,
+                    include_cors=False,
+                    utf8_header=True,
+                )
+                return False
+            if not _is_private_lan_ip(client_ip):
+                self._send_json(
+                    {
+                        "error": "LAN_ONLY",
+                        "message": "Chế độ LAN chỉ chấp nhận địa chỉ mạng nội bộ (RFC1918).",
+                    },
+                    status=403,
+                    include_cors=False,
+                    utf8_header=True,
+                )
+                return False
+            if lan_token:
+                auth_header = (self.headers.get("Authorization") or "").strip()
+                provided = auth_header[7:].strip() if auth_header.lower().startswith("bearer ") else ""
+                if not provided or not hmac.compare_digest(provided, str(lan_token)):
+                    self._send_json(
+                        {
+                            "error": "UNAUTHORIZED",
+                            "message": "Yêu cầu Bearer token hợp lệ cho kết nối LAN.",
+                        },
+                        status=401,
+                        include_cors=False,
+                        utf8_header=True,
+                        extra_headers={"WWW-Authenticate": "Bearer"},
+                    )
+                    return False
+
+        origin = self._get_normalized_origin()
+        allowed_origins = self._get_bridge_allowed_origins()
+        origin_allowed = False
+        if origin:
+            if origin not in allowed_origins:
+                self._send_json(
+                    {
+                        "error": "ORIGIN_NOT_ALLOWED",
+                        "message": "Origin không nằm trong danh sách được phép truy cập cầu nối.",
+                    },
+                    status=403,
+                    include_cors=False,
+                    utf8_header=True,
+                )
+                return False
+            origin_allowed = True
+
+        sec_fetch_site = (self.headers.get("Sec-Fetch-Site") or "").strip().lower()
+        if state_changing and sec_fetch_site == "cross-site" and not origin_allowed:
+            self._send_json(
+                {
+                    "error": "CROSS_SITE_FORBIDDEN",
+                    "message": "Từ chối yêu cầu cross-site tới tuyến điều khiển phần cứng.",
+                },
+                status=403,
+                include_cors=False,
+                utf8_header=True,
+            )
+            return False
+
+        return True
+
+    def _read_body_bytes(self, max_bytes: int = MAX_CONTROL_BODY_BYTES) -> bytes:
+        raw_len = self.headers.get("Content-Length")
+        if raw_len is None or str(raw_len).strip() == "":
+            return b""
         try:
-            content_length = int(self.headers.get("Content-Length", 0))
+            content_length = int(raw_len)
         except (TypeError, ValueError):
-            content_length = 0
+            return b""
         if content_length <= 0:
             return b""
+        if content_length > max_bytes:
+            self.close_connection = True
+            raise _PayloadTooLargeError(
+                f"Content-Length {content_length} exceeds limit of {max_bytes} bytes"
+            )
         return self.rfile.read(content_length)
 
     def _read_capped_body_bytes(self, max_bytes: int) -> bytes:
@@ -171,23 +343,34 @@ class RequestHandler(BaseHTTPRequestHandler):
         if clean_path == TOKEN_ROUTE_PATH:
             self._handle_options_gemini_live_token()
             return
+        if not self._check_bridge_access(state_changing=False):
+            return
         self._send_empty(200)
 
     def do_POST(self) -> None:
         clean_path = urllib.parse.urlparse(self.path).path.rstrip("/")
         if clean_path == TOKEN_ROUTE_PATH:
             self._handle_post_gemini_live_token()
-        elif self.path == "/play_pcm":
+            return
+        if not self._check_bridge_access(state_changing=True):
+            return
+        if clean_path == "/play_pcm":
             self._handle_post_play_pcm()
-        elif self.path == "/display":
+        elif clean_path == "/display":
             self._handle_post_display()
-        elif self.path == "/rotate":
+        elif clean_path == "/rotate":
             self._handle_post_rotate()
-        elif self.path == "/volume":
+        elif clean_path == "/volume":
             self._handle_post_volume()
+        else:
+            self._send_empty(404)
 
     def _handle_post_play_pcm(self) -> None:
-        pcm_data = self._read_body_bytes()
+        try:
+            pcm_data = self._read_body_bytes(MAX_PCM_BODY_BYTES)
+        except _PayloadTooLargeError:
+            self._send_json({"status": "error", "error": "PAYLOAD_TOO_LARGE"}, status=413)
+            return
         if not pcm_data:
             self._send_empty(400)
             return
@@ -196,33 +379,53 @@ class RequestHandler(BaseHTTPRequestHandler):
         self._send_json({"status": "ok", "samples": num_samples})
 
     def _handle_post_display(self) -> None:
-        raw_body = self._read_body_bytes().decode("utf-8", errors="ignore")
+        try:
+            raw_body = self._read_body_bytes(MAX_CONTROL_BODY_BYTES).decode("utf-8", errors="ignore")
+        except _PayloadTooLargeError:
+            self._send_json({"status": "error", "error": "PAYLOAD_TOO_LARGE"}, status=413)
+            return
         text = ""
         if raw_body:
             try:
                 data = json.loads(raw_body)
-                text = str(data.get("text", data.get("val", raw_body)))
+                if isinstance(data, dict):
+                    text = str(data.get("text", data.get("val", raw_body)))
+                else:
+                    text = raw_body
             except Exception:
                 text = raw_body
-        if text:
+        clean_text = sanitize_display_text(text)
+        if clean_text:
             try:
-                send_display(text, self.state)
+                send_display(clean_text, self.state)
             except Exception as exc:
                 print(f"[DISP POST ERR] {exc}")
-        self._send_json({"status": "ok", "displayed": text})
+        self._send_json({"status": "ok", "displayed": clean_text})
 
     def _handle_post_rotate(self) -> None:
-        raw_body = self._read_body_bytes().decode("utf-8", errors="ignore")
-        rot = 3
+        try:
+            raw_body = self._read_body_bytes(MAX_CONTROL_BODY_BYTES).decode("utf-8", errors="ignore")
+        except _PayloadTooLargeError:
+            self._send_json({"status": "error", "error": "PAYLOAD_TOO_LARGE"}, status=413)
+            return
+        raw_rot: Any = 3
         if raw_body:
             try:
                 data = json.loads(raw_body)
-                rot = int(data.get("r", data.get("rot", data.get("rotation", 3))))
+                if isinstance(data, dict):
+                    raw_rot = data.get("r", data.get("rot", data.get("rotation", 3)))
+                else:
+                    raw_rot = data
             except Exception:
-                try:
-                    rot = int(raw_body.strip())
-                except Exception:
-                    rot = 3
+                raw_rot = raw_body.strip()
+        try:
+            rot = parse_rotation(raw_rot)
+        except ValueError:
+            self._send_json(
+                {"status": "error", "error": "INVALID_ROTATION", "message": "rotation must be in {0, 1, 2, 3}"},
+                status=400,
+            )
+            return
         try:
             send_rotation(rot, self.state)
         except Exception as exc:
@@ -230,7 +433,11 @@ class RequestHandler(BaseHTTPRequestHandler):
         self._send_json({"status": "ok", "rotation": self.state.tft_rotation})
 
     def _handle_post_volume(self) -> None:
-        raw_body = self._read_body_bytes().decode("utf-8", errors="ignore")
+        try:
+            raw_body = self._read_body_bytes(MAX_CONTROL_BODY_BYTES).decode("utf-8", errors="ignore")
+        except _PayloadTooLargeError:
+            self._send_json({"status": "error", "error": "PAYLOAD_TOO_LARGE"}, status=413)
+            return
         if raw_body:
             try:
                 data = json.loads(raw_body)
@@ -247,7 +454,8 @@ class RequestHandler(BaseHTTPRequestHandler):
         )
 
     def do_GET(self) -> None:
-        clean_path = urllib.parse.urlparse(self.path).path.rstrip("/")
+        parsed_path = urllib.parse.urlparse(self.path).path
+        clean_path = parsed_path.rstrip("/") or "/"
         if clean_path == TOKEN_ROUTE_PATH:
             self._send_proxy_response(
                 ProxyResponse(
@@ -264,35 +472,57 @@ class RequestHandler(BaseHTTPRequestHandler):
                 )
             )
             return
-        if self.path in ("/recognition", "/recognition/latest"):
+
+        state_changing_get = clean_path in (
+            "/recognition/simulate",
+            "/rotate",
+            "/cam_flip",
+            "/display",
+            "/volume",
+            "/speak",
+            "/beep",
+            "/play",
+            "/tts_proxy",
+            "/stream",
+            "/stream.mjpg",
+            "/snapshot",
+        )
+        loopback_only = clean_path == "/tts_proxy"
+        if not self._check_bridge_access(
+            state_changing=state_changing_get,
+            loopback_only=loopback_only,
+        ):
+            return
+
+        if clean_path in ("/recognition", "/recognition/latest"):
             self._handle_get_recognition()
-        elif self.path.startswith("/recognition/simulate"):
+        elif clean_path == "/recognition/simulate":
             self._handle_get_recognition_simulate()
-        elif self.path in ("/", "/index.html"):
+        elif clean_path in ("/", "/index.html"):
             self._handle_get_dashboard()
-        elif self.path.startswith("/rotate"):
+        elif clean_path == "/rotate":
             self._handle_get_rotate()
-        elif self.path.startswith("/cam_flip"):
+        elif clean_path == "/cam_flip":
             self._handle_get_cam_flip()
-        elif self.path.startswith("/apk") or self.path.endswith(".apk"):
+        elif clean_path == "/apk" or clean_path.endswith(".apk"):
             self._handle_get_apk()
-        elif self.path.startswith("/display"):
+        elif clean_path == "/display":
             self._handle_get_display()
-        elif self.path.startswith("/volume"):
+        elif clean_path == "/volume":
             self._handle_get_volume()
-        elif self.path.startswith("/stream.mjpg") or self.path.startswith("/stream"):
+        elif clean_path in ("/stream.mjpg", "/stream"):
             self._handle_get_stream()
-        elif self.path == "/snapshot" or self.path.startswith("/snapshot"):
+        elif clean_path == "/snapshot":
             self._handle_get_snapshot()
-        elif self.path.startswith("/tts_proxy"):
+        elif clean_path == "/tts_proxy":
             self._handle_get_tts_proxy()
-        elif self.path.startswith("/speak"):
+        elif clean_path == "/speak":
             self._handle_get_speak()
-        elif self.path == "/beep" or self.path.startswith("/play"):
+        elif clean_path in ("/beep", "/play"):
             self._handle_get_beep()
-        elif self.path in ("/status", "/mic"):
+        elif clean_path in ("/status", "/mic"):
             self._handle_get_status()
-        elif self.path == "/ping":
+        elif clean_path == "/ping":
             self._send_json({"pong": True, "device": "ESP32-S3"})
         else:
             self._send_empty(404)
@@ -308,19 +538,21 @@ class RequestHandler(BaseHTTPRequestHandler):
 
     def _handle_get_recognition_simulate(self) -> None:
         params = _parse_query_params(self.path)
-        gesture = params.get("gesture", params.get("g", ["hand_waving"]))[0]
+        gesture = sanitize_display_text(params.get("gesture", params.get("g", ["hand_waving"]))[0])
+        if not gesture:
+            gesture = "hand_waving"
         trans = _translate_simulated_gesture(gesture)
+        tft_word = sanitize_display_text(trans.get("tft_display", gesture.upper()))
         sim_res = {
             "engine": "POV_ResNet10_3D_Simulated",
             "raw_label": gesture,
-            "translated_vi": trans.get("vi", gesture),
-            "tft_display": trans.get("tft_display", gesture.upper()),
+            "translated_vi": sanitize_display_text(trans.get("vi", gesture)),
+            "tft_display": tft_word,
             "confidence": 0.95,
             "latency_ms": 8.5,
             "timestamp": time.time(),
         }
         self.state.latest_recognition = sim_res
-        tft_word = sim_res["tft_display"]
         print(
             f"[SIMULATE] Kich hoat cu chi: {sim_res['translated_vi']} "
             f"-> Gui TFT ST7735: {tft_word}"
@@ -336,19 +568,25 @@ class RequestHandler(BaseHTTPRequestHandler):
         )
 
     def _handle_get_dashboard(self) -> None:
+        body = HTML_PAGE.encode("utf-8")
         self.send_response(200)
         self.send_cors_headers()
         self.send_header("Content-Type", "text/html; charset=utf-8")
+        self.send_header("Content-Length", str(len(body)))
         self.end_headers()
-        self.wfile.write(HTML_PAGE.encode("utf-8"))
+        self.wfile.write(body)
 
     def _handle_get_rotate(self) -> None:
         params = _parse_query_params(self.path)
         raw_rot = params.get("r", params.get("rot", ["3"]))[0]
         try:
-            rot = int(raw_rot)
+            rot = parse_rotation(raw_rot)
         except ValueError:
-            rot = 3
+            self._send_json(
+                {"status": "error", "error": "INVALID_ROTATION", "message": "rotation must be in {0, 1, 2, 3}"},
+                status=400,
+            )
+            return
         try:
             send_rotation(rot, self.state)
         except Exception as exc:
@@ -357,8 +595,17 @@ class RequestHandler(BaseHTTPRequestHandler):
 
     def _handle_get_cam_flip(self) -> None:
         params = _parse_query_params(self.path)
-        vf = params.get("v", params.get("vflip", ["0"]))[0]
-        hm = params.get("h", params.get("hmirror", ["0"]))[0]
+        vf_raw = params.get("v", params.get("vflip", ["0"]))[0]
+        hm_raw = params.get("h", params.get("hmirror", ["0"]))[0]
+        try:
+            vf = parse_binary_flag(vf_raw, "vflip")
+            hm = parse_binary_flag(hm_raw, "hmirror")
+        except ValueError:
+            self._send_json(
+                {"status": "error", "error": "INVALID_CAM_FLIP", "message": "vflip and hmirror must be 0 or 1"},
+                status=400,
+            )
+            return
         try:
             send_cam_flip(vf, hm, self.state)
         except Exception as exc:
@@ -395,12 +642,13 @@ class RequestHandler(BaseHTTPRequestHandler):
         text = params.get("text", [""])[0]
         if not text and "val" in params:
             text = params["val"][0]
-        if text:
+        clean_text = sanitize_display_text(text)
+        if clean_text:
             try:
-                send_display(text, self.state)
+                send_display(clean_text, self.state)
             except Exception as exc:
                 print(f"[DISP ERR] {exc}")
-        self._send_json({"status": "ok", "displayed": text})
+        self._send_json({"status": "ok", "displayed": clean_text})
 
     def _handle_get_volume(self) -> None:
         params = _parse_query_params(self.path)
@@ -418,28 +666,34 @@ class RequestHandler(BaseHTTPRequestHandler):
         )
 
     def _handle_get_stream(self) -> None:
-        self.state.last_camera_req_time = time.time()
-        self.send_response(200)
-        self.send_cors_headers()
-        self.send_header("Age", "0")
-        self.send_header("Cache-Control", "no-cache, private")
-        self.send_header("Pragma", "no-cache")
-        self.send_header("Content-Type", "multipart/x-mixed-replace; boundary=frame")
-        self.end_headers()
-
-        last_sent = 0.0
-        while self.state.running:
+        if not _STREAM_CLIENTS_SEM.acquire(blocking=False):
+            self._send_empty(503)
+            return
+        try:
             self.state.last_camera_req_time = time.time()
-            if self.state.latest_frame and self.state.latest_frame_time != last_sent:
-                last_sent = self.state.latest_frame_time
-                frame = self.state.latest_frame
-                try:
-                    self.wfile.write(
-                        b"--frame\r\nContent-Type: image/jpeg\r\n\r\n" + frame + b"\r\n"
-                    )
-                except Exception:
-                    break
-            time.sleep(0.005)
+            self.send_response(200)
+            self.send_cors_headers()
+            self.send_header("Age", "0")
+            self.send_header("Cache-Control", "no-cache, private")
+            self.send_header("Pragma", "no-cache")
+            self.send_header("Content-Type", "multipart/x-mixed-replace; boundary=frame")
+            self.end_headers()
+
+            last_sent = 0.0
+            while self.state.running:
+                self.state.last_camera_req_time = time.time()
+                if self.state.latest_frame and self.state.latest_frame_time != last_sent:
+                    last_sent = self.state.latest_frame_time
+                    frame = self.state.latest_frame
+                    try:
+                        self.wfile.write(
+                            b"--frame\r\nContent-Type: image/jpeg\r\n\r\n" + frame + b"\r\n"
+                        )
+                    except Exception:
+                        break
+                time.sleep(0.005)
+        finally:
+            _STREAM_CLIENTS_SEM.release()
 
     def _handle_get_snapshot(self) -> None:
         self.state.last_camera_req_time = time.time()
@@ -464,6 +718,16 @@ class RequestHandler(BaseHTTPRequestHandler):
         if not text:
             self._send_empty(400)
             return
+        if len(text) > MAX_TTS_TEXT_LENGTH:
+            self._send_json(
+                {
+                    "status": "error",
+                    "error": "TEXT_TOO_LONG",
+                    "maxLength": MAX_TTS_TEXT_LENGTH,
+                },
+                status=400,
+            )
+            return
         if requests is None:
             self._send_empty(502)
             return
@@ -476,15 +740,32 @@ class RequestHandler(BaseHTTPRequestHandler):
                 tts_url,
                 headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64)"},
                 timeout=6,
+                allow_redirects=False,
+                stream=True,
             )
-            if resp.status_code == 200:
-                self.send_response(200)
-                self.send_cors_headers()
-                self.send_header("Content-Type", "audio/mpeg")
-                self.send_header("Content-Length", str(len(resp.content)))
-                self.end_headers()
-                self.wfile.write(resp.content)
-                return
+            try:
+                content_type = (resp.headers.get("Content-Type") or "").lower()
+                if resp.status_code == 200 and (
+                    not content_type or content_type.startswith("audio/")
+                ):
+                    buf = bytearray()
+                    for chunk in resp.iter_content(chunk_size=16384):
+                        if not chunk:
+                            continue
+                        buf.extend(chunk)
+                        if len(buf) > MAX_TTS_RESPONSE_BYTES:
+                            self._send_empty(502)
+                            return
+                    audio_bytes = bytes(buf)
+                    self.send_response(200)
+                    self.send_cors_headers()
+                    self.send_header("Content-Type", "audio/mpeg")
+                    self.send_header("Content-Length", str(len(audio_bytes)))
+                    self.end_headers()
+                    self.wfile.write(audio_bytes)
+                    return
+            finally:
+                resp.close()
         except Exception as exc:
             print(f"[TTS PROXY ERROR] {exc}")
         self._send_empty(502)
@@ -492,12 +773,13 @@ class RequestHandler(BaseHTTPRequestHandler):
     def _handle_get_speak(self) -> None:
         params = _parse_query_params(self.path)
         text = params.get("text", [""])[0]
+        clean_display = sanitize_display_text(text)
         if text:
             try:
                 pcm_bytes = synthesize_text_to_pcm(text)
                 if pcm_bytes is not None:
                     try:
-                        if send_display(text, self.state):
+                        if clean_display and send_display(clean_display, self.state):
                             time.sleep(0.02)
                     except Exception as exc:
                         print(f"[SPEAK DISP ERR] {exc}")
