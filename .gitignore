@@ -15,6 +15,8 @@ __pycache__/
 .pio_core/
 **/.pio/
 **/build/
+!scripts/build/
+!scripts/build/**
 **/build_codefix/
 build_codefix/
 test-results/
@@ -96,6 +98,12 @@ data/quality_calibration_samples.json
 
 # Goi phat hanh (sinh ra boi scripts/package-release.mjs -> khong commit zip)
 release/
+
+# Khu cach ly don dep — giu manifest/log/restore.ps1 trong git, khong commit ban sao rac/anh/bak
+archive/cleanup-2026-12/*
+!archive/cleanup-2026-12/CLEANUP_MANIFEST.md
+!archive/cleanup-2026-12/MOVE_LOG.csv
+!archive/cleanup-2026-12/restore.ps1
 
 # --- He dieu hanh / IDE ---
 .DS_Store
