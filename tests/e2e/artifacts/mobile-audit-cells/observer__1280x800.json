@@ -1,0 +1,126 @@
+{
+  "pageSlug": "observer",
+  "pagePath": "/app/quan-sat-doi-dien",
+  "pageLabel": "observer",
+  "viewportId": "1280x800",
+  "width": 1280,
+  "height": 800,
+  "isMobile": false,
+  "overflow": {
+    "hasOverflow": false,
+    "viewportWidth": 1280,
+    "scrollWidth": 1280,
+    "innerWidth": 1280,
+    "zoomedOut": false,
+    "overflowPx": 0,
+    "bodyScrollWidth": 1280,
+    "offenders": []
+  },
+  "overlap": {
+    "count": 0,
+    "items": [],
+    "bottomClearanceCount": 0,
+    "overlayIntendedElements": []
+  },
+  "occluded": {
+    "count": 0,
+    "items": []
+  },
+  "smallTouch": {
+    "applicable": false,
+    "count": 0,
+    "items": [],
+    "blindPrimaryUnder56": [],
+    "tightSpacingCount": 0,
+    "tightSpacingSamples": []
+  },
+  "smallFont": {
+    "count": 11,
+    "items": [
+      {
+        "selector": "#sidebarNav > div.nav-group-header:nth-of-type(1)",
+        "fontSizePx": 10.4,
+        "text": "DỊCH & AVATAR"
+      },
+      {
+        "selector": "#sidebarNav > div.nav-group-header:nth-of-type(2)",
+        "fontSizePx": 10.4,
+        "text": "HỌC & LUYỆN"
+      },
+      {
+        "selector": "#sidebarNav > div.nav-group-header:nth-of-type(3)",
+        "fontSizePx": 10.4,
+        "text": "TRỢ NĂNG"
+      },
+      {
+        "selector": "#sidebarNav > div.nav-group-header:nth-of-type(4)",
+        "fontSizePx": 10.4,
+        "text": "HỆ THỐNG"
+      },
+      {
+        "selector": "span#sentenceUrgencyBadge",
+        "fontSizePx": 10.88,
+        "text": "TỰ NHIÊN"
+      },
+      {
+        "selector": "span#quickSpeakerVolBadge",
+        "fontSizePx": 11,
+        "text": "85%"
+      },
+      {
+        "selector": "span.nav-subtext:nth-of-type(2)",
+        "fontSizePx": 11.52,
+        "text": "Ký Hiệu ↔ Giọng Nói"
+      },
+      {
+        "selector": "span#cameraSourceLabel",
+        "fontSizePx": 11.52,
+        "text": "Quan Sát Đối Diện"
+      },
+      {
+        "selector": "span#activeHandLabel",
+        "fontSizePx": 11.52,
+        "text": "Tay phải · Chủ đạo"
+      },
+      {
+        "selector": "span#transStatusTag",
+        "fontSizePx": 11.52,
+        "text": "ĐANG DỊCH TRỰC TIẾP"
+      },
+      {
+        "selector": "span:nth-of-type(1)",
+        "fontSizePx": 11.52,
+        "text": "Hội thoại tự nhiên (AI NLP)"
+      }
+    ],
+    "bodyFontSizePx": 16,
+    "bodyBelow14": false,
+    "subtitlesBelow18": []
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\desktop-1280x800-current\\observer.png",
+  "desktopDiff": {
+    "baselinePath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\baselines\\desktop-1280x800\\observer.png",
+    "currentPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\desktop-1280x800-current\\observer.png",
+    "baselineFound": true,
+    "dimensionMismatch": false,
+    "width": 1280,
+    "height": 800,
+    "totalPixels": 1024000,
+    "diffPixels": 3175,
+    "diffPixelRatio": 0.0031,
+    "rawDiffPixels": 3175,
+    "rawDiffPixelRatio": 0.0031,
+    "maskedRegions": [
+      {
+        "label": "#appToast",
+        "x": 416,
+        "y": 68,
+        "width": 452,
+        "height": 62
+      }
+    ],
+    "channelThreshold": 16
+  }
+}

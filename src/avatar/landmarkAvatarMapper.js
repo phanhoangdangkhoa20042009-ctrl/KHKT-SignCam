@@ -21,7 +21,7 @@ const AVATAR_SHOULDER = {
 };
 
 const MAX_ELEVATION = 1.45;
-const MAX_LATERAL = 0.75;
+const MAX_LATERAL = 0.55;
 const NOMINAL_REACH = 0.45;
 
 export function clamp(value, min, max) {
@@ -57,20 +57,22 @@ export function mapHandToArmPose(landmarks, options = {}) {
   const dy = hy - shoulderAnchor.y;
   const reach = Math.hypot(dx, dy);
 
-  // Tay cao hơn vai → nâng cánh tay lên (trục X âm theo quy ước rig)
+  // Tay cao hơn vai → nâng cánh tay lên (trục X âm đưa tay về phía trước +Z)
+  // Giới hạn shoulder.x ∈ [-1.65, -0.15] để cánh tay luôn hướng ra trước ngực, không gập ra sau
   const elevation = clamp(-dy * 2.4, -0.75, MAX_ELEVATION);
+  const shoulderX = clamp(-elevation, -1.65, -0.15);
   // Lệch ngang so với vai
   const lateral = clamp(dx * 2.2, -1, 1) * MAX_LATERAL;
-  // Tay sát người → khuỷu co nhiều hơn
+  // Tay sát người → khuỷu co nhiều hơn; trong Three.js trục X âm (elbow.x < 0) gập cẳng tay về phía trước (+Z)
   const reachRatio = clamp(reach / NOMINAL_REACH, 0, 1);
-  const elbow = 0.45 + (1 - reachRatio) * 1.05;
+  const elbow = -clamp(0.45 + (1 - reachRatio) * 1.05, 0.30, 1.90);
 
-  // Quy uoc: canh tay phai lech phai -> z am; canh tay trai lech trai -> z duong (doi xung)
+  // Quy ước: cánh tay phải lệch phải -> z âm; cánh tay trái lệch trái -> z dương (đối xứng)
   return {
     side,
-    shoulder: { x: -elevation, y: 0, z: -lateral },
+    shoulder: { x: shoulderX, y: clamp(lateral * 0.18, -0.25, 0.25), z: -lateral },
     elbow: { x: elbow, y: 0, z: 0 },
-    wrist: { x: 0, y: 0, z: -lateral * 0.35 },
+    wrist: { x: clamp(-0.14 - (1 - reachRatio) * 0.12, -0.75, 0.75), y: 0, z: clamp(-lateral * 0.35, -0.55, 0.55) },
     fingers: solveFingerCurls(landmarks),
     reach,
     palmLength: Math.hypot(middleMcp.x - wrist.x, middleMcp.y - wrist.y)

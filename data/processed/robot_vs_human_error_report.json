@@ -1,0 +1,2366 @@
+{
+  "schema_version": "1.0",
+  "before_calibration": {
+    "evaluated_at": "2026-12-12T12:15:33.272Z",
+    "corpus_source": "data/processed/local_33_videos_captions.json + data/interim/vid33/*.npz",
+    "matched_signs_count": 33,
+    "matched_windows_count": 59,
+    "sample_steps_per_sign": 16,
+    "summary": {
+      "mean_shoulder_error_deg": 24.6,
+      "mean_elbow_error_deg": 15.01,
+      "mean_angular_error_deg": 19.8,
+      "mean_wrist_trajectory_rmse": 0.4624,
+      "mean_hand_openness_mae": 0.333,
+      "anatomical_validity_pct": 100,
+      "total_torso_clips": 0,
+      "total_checked_frames": 1056
+    },
+    "per_sign": {
+      "an": {
+        "matched_windows": 2,
+        "corpus_slugs": [
+          "do_an",
+          "com"
+        ],
+        "resolved_pose_key": "an",
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 26.87,
+          "elbow_deg": 121.82,
+          "wrist_lat_out": 0.024,
+          "wrist_vert_up": -0.491,
+          "hand_openness": 0.72
+        },
+        "robot_mean": {
+          "shoulder_deg": 65.62,
+          "elbow_deg": 106.74,
+          "wrist_lat_out": -0.039,
+          "wrist_vert_up": 0.118,
+          "hand_openness": 0.435
+        },
+        "errors": {
+          "shoulder_mae_deg": 38.75,
+          "elbow_mae_deg": 17.43,
+          "mean_angular_error_deg": 28.09,
+          "wrist_trajectory_rmse": 0.645,
+          "hand_openness_mae": 0.285
+        },
+        "anatomical": {
+          "min_wrist_z": 0.2669,
+          "max_elbow_rot_x": -0.55,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "anh_chi_em": {
+        "matched_windows": 2,
+        "corpus_slugs": [
+          "anh_em"
+        ],
+        "resolved_pose_key": "anh_chi_em",
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 39.51,
+          "elbow_deg": 120.52,
+          "wrist_lat_out": -0.056,
+          "wrist_vert_up": -0.311,
+          "hand_openness": 0.495
+        },
+        "robot_mean": {
+          "shoulder_deg": 43.98,
+          "elbow_deg": 118.16,
+          "wrist_lat_out": -0.1,
+          "wrist_vert_up": -0.278,
+          "hand_openness": 0.191
+        },
+        "errors": {
+          "shoulder_mae_deg": 11.13,
+          "elbow_mae_deg": 11.02,
+          "mean_angular_error_deg": 11.07,
+          "wrist_trajectory_rmse": 0.2891,
+          "hand_openness_mae": 0.304
+        },
+        "anatomical": {
+          "min_wrist_z": 0.4368,
+          "max_elbow_rot_x": -0.8406,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "anh_trai": {
+        "matched_windows": 1,
+        "corpus_slugs": [
+          "anh_trai"
+        ],
+        "resolved_pose_key": "anh_trai",
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 47.38,
+          "elbow_deg": 113.59,
+          "wrist_lat_out": -0.01,
+          "wrist_vert_up": -0.139,
+          "hand_openness": 0.469
+        },
+        "robot_mean": {
+          "shoulder_deg": 59.87,
+          "elbow_deg": 114.29,
+          "wrist_lat_out": -0.094,
+          "wrist_vert_up": -0.012,
+          "hand_openness": 0.191
+        },
+        "errors": {
+          "shoulder_mae_deg": 18.52,
+          "elbow_mae_deg": 9.92,
+          "mean_angular_error_deg": 14.22,
+          "wrist_trajectory_rmse": 0.3937,
+          "hand_openness_mae": 0.277
+        },
+        "anatomical": {
+          "min_wrist_z": 0.2669,
+          "max_elbow_rot_x": -0.55,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "ban_be": {
+        "matched_windows": 1,
+        "corpus_slugs": [
+          "ban_be_ban"
+        ],
+        "resolved_pose_key": "ban_be",
+        "human_two_handed_ratio": 1,
+        "human_mean": {
+          "shoulder_deg": 39.06,
+          "elbow_deg": 120.58,
+          "wrist_lat_out": 0.002,
+          "wrist_vert_up": -0.367,
+          "hand_openness": 0.94
+        },
+        "robot_mean": {
+          "shoulder_deg": 50.16,
+          "elbow_deg": 119.59,
+          "wrist_lat_out": -0.073,
+          "wrist_vert_up": -0.212,
+          "hand_openness": 0.191
+        },
+        "errors": {
+          "shoulder_mae_deg": 13.37,
+          "elbow_mae_deg": 9.39,
+          "mean_angular_error_deg": 11.38,
+          "wrist_trajectory_rmse": 0.358,
+          "hand_openness_mae": 0.748
+        },
+        "anatomical": {
+          "min_wrist_z": 0.4549,
+          "max_elbow_rot_x": -1.0075,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "bao_nhieu_tien": {
+        "matched_windows": 2,
+        "corpus_slugs": [
+          "1_ly_ca_phe_gia_bao_nhieu_tien"
+        ],
+        "resolved_pose_key": "bao_nhieu_tien",
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 41.86,
+          "elbow_deg": 110.97,
+          "wrist_lat_out": -0.029,
+          "wrist_vert_up": -0.168,
+          "hand_openness": 0.706
+        },
+        "robot_mean": {
+          "shoulder_deg": 49.52,
+          "elbow_deg": 124.43,
+          "wrist_lat_out": -0.205,
+          "wrist_vert_up": -0.259,
+          "hand_openness": 0.365
+        },
+        "errors": {
+          "shoulder_mae_deg": 10.22,
+          "elbow_mae_deg": 14.13,
+          "mean_angular_error_deg": 12.18,
+          "wrist_trajectory_rmse": 0.2668,
+          "hand_openness_mae": 0.34
+        },
+        "anatomical": {
+          "min_wrist_z": 0.2669,
+          "max_elbow_rot_x": -0.55,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "cam_on": {
+        "matched_windows": 3,
+        "corpus_slugs": [
+          "cam_on"
+        ],
+        "resolved_pose_key": "cam_on",
+        "human_two_handed_ratio": 0.33,
+        "human_mean": {
+          "shoulder_deg": 48.61,
+          "elbow_deg": 115.14,
+          "wrist_lat_out": 0.032,
+          "wrist_vert_up": -0.125,
+          "hand_openness": 0.651
+        },
+        "robot_mean": {
+          "shoulder_deg": 70.88,
+          "elbow_deg": 137.73,
+          "wrist_lat_out": -0.25,
+          "wrist_vert_up": -0.01,
+          "hand_openness": 0.93
+        },
+        "errors": {
+          "shoulder_mae_deg": 22.26,
+          "elbow_mae_deg": 28.93,
+          "mean_angular_error_deg": 25.6,
+          "wrist_trajectory_rmse": 0.4428,
+          "hand_openness_mae": 0.279
+        },
+        "anatomical": {
+          "min_wrist_z": 0.2669,
+          "max_elbow_rot_x": -0.4152,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "cau_vong": {
+        "matched_windows": 1,
+        "corpus_slugs": [
+          "cau_vong"
+        ],
+        "resolved_pose_key": "cau_vong",
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 43.54,
+          "elbow_deg": 118.45,
+          "wrist_lat_out": 0.051,
+          "wrist_vert_up": -0.267,
+          "hand_openness": 0.305
+        },
+        "robot_mean": {
+          "shoulder_deg": 80.92,
+          "elbow_deg": 134.34,
+          "wrist_lat_out": -0.276,
+          "wrist_vert_up": 0.199,
+          "hand_openness": 0.957
+        },
+        "errors": {
+          "shoulder_mae_deg": 37.38,
+          "elbow_mae_deg": 20.93,
+          "mean_angular_error_deg": 29.16,
+          "wrist_trajectory_rmse": 0.6733,
+          "hand_openness_mae": 0.651
+        },
+        "anatomical": {
+          "min_wrist_z": 0.2669,
+          "max_elbow_rot_x": -0.55,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "chao_ban": {
+        "matched_windows": 3,
+        "corpus_slugs": [
+          "chao_moi_nguoi"
+        ],
+        "resolved_pose_key": "chao_ban",
+        "human_two_handed_ratio": 0.67,
+        "human_mean": {
+          "shoulder_deg": 30.96,
+          "elbow_deg": 120.94,
+          "wrist_lat_out": -0.042,
+          "wrist_vert_up": -0.396,
+          "hand_openness": 0.655
+        },
+        "robot_mean": {
+          "shoulder_deg": 93.21,
+          "elbow_deg": 118.18,
+          "wrist_lat_out": -0.416,
+          "wrist_vert_up": 0.449,
+          "hand_openness": 0.957
+        },
+        "errors": {
+          "shoulder_mae_deg": 62.25,
+          "elbow_mae_deg": 5.42,
+          "mean_angular_error_deg": 33.84,
+          "wrist_trajectory_rmse": 0.9418,
+          "hand_openness_mae": 0.302
+        },
+        "anatomical": {
+          "min_wrist_z": 0.2669,
+          "max_elbow_rot_x": -0.55,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "cho_mot_chut": {
+        "matched_windows": 3,
+        "corpus_slugs": [
+          "doi"
+        ],
+        "resolved_pose_key": "cho_mot_chut",
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 24.6,
+          "elbow_deg": 114.8,
+          "wrist_lat_out": 0.032,
+          "wrist_vert_up": -0.458,
+          "hand_openness": 0.553
+        },
+        "robot_mean": {
+          "shoulder_deg": 50.93,
+          "elbow_deg": 123.31,
+          "wrist_lat_out": -0.171,
+          "wrist_vert_up": -0.214,
+          "hand_openness": 0.191
+        },
+        "errors": {
+          "shoulder_mae_deg": 26.34,
+          "elbow_mae_deg": 15.45,
+          "mean_angular_error_deg": 20.89,
+          "wrist_trajectory_rmse": 0.4145,
+          "hand_openness_mae": 0.361
+        },
+        "anatomical": {
+          "min_wrist_z": 0.41,
+          "max_elbow_rot_x": -0.9425,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "con_bo": {
+        "matched_windows": 1,
+        "corpus_slugs": [
+          "con_bo"
+        ],
+        "resolved_pose_key": "con_bo",
+        "human_two_handed_ratio": 1,
+        "human_mean": {
+          "shoulder_deg": 40.95,
+          "elbow_deg": 112.23,
+          "wrist_lat_out": 0.019,
+          "wrist_vert_up": -0.21,
+          "hand_openness": 0.051
+        },
+        "robot_mean": {
+          "shoulder_deg": 85.28,
+          "elbow_deg": 117.15,
+          "wrist_lat_out": -0.162,
+          "wrist_vert_up": 0.353,
+          "hand_openness": 0.383
+        },
+        "errors": {
+          "shoulder_mae_deg": 44.33,
+          "elbow_mae_deg": 6.97,
+          "mean_angular_error_deg": 25.65,
+          "wrist_trajectory_rmse": 0.6769,
+          "hand_openness_mae": 0.332
+        },
+        "anatomical": {
+          "min_wrist_z": 0.4023,
+          "max_elbow_rot_x": -1.05,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "con_chim": {
+        "matched_windows": 1,
+        "corpus_slugs": [
+          "con_chim"
+        ],
+        "resolved_pose_key": "con_chim",
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 41.08,
+          "elbow_deg": 122.74,
+          "wrist_lat_out": 0.045,
+          "wrist_vert_up": -0.31,
+          "hand_openness": 0.036
+        },
+        "robot_mean": {
+          "shoulder_deg": 54.39,
+          "elbow_deg": 132.62,
+          "wrist_lat_out": -0.086,
+          "wrist_vert_up": -0.234,
+          "hand_openness": 0.957
+        },
+        "errors": {
+          "shoulder_mae_deg": 18.87,
+          "elbow_mae_deg": 9.88,
+          "mean_angular_error_deg": 14.38,
+          "wrist_trajectory_rmse": 0.4219,
+          "hand_openness_mae": 0.921
+        },
+        "anatomical": {
+          "min_wrist_z": 0.4593,
+          "max_elbow_rot_x": -0.78,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "con_ga": {
+        "matched_windows": 2,
+        "corpus_slugs": [
+          "con_ga"
+        ],
+        "resolved_pose_key": "con_ga",
+        "human_two_handed_ratio": 0.5,
+        "human_mean": {
+          "shoulder_deg": 24.79,
+          "elbow_deg": 115.87,
+          "wrist_lat_out": -0.02,
+          "wrist_vert_up": -0.438,
+          "hand_openness": 0.884
+        },
+        "robot_mean": {
+          "shoulder_deg": 61.56,
+          "elbow_deg": 113.14,
+          "wrist_lat_out": -0.106,
+          "wrist_vert_up": 0.03,
+          "hand_openness": 0.174
+        },
+        "errors": {
+          "shoulder_mae_deg": 36.77,
+          "elbow_mae_deg": 4.07,
+          "mean_angular_error_deg": 20.42,
+          "wrist_trajectory_rmse": 0.5082,
+          "hand_openness_mae": 0.71
+        },
+        "anatomical": {
+          "min_wrist_z": 0.2669,
+          "max_elbow_rot_x": -0.55,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "con_lon": {
+        "matched_windows": 2,
+        "corpus_slugs": [
+          "con_heo"
+        ],
+        "resolved_pose_key": "con_lon",
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 36.23,
+          "elbow_deg": 113.18,
+          "wrist_lat_out": 0,
+          "wrist_vert_up": -0.3,
+          "hand_openness": 0.686
+        },
+        "robot_mean": {
+          "shoulder_deg": 65.57,
+          "elbow_deg": 106.27,
+          "wrist_lat_out": -0.041,
+          "wrist_vert_up": 0.131,
+          "hand_openness": 0.609
+        },
+        "errors": {
+          "shoulder_mae_deg": 29.33,
+          "elbow_mae_deg": 9.05,
+          "mean_angular_error_deg": 19.19,
+          "wrist_trajectory_rmse": 0.5186,
+          "hand_openness_mae": 0.077
+        },
+        "anatomical": {
+          "min_wrist_z": 0.2669,
+          "max_elbow_rot_x": -0.55,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "con_meo": {
+        "matched_windows": 1,
+        "corpus_slugs": [
+          "con_meo"
+        ],
+        "resolved_pose_key": "con_meo",
+        "human_two_handed_ratio": 1,
+        "human_mean": {
+          "shoulder_deg": 37.8,
+          "elbow_deg": 110.12,
+          "wrist_lat_out": -0.006,
+          "wrist_vert_up": -0.259,
+          "hand_openness": 0.573
+        },
+        "robot_mean": {
+          "shoulder_deg": 70.81,
+          "elbow_deg": 107.41,
+          "wrist_lat_out": -0.075,
+          "wrist_vert_up": 0.189,
+          "hand_openness": 0.774
+        },
+        "errors": {
+          "shoulder_mae_deg": 33.01,
+          "elbow_mae_deg": 8.27,
+          "mean_angular_error_deg": 20.64,
+          "wrist_trajectory_rmse": 0.5818,
+          "hand_openness_mae": 0.201
+        },
+        "anatomical": {
+          "min_wrist_z": 0.2669,
+          "max_elbow_rot_x": -0.55,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "dau_bung": {
+        "matched_windows": 1,
+        "corpus_slugs": [
+          "dau_bung"
+        ],
+        "resolved_pose_key": "dau_bung",
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 30.74,
+          "elbow_deg": 120.89,
+          "wrist_lat_out": -0.066,
+          "wrist_vert_up": -0.431,
+          "hand_openness": 0.48
+        },
+        "robot_mean": {
+          "shoulder_deg": 39.16,
+          "elbow_deg": 118.97,
+          "wrist_lat_out": -0.086,
+          "wrist_vert_up": -0.357,
+          "hand_openness": 0.913
+        },
+        "errors": {
+          "shoulder_mae_deg": 8.62,
+          "elbow_mae_deg": 5.2,
+          "mean_angular_error_deg": 6.91,
+          "wrist_trajectory_rmse": 0.2069,
+          "hand_openness_mae": 0.433
+        },
+        "anatomical": {
+          "min_wrist_z": 0.2669,
+          "max_elbow_rot_x": -0.55,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "dau_met": {
+        "matched_windows": 2,
+        "corpus_slugs": [
+          "dau_dau"
+        ],
+        "resolved_pose_key": "dau_met",
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 59.28,
+          "elbow_deg": 133.13,
+          "wrist_lat_out": 0.013,
+          "wrist_vert_up": -0.075,
+          "hand_openness": 0.829
+        },
+        "robot_mean": {
+          "shoulder_deg": 70.74,
+          "elbow_deg": 109.53,
+          "wrist_lat_out": -0.067,
+          "wrist_vert_up": 0.162,
+          "hand_openness": 0.87
+        },
+        "errors": {
+          "shoulder_mae_deg": 22.77,
+          "elbow_mae_deg": 23.59,
+          "mean_angular_error_deg": 23.18,
+          "wrist_trajectory_rmse": 0.4516,
+          "hand_openness_mae": 0.041
+        },
+        "anatomical": {
+          "min_wrist_z": 0.2669,
+          "max_elbow_rot_x": -0.55,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "di_benh_vien": {
+        "matched_windows": 1,
+        "corpus_slugs": [
+          "benh_vien"
+        ],
+        "resolved_pose_key": "di_benh_vien",
+        "human_two_handed_ratio": 1,
+        "human_mean": {
+          "shoulder_deg": 62,
+          "elbow_deg": 120.6,
+          "wrist_lat_out": -0.006,
+          "wrist_vert_up": -0.073,
+          "hand_openness": 0.429
+        },
+        "robot_mean": {
+          "shoulder_deg": 49.28,
+          "elbow_deg": 115.43,
+          "wrist_lat_out": -0.016,
+          "wrist_vert_up": -0.239,
+          "hand_openness": 0.383
+        },
+        "errors": {
+          "shoulder_mae_deg": 30.93,
+          "elbow_mae_deg": 7.78,
+          "mean_angular_error_deg": 19.36,
+          "wrist_trajectory_rmse": 0.4499,
+          "hand_openness_mae": 0.047
+        },
+        "anatomical": {
+          "min_wrist_z": 0.377,
+          "max_elbow_rot_x": -0.78,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "di_dau": {
+        "matched_windows": 1,
+        "corpus_slugs": [
+          "ban_di_dau_vay"
+        ],
+        "resolved_pose_key": "di_dau",
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 44.85,
+          "elbow_deg": 115.65,
+          "wrist_lat_out": -0.012,
+          "wrist_vert_up": -0.175,
+          "hand_openness": 0.578
+        },
+        "robot_mean": {
+          "shoulder_deg": 53.56,
+          "elbow_deg": 133.37,
+          "wrist_lat_out": -0.17,
+          "wrist_vert_up": -0.247,
+          "hand_openness": 0.191
+        },
+        "errors": {
+          "shoulder_mae_deg": 11.85,
+          "elbow_mae_deg": 17.72,
+          "mean_angular_error_deg": 14.79,
+          "wrist_trajectory_rmse": 0.302,
+          "hand_openness_mae": 0.386
+        },
+        "anatomical": {
+          "min_wrist_z": 0.2669,
+          "max_elbow_rot_x": -0.55,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "doi_bung": {
+        "matched_windows": 1,
+        "corpus_slugs": [
+          "bua_com"
+        ],
+        "resolved_pose_key": "doi_bung",
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 35,
+          "elbow_deg": 117.4,
+          "wrist_lat_out": -0.018,
+          "wrist_vert_up": -0.305,
+          "hand_openness": 0.855
+        },
+        "robot_mean": {
+          "shoulder_deg": 58.41,
+          "elbow_deg": 103.51,
+          "wrist_lat_out": -0.01,
+          "wrist_vert_up": 0.013,
+          "hand_openness": 0.522
+        },
+        "errors": {
+          "shoulder_mae_deg": 23.71,
+          "elbow_mae_deg": 17.67,
+          "mean_angular_error_deg": 20.69,
+          "wrist_trajectory_rmse": 0.4808,
+          "hand_openness_mae": 0.333
+        },
+        "anatomical": {
+          "min_wrist_z": 0.2669,
+          "max_elbow_rot_x": -0.55,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "doi_dien": {
+        "matched_windows": 2,
+        "corpus_slugs": [
+          "doi_dien"
+        ],
+        "resolved_pose_key": null,
+        "human_two_handed_ratio": 0.5,
+        "human_mean": {
+          "shoulder_deg": 28.55,
+          "elbow_deg": 109.76,
+          "wrist_lat_out": -0.111,
+          "wrist_vert_up": -0.451,
+          "hand_openness": 0.334
+        },
+        "robot_mean": {
+          "shoulder_deg": 18.7,
+          "elbow_deg": 145.73,
+          "wrist_lat_out": -0.13,
+          "wrist_vert_up": -0.801,
+          "hand_openness": 0.87
+        },
+        "errors": {
+          "shoulder_mae_deg": 11.1,
+          "elbow_mae_deg": 35.97,
+          "mean_angular_error_deg": 23.53,
+          "wrist_trajectory_rmse": 0.4498,
+          "hand_openness_mae": 0.536
+        },
+        "anatomical": {
+          "min_wrist_z": 0.2669,
+          "max_elbow_rot_x": -0.55,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "gia_dinh": {
+        "matched_windows": 1,
+        "corpus_slugs": [
+          "gia_dinh"
+        ],
+        "resolved_pose_key": "gia_dinh",
+        "human_two_handed_ratio": 1,
+        "human_mean": {
+          "shoulder_deg": 54.22,
+          "elbow_deg": 112.77,
+          "wrist_lat_out": -0.011,
+          "wrist_vert_up": -0.076,
+          "hand_openness": 0.86
+        },
+        "robot_mean": {
+          "shoulder_deg": 48.52,
+          "elbow_deg": 117.15,
+          "wrist_lat_out": -0.056,
+          "wrist_vert_up": -0.207,
+          "hand_openness": 0.783
+        },
+        "errors": {
+          "shoulder_mae_deg": 17.42,
+          "elbow_mae_deg": 10.9,
+          "mean_angular_error_deg": 14.16,
+          "wrist_trajectory_rmse": 0.2971,
+          "hand_openness_mae": 0.077
+        },
+        "anatomical": {
+          "min_wrist_z": 0.4512,
+          "max_elbow_rot_x": -1.05,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "khoe_khong": {
+        "matched_windows": 1,
+        "corpus_slugs": [
+          "khoe_khong"
+        ],
+        "resolved_pose_key": "khoe_khong",
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 45.7,
+          "elbow_deg": 114.52,
+          "wrist_lat_out": 0.044,
+          "wrist_vert_up": -0.154,
+          "hand_openness": 0.319
+        },
+        "robot_mean": {
+          "shoulder_deg": 56.91,
+          "elbow_deg": 126.74,
+          "wrist_lat_out": -0.147,
+          "wrist_vert_up": -0.155,
+          "hand_openness": 0.957
+        },
+        "errors": {
+          "shoulder_mae_deg": 17.29,
+          "elbow_mae_deg": 15.95,
+          "mean_angular_error_deg": 16.62,
+          "wrist_trajectory_rmse": 0.4148,
+          "hand_openness_mae": 0.638
+        },
+        "anatomical": {
+          "min_wrist_z": 0.4686,
+          "max_elbow_rot_x": -0.832,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "mat_troi": {
+        "matched_windows": 1,
+        "corpus_slugs": [
+          "mat_troi"
+        ],
+        "resolved_pose_key": "mat_troi",
+        "human_two_handed_ratio": 1,
+        "human_mean": {
+          "shoulder_deg": 63.54,
+          "elbow_deg": 124.14,
+          "wrist_lat_out": 0.053,
+          "wrist_vert_up": -0.006,
+          "hand_openness": 0.421
+        },
+        "robot_mean": {
+          "shoulder_deg": 87.39,
+          "elbow_deg": 124.6,
+          "wrist_lat_out": -0.173,
+          "wrist_vert_up": 0.352,
+          "hand_openness": 0.696
+        },
+        "errors": {
+          "shoulder_mae_deg": 31.84,
+          "elbow_mae_deg": 7.1,
+          "mean_angular_error_deg": 19.47,
+          "wrist_trajectory_rmse": 0.62,
+          "hand_openness_mae": 0.275
+        },
+        "anatomical": {
+          "min_wrist_z": 0.2669,
+          "max_elbow_rot_x": -0.55,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "may_troi": {
+        "matched_windows": 1,
+        "corpus_slugs": [
+          "may_dam_may"
+        ],
+        "resolved_pose_key": "may_troi",
+        "human_two_handed_ratio": 1,
+        "human_mean": {
+          "shoulder_deg": 83.03,
+          "elbow_deg": 137.44,
+          "wrist_lat_out": 0.032,
+          "wrist_vert_up": 0.125,
+          "hand_openness": 0.663
+        },
+        "robot_mean": {
+          "shoulder_deg": 70.65,
+          "elbow_deg": 126.89,
+          "wrist_lat_out": -0.152,
+          "wrist_vert_up": 0.069,
+          "hand_openness": 0.652
+        },
+        "errors": {
+          "shoulder_mae_deg": 37.96,
+          "elbow_mae_deg": 19.9,
+          "mean_angular_error_deg": 28.93,
+          "wrist_trajectory_rmse": 0.5391,
+          "hand_openness_mae": 0.011
+        },
+        "anatomical": {
+          "min_wrist_z": 0.4743,
+          "max_elbow_rot_x": -0.88,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "met_moi": {
+        "matched_windows": 1,
+        "corpus_slugs": [
+          "met_moi"
+        ],
+        "resolved_pose_key": "met_moi",
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 30.43,
+          "elbow_deg": 119.55,
+          "wrist_lat_out": -0.039,
+          "wrist_vert_up": -0.399,
+          "hand_openness": 0.924
+        },
+        "robot_mean": {
+          "shoulder_deg": 54.22,
+          "elbow_deg": 117.73,
+          "wrist_lat_out": -0.094,
+          "wrist_vert_up": -0.134,
+          "hand_openness": 0.913
+        },
+        "errors": {
+          "shoulder_mae_deg": 23.8,
+          "elbow_mae_deg": 7.02,
+          "mean_angular_error_deg": 15.41,
+          "wrist_trajectory_rmse": 0.3427,
+          "hand_openness_mae": 0.011
+        },
+        "anatomical": {
+          "min_wrist_z": 0.4498,
+          "max_elbow_rot_x": -1.04,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "mua_dong": {
+        "matched_windows": 2,
+        "corpus_slugs": [
+          "mua_dong"
+        ],
+        "resolved_pose_key": null,
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 28.2,
+          "elbow_deg": 118.41,
+          "wrist_lat_out": -0.005,
+          "wrist_vert_up": -0.435,
+          "hand_openness": 0.452
+        },
+        "robot_mean": {
+          "shoulder_deg": 18.7,
+          "elbow_deg": 145.73,
+          "wrist_lat_out": -0.13,
+          "wrist_vert_up": -0.801,
+          "hand_openness": 0.87
+        },
+        "errors": {
+          "shoulder_mae_deg": 12.04,
+          "elbow_mae_deg": 27.32,
+          "mean_angular_error_deg": 19.68,
+          "wrist_trajectory_rmse": 0.4502,
+          "hand_openness_mae": 0.417
+        },
+        "anatomical": {
+          "min_wrist_z": 0.2669,
+          "max_elbow_rot_x": -0.55,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "o_dau": {
+        "matched_windows": 3,
+        "corpus_slugs": [
+          "o_dau",
+          "nha_ban_o_dau"
+        ],
+        "resolved_pose_key": "o_dau",
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 37.37,
+          "elbow_deg": 115.31,
+          "wrist_lat_out": 0.023,
+          "wrist_vert_up": -0.264,
+          "hand_openness": 0.485
+        },
+        "robot_mean": {
+          "shoulder_deg": 44.2,
+          "elbow_deg": 127.04,
+          "wrist_lat_out": -0.13,
+          "wrist_vert_up": -0.38,
+          "hand_openness": 0.93
+        },
+        "errors": {
+          "shoulder_mae_deg": 10.35,
+          "elbow_mae_deg": 14.19,
+          "mean_angular_error_deg": 12.27,
+          "wrist_trajectory_rmse": 0.3141,
+          "hand_openness_mae": 0.445
+        },
+        "anatomical": {
+          "min_wrist_z": 0.4304,
+          "max_elbow_rot_x": -0.8775,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "tam_biet": {
+        "matched_windows": 7,
+        "corpus_slugs": [
+          "tam_biet"
+        ],
+        "resolved_pose_key": "tam_biet",
+        "human_two_handed_ratio": 0.14,
+        "human_mean": {
+          "shoulder_deg": 33.19,
+          "elbow_deg": 112.5,
+          "wrist_lat_out": 0.014,
+          "wrist_vert_up": -0.287,
+          "hand_openness": 0.76
+        },
+        "robot_mean": {
+          "shoulder_deg": 80.37,
+          "elbow_deg": 120.92,
+          "wrist_lat_out": -0.416,
+          "wrist_vert_up": 0.256,
+          "hand_openness": 0.677
+        },
+        "errors": {
+          "shoulder_mae_deg": 47.18,
+          "elbow_mae_deg": 8.81,
+          "mean_angular_error_deg": 27.99,
+          "wrist_trajectory_rmse": 0.7302,
+          "hand_openness_mae": 0.083
+        },
+        "anatomical": {
+          "min_wrist_z": 0.2669,
+          "max_elbow_rot_x": -0.55,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "ten_gi": {
+        "matched_windows": 4,
+        "corpus_slugs": [
+          "ten_ky_hieu_cua_toi_la"
+        ],
+        "resolved_pose_key": "ten_gi",
+        "human_two_handed_ratio": 0.25,
+        "human_mean": {
+          "shoulder_deg": 42.13,
+          "elbow_deg": 115.94,
+          "wrist_lat_out": -0.01,
+          "wrist_vert_up": -0.225,
+          "hand_openness": 0.553
+        },
+        "robot_mean": {
+          "shoulder_deg": 52.02,
+          "elbow_deg": 128.15,
+          "wrist_lat_out": -0.198,
+          "wrist_vert_up": -0.23,
+          "hand_openness": 0.191
+        },
+        "errors": {
+          "shoulder_mae_deg": 10.6,
+          "elbow_mae_deg": 12.21,
+          "mean_angular_error_deg": 11.41,
+          "wrist_trajectory_rmse": 0.2487,
+          "hand_openness_mae": 0.361
+        },
+        "anatomical": {
+          "min_wrist_z": 0.2669,
+          "max_elbow_rot_x": -0.55,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "them": {
+        "matched_windows": 2,
+        "corpus_slugs": [
+          "them"
+        ],
+        "resolved_pose_key": null,
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 36.16,
+          "elbow_deg": 112.57,
+          "wrist_lat_out": -0.011,
+          "wrist_vert_up": -0.235,
+          "hand_openness": 0.404
+        },
+        "robot_mean": {
+          "shoulder_deg": 18.7,
+          "elbow_deg": 145.73,
+          "wrist_lat_out": -0.13,
+          "wrist_vert_up": -0.801,
+          "hand_openness": 0.87
+        },
+        "errors": {
+          "shoulder_mae_deg": 18.38,
+          "elbow_mae_deg": 33.15,
+          "mean_angular_error_deg": 25.76,
+          "wrist_trajectory_rmse": 0.6273,
+          "hand_openness_mae": 0.465
+        },
+        "anatomical": {
+          "min_wrist_z": 0.2669,
+          "max_elbow_rot_x": -0.55,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "toi": {
+        "matched_windows": 1,
+        "corpus_slugs": [
+          "toi"
+        ],
+        "resolved_pose_key": "toi",
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 37.41,
+          "elbow_deg": 115.08,
+          "wrist_lat_out": 0.064,
+          "wrist_vert_up": -0.342,
+          "hand_openness": 0.387
+        },
+        "robot_mean": {
+          "shoulder_deg": 42.41,
+          "elbow_deg": 111.42,
+          "wrist_lat_out": 0.049,
+          "wrist_vert_up": -0.26,
+          "hand_openness": 0.191
+        },
+        "errors": {
+          "shoulder_mae_deg": 23.99,
+          "elbow_mae_deg": 20.31,
+          "mean_angular_error_deg": 22.15,
+          "wrist_trajectory_rmse": 0.3327,
+          "hand_openness_mae": 0.195
+        },
+        "anatomical": {
+          "min_wrist_z": 0.2669,
+          "max_elbow_rot_x": -0.55,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "troi_mua": {
+        "matched_windows": 1,
+        "corpus_slugs": [
+          "mua"
+        ],
+        "resolved_pose_key": "troi_mua",
+        "human_two_handed_ratio": 1,
+        "human_mean": {
+          "shoulder_deg": 46.17,
+          "elbow_deg": 124.43,
+          "wrist_lat_out": 0.054,
+          "wrist_vert_up": -0.214,
+          "hand_openness": 0.836
+        },
+        "robot_mean": {
+          "shoulder_deg": 64.8,
+          "elbow_deg": 136.06,
+          "wrist_lat_out": -0.176,
+          "wrist_vert_up": -0.082,
+          "hand_openness": 0.737
+        },
+        "errors": {
+          "shoulder_mae_deg": 22.98,
+          "elbow_mae_deg": 15.69,
+          "mean_angular_error_deg": 19.33,
+          "wrist_trajectory_rmse": 0.5097,
+          "hand_openness_mae": 0.099
+        },
+        "anatomical": {
+          "min_wrist_z": 0.4778,
+          "max_elbow_rot_x": -0.72,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "yeu_thuong": {
+        "matched_windows": 1,
+        "corpus_slugs": [
+          "yeu"
+        ],
+        "resolved_pose_key": "yeu_thuong",
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 29.99,
+          "elbow_deg": 105.78,
+          "wrist_lat_out": -0.084,
+          "wrist_vert_up": -0.342,
+          "hand_openness": 0.243
+        },
+        "robot_mean": {
+          "shoulder_deg": 56.51,
+          "elbow_deg": 129.64,
+          "wrist_lat_out": -0.278,
+          "wrist_vert_up": -0.18,
+          "hand_openness": 0.574
+        },
+        "errors": {
+          "shoulder_mae_deg": 26.51,
+          "elbow_mae_deg": 23.86,
+          "mean_angular_error_deg": 25.19,
+          "wrist_trajectory_rmse": 0.3607,
+          "hand_openness_mae": 0.331
+        },
+        "anatomical": {
+          "min_wrist_z": 0.2669,
+          "max_elbow_rot_x": -0.55,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      }
+    }
+  },
+  "after_calibration": {
+    "evaluated_at": "2026-12-12T13:19:29.964Z",
+    "corpus_source": "data/processed/local_33_videos_captions.json + data/interim/vid33/*.npz",
+    "matched_signs_count": 33,
+    "matched_windows_count": 59,
+    "sample_steps_per_sign": 16,
+    "summary": {
+      "mean_shoulder_error_deg": 11.43,
+      "mean_elbow_error_deg": 9.01,
+      "mean_angular_error_deg": 10.22,
+      "mean_wrist_trajectory_rmse": 0.2439,
+      "mean_hand_openness_mae": 0.05,
+      "anatomical_validity_pct": 100,
+      "total_torso_clips": 0,
+      "total_checked_frames": 1056
+    },
+    "per_sign": {
+      "an": {
+        "matched_windows": 2,
+        "corpus_slugs": [
+          "do_an",
+          "com"
+        ],
+        "resolved_pose_key": "an",
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 26.87,
+          "elbow_deg": 121.82,
+          "wrist_lat_out": 0.024,
+          "wrist_vert_up": -0.491,
+          "hand_openness": 0.72
+        },
+        "robot_mean": {
+          "shoulder_deg": 32.05,
+          "elbow_deg": 116.95,
+          "wrist_lat_out": 0.042,
+          "wrist_vert_up": -0.397,
+          "hand_openness": 0.704
+        },
+        "errors": {
+          "shoulder_mae_deg": 10.64,
+          "elbow_mae_deg": 11.27,
+          "mean_angular_error_deg": 10.95,
+          "wrist_trajectory_rmse": 0.2362,
+          "hand_openness_mae": 0.016
+        },
+        "anatomical": {
+          "min_wrist_z": 0.3233,
+          "max_elbow_rot_x": -0.62,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "anh_chi_em": {
+        "matched_windows": 2,
+        "corpus_slugs": [
+          "anh_em"
+        ],
+        "resolved_pose_key": "anh_chi_em",
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 39.51,
+          "elbow_deg": 120.52,
+          "wrist_lat_out": -0.056,
+          "wrist_vert_up": -0.311,
+          "hand_openness": 0.495
+        },
+        "robot_mean": {
+          "shoulder_deg": 42.12,
+          "elbow_deg": 117.8,
+          "wrist_lat_out": -0.029,
+          "wrist_vert_up": -0.272,
+          "hand_openness": 0.558
+        },
+        "errors": {
+          "shoulder_mae_deg": 5.45,
+          "elbow_mae_deg": 6.68,
+          "mean_angular_error_deg": 6.06,
+          "wrist_trajectory_rmse": 0.1664,
+          "hand_openness_mae": 0.063
+        },
+        "anatomical": {
+          "min_wrist_z": 0.4176,
+          "max_elbow_rot_x": -0.8742,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "anh_trai": {
+        "matched_windows": 1,
+        "corpus_slugs": [
+          "anh_trai"
+        ],
+        "resolved_pose_key": "anh_trai",
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 47.38,
+          "elbow_deg": 113.59,
+          "wrist_lat_out": -0.01,
+          "wrist_vert_up": -0.139,
+          "hand_openness": 0.469
+        },
+        "robot_mean": {
+          "shoulder_deg": 50.08,
+          "elbow_deg": 111.8,
+          "wrist_lat_out": 0.01,
+          "wrist_vert_up": -0.113,
+          "hand_openness": 0.515
+        },
+        "errors": {
+          "shoulder_mae_deg": 16.44,
+          "elbow_mae_deg": 9.42,
+          "mean_angular_error_deg": 12.93,
+          "wrist_trajectory_rmse": 0.3493,
+          "hand_openness_mae": 0.046
+        },
+        "anatomical": {
+          "min_wrist_z": 0.3233,
+          "max_elbow_rot_x": -0.62,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "ban_be": {
+        "matched_windows": 1,
+        "corpus_slugs": [
+          "ban_be_ban"
+        ],
+        "resolved_pose_key": "ban_be",
+        "human_two_handed_ratio": 1,
+        "human_mean": {
+          "shoulder_deg": 39.06,
+          "elbow_deg": 120.58,
+          "wrist_lat_out": 0.002,
+          "wrist_vert_up": -0.367,
+          "hand_openness": 0.94
+        },
+        "robot_mean": {
+          "shoulder_deg": 40.7,
+          "elbow_deg": 119.18,
+          "wrist_lat_out": 0.021,
+          "wrist_vert_up": -0.298,
+          "hand_openness": 0.896
+        },
+        "errors": {
+          "shoulder_mae_deg": 8.34,
+          "elbow_mae_deg": 6.38,
+          "mean_angular_error_deg": 7.36,
+          "wrist_trajectory_rmse": 0.1955,
+          "hand_openness_mae": 0.044
+        },
+        "anatomical": {
+          "min_wrist_z": 0.413,
+          "max_elbow_rot_x": -0.8576,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "bao_nhieu_tien": {
+        "matched_windows": 2,
+        "corpus_slugs": [
+          "1_ly_ca_phe_gia_bao_nhieu_tien"
+        ],
+        "resolved_pose_key": "bao_nhieu_tien",
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 41.86,
+          "elbow_deg": 110.97,
+          "wrist_lat_out": -0.029,
+          "wrist_vert_up": -0.168,
+          "hand_openness": 0.706
+        },
+        "robot_mean": {
+          "shoulder_deg": 44.11,
+          "elbow_deg": 109.85,
+          "wrist_lat_out": 0.007,
+          "wrist_vert_up": -0.182,
+          "hand_openness": 0.66
+        },
+        "errors": {
+          "shoulder_mae_deg": 6.8,
+          "elbow_mae_deg": 7.24,
+          "mean_angular_error_deg": 7.02,
+          "wrist_trajectory_rmse": 0.1656,
+          "hand_openness_mae": 0.046
+        },
+        "anatomical": {
+          "min_wrist_z": 0.3233,
+          "max_elbow_rot_x": -0.62,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "cam_on": {
+        "matched_windows": 3,
+        "corpus_slugs": [
+          "cam_on"
+        ],
+        "resolved_pose_key": "cam_on",
+        "human_two_handed_ratio": 0.33,
+        "human_mean": {
+          "shoulder_deg": 48.61,
+          "elbow_deg": 115.14,
+          "wrist_lat_out": 0.032,
+          "wrist_vert_up": -0.125,
+          "hand_openness": 0.651
+        },
+        "robot_mean": {
+          "shoulder_deg": 52.48,
+          "elbow_deg": 117.47,
+          "wrist_lat_out": 0.047,
+          "wrist_vert_up": -0.115,
+          "hand_openness": 0.722
+        },
+        "errors": {
+          "shoulder_mae_deg": 8.56,
+          "elbow_mae_deg": 9.55,
+          "mean_angular_error_deg": 9.05,
+          "wrist_trajectory_rmse": 0.2292,
+          "hand_openness_mae": 0.071
+        },
+        "anatomical": {
+          "min_wrist_z": 0.3233,
+          "max_elbow_rot_x": -0.62,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "cau_vong": {
+        "matched_windows": 1,
+        "corpus_slugs": [
+          "cau_vong"
+        ],
+        "resolved_pose_key": "cau_vong",
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 43.54,
+          "elbow_deg": 118.45,
+          "wrist_lat_out": 0.051,
+          "wrist_vert_up": -0.267,
+          "hand_openness": 0.305
+        },
+        "robot_mean": {
+          "shoulder_deg": 46.09,
+          "elbow_deg": 117.16,
+          "wrist_lat_out": 0.026,
+          "wrist_vert_up": -0.204,
+          "hand_openness": 0.348
+        },
+        "errors": {
+          "shoulder_mae_deg": 16.33,
+          "elbow_mae_deg": 20.3,
+          "mean_angular_error_deg": 18.32,
+          "wrist_trajectory_rmse": 0.312,
+          "hand_openness_mae": 0.043
+        },
+        "anatomical": {
+          "min_wrist_z": 0.3233,
+          "max_elbow_rot_x": -0.62,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "chao_ban": {
+        "matched_windows": 3,
+        "corpus_slugs": [
+          "chao_moi_nguoi"
+        ],
+        "resolved_pose_key": "chao_ban",
+        "human_two_handed_ratio": 0.67,
+        "human_mean": {
+          "shoulder_deg": 30.96,
+          "elbow_deg": 120.94,
+          "wrist_lat_out": -0.042,
+          "wrist_vert_up": -0.396,
+          "hand_openness": 0.655
+        },
+        "robot_mean": {
+          "shoulder_deg": 32.65,
+          "elbow_deg": 118.81,
+          "wrist_lat_out": 0.031,
+          "wrist_vert_up": -0.41,
+          "hand_openness": 0.687
+        },
+        "errors": {
+          "shoulder_mae_deg": 7.58,
+          "elbow_mae_deg": 6.42,
+          "mean_angular_error_deg": 7,
+          "wrist_trajectory_rmse": 0.1806,
+          "hand_openness_mae": 0.032
+        },
+        "anatomical": {
+          "min_wrist_z": 0.3233,
+          "max_elbow_rot_x": -0.62,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "cho_mot_chut": {
+        "matched_windows": 3,
+        "corpus_slugs": [
+          "doi"
+        ],
+        "resolved_pose_key": "cho_mot_chut",
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 24.6,
+          "elbow_deg": 114.8,
+          "wrist_lat_out": 0.032,
+          "wrist_vert_up": -0.458,
+          "hand_openness": 0.553
+        },
+        "robot_mean": {
+          "shoulder_deg": 26.15,
+          "elbow_deg": 115.34,
+          "wrist_lat_out": 0.028,
+          "wrist_vert_up": -0.458,
+          "hand_openness": 0.59
+        },
+        "errors": {
+          "shoulder_mae_deg": 2.99,
+          "elbow_mae_deg": 11.5,
+          "mean_angular_error_deg": 7.25,
+          "wrist_trajectory_rmse": 0.2169,
+          "hand_openness_mae": 0.037
+        },
+        "anatomical": {
+          "min_wrist_z": 0.3854,
+          "max_elbow_rot_x": -0.95,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "con_bo": {
+        "matched_windows": 1,
+        "corpus_slugs": [
+          "con_bo"
+        ],
+        "resolved_pose_key": "con_bo",
+        "human_two_handed_ratio": 1,
+        "human_mean": {
+          "shoulder_deg": 40.95,
+          "elbow_deg": 112.23,
+          "wrist_lat_out": 0.019,
+          "wrist_vert_up": -0.21,
+          "hand_openness": 0.051
+        },
+        "robot_mean": {
+          "shoulder_deg": 43.58,
+          "elbow_deg": 110.99,
+          "wrist_lat_out": 0.038,
+          "wrist_vert_up": -0.194,
+          "hand_openness": 0.104
+        },
+        "errors": {
+          "shoulder_mae_deg": 16.1,
+          "elbow_mae_deg": 7.44,
+          "mean_angular_error_deg": 11.77,
+          "wrist_trajectory_rmse": 0.2129,
+          "hand_openness_mae": 0.054
+        },
+        "anatomical": {
+          "min_wrist_z": 0.4284,
+          "max_elbow_rot_x": -0.9804,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "con_chim": {
+        "matched_windows": 1,
+        "corpus_slugs": [
+          "con_chim"
+        ],
+        "resolved_pose_key": "con_chim",
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 41.08,
+          "elbow_deg": 122.74,
+          "wrist_lat_out": 0.045,
+          "wrist_vert_up": -0.31,
+          "hand_openness": 0.036
+        },
+        "robot_mean": {
+          "shoulder_deg": 43.76,
+          "elbow_deg": 121.31,
+          "wrist_lat_out": 0.062,
+          "wrist_vert_up": -0.27,
+          "hand_openness": 0.087
+        },
+        "errors": {
+          "shoulder_mae_deg": 15.1,
+          "elbow_mae_deg": 6.11,
+          "mean_angular_error_deg": 10.6,
+          "wrist_trajectory_rmse": 0.3716,
+          "hand_openness_mae": 0.051
+        },
+        "anatomical": {
+          "min_wrist_z": 0.4147,
+          "max_elbow_rot_x": -0.8004,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "con_ga": {
+        "matched_windows": 2,
+        "corpus_slugs": [
+          "con_ga"
+        ],
+        "resolved_pose_key": "con_ga",
+        "human_two_handed_ratio": 0.5,
+        "human_mean": {
+          "shoulder_deg": 24.79,
+          "elbow_deg": 115.87,
+          "wrist_lat_out": -0.02,
+          "wrist_vert_up": -0.438,
+          "hand_openness": 0.884
+        },
+        "robot_mean": {
+          "shoulder_deg": 26.51,
+          "elbow_deg": 115.33,
+          "wrist_lat_out": -0.006,
+          "wrist_vert_up": -0.458,
+          "hand_openness": 0.861
+        },
+        "errors": {
+          "shoulder_mae_deg": 7.15,
+          "elbow_mae_deg": 2.98,
+          "mean_angular_error_deg": 5.07,
+          "wrist_trajectory_rmse": 0.1633,
+          "hand_openness_mae": 0.023
+        },
+        "anatomical": {
+          "min_wrist_z": 0.3233,
+          "max_elbow_rot_x": -0.62,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "con_lon": {
+        "matched_windows": 2,
+        "corpus_slugs": [
+          "con_heo"
+        ],
+        "resolved_pose_key": "con_lon",
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 36.23,
+          "elbow_deg": 113.18,
+          "wrist_lat_out": 0,
+          "wrist_vert_up": -0.3,
+          "hand_openness": 0.686
+        },
+        "robot_mean": {
+          "shoulder_deg": 38.79,
+          "elbow_deg": 112.41,
+          "wrist_lat_out": 0.017,
+          "wrist_vert_up": -0.271,
+          "hand_openness": 0.704
+        },
+        "errors": {
+          "shoulder_mae_deg": 10.06,
+          "elbow_mae_deg": 4.88,
+          "mean_angular_error_deg": 7.47,
+          "wrist_trajectory_rmse": 0.1847,
+          "hand_openness_mae": 0.019
+        },
+        "anatomical": {
+          "min_wrist_z": 0.3233,
+          "max_elbow_rot_x": -0.62,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "con_meo": {
+        "matched_windows": 1,
+        "corpus_slugs": [
+          "con_meo"
+        ],
+        "resolved_pose_key": "con_meo",
+        "human_two_handed_ratio": 1,
+        "human_mean": {
+          "shoulder_deg": 37.8,
+          "elbow_deg": 110.12,
+          "wrist_lat_out": -0.006,
+          "wrist_vert_up": -0.259,
+          "hand_openness": 0.573
+        },
+        "robot_mean": {
+          "shoulder_deg": 40.05,
+          "elbow_deg": 108.9,
+          "wrist_lat_out": 0.022,
+          "wrist_vert_up": -0.227,
+          "hand_openness": 0.59
+        },
+        "errors": {
+          "shoulder_mae_deg": 14.29,
+          "elbow_mae_deg": 6.44,
+          "mean_angular_error_deg": 10.37,
+          "wrist_trajectory_rmse": 0.3368,
+          "hand_openness_mae": 0.017
+        },
+        "anatomical": {
+          "min_wrist_z": 0.4224,
+          "max_elbow_rot_x": -1.0411,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "dau_bung": {
+        "matched_windows": 1,
+        "corpus_slugs": [
+          "dau_bung"
+        ],
+        "resolved_pose_key": "dau_bung",
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 30.74,
+          "elbow_deg": 120.89,
+          "wrist_lat_out": -0.066,
+          "wrist_vert_up": -0.431,
+          "hand_openness": 0.48
+        },
+        "robot_mean": {
+          "shoulder_deg": 33.99,
+          "elbow_deg": 119.92,
+          "wrist_lat_out": -0.038,
+          "wrist_vert_up": -0.406,
+          "hand_openness": 0.548
+        },
+        "errors": {
+          "shoulder_mae_deg": 3.73,
+          "elbow_mae_deg": 3.35,
+          "mean_angular_error_deg": 3.54,
+          "wrist_trajectory_rmse": 0.1048,
+          "hand_openness_mae": 0.067
+        },
+        "anatomical": {
+          "min_wrist_z": 0.3233,
+          "max_elbow_rot_x": -0.62,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "dau_met": {
+        "matched_windows": 2,
+        "corpus_slugs": [
+          "dau_dau"
+        ],
+        "resolved_pose_key": "dau_met",
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 59.28,
+          "elbow_deg": 133.13,
+          "wrist_lat_out": 0.013,
+          "wrist_vert_up": -0.075,
+          "hand_openness": 0.829
+        },
+        "robot_mean": {
+          "shoulder_deg": 61.45,
+          "elbow_deg": 128.95,
+          "wrist_lat_out": 0.015,
+          "wrist_vert_up": -0.069,
+          "hand_openness": 0.809
+        },
+        "errors": {
+          "shoulder_mae_deg": 14.85,
+          "elbow_mae_deg": 10.78,
+          "mean_angular_error_deg": 12.81,
+          "wrist_trajectory_rmse": 0.1477,
+          "hand_openness_mae": 0.02
+        },
+        "anatomical": {
+          "min_wrist_z": 0.3233,
+          "max_elbow_rot_x": -0.62,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "di_benh_vien": {
+        "matched_windows": 1,
+        "corpus_slugs": [
+          "benh_vien"
+        ],
+        "resolved_pose_key": "di_benh_vien",
+        "human_two_handed_ratio": 1,
+        "human_mean": {
+          "shoulder_deg": 62,
+          "elbow_deg": 120.6,
+          "wrist_lat_out": -0.006,
+          "wrist_vert_up": -0.073,
+          "hand_openness": 0.429
+        },
+        "robot_mean": {
+          "shoulder_deg": 63.92,
+          "elbow_deg": 118.64,
+          "wrist_lat_out": 0.014,
+          "wrist_vert_up": 0.036,
+          "hand_openness": 0.424
+        },
+        "errors": {
+          "shoulder_mae_deg": 16.11,
+          "elbow_mae_deg": 4.05,
+          "mean_angular_error_deg": 10.08,
+          "wrist_trajectory_rmse": 0.2351,
+          "hand_openness_mae": 0.005
+        },
+        "anatomical": {
+          "min_wrist_z": 0.4927,
+          "max_elbow_rot_x": -0.8015,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "di_dau": {
+        "matched_windows": 1,
+        "corpus_slugs": [
+          "ban_di_dau_vay"
+        ],
+        "resolved_pose_key": "di_dau",
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 44.85,
+          "elbow_deg": 115.65,
+          "wrist_lat_out": -0.012,
+          "wrist_vert_up": -0.175,
+          "hand_openness": 0.578
+        },
+        "robot_mean": {
+          "shoulder_deg": 47.13,
+          "elbow_deg": 114.26,
+          "wrist_lat_out": 0.038,
+          "wrist_vert_up": -0.175,
+          "hand_openness": 0.529
+        },
+        "errors": {
+          "shoulder_mae_deg": 8.33,
+          "elbow_mae_deg": 5.44,
+          "mean_angular_error_deg": 6.89,
+          "wrist_trajectory_rmse": 0.1404,
+          "hand_openness_mae": 0.049
+        },
+        "anatomical": {
+          "min_wrist_z": 0.3233,
+          "max_elbow_rot_x": -0.62,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "doi_bung": {
+        "matched_windows": 1,
+        "corpus_slugs": [
+          "bua_com"
+        ],
+        "resolved_pose_key": "doi_bung",
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 35,
+          "elbow_deg": 117.4,
+          "wrist_lat_out": -0.018,
+          "wrist_vert_up": -0.305,
+          "hand_openness": 0.855
+        },
+        "robot_mean": {
+          "shoulder_deg": 39.69,
+          "elbow_deg": 113.72,
+          "wrist_lat_out": 0.037,
+          "wrist_vert_up": -0.273,
+          "hand_openness": 0.826
+        },
+        "errors": {
+          "shoulder_mae_deg": 13.53,
+          "elbow_mae_deg": 13.36,
+          "mean_angular_error_deg": 13.44,
+          "wrist_trajectory_rmse": 0.3535,
+          "hand_openness_mae": 0.029
+        },
+        "anatomical": {
+          "min_wrist_z": 0.3233,
+          "max_elbow_rot_x": -0.62,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "doi_dien": {
+        "matched_windows": 2,
+        "corpus_slugs": [
+          "doi_dien"
+        ],
+        "resolved_pose_key": "doi_dien",
+        "human_two_handed_ratio": 0.5,
+        "human_mean": {
+          "shoulder_deg": 28.55,
+          "elbow_deg": 109.76,
+          "wrist_lat_out": -0.111,
+          "wrist_vert_up": -0.451,
+          "hand_openness": 0.334
+        },
+        "robot_mean": {
+          "shoulder_deg": 32.68,
+          "elbow_deg": 110.75,
+          "wrist_lat_out": -0.058,
+          "wrist_vert_up": -0.358,
+          "hand_openness": 0.374
+        },
+        "errors": {
+          "shoulder_mae_deg": 5.27,
+          "elbow_mae_deg": 12.76,
+          "mean_angular_error_deg": 9.01,
+          "wrist_trajectory_rmse": 0.2577,
+          "hand_openness_mae": 0.04
+        },
+        "anatomical": {
+          "min_wrist_z": 0.4041,
+          "max_elbow_rot_x": -1.0964,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "gia_dinh": {
+        "matched_windows": 1,
+        "corpus_slugs": [
+          "gia_dinh"
+        ],
+        "resolved_pose_key": "gia_dinh",
+        "human_two_handed_ratio": 1,
+        "human_mean": {
+          "shoulder_deg": 54.22,
+          "elbow_deg": 112.77,
+          "wrist_lat_out": -0.011,
+          "wrist_vert_up": -0.076,
+          "hand_openness": 0.86
+        },
+        "robot_mean": {
+          "shoulder_deg": 57.04,
+          "elbow_deg": 111.76,
+          "wrist_lat_out": 0.017,
+          "wrist_vert_up": -0.018,
+          "hand_openness": 0.871
+        },
+        "errors": {
+          "shoulder_mae_deg": 15.08,
+          "elbow_mae_deg": 7.29,
+          "mean_angular_error_deg": 11.18,
+          "wrist_trajectory_rmse": 0.2283,
+          "hand_openness_mae": 0.012
+        },
+        "anatomical": {
+          "min_wrist_z": 0.4744,
+          "max_elbow_rot_x": -0.9215,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "khoe_khong": {
+        "matched_windows": 1,
+        "corpus_slugs": [
+          "khoe_khong"
+        ],
+        "resolved_pose_key": "khoe_khong",
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 45.7,
+          "elbow_deg": 114.52,
+          "wrist_lat_out": 0.044,
+          "wrist_vert_up": -0.154,
+          "hand_openness": 0.319
+        },
+        "robot_mean": {
+          "shoulder_deg": 48.72,
+          "elbow_deg": 112.75,
+          "wrist_lat_out": 0.058,
+          "wrist_vert_up": -0.137,
+          "hand_openness": 0.461
+        },
+        "errors": {
+          "shoulder_mae_deg": 16.07,
+          "elbow_mae_deg": 14.6,
+          "mean_angular_error_deg": 15.33,
+          "wrist_trajectory_rmse": 0.4444,
+          "hand_openness_mae": 0.142
+        },
+        "anatomical": {
+          "min_wrist_z": 0.4362,
+          "max_elbow_rot_x": -0.9127,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "mat_troi": {
+        "matched_windows": 1,
+        "corpus_slugs": [
+          "mat_troi"
+        ],
+        "resolved_pose_key": "mat_troi",
+        "human_two_handed_ratio": 1,
+        "human_mean": {
+          "shoulder_deg": 63.54,
+          "elbow_deg": 124.14,
+          "wrist_lat_out": 0.053,
+          "wrist_vert_up": -0.006,
+          "hand_openness": 0.421
+        },
+        "robot_mean": {
+          "shoulder_deg": 66,
+          "elbow_deg": 122.08,
+          "wrist_lat_out": 0.065,
+          "wrist_vert_up": 0.045,
+          "hand_openness": 0.461
+        },
+        "errors": {
+          "shoulder_mae_deg": 21.91,
+          "elbow_mae_deg": 10.14,
+          "mean_angular_error_deg": 16.03,
+          "wrist_trajectory_rmse": 0.4109,
+          "hand_openness_mae": 0.04
+        },
+        "anatomical": {
+          "min_wrist_z": 0.4983,
+          "max_elbow_rot_x": -0.7415,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "may_troi": {
+        "matched_windows": 1,
+        "corpus_slugs": [
+          "may_dam_may"
+        ],
+        "resolved_pose_key": "may_troi",
+        "human_two_handed_ratio": 1,
+        "human_mean": {
+          "shoulder_deg": 83.03,
+          "elbow_deg": 137.44,
+          "wrist_lat_out": 0.032,
+          "wrist_vert_up": 0.125,
+          "hand_openness": 0.663
+        },
+        "robot_mean": {
+          "shoulder_deg": 83.29,
+          "elbow_deg": 134.68,
+          "wrist_lat_out": 0.02,
+          "wrist_vert_up": 0.224,
+          "hand_openness": 0.687
+        },
+        "errors": {
+          "shoulder_mae_deg": 22.92,
+          "elbow_mae_deg": 22.61,
+          "mean_angular_error_deg": 22.76,
+          "wrist_trajectory_rmse": 0.304,
+          "hand_openness_mae": 0.023
+        },
+        "anatomical": {
+          "min_wrist_z": 0.4916,
+          "max_elbow_rot_x": -0.5215,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "met_moi": {
+        "matched_windows": 1,
+        "corpus_slugs": [
+          "met_moi"
+        ],
+        "resolved_pose_key": "met_moi",
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 30.43,
+          "elbow_deg": 119.55,
+          "wrist_lat_out": -0.039,
+          "wrist_vert_up": -0.399,
+          "hand_openness": 0.924
+        },
+        "robot_mean": {
+          "shoulder_deg": 34.65,
+          "elbow_deg": 119.36,
+          "wrist_lat_out": -0.016,
+          "wrist_vert_up": -0.386,
+          "hand_openness": 0.896
+        },
+        "errors": {
+          "shoulder_mae_deg": 5.42,
+          "elbow_mae_deg": 5.26,
+          "mean_angular_error_deg": 5.34,
+          "wrist_trajectory_rmse": 0.1271,
+          "hand_openness_mae": 0.029
+        },
+        "anatomical": {
+          "min_wrist_z": 0.3936,
+          "max_elbow_rot_x": -0.9025,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "mua_dong": {
+        "matched_windows": 2,
+        "corpus_slugs": [
+          "mua_dong"
+        ],
+        "resolved_pose_key": "mua_dong",
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 28.2,
+          "elbow_deg": 118.41,
+          "wrist_lat_out": -0.005,
+          "wrist_vert_up": -0.435,
+          "hand_openness": 0.452
+        },
+        "robot_mean": {
+          "shoulder_deg": 30.17,
+          "elbow_deg": 118,
+          "wrist_lat_out": 0.006,
+          "wrist_vert_up": -0.432,
+          "hand_openness": 0.478
+        },
+        "errors": {
+          "shoulder_mae_deg": 8.15,
+          "elbow_mae_deg": 7.07,
+          "mean_angular_error_deg": 7.61,
+          "wrist_trajectory_rmse": 0.1989,
+          "hand_openness_mae": 0.026
+        },
+        "anatomical": {
+          "min_wrist_z": 0.3922,
+          "max_elbow_rot_x": -0.9253,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "o_dau": {
+        "matched_windows": 3,
+        "corpus_slugs": [
+          "o_dau",
+          "nha_ban_o_dau"
+        ],
+        "resolved_pose_key": "o_dau",
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 37.37,
+          "elbow_deg": 115.31,
+          "wrist_lat_out": 0.023,
+          "wrist_vert_up": -0.264,
+          "hand_openness": 0.485
+        },
+        "robot_mean": {
+          "shoulder_deg": 38.59,
+          "elbow_deg": 114.7,
+          "wrist_lat_out": 0.037,
+          "wrist_vert_up": -0.29,
+          "hand_openness": 0.609
+        },
+        "errors": {
+          "shoulder_mae_deg": 5.1,
+          "elbow_mae_deg": 6.46,
+          "mean_angular_error_deg": 5.78,
+          "wrist_trajectory_rmse": 0.1453,
+          "hand_openness_mae": 0.124
+        },
+        "anatomical": {
+          "min_wrist_z": 0.4146,
+          "max_elbow_rot_x": -0.948,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "tam_biet": {
+        "matched_windows": 7,
+        "corpus_slugs": [
+          "tam_biet"
+        ],
+        "resolved_pose_key": "tam_biet",
+        "human_two_handed_ratio": 0.14,
+        "human_mean": {
+          "shoulder_deg": 33.19,
+          "elbow_deg": 112.5,
+          "wrist_lat_out": 0.014,
+          "wrist_vert_up": -0.287,
+          "hand_openness": 0.76
+        },
+        "robot_mean": {
+          "shoulder_deg": 35.11,
+          "elbow_deg": 111.19,
+          "wrist_lat_out": 0.031,
+          "wrist_vert_up": -0.309,
+          "hand_openness": 0.746
+        },
+        "errors": {
+          "shoulder_mae_deg": 9.44,
+          "elbow_mae_deg": 7.85,
+          "mean_angular_error_deg": 8.64,
+          "wrist_trajectory_rmse": 0.2279,
+          "hand_openness_mae": 0.014
+        },
+        "anatomical": {
+          "min_wrist_z": 0.3233,
+          "max_elbow_rot_x": -0.62,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "ten_gi": {
+        "matched_windows": 4,
+        "corpus_slugs": [
+          "ten_ky_hieu_cua_toi_la"
+        ],
+        "resolved_pose_key": "ten_gi",
+        "human_two_handed_ratio": 0.25,
+        "human_mean": {
+          "shoulder_deg": 42.13,
+          "elbow_deg": 115.94,
+          "wrist_lat_out": -0.01,
+          "wrist_vert_up": -0.225,
+          "hand_openness": 0.553
+        },
+        "robot_mean": {
+          "shoulder_deg": 45.02,
+          "elbow_deg": 114.36,
+          "wrist_lat_out": 0.016,
+          "wrist_vert_up": -0.2,
+          "hand_openness": 0.492
+        },
+        "errors": {
+          "shoulder_mae_deg": 8.66,
+          "elbow_mae_deg": 5.98,
+          "mean_angular_error_deg": 7.32,
+          "wrist_trajectory_rmse": 0.2169,
+          "hand_openness_mae": 0.06
+        },
+        "anatomical": {
+          "min_wrist_z": 0.3233,
+          "max_elbow_rot_x": -0.62,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "them": {
+        "matched_windows": 2,
+        "corpus_slugs": [
+          "them"
+        ],
+        "resolved_pose_key": "them",
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 36.16,
+          "elbow_deg": 112.57,
+          "wrist_lat_out": -0.011,
+          "wrist_vert_up": -0.235,
+          "hand_openness": 0.404
+        },
+        "robot_mean": {
+          "shoulder_deg": 39.22,
+          "elbow_deg": 111.17,
+          "wrist_lat_out": 0.017,
+          "wrist_vert_up": -0.257,
+          "hand_openness": 0.426
+        },
+        "errors": {
+          "shoulder_mae_deg": 7.29,
+          "elbow_mae_deg": 4.92,
+          "mean_angular_error_deg": 6.11,
+          "wrist_trajectory_rmse": 0.1885,
+          "hand_openness_mae": 0.022
+        },
+        "anatomical": {
+          "min_wrist_z": 0.3233,
+          "max_elbow_rot_x": -0.62,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "toi": {
+        "matched_windows": 1,
+        "corpus_slugs": [
+          "toi"
+        ],
+        "resolved_pose_key": "toi",
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 37.41,
+          "elbow_deg": 115.08,
+          "wrist_lat_out": 0.064,
+          "wrist_vert_up": -0.342,
+          "hand_openness": 0.387
+        },
+        "robot_mean": {
+          "shoulder_deg": 38.39,
+          "elbow_deg": 113.55,
+          "wrist_lat_out": 0.08,
+          "wrist_vert_up": -0.283,
+          "hand_openness": 0.35
+        },
+        "errors": {
+          "shoulder_mae_deg": 24.23,
+          "elbow_mae_deg": 18.31,
+          "mean_angular_error_deg": 21.27,
+          "wrist_trajectory_rmse": 0.3257,
+          "hand_openness_mae": 0.037
+        },
+        "anatomical": {
+          "min_wrist_z": 0.3233,
+          "max_elbow_rot_x": -0.62,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "troi_mua": {
+        "matched_windows": 1,
+        "corpus_slugs": [
+          "mua"
+        ],
+        "resolved_pose_key": "troi_mua",
+        "human_two_handed_ratio": 1,
+        "human_mean": {
+          "shoulder_deg": 46.17,
+          "elbow_deg": 124.43,
+          "wrist_lat_out": 0.054,
+          "wrist_vert_up": -0.214,
+          "hand_openness": 0.836
+        },
+        "robot_mean": {
+          "shoulder_deg": 49.29,
+          "elbow_deg": 122.67,
+          "wrist_lat_out": 0.057,
+          "wrist_vert_up": -0.199,
+          "hand_openness": 0.825
+        },
+        "errors": {
+          "shoulder_mae_deg": 21.18,
+          "elbow_mae_deg": 11.67,
+          "mean_angular_error_deg": 16.42,
+          "wrist_trajectory_rmse": 0.4774,
+          "hand_openness_mae": 0.011
+        },
+        "anatomical": {
+          "min_wrist_z": 0.4171,
+          "max_elbow_rot_x": -0.7393,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      },
+      "yeu_thuong": {
+        "matched_windows": 1,
+        "corpus_slugs": [
+          "yeu"
+        ],
+        "resolved_pose_key": "yeu_thuong",
+        "human_two_handed_ratio": 0,
+        "human_mean": {
+          "shoulder_deg": 29.99,
+          "elbow_deg": 105.78,
+          "wrist_lat_out": -0.084,
+          "wrist_vert_up": -0.342,
+          "hand_openness": 0.243
+        },
+        "robot_mean": {
+          "shoulder_deg": 33.02,
+          "elbow_deg": 105.93,
+          "wrist_lat_out": -0.041,
+          "wrist_vert_up": -0.309,
+          "hand_openness": 0.569
+        },
+        "errors": {
+          "shoulder_mae_deg": 4.27,
+          "elbow_mae_deg": 8.82,
+          "mean_angular_error_deg": 6.54,
+          "wrist_trajectory_rmse": 0.1945,
+          "hand_openness_mae": 0.325
+        },
+        "anatomical": {
+          "min_wrist_z": 0.3233,
+          "max_elbow_rot_x": -0.62,
+          "torso_clips": 0,
+          "valid_frames_pct": 100
+        }
+      }
+    }
+  },
+  "improvement": {
+    "mean_angular_error_deg_delta": -9.58,
+    "mean_angular_error_reduction_pct": 48.38,
+    "shoulder_error_deg_delta": -13.17,
+    "elbow_error_deg_delta": -6,
+    "wrist_trajectory_rmse_delta": -0.2185,
+    "wrist_trajectory_reduction_pct": 47.25,
+    "anatomical_validity_before_pct": 100,
+    "anatomical_validity_after_pct": 100,
+    "torso_clips_after": 0
+  }
+}

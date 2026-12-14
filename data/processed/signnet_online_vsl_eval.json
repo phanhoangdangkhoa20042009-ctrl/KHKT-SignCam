@@ -1,0 +1,285 @@
+{
+  "model": "SignNet (1D-CNN + Bi-LSTM)",
+  "framework": "PyTorch -> ONNX Runtime",
+  "total_test_samples": 39,
+  "num_classes": 36,
+  "val_loss": 2.5704,
+  "top1_accuracy": 38.46,
+  "top3_accuracy": 51.28,
+  "macro_f1": 25.33,
+  "top_confused_pairs": [
+    {
+      "true_id": 0,
+      "true_class": "ban_hang",
+      "pred_id": 18,
+      "pred_class": "khoi_benh",
+      "count": 1
+    },
+    {
+      "true_id": 2,
+      "true_class": "buoi_trua",
+      "pred_id": 4,
+      "pred_class": "cham_soc_suc_khoe",
+      "count": 1
+    },
+    {
+      "true_id": 3,
+      "true_class": "can_khong",
+      "pred_id": 27,
+      "pred_class": "phai_khong",
+      "count": 1
+    },
+    {
+      "true_id": 4,
+      "true_class": "cham_soc_suc_khoe",
+      "pred_id": 26,
+      "pred_class": "nham",
+      "count": 1
+    },
+    {
+      "true_id": 6,
+      "true_class": "con_ga",
+      "pred_id": 8,
+      "pred_class": "con_heo",
+      "count": 1
+    },
+    {
+      "true_id": 8,
+      "true_class": "con_heo",
+      "pred_id": 14,
+      "pred_class": "ghen_ti",
+      "count": 1
+    },
+    {
+      "true_id": 9,
+      "true_class": "con_rua",
+      "pred_id": 22,
+      "pred_class": "khong_quen",
+      "count": 1
+    },
+    {
+      "true_id": 11,
+      "true_class": "con_vit",
+      "pred_id": 32,
+      "pred_class": "toi_yeu_ban",
+      "count": 1
+    },
+    {
+      "true_id": 12,
+      "true_class": "dia_chi",
+      "pred_id": 35,
+      "pred_class": "vui_mung",
+      "count": 1
+    },
+    {
+      "true_id": 13,
+      "true_class": "dung_khong",
+      "pred_id": 22,
+      "pred_class": "khong_quen",
+      "count": 1
+    }
+  ],
+  "test_dataset": "data/processed/online_vsl_test.npz",
+  "top5_accuracy": 58.97,
+  "num_present_test_classes": 35,
+  "present_classes_macro_f1": 26.05,
+  "baseline": {
+    "loss": 3.588,
+    "val_loss": 3.588,
+    "top1_accuracy": 0.0,
+    "top3_accuracy": 7.69,
+    "top5_accuracy": 15.38,
+    "macro_f1": 0.0,
+    "present_classes_macro_f1": 0.0,
+    "num_present_classes": 35,
+    "num_samples": 39
+  },
+  "gate1_signer_independent": {
+    "gate": "Gate 1 — Signer-Independent Recognition",
+    "before": {
+      "loss": 3.588,
+      "top1_accuracy": 0.0,
+      "top3_accuracy": 7.69,
+      "top5_accuracy": 15.38,
+      "macro_f1": 0.0,
+      "present_classes_macro_f1": 0.0
+    },
+    "after": {
+      "loss": 2.5704,
+      "top1_accuracy": 38.46,
+      "top3_accuracy": 51.28,
+      "top5_accuracy": 58.97,
+      "macro_f1": 25.33,
+      "present_classes_macro_f1": 26.05
+    },
+    "delta": {
+      "top1_accuracy": 38.46,
+      "top5_accuracy": 43.59,
+      "present_classes_macro_f1": 26.05,
+      "loss": -1.0176
+    },
+    "per_signer_test": {
+      "local_signer_05": {
+        "num_samples": 11,
+        "num_present_classes": 10,
+        "loss": 3.5798,
+        "top1_accuracy": 18.18,
+        "top3_accuracy": 36.36,
+        "top5_accuracy": 36.36,
+        "present_classes_macro_f1": 16.67
+      },
+      "local_signer_10": {
+        "num_samples": 2,
+        "num_present_classes": 1,
+        "loss": 0.3689,
+        "top1_accuracy": 100.0,
+        "top3_accuracy": 100.0,
+        "top5_accuracy": 100.0,
+        "present_classes_macro_f1": 100.0
+      },
+      "qipedc_B": {
+        "num_samples": 26,
+        "num_present_classes": 24,
+        "loss": 2.3128,
+        "top1_accuracy": 42.31,
+        "top3_accuracy": 53.85,
+        "top5_accuracy": 65.38,
+        "present_classes_macro_f1": 29.86
+      }
+    },
+    "signers": {
+      "train": [
+        "local_signer_01",
+        "local_signer_07",
+        "qipedc_T"
+      ],
+      "val": [
+        "local_signer_03",
+        "local_signer_04",
+        "local_signer_08",
+        "qipedc_N"
+      ],
+      "test": [
+        "local_signer_05",
+        "local_signer_10",
+        "qipedc_B"
+      ]
+    },
+    "thresholds": {
+      "min_top1_accuracy": 70.0,
+      "min_top5_accuracy": 85.0,
+      "min_present_classes_macro_f1": 65.0
+    },
+    "passed": false
+  },
+  "gate2_overfitting": {
+    "gate": "Gate 2 — Overfitting & Generalization Gap",
+    "train": {
+      "top1_accuracy": 100.0,
+      "top5_accuracy": 100.0,
+      "loss": 0.2531
+    },
+    "val": {
+      "top1_accuracy": 66.67,
+      "top5_accuracy": 76.67,
+      "loss": 1.4607
+    },
+    "test": {
+      "top1_accuracy": 38.46,
+      "top5_accuracy": 58.97,
+      "loss": 2.5704
+    },
+    "train_val_acc_gap": 33.33,
+    "train_test_acc_gap": 61.54,
+    "val_test_acc_gap": 28.21,
+    "train_val_loss_gap": 1.2076,
+    "train_test_loss_gap": 2.3173,
+    "val_train_loss_ratio": 5.7712,
+    "test_train_loss_ratio": 10.1557,
+    "max_allowed_acc_gap_pct": 15.0,
+    "overfitting_detected": true,
+    "passed": false,
+    "before": {
+      "train_accuracy": 2.27,
+      "val_accuracy": 3.33,
+      "test_accuracy": 0.0,
+      "train_val_acc_gap": -1.06,
+      "train_test_acc_gap": 2.27,
+      "train_loss": 3.5924,
+      "val_loss": 3.5846,
+      "test_loss": 3.588
+    }
+  },
+  "nn_leakage_audit": {
+    "near_dup_threshold": 0.001,
+    "splits": {
+      "val": {
+        "min_any_class_l2": 0.344133,
+        "median_any_class_l2": 11.131468,
+        "min_same_class_l2": 0.344133,
+        "median_same_class_l2": 11.131468,
+        "near_duplicate_count": 0
+      },
+      "test": {
+        "min_any_class_l2": 0.780539,
+        "median_any_class_l2": 30.298637,
+        "min_same_class_l2": 0.780539,
+        "median_same_class_l2": 39.786293,
+        "near_duplicate_count": 0
+      }
+    }
+  },
+  "training_summary": {
+    "epochs_requested": 120,
+    "epochs_completed": 104,
+    "best_epoch": 74,
+    "best_val_acc": 66.67,
+    "best_val_loss": 1.4607,
+    "stopped_early": true,
+    "pretrained_ckpt": "data/processed/checkpoints/signnet_best.pth",
+    "select_by": "val_loss"
+  },
+  "onnx_parity": {
+    "batch1_max_abs_diff": 9.5367431640625e-07,
+    "max_abs_diff": 1.9073486328125e-06,
+    "mean_abs_diff": 3.9296241993724834e-07,
+    "argmax_match_rate": 100.0,
+    "tolerance": 0.001,
+    "num_samples_checked": 39,
+    "passed": true
+  },
+  "zero_leakage_verified": true,
+  "public_onnx_bundle": {
+    "fp32_path": "public\\models\\signnet_vsl_fp32.onnx",
+    "int8_path": "public\\models\\signnet_vsl_int8.onnx",
+    "manifest_path": "public\\models\\signnet_vsl_manifest.json",
+    "fp32_ok": true,
+    "int8_ok": true,
+    "fp32_latency_ms": 0.65,
+    "int8_latency_ms": 1.54,
+    "fp32_parity": {
+      "onnx_path": "public\\models\\signnet_vsl_fp32.onnx",
+      "input_name": "landmarks",
+      "batch1_max_abs_diff": 9.5367431640625e-07,
+      "max_abs_diff": 1.9073486328125e-06,
+      "mean_abs_diff": 3.9296241993724834e-07,
+      "cosine_similarity": 1.0,
+      "argmax_match_rate": 100.0,
+      "tolerance": 0.001,
+      "num_samples_checked": 39,
+      "passed": true
+    },
+    "int8_parity": {
+      "onnx_path": "public\\models\\signnet_vsl_int8.onnx",
+      "input_name": "landmarks",
+      "batch1_max_abs_diff": 0.08535027503967285,
+      "max_abs_diff": 0.1647004783153534,
+      "mean_abs_diff": 0.027887677773833275,
+      "cosine_similarity": 0.999877,
+      "argmax_match_rate": 100.0,
+      "tolerance": 0.001,
+      "num_samples_checked": 39,
+      "passed": false
+    }
+  }
+}

@@ -1,0 +1,28 @@
+# KHKT SignCam — Cloudflare Worker Ephemeral Token Proxy
+# Deploy: cd proxy/cloudflare-worker && wrangler deploy
+# Secret: wrangler secret put GEMINI_API_KEY   (NEVER put real keys in this file!)
+
+name = "signcam-gemini-token-proxy"
+main = "worker.js"
+compatibility_date = "2025-12-01"
+
+[vars]
+# Active Gemini Live native-audio model
+GEMINI_LIVE_MODEL = "models/gemini-2.5-flash-native-audio-preview-12-2025"
+# Pinned API version shared by auth_tokens mint + BidiGenerateContentConstrained WS URL
+GEMINI_LIVE_API_VERSION = "v1alpha"
+# Strict CORS origin allowlist (comma-separated, wildcard '*' is always rejected)
+ALLOWED_ORIGINS = "https://suachuadanhda-bnh.web.app"
+
+# Cloudflare Workers Native Rate Limiting Binding (requires Wrangler v4.36.0+).
+# Keyed per-IP via `cf-connecting-ip` in worker.js (never X-Forwarded-For).
+# Limit: 10 requests per 60 seconds per IP.
+# If your Wrangler version or account plan does not yet support [[ratelimits]],
+# comment out the block below; worker.js automatically uses its isolate-local fallback limiter.
+[[ratelimits]]
+name = "TOKEN_RATE_LIMITER"
+namespace_id = "1001"
+
+  [ratelimits.simple]
+  limit = 10
+  period = 60

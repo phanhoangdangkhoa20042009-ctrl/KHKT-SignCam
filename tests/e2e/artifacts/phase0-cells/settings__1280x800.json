@@ -1,0 +1,131 @@
+{
+  "pageSlug": "settings",
+  "pagePath": "/app/cai-dat",
+  "pageLabel": "settings",
+  "viewportId": "1280x800",
+  "width": 1280,
+  "height": 800,
+  "isMobile": false,
+  "overflow": {
+    "hasOverflow": false,
+    "scrollWidth": 1280,
+    "innerWidth": 1280,
+    "overflowPx": 0,
+    "bodyScrollWidth": 1280,
+    "offenders": []
+  },
+  "overlap": {
+    "count": 0,
+    "items": [],
+    "overlayIntendedElements": []
+  },
+  "occluded": {
+    "count": 0,
+    "items": []
+  },
+  "smallTouch": {
+    "applicable": false,
+    "count": 0,
+    "items": [],
+    "blindPrimaryUnder56": [],
+    "tightSpacingCount": 0,
+    "tightSpacingSamples": []
+  },
+  "smallFont": {
+    "count": 15,
+    "items": [
+      {
+        "selector": "#sidebarNav > div.nav-group-header:nth-of-type(1)",
+        "fontSizePx": 10.4,
+        "text": "DỊCH & AVATAR"
+      },
+      {
+        "selector": "#sidebarNav > div.nav-group-header:nth-of-type(2)",
+        "fontSizePx": 10.4,
+        "text": "HỌC & LUYỆN"
+      },
+      {
+        "selector": "#sidebarNav > div.nav-group-header:nth-of-type(3)",
+        "fontSizePx": 10.4,
+        "text": "TRỢ NĂNG"
+      },
+      {
+        "selector": "#sidebarNav > div.nav-group-header:nth-of-type(4)",
+        "fontSizePx": 10.4,
+        "text": "HỆ THỐNG"
+      },
+      {
+        "selector": "div.washi-tape.washi-tape-cyan.card-tape-header:nth-of-type(3)",
+        "fontSizePx": 10.88,
+        "text": "MÔ-ĐUN 01 · THỊ GIÁC & CỠ CHỮ"
+      },
+      {
+        "selector": "div.washi-tape.washi-tape-orange.card-tape-header:nth-of-type(3)",
+        "fontSizePx": 10.88,
+        "text": "MÔ-ĐUN 02 · GIAO DIỆN & PHONG CÁCH"
+      },
+      {
+        "selector": "span:nth-of-type(1)",
+        "fontSizePx": 10.88,
+        "text": "0.5x (Chậm)"
+      },
+      {
+        "selector": "span:nth-of-type(2)",
+        "fontSizePx": 10.88,
+        "text": "1.0x (Chuẩn)"
+      },
+      {
+        "selector": "span:nth-of-type(3)",
+        "fontSizePx": 10.88,
+        "text": "1.5x (Nhanh)"
+      },
+      {
+        "selector": "span:nth-of-type(4)",
+        "fontSizePx": 10.88,
+        "text": "100% (Cực đại)"
+      },
+      {
+        "selector": "div.washi-tape.washi-tape-purple.card-tape-header:nth-of-type(3)",
+        "fontSizePx": 10.88,
+        "text": "MÔ-ĐUN 07 · THÍCH ỨNG & DỮ LIỆU AI"
+      },
+      {
+        "selector": "#settingsConnectionGuideCard > div.washi-tape.washi-tape-cyan.card-tape-header:nth-of-type(3)",
+        "fontSizePx": 10.88,
+        "text": "MÔ-ĐUN 08 · CÀI ĐẶT PWA & KẾT NỐI ESP32-S3"
+      },
+      {
+        "selector": "span.nav-subtext:nth-of-type(2)",
+        "fontSizePx": 11.52,
+        "text": "Ký Hiệu ↔ Giọng Nói"
+      },
+      {
+        "selector": "label.tts-label",
+        "fontSizePx": 11.52,
+        "text": "CHỌN GIỌNG ĐỌC PHÁT ÂM TIẾNG VIỆT:"
+      },
+      {
+        "selector": "label.mc-label",
+        "fontSizePx": 11.84,
+        "text": "ĐỊA CHỈ ESP32 (IP)"
+      }
+    ],
+    "bodyFontSizePx": 16,
+    "bodyBelow14": false,
+    "subtitlesBelow18": [
+      {
+        "selector": "div.brand-subtitle:nth-of-type(2)",
+        "fontSizePx": 14.72,
+        "text": "Trợ Lý Ký Hiệu AI"
+      },
+      {
+        "selector": "div#pageSubtitle",
+        "fontSizePx": 17.6,
+        "text": "Tùy chỉnh cỡ chữ, chủ đề sáng/tối, ngôn ngữ, camer"
+      }
+    ]
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\baselines\\desktop-1280x800\\settings.png"
+}

@@ -1,8 +1,8 @@
-﻿=== [CONTEXT ANCHOR v2.3 — 2026-11-20] Paste this every 5-8 turns in a long session ===
+﻿=== [CONTEXT ANCHOR v2.6 — 2026-12-14] Paste this every 5-8 turns in a long session ===
 
-Project: KHKT SignCam (Sign Language + Accessibility v2.9)
-Stack: Vite+JS frontend / Python src/khkt_signcam/ / Vitest tests/ / ESP32-S3 N16R8
-Tests: npx vitest run (618/618 PASS, 84 files) | Typecheck: npm run typecheck (0 errors, phủ toàn bộ src/**/*.ts) | Python: pytest src/khkt_signcam/ (45/45 PASS)
+Project: KHKT SignCam (Sign Language + Accessibility v2.9.1 / VSL v4)
+Stack: Vite+JS frontend / Python src/khkt_signcam/ / Vitest tests/ / ESP32-S3 N16R8 / Android Capacitor 8.5
+Tests: npx vitest run (1104/1104 PASS, 131 files) | Typecheck: npm run typecheck (0 errors) | Python: pytest src/khkt_signcam/ tests/test_esp32_bridge_token_proxy.py (186 passed, 3 skipped) | Playwright Mobile+A11y+E2E: 89/89 PASS | PlatformIO: SUCCESS (SW SPI + HSPI) | Android Gradle: lint 0 errors + assembleDebug PASS (111.19 MB)
 Deploy: Firebase Hosting https://suachuadanhda-bnh.web.app — verify bằng Playwright prod (5/5 pass, 0 lỗi Mixed Content, 0 page error, FPS avatar 56 headless)
 Git: origin/main = 6de701b (9 commit: quality-gates + calibration + APK + core/domain sync + VSL engine + Python ML + docs + firmware + models) — đã push
 Repo pack 245 MB (do dataset lon da commit); con 165 file uncommitted (162 artifact data/, 2 android/ may-specific, 1 realVslTemplates.js 17MB bat buoc giu)
@@ -69,4 +69,17 @@ LỆNH SERIAL HỮU ÍCH:
   C: paste test output after code
   D: all YES before reporting done
 
-=== [END ANCHOR v2.1] ===
+=== SYSTEM WORK STATE (2026-12-14 — 4 CORE UPGRADES VERIFIED PASS) ===
+- **Phase 1 — Zero-Leak Gemini Live Proxy:** Ephemeral token proxy (`proxy/cloudflare-worker/` + `scripts/esp32_bridge/`), collapsed session-only BYOK (`sessionStorage`, rejects `AQ.`), `spa.html` ↔ `app.html` byte-for-byte synced (`#workspaceBlind`, `#workspaceAvatarHero`, `#workspaceTutor`). Verified: 24/24 pytest, 105/105 Phase 1/Blind Vitest, **0 leaked keys** across 656 files & `dist/`, 0 tracked `.env*`.
+- **Phase 2 — Dual 3D VSL Pipeline + 379-Sign Motion Library + Leak-Free Gate 1–2:** 33/33 local VSL videos extracted (`41,218` frames, `0` NaNs); `public/models/vsl_robot_motion_library.json` (379 signs, 3,032 keyframes, 14,712 unit quaternions, 0 ROM violations); `public/models/lesson_templates.json` (379 templates, `(20,11)`); ONNX FP32/INT8 100% argmax parity (`max_abs_diff=1.91e-6`, `cos=0.999877`). Gate 1 (36 multi-signer classes, strict signer/video disjoint): Test Top-1 `38.46%` / Top-5 `58.97%` / Val Top-1 `66.67%`. Gate 2 honestly reports few-shot overfitting (zero leakage). Gate 3: 395/395 local + 50/50 QIPEDC PASS. `lesson_chao` + 24/24 core curriculum videos synced.
+- **Phase 3 — 3D Robot Avatar Quaternion SLERP + 153-Pose Gate 4 + 100% Coverage:** Fixed hero freeze bug on `/app/robot-avatar`, inner palm facing viewer (`+Z`), zero wrist clipping, multi-token sentence chaining smooth. Gate 4: `poses=153 samples=612 nan=0 elbowZ=0 wristX=0 wristZ=0 palmN=0 elbowFlex=0 clips=0` (96/96 Vitest PASS + DevTools visual check PASS on all 5 core signs, 0 console/page errors).
+- **Phase 4 — Hybrid Continuous Gesture Evaluator 0–100%:** Exact `98–100%`, noise ±5–8% `99–100%`, left-hand/scale/tilt invariance `98–100%`, single-error `79–82%` with actionable Vietnamese feedback, wrong/static `10–44%` rejected, 222/222 entries (`0` fallthroughs). Verified: 58/58 Vitest PASS.
+- `PROJECT_MEMORY.md` (L6) & `BACKLOG.md`: Đã cập nhật R1 ✅, V1 ✅, 4 core upgrades ✅, và ghi nhận 5 backlog ngoài phạm vi mới phát hiện.
+
+=== TEST STATUS (2026-12-14) ===
+- Vitest: 1039/1039 PASS (123 files)
+- TypeScript typecheck: 0 errors
+- Python pytest: 158 passed, 3 skipped
+- Production build (`npm run build`): PASS (`dist/index.html`, `dist/spa.html`, `dist/app.html`) | Deep secret scan: 0 hits
+
+=== [END ANCHOR v2.5] ===

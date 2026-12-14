@@ -1,0 +1,46 @@
+{
+  "pageSlug": "learn",
+  "pagePath": "/app/hoc-ky-hieu",
+  "pageLabel": "learn",
+  "viewportId": "768x1024",
+  "width": 768,
+  "height": 1024,
+  "isMobile": true,
+  "overflow": {
+    "hasOverflow": false,
+    "viewportWidth": 768,
+    "scrollWidth": 768,
+    "innerWidth": 768,
+    "zoomedOut": false,
+    "overflowPx": 0,
+    "bodyScrollWidth": 768,
+    "offenders": []
+  },
+  "overlap": {
+    "count": 0,
+    "items": [],
+    "bottomClearanceCount": 0,
+    "overlayIntendedElements": []
+  },
+  "occluded": {
+    "count": 0,
+    "items": []
+  },
+  "smallTouch": {
+    "applicable": true,
+    "count": 0,
+    "items": [],
+    "blindPrimaryUnder56": [],
+    "tightSpacingCount": 0,
+    "tightSpacingSamples": []
+  },
+  "smallFont": {
+    "count": 0,
+    "items": [],
+    "bodyFontSizePx": 15.2,
+    "bodyBelow14": false,
+    "subtitlesBelow18": []
+  },
+  "consoleErrors": [],
+  "pageErrors": []
+}

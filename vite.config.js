@@ -31,7 +31,7 @@ function appRouteRewrite() {
     if (req.url) {
       const url = req.url.split('?')[0];
       if (url === '/app' || url.startsWith('/app/')) req.url = '/app.html';
-      else if (url === '/spa' || url.startsWith('/spa/')) req.url = '/spa.html';
+      else if (url === '/spa' || url.startsWith('/spa/')) req.url = '/app.html';
     }
     next();
   };

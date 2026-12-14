@@ -36,8 +36,9 @@ export class QualityGate3 {
     for (const flag of flags) {
       if (flag.leftHand.detected || flag.rightHand.detected) handDetected++;
       if (flag.leftHand.clothConfusion || flag.rightHand.clothConfusion) clothConfusion++;
-      if (flag.leftHand.detected && flag.leftHand.edgeProximity > this.thresholds.maxEdgeProximity) edgeProximity++;
-      if (flag.rightHand.detected && flag.rightHand.edgeProximity > this.thresholds.maxEdgeProximity) edgeProximity++;
+      const leftEdgeViolation = flag.leftHand.detected && flag.leftHand.edgeProximity > this.thresholds.maxEdgeProximity;
+      const rightEdgeViolation = flag.rightHand.detected && flag.rightHand.edgeProximity > this.thresholds.maxEdgeProximity;
+      if (leftEdgeViolation || rightEdgeViolation) edgeProximity++;
       if (flag.pose.detected) poseDetected++;
       
       if (flag.leftHand.detected) { stabilitySum += flag.leftHand.landmarkStability; stabilityCount++; }
@@ -46,8 +47,7 @@ export class QualityGate3 {
       const frameFailed = 
         (!flag.leftHand.detected && !flag.rightHand.detected) ||
         flag.leftHand.clothConfusion || flag.rightHand.clothConfusion ||
-        (flag.leftHand.detected && flag.leftHand.edgeProximity > this.thresholds.maxEdgeProximity) ||
-        (flag.rightHand.detected && flag.rightHand.edgeProximity > this.thresholds.maxEdgeProximity) ||
+        leftEdgeViolation || rightEdgeViolation ||
         (flag.leftHand.detected && flag.leftHand.landmarkStability < this.thresholds.minLandmarkStability) ||
         (flag.rightHand.detected && flag.rightHand.landmarkStability < this.thresholds.minLandmarkStability);
       

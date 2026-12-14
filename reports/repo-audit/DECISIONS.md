@@ -1,0 +1,6 @@
+# Decision Log — Repo Audit, Safe Cleanup & Restructure (`chore/repo-restructure-2026-12`)
+
+| ID | Date | Phase | Decision | Rationale | Rollback / Notes |
+|---|---|---|---|---|---|
+| D-01 | 2026-12-14 | Phase -1 | Added `data/raw/**/*.mp4`, `*.mkv`, `*.webm`, `*.mov`, and `data/raw/youtube_vsl_v4/` to root `.gitignore` before snapshot commit | Prevented 78 untracked raw `.mp4` videos in `data/raw/online_vsl/` (~45.92 MB) and 11 downloaded YouTube `.mp4` videos in `data/raw/youtube_vsl_v4/` from entering Git history, complying with Phase -1 & privacy/copyright constraints. Small JSON metadata files in `data/raw/` remain tracked. | Remove those 5 lines from `.gitignore` if ever desired (not recommended for raw video binaries). |
+| D-02 | 2026-12-14 | Phase -1 | Included `public/models/real_vsl_templates.json` (16.42 MB, `< 50 MB`) and VSL v4 artifacts in the Phase -1 local snapshot commit | Ensures a 100% clean working tree restore point (`git status --porcelain == 0`) before Phase 0 audit and Phase 1–5 cleanup/restructure. Whether `real_vsl_templates.json` should be quarantined will be audited in Phase 0 (`CLEANUP_INVENTORY.md`). | Revertible via branch `chore/repo-restructure-2026-12` or `git reset` to `5855acd`. |

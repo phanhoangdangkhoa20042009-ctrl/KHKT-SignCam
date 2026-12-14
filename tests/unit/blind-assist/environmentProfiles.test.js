@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { filterAnnouncements, createAnnouncementState, getInferenceSchedule, formatDistanceMeters, summarizeForSpacePress, parseBlindEnvironmentCommand } from '@/domains/blind-assist/environmentProfiles.js';
+import { filterAnnouncements, createAnnouncementState, getInferenceSchedule, formatDistanceMeters, summarizeForSpacePress, parseBlindEnvironmentCommand } from '@/blind/environmentProfiles.js';
 function det(label, vietnameseName, distanceMeters, centerX, extra) {
   return { label: label, vietnameseName: vietnameseName, distanceMeters: distanceMeters, box: { centerX: centerX === undefined ? 0.5 : centerX, y: 0.5, w: 0.2, h: 0.3 }, ...(extra || {}) };
 }

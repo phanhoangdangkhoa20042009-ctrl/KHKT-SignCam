@@ -12,37 +12,52 @@ import { dist3D } from './geometry.js';
 
 export const HAND_FEATURE_DIM = 69;
 
-export function extractHandFeatures(points, options = {}) {
+const TIP_INDICES = [4, 8, 12, 16, 20];
+
+export function writeHandFeatures(points, out, offset = 0, mirrorX = false) {
   if (!points || points.length < 21) {
-    return new Array(HAND_FEATURE_DIM).fill(0);
+    for (let i = 0; i < HAND_FEATURE_DIM; i++) {
+      out[offset + i] = 0;
+    }
+    return out;
   }
 
-  const shouldMirror = Boolean(options.mirrorX);
   const wrist = points[0];
-  const middleMcp = points[9];
-  const palmScale = dist3D(wrist, middleMcp) || 0.1;
-
-  const features = [];
+  const wx = wrist.x;
+  const wy = wrist.y;
+  const wz = wrist.z || 0;
+  const palmScale = dist3D(wrist, points[9]) || 0.1;
+  const invScale = 1 / palmScale;
+  const xSign = mirrorX ? -invScale : invScale;
 
   // 1. Tọa độ tương đối 21 khớp / palmScale (63 chiều)
+  let ptr = offset;
   for (let i = 0; i < 21; i++) {
     const pt = points[i];
-    const relX = (pt.x - wrist.x) / palmScale;
-    features.push(shouldMirror ? -relX : relX);
-    features.push((pt.y - wrist.y) / palmScale);
-    features.push(((pt.z || 0) - (wrist.z || 0)) / palmScale);
+    out[ptr++] = (pt.x - wx) * xSign;
+    out[ptr++] = (pt.y - wy) * invScale;
+    out[ptr++] = ((pt.z || 0) - wz) * invScale;
   }
 
   // 2. Khoảng cách 5 đầu ngón tay tới cổ tay (5 chiều)
-  const tipIndices = [4, 8, 12, 16, 20];
-  for (const tip of tipIndices) {
-    features.push(dist3D(points[tip], wrist) / palmScale);
+  for (let t = 0; t < 5; t++) {
+    const tip = points[TIP_INDICES[t]];
+    const dx = tip.x - wx;
+    const dy = tip.y - wy;
+    const dz = (tip.z || 0) - wz;
+    out[ptr++] = Math.sqrt(dx * dx + dy * dy + dz * dz) * invScale;
   }
 
   // 3. Cờ phát hiện (Presence = 1.0)
-  features.push(1.0);
+  out[ptr] = 1.0;
 
-  return features;
+  return out;
+}
+
+export function extractHandFeatures(points, options = {}) {
+  const out = options && options.out ? options.out : new Float32Array(HAND_FEATURE_DIM);
+  const offset = options && options.offset ? options.offset : 0;
+  return writeHandFeatures(points, out, offset, Boolean(options && options.mirrorX));
 }
 
 /**
@@ -54,28 +69,33 @@ export function extractHandFeatures(points, options = {}) {
  * @param {Array<{x: number, y: number}>|null} currPoints - Tọa độ 21 điểm mốc hiện tại
  * @param {Array<{x: number, y: number}>|null} prevPoints - Tọa độ 21 điểm mốc khung trước
  * @param {number} dt - Khoảng cách thời gian (giây), mặc định 1/60 (~0.0167s)
- * @returns {Array<number>} Vector 10 chiều [vx0, vy0, vx1, vy1, ..., vx4, vy4]
+ * @param {Float32Array|Array<number>} [out] - Optional preallocated 10-element output buffer
+ * @returns {Float32Array|Array<number>} Vector 10 chiều [vx0, vy0, vx1, vy1, ..., vx4, vy4]
  */
-export function extractFingertipMicroVelocities(currPoints, prevPoints, dt = 1 / 60) {
-  const tipIndices = [4, 8, 12, 16, 20];
-  const velocities = new Array(10).fill(0);
+export function extractFingertipMicroVelocities(currPoints, prevPoints, dt = 1 / 60, out = null) {
+  const velocities = out || new Float32Array(10);
 
   if (!currPoints || !prevPoints || currPoints.length < 21 || prevPoints.length < 21) {
+    for (let i = 0; i < 10; i++) velocities[i] = 0;
     return velocities;
   }
 
   const safeDt = Math.max(0.001, dt || 1 / 60);
+  const invDt = 1 / safeDt;
 
-  for (let i = 0; i < tipIndices.length; i++) {
-    const idx = tipIndices[i];
+  for (let i = 0; i < 5; i++) {
+    const idx = TIP_INDICES[i];
     const curr = currPoints[idx];
     const prev = prevPoints[idx];
 
     if (curr && prev) {
-      const vx = (curr.x - prev.x) / safeDt;
-      const vy = (curr.y - prev.y) / safeDt;
-      velocities[i * 2] = parseFloat(vx.toFixed(4));
-      velocities[i * 2 + 1] = parseFloat(vy.toFixed(4));
+      const vx = (curr.x - prev.x) * invDt;
+      const vy = (curr.y - prev.y) * invDt;
+      velocities[i * 2] = Math.round(vx * 10000) / 10000;
+      velocities[i * 2 + 1] = Math.round(vy * 10000) / 10000;
+    } else {
+      velocities[i * 2] = 0;
+      velocities[i * 2 + 1] = 0;
     }
   }
 

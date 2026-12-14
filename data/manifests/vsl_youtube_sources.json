@@ -1,0 +1,2600 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at": "2026-12-14",
+  "total_sources": 168,
+  "duplicates_removed": 8,
+  "counts_by_verified_status": {
+    "VERIFIED_OEMBED": 168
+  },
+  "counts_by_type": {
+    "phrase": 47,
+    "sentence": 71,
+    "word": 50
+  },
+  "counts_by_dialect": {
+    "north": 44,
+    "central": 26,
+    "south": 45,
+    "unknown": 53
+  },
+  "counts_by_camera_view": {
+    "observer": 168
+  },
+  "distinct_channels": 30,
+  "sources": [
+    {
+      "youtube_id": "YSPRe4TeTxw",
+      "url": "https://www.youtube.com/watch?v=YSPRe4TeTxw",
+      "channel": "Trung tâm đào tạo Ngôn ngữ ký hiệu Hà Nội",
+      "title": "[5 KÝ HIỆU MỖI TUẦN] Giới thiệu bản thân bằng Ngôn ngữ ký hiêu",
+      "type": "phrase",
+      "dialect": "north",
+      "signer_id": "hsl_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCurriculumMaster.js); public YouTube educational video — metadata/landmark research only; also in yt_batch1",
+      "source_batches": [
+        "yt_batch1",
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "hLEQuuht_wI",
+      "url": "https://www.youtube.com/watch?v=hLEQuuht_wI",
+      "channel": "Trung tâm đào tạo Ngôn ngữ ký hiệu Hà Nội",
+      "title": "[5 KÝ HIỆU MỖI TUẦN] Giới thiệu bản thân bằng Ngôn ngữ ký hiệu (P2)",
+      "type": "phrase",
+      "dialect": "north",
+      "signer_id": "hsl_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCurriculumMaster.js); public YouTube educational video — metadata/landmark research only; also in yt_batch1",
+      "source_batches": [
+        "yt_batch1",
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "Gc8rLkVjX6Q",
+      "url": "https://www.youtube.com/watch?v=Gc8rLkVjX6Q",
+      "channel": "Trung tâm đào tạo Ngôn ngữ ký hiệu Hà Nội",
+      "title": "[5 KÝ HIỆU MỖI TUẦN] 5 cụm từ thường dùng trong Ngôn ngữ ký hiệu",
+      "type": "phrase",
+      "dialect": "north",
+      "signer_id": "hsl_signer_02",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube educational video (HSL Hanoi); metadata/landmark research use only",
+      "source_batches": [
+        "yt_batch1"
+      ],
+      "download_status": "DOWNLOADED",
+      "local_file": "data/raw/youtube_vsl_v4/Gc8rLkVjX6Q.mp4"
+    },
+    {
+      "youtube_id": "0mfbK1kbzlM",
+      "url": "https://www.youtube.com/watch?v=0mfbK1kbzlM",
+      "channel": "Trung tâm đào tạo Ngôn ngữ ký hiệu Hà Nội",
+      "title": "[5 KÝ HIỆU MỖI TUẦN] Chủ đề \"Cảm xúc\"",
+      "type": "phrase",
+      "dialect": "north",
+      "signer_id": "hsl_signer_02",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube educational video (HSL Hanoi); metadata/landmark research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "GyT0qomFDbU",
+      "url": "https://www.youtube.com/watch?v=GyT0qomFDbU",
+      "channel": "Trung tâm đào tạo Ngôn ngữ ký hiệu Hà Nội",
+      "title": "Ngôn ngữ ký hiệu_ Đồ dùng cần thiết khi đi du lịch",
+      "type": "phrase",
+      "dialect": "north",
+      "signer_id": "hsl_signer_03",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube educational video (HSL Hanoi); metadata/landmark research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "UDWBNAY0lsQ",
+      "url": "https://www.youtube.com/watch?v=UDWBNAY0lsQ",
+      "channel": "Trung tâm đào tạo Ngôn ngữ ký hiệu Hà Nội",
+      "title": "[Ngôn ngữ ký hiệu ] So sánh biểu cảm trong Ngôn ngữ ký hiêu",
+      "type": "phrase",
+      "dialect": "north",
+      "signer_id": "hsl_signer_03",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube educational video (HSL Hanoi); metadata/landmark research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "_E-_PEpLJ0U",
+      "url": "https://www.youtube.com/watch?v=_E-_PEpLJ0U",
+      "channel": "Trung tâm đào tạo Ngôn ngữ ký hiệu Hà Nội",
+      "title": "[Kể chuyện bằng Ngôn ngữ ký hiệu] Khi người Điếc làm phi công",
+      "type": "sentence",
+      "dialect": "north",
+      "signer_id": "hsl_signer_04",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube VSL storytelling (HSL Hanoi); metadata/landmark research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "R42GsLGGwF8",
+      "url": "https://www.youtube.com/watch?v=R42GsLGGwF8",
+      "channel": "Trung tâm đào tạo Ngôn ngữ ký hiệu Hà Nội",
+      "title": "[Kể chuyện bằng Ngôn ngữ ký hiệu] Cô bé bán diêm",
+      "type": "sentence",
+      "dialect": "north",
+      "signer_id": "hsl_signer_04",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube VSL storytelling (HSL Hanoi); metadata/landmark research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "ZYPQ9SKp7Ws",
+      "url": "https://www.youtube.com/watch?v=ZYPQ9SKp7Ws",
+      "channel": "Trung tâm đào tạo Ngôn ngữ ký hiệu Hà Nội",
+      "title": "[Khi người Điếc tham gia giao thông]",
+      "type": "sentence",
+      "dialect": "north",
+      "signer_id": "hsl_signer_05",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube VSL situational dialogue (HSL Hanoi); metadata/landmark research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "pkASSG_Zhno",
+      "url": "https://www.youtube.com/watch?v=pkASSG_Zhno",
+      "channel": "Trung tâm đào tạo Ngôn ngữ ký hiệu Hà Nội",
+      "title": "[5 KÝ HIỆU MỖI TUẦN] Chủ đề \"Tết\"",
+      "type": "phrase",
+      "dialect": "north",
+      "signer_id": "hsl_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube educational video (HSL Hanoi); metadata/landmark research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "snqnvEH9v50",
+      "url": "https://www.youtube.com/watch?v=snqnvEH9v50",
+      "channel": "Trung tâm đào tạo Ngôn ngữ ký hiệu Hà Nội",
+      "title": "[5 KÝ HIỆU MỖI TUẦN] Chủ đề \"Khuyết tật - Bình đẳng\"",
+      "type": "phrase",
+      "dialect": "north",
+      "signer_id": "hsl_signer_02",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube educational video (HSL Hanoi); metadata/landmark research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "_RDDRMmyRDQ",
+      "url": "https://www.youtube.com/watch?v=_RDDRMmyRDQ",
+      "channel": "CDS",
+      "title": "#42 Chủ đề \"Thời Gian\" (P1) KÈM CÂU MẪU-1O Ký Hiệu Mỗi Ngày [10 TIME SIGNS P1 ]",
+      "type": "sentence",
+      "dialect": "central",
+      "signer_id": "cds_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube educational video (CDS — time signs + example sentences); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ],
+      "download_status": "DOWNLOADED",
+      "local_file": "data/raw/youtube_vsl_v4/_RDDRMmyRDQ.mp4"
+    },
+    {
+      "youtube_id": "-r7_qQ8hmYA",
+      "url": "https://www.youtube.com/watch?v=-r7_qQ8hmYA",
+      "channel": "CDS",
+      "title": "#43 Chủ đề \"Thời Gian\" (P2) KÈM CÂU MẪU-1O Ký Hiệu Mỗi Ngày [10 TIME SIGNS P2 ]",
+      "type": "sentence",
+      "dialect": "central",
+      "signer_id": "cds_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube educational video (CDS — time signs P2 + example sentences); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "YYKrfjaGUh4",
+      "url": "https://www.youtube.com/watch?v=YYKrfjaGUh4",
+      "channel": "CDS",
+      "title": "#38 Chủ đề \"Các Loại Bệnh\" (P2) KÈM HỘI THOẠI MẪU-1O Ký Hiệu Mỗi Ngày [10 DISEASES SIGNS P2+DIALOG ]",
+      "type": "sentence",
+      "dialect": "central",
+      "signer_id": "cds_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube educational video (CDS — medical/diseases P2 + sample dialogue); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "l8jTWgbukqU",
+      "url": "https://www.youtube.com/watch?v=l8jTWgbukqU",
+      "channel": "CDS",
+      "title": "#45 Chủ đề \"Sinh Hoạt Hàng Ngày P2\" kèm HỘI THOẠI-1O Ký Hiệu Mỗi Ngày [10 DAILY ACTIVITIES SIGNS P2]",
+      "type": "sentence",
+      "dialect": "central",
+      "signer_id": "cds_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube educational video (CDS — daily activities P2 + dialogue); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "gk4EbgfixSA",
+      "url": "https://www.youtube.com/watch?v=gk4EbgfixSA",
+      "channel": "CDS",
+      "title": "#47 Chủ đề \"Nghề Nghiệp\" Phần 2 Kèm Hội Thoại-1O Ký Hiệu Mỗi Ngày [10 JOBS SIGNS PART 2]",
+      "type": "sentence",
+      "dialect": "central",
+      "signer_id": "cds_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube educational video (CDS — jobs P2 + dialogue); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "un6RdPMXfBo",
+      "url": "https://www.youtube.com/watch?v=un6RdPMXfBo",
+      "channel": "CDS",
+      "title": "#39 Chủ đề \"Các Môn Học\" (P1) KÈM CÂU MẪU-1O Ký Hiệu Mỗi Ngày [10 SUBJECTS SIGNS P1 ]",
+      "type": "sentence",
+      "dialect": "central",
+      "signer_id": "cds_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube educational video (CDS — school subjects P1 + example sentences); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "HouuQG0pqn0",
+      "url": "https://www.youtube.com/watch?v=HouuQG0pqn0",
+      "channel": "CDS",
+      "title": "#40 Chủ đề \"Các Môn Học\" (P2) KÈM CÂU MẪU-1O Ký Hiệu Mỗi Ngày [10 SUBJECTS SIGNS P2 ]",
+      "type": "sentence",
+      "dialect": "central",
+      "signer_id": "cds_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube educational video (CDS — school subjects P2 + example sentences); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "JeM93XCL9io",
+      "url": "https://www.youtube.com/watch?v=JeM93XCL9io",
+      "channel": "CDS",
+      "title": "#41 Chủ đề \"Các Môn Học\" (P3) KÈM CÂU MẪU-1O Ký Hiệu Mỗi Ngày [10 SUBJECTS SIGNS P3 ]",
+      "type": "sentence",
+      "dialect": "central",
+      "signer_id": "cds_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube educational video (CDS — school subjects P3 + example sentences); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "X9KxoW6jvT0",
+      "url": "https://www.youtube.com/watch?v=X9KxoW6jvT0",
+      "channel": "CDS",
+      "title": "#36 Chủ đề \"Cắm Trại\" (Phần 2) KÈM HỘI THOẠI MẪU - 1O Ký Hiệu Mỗi Ngày [10 CAMP SIGNS P2  + DIALOG ]",
+      "type": "sentence",
+      "dialect": "central",
+      "signer_id": "cds_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube educational video (CDS — camping/travel P2 + sample dialogue); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "LZ5SBdIcuB8",
+      "url": "https://www.youtube.com/watch?v=LZ5SBdIcuB8",
+      "channel": "CDS",
+      "title": "KỊCH ĐAU MẮT ĐỎ VUI NHỘN BẰNG NGÔN NGỮ KÝ HIỆU",
+      "type": "sentence",
+      "dialect": "central",
+      "signer_id": "cds_multi_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube VSL skit/dialogue (CDS — medical red-eye skit, multi-signer); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "obBaOwK1JT0",
+      "url": "https://www.youtube.com/watch?v=obBaOwK1JT0",
+      "channel": "CDS",
+      "title": "TOP 20 Ký Hiệu Phải Biết - Top 20 Signs To Learn",
+      "type": "phrase",
+      "dialect": "central",
+      "signer_id": "cds_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCurriculumMaster.js); public YouTube educational video — metadata/landmark research only; also in yt_batch1",
+      "source_batches": [
+        "yt_batch1",
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "G_U4svXvlVg",
+      "url": "https://www.youtube.com/watch?v=G_U4svXvlVg",
+      "channel": "CDS",
+      "title": "#44 Chủ đề \"SINH HOẠT HÀNG NGÀY\" -1O Ký Hiệu Mỗi Ngày [10 ACTIVITIES OF DAILY LIVING SIGNS]",
+      "type": "phrase",
+      "dialect": "central",
+      "signer_id": "cds_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCurriculumMaster.js); public YouTube educational video — metadata/landmark research only; also in yt_batch1",
+      "source_batches": [
+        "yt_batch1",
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "do_62EgejTQ",
+      "url": "https://www.youtube.com/watch?v=do_62EgejTQ",
+      "channel": "CDS",
+      "title": "#13 Chủ Đề \"Các Hoạt Động Thường Ngày\" (Phần 1) - 1O Ký Hiệu Mỗi Ngày",
+      "type": "phrase",
+      "dialect": "central",
+      "signer_id": "cds_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCurriculumMaster.js); public YouTube educational video — metadata/landmark research only; also in yt_batch1",
+      "source_batches": [
+        "yt_batch1",
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "1BO1nX8dyWU",
+      "url": "https://www.youtube.com/watch?v=1BO1nX8dyWU",
+      "channel": "CDS",
+      "title": "#37 Chủ đề \"Các loại bệnh\" (Phần 1) - 1O Ký Hiệu Mỗi Ngày [10 DISEASES SIGNS PART 1]",
+      "type": "word",
+      "dialect": "central",
+      "signer_id": "cds_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCurriculumMaster.js); public YouTube educational video — metadata/landmark research only; also in yt_batch1",
+      "source_batches": [
+        "yt_batch1",
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "m8KYh78rpqc",
+      "url": "https://www.youtube.com/watch?v=m8KYh78rpqc",
+      "channel": "CDS",
+      "title": "10 Ký hiệu Cảm Xúc Cơ Bản - Sign Language Emotions",
+      "type": "word",
+      "dialect": "central",
+      "signer_id": "cds_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCurriculumMaster.js); public YouTube educational video — metadata/landmark research only; also in yt_batch1",
+      "source_batches": [
+        "yt_batch1",
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "NP9j2Ztb_nU",
+      "url": "https://www.youtube.com/watch?v=NP9j2Ztb_nU",
+      "channel": "Intergenerational Deaf Education Outreach Vietnam",
+      "title": "[CRPD-Deaf-VN] Câu 31: Từ năm ngoái đến nay bạn có đi làm kiếm ra tiền không?",
+      "type": "sentence",
+      "dialect": "north",
+      "signer_id": "ideo_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube CRPD-Deaf-VN survey question sentence (IDEO Vietnam); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ],
+      "download_status": "DOWNLOADED",
+      "local_file": "data/raw/youtube_vsl_v4/NP9j2Ztb_nU.mp4"
+    },
+    {
+      "youtube_id": "wLYFoKK-w0U",
+      "url": "https://www.youtube.com/watch?v=wLYFoKK-w0U",
+      "channel": "Intergenerational Deaf Education Outreach Vietnam",
+      "title": "[CRPD-Deaf-VN] Câu 30: Từ năm 2014 đến nay, bạn có gặp khó khăn gì khi đến bệnh viện/trạm xá không?",
+      "type": "sentence",
+      "dialect": "north",
+      "signer_id": "ideo_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube CRPD-Deaf-VN hospital/clinic question sentence (IDEO Vietnam); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "BgJZ9xsGKYU",
+      "url": "https://www.youtube.com/watch?v=BgJZ9xsGKYU",
+      "channel": "Intergenerational Deaf Education Outreach Vietnam",
+      "title": "[CRPD-Deaf-VN] Câu 26: Người Điếc/khiếm thính có được cung cấp các hướng dẫn...hay không?",
+      "type": "sentence",
+      "dialect": "north",
+      "signer_id": "ideo_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube CRPD-Deaf-VN question sentence (IDEO Vietnam); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "9aPZWZ6GJbo",
+      "url": "https://www.youtube.com/watch?v=9aPZWZ6GJbo",
+      "channel": "Intergenerational Deaf Education Outreach Vietnam",
+      "title": "[CRPD-Deaf-VN] Câu 27: Từ năm 2014 đến nay, nơi bạn sống có các tình huống nguy hiểm...nào không?",
+      "type": "sentence",
+      "dialect": "north",
+      "signer_id": "ideo_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube CRPD-Deaf-VN safety question sentence (IDEO Vietnam); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "pt3TZdw16fM",
+      "url": "https://www.youtube.com/watch?v=pt3TZdw16fM",
+      "channel": "Intergenerational Deaf Education Outreach Vietnam",
+      "title": "[CRPD-Deaf-VN] Câu 16: Trong vòng 2 năm trờ lại đây bạn có nhận được sự trợ giúp nào....không?",
+      "type": "sentence",
+      "dialect": "north",
+      "signer_id": "ideo_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube CRPD-Deaf-VN support question sentence (IDEO Vietnam); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "Ghm853w2jYA",
+      "url": "https://www.youtube.com/watch?v=Ghm853w2jYA",
+      "channel": "Intergenerational Deaf Education Outreach Vietnam",
+      "title": "[CRPD-Deaf-VN] Câu 19: Bạn có muốn tham gia các tổ chức/hội/nhóm tại địa phương không?",
+      "type": "sentence",
+      "dialect": "north",
+      "signer_id": "ideo_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube CRPD-Deaf-VN community question sentence (IDEO Vietnam); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "nqDrL_o_ths",
+      "url": "https://www.youtube.com/watch?v=nqDrL_o_ths",
+      "channel": "Intergenerational Deaf Education Outreach Vietnam",
+      "title": "[CRPD-Deaf-VN] Câu 8: Sinh năm bao nhiêu",
+      "type": "phrase",
+      "dialect": "north",
+      "signer_id": "ideo_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube CRPD-Deaf-VN birth year question phrase (IDEO Vietnam); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "HKsJRe56eHQ",
+      "url": "https://www.youtube.com/watch?v=HKsJRe56eHQ",
+      "channel": "Intergenerational Deaf Education Outreach Vietnam",
+      "title": "NNKH mỗi ngày - chủ đề bệnh viện",
+      "type": "phrase",
+      "dialect": "north",
+      "signer_id": "ideo_signer_02",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube educational video (IDEO Vietnam — hospital VSL lesson); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "sCgHyrY8wbg",
+      "url": "https://www.youtube.com/watch?v=sCgHyrY8wbg",
+      "channel": "Intergenerational Deaf Education Outreach Vietnam",
+      "title": "NNKH mỗi ngày - chủ đề cứu hoả",
+      "type": "phrase",
+      "dialect": "north",
+      "signer_id": "ideo_signer_02",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube educational video (IDEO Vietnam — fire/emergency VSL lesson); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "-b9f7WofvFw",
+      "url": "https://www.youtube.com/watch?v=-b9f7WofvFw",
+      "channel": "Intergenerational Deaf Education Outreach Vietnam",
+      "title": "5 KÍ HIỆU MỖI NGÀY - Tập 1 : Gia Đình",
+      "type": "phrase",
+      "dialect": "north",
+      "signer_id": "ideo_signer_03",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube educational video (IDEO Vietnam — family VSL lesson); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "CSsRenK7Oss",
+      "url": "https://www.youtube.com/watch?v=CSsRenK7Oss",
+      "channel": "Intergenerational Deaf Education Outreach Vietnam",
+      "title": "5 ký hiệu mỗi ngày - chủ đề Cảm xúc - Tập 3",
+      "type": "phrase",
+      "dialect": "north",
+      "signer_id": "ideo_signer_03",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube educational video (IDEO Vietnam — emotions VSL lesson); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "39HZLwEB2nA",
+      "url": "https://www.youtube.com/watch?v=39HZLwEB2nA",
+      "channel": "PARD Vietnam",
+      "title": "BẢN TIN NGÔN NGỮ KÝ HIỆU - GIAO THÔNG",
+      "type": "sentence",
+      "dialect": "south",
+      "signer_id": "pard_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube VSL traffic news bulletin (PARD Vietnam); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ],
+      "download_status": "DOWNLOADED",
+      "local_file": "data/raw/youtube_vsl_v4/39HZLwEB2nA.mp4"
+    },
+    {
+      "youtube_id": "kirX5uzMof8",
+      "url": "https://www.youtube.com/watch?v=kirX5uzMof8",
+      "channel": "PARD Vietnam",
+      "title": "Tuyên bố về quyền của trẻ Điếc (Phiên bản Ngôn ngữ ký hiệu TPHCM)",
+      "type": "sentence",
+      "dialect": "south",
+      "signer_id": "pard_signer_02",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube HCMC Sign Language declaration (PARD Vietnam); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "bJMt-gF1HVs",
+      "url": "https://www.youtube.com/watch?v=bJMt-gF1HVs",
+      "channel": "PARD Vietnam",
+      "title": "Cách cứu người bị đuối nước - Ngôn ngữ ký hiệu Hà Nội",
+      "type": "sentence",
+      "dialect": "north",
+      "signer_id": "pard_signer_03",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube Hanoi Sign Language safety instructions (PARD Vietnam); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "JrMCHOAGthw",
+      "url": "https://www.youtube.com/watch?v=JrMCHOAGthw",
+      "channel": "PARD Vietnam",
+      "title": "Chủ đề ngày 19/09/2022 : Ngôn ngữ ký hiệu trong giáo dục",
+      "type": "sentence",
+      "dialect": "south",
+      "signer_id": "pard_signer_02",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube VSL in education segment (PARD Vietnam); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "QNvNDilWzBE",
+      "url": "https://www.youtube.com/watch?v=QNvNDilWzBE",
+      "channel": "PARD Vietnam",
+      "title": "Ngôn ngữ ký hiệu địa phương - Bạc Liêu",
+      "type": "word",
+      "dialect": "south",
+      "signer_id": "pard_signer_04",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube Bac Lieu regional VSL dialect signs (PARD Vietnam); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "iUecp-T5ho0",
+      "url": "https://www.youtube.com/watch?v=iUecp-T5ho0",
+      "channel": "PARD Vietnam",
+      "title": "Ngôn ngữ ký hiệu địa phương - Cần Thơ",
+      "type": "word",
+      "dialect": "south",
+      "signer_id": "pard_signer_05",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube Can Tho regional VSL dialect signs (PARD Vietnam); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "phg6zYTe1aA",
+      "url": "https://www.youtube.com/watch?v=phg6zYTe1aA",
+      "channel": "PARD Vietnam",
+      "title": "Ngôn ngữ ký hiệu địa phương - Ninh Thuận",
+      "type": "word",
+      "dialect": "central",
+      "signer_id": "pard_signer_06",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube Ninh Thuan regional VSL dialect signs (PARD Vietnam); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "NBOorsNfoCg",
+      "url": "https://www.youtube.com/watch?v=NBOorsNfoCg",
+      "channel": "SCDeaf - Công ty phiên dịch Ngôn ngữ ký hiệu",
+      "title": "Khi người Điếc đi làm - Tập 1",
+      "type": "sentence",
+      "dialect": "south",
+      "signer_id": "scdeaf_multi_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube VSL workplace dialogue ep 1 (SCDeaf HCMC); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ],
+      "download_status": "DOWNLOADED",
+      "local_file": "data/raw/youtube_vsl_v4/NBOorsNfoCg.mp4"
+    },
+    {
+      "youtube_id": "RwVsLOM6Ag8",
+      "url": "https://www.youtube.com/watch?v=RwVsLOM6Ag8",
+      "channel": "SCDeaf - Công ty phiên dịch Ngôn ngữ ký hiệu",
+      "title": "Khi người Điếc đi làm - Tập 2",
+      "type": "sentence",
+      "dialect": "south",
+      "signer_id": "scdeaf_multi_02",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube VSL workplace dialogue ep 2 (SCDeaf HCMC); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "4FLb1MKhn4U",
+      "url": "https://www.youtube.com/watch?v=4FLb1MKhn4U",
+      "channel": "SCDeaf - Công ty phiên dịch Ngôn ngữ ký hiệu",
+      "title": "Khi người Điếc đi làm - Tập 7",
+      "type": "sentence",
+      "dialect": "south",
+      "signer_id": "scdeaf_multi_03",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube VSL workplace dialogue ep 7 (SCDeaf HCMC); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "kzZ8Os7rszo",
+      "url": "https://www.youtube.com/watch?v=kzZ8Os7rszo",
+      "channel": "SCDeaf - Công ty phiên dịch Ngôn ngữ ký hiệu",
+      "title": "[Ngôn ngữ ký hiệu] Triệu chứng & phải làm gì khi có triệu chứng của COVID-19",
+      "type": "sentence",
+      "dialect": "south",
+      "signer_id": "scdeaf_interp_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube VSL medical guidance (SCDeaf HCMC); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "dNvgFch-dPc",
+      "url": "https://www.youtube.com/watch?v=dNvgFch-dPc",
+      "channel": "SCDeaf - Công ty phiên dịch Ngôn ngữ ký hiệu",
+      "title": "[Người Điếc làm được - DEAFCAN] - Người Điếc chủ shop quần áo",
+      "type": "sentence",
+      "dialect": "south",
+      "signer_id": "scdeaf_signer_04",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube VSL retail/shopping story (SCDeaf DEAFCAN HCMC); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "D3LvsSUGF3Y",
+      "url": "https://www.youtube.com/watch?v=D3LvsSUGF3Y",
+      "channel": "SCDeaf - Công ty phiên dịch Ngôn ngữ ký hiệu",
+      "title": "[Người Điếc làm được - DEAFCAN] - Hướng dẫn viên du lịch người Điếc",
+      "type": "sentence",
+      "dialect": "south",
+      "signer_id": "scdeaf_signer_05",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube VSL tour guide/travel story (SCDeaf DEAFCAN HCMC); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "_hKmeGqGc34",
+      "url": "https://www.youtube.com/watch?v=_hKmeGqGc34",
+      "channel": "CED - Người khiếm thính kể chuyện",
+      "title": "Tăng cường việc tiếp cận và sử dụng dịch vụ y tế dành cho người khiếm thính",
+      "type": "sentence",
+      "dialect": "south",
+      "signer_id": "ced_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube medical accessibility VSL video (CED HCMC); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ],
+      "download_status": "DOWNLOADED",
+      "local_file": "data/raw/youtube_vsl_v4/_hKmeGqGc34.mp4"
+    },
+    {
+      "youtube_id": "X5j-rB4r-os",
+      "url": "https://www.youtube.com/watch?v=X5j-rB4r-os",
+      "channel": "CED - Người khiếm thính kể chuyện",
+      "title": "Những khó khăn của người khiếm thính (Điếc, Nghe kém, Mất thính lực muộn)khi đi thăm, khám chữa bệnh",
+      "type": "sentence",
+      "dialect": "south",
+      "signer_id": "ced_signer_02",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube Deaf healthcare experiences in VSL (CED HCMC); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "exjdSlBv5hE",
+      "url": "https://www.youtube.com/watch?v=exjdSlBv5hE",
+      "channel": "Trung tâm Nhân Hòa",
+      "title": "Ngôn Ngữ Ký Hiệu (từ khóa) | Bài 1 Chủ đề gia đình",
+      "type": "word",
+      "dialect": "south",
+      "signer_id": "nhanhoa_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube VSL lesson 1 family (Trung tam Nhan Hoa HCMC); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "7YzrKFAQ9N4",
+      "url": "https://www.youtube.com/watch?v=7YzrKFAQ9N4",
+      "channel": "Trung tâm Nhân Hòa",
+      "title": "Ngôn Ngữ Ký Hiệu (từ khóa) | Bài 3 Chủ đề cử chỉ thông thường",
+      "type": "phrase",
+      "dialect": "south",
+      "signer_id": "nhanhoa_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube VSL lesson 3 common gestures/phrases (Trung tam Nhan Hoa HCMC); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ],
+      "download_status": "DOWNLOADED",
+      "local_file": "data/raw/youtube_vsl_v4/7YzrKFAQ9N4.mp4"
+    },
+    {
+      "youtube_id": "e-ga_FlyxV4",
+      "url": "https://www.youtube.com/watch?v=e-ga_FlyxV4",
+      "channel": "Trung tâm Nhân Hòa",
+      "title": "Ngôn Ngữ Ký Hiệu (từ khóa) | Bài 5 Chủ đề cảm xúc",
+      "type": "word",
+      "dialect": "south",
+      "signer_id": "nhanhoa_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube VSL lesson 5 emotions (Trung tam Nhan Hoa HCMC); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "LqPdWS7fXb0",
+      "url": "https://www.youtube.com/watch?v=LqPdWS7fXb0",
+      "channel": "Trung tâm Nhân Hòa",
+      "title": "Ngôn Ngữ Ký Hiệu | Bài 8 Chủ đề thời tiết",
+      "type": "word",
+      "dialect": "south",
+      "signer_id": "nhanhoa_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube VSL lesson 8 weather (Trung tam Nhan Hoa HCMC); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "RBnMJKW9PnQ",
+      "url": "https://www.youtube.com/watch?v=RBnMJKW9PnQ",
+      "channel": "UNDP in Viet Nam",
+      "title": "Giao tiếp bằng Ngôn ngữ ký hiệu - communicate in sign language",
+      "type": "phrase",
+      "dialect": "north",
+      "signer_id": "undp_multi_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCurriculumMaster.js); public YouTube educational video — metadata/landmark research only; also in yt_batch1",
+      "source_batches": [
+        "yt_batch1",
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "LDS9emDoJRU",
+      "url": "https://www.youtube.com/watch?v=LDS9emDoJRU",
+      "channel": "Sign Language For You",
+      "title": "Học ngôn ngữ kí hiệu - Chủ đề một số câu giao tiếp trong ngôn ngữ kí hiệu",
+      "type": "sentence",
+      "dialect": "unknown",
+      "signer_id": "slfy_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube VSL conversational sentences lesson (Sign Language For You); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ],
+      "download_status": "DOWNLOADED",
+      "local_file": "data/raw/youtube_vsl_v4/LDS9emDoJRU.mp4"
+    },
+    {
+      "youtube_id": "uGrixObq6_E",
+      "url": "https://www.youtube.com/watch?v=uGrixObq6_E",
+      "channel": "Sign Language For You",
+      "title": "Học ngôn ngữ kí hiệu - Chủ đề sức khỏe",
+      "type": "phrase",
+      "dialect": "unknown",
+      "signer_id": "slfy_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube VSL health topic lesson (Sign Language For You); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "X_fUzuXcpIY",
+      "url": "https://www.youtube.com/watch?v=X_fUzuXcpIY",
+      "channel": "Sign Language For You",
+      "title": "Học ngôn ngữ ký hiệu - Chủ đề thời gian",
+      "type": "phrase",
+      "dialect": "unknown",
+      "signer_id": "slfy_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube VSL time topic lesson (Sign Language For You); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "w7dnttju2IE",
+      "url": "https://www.youtube.com/watch?v=w7dnttju2IE",
+      "channel": "NGUYỄN NGỌC",
+      "title": "HỌC NGÔN NGỮ KÝ HIỆU   HỘI THOẠI GIAO TIẾP - SIGN LANGUAGE -Giáo viên: NGÔ KIM OANH",
+      "type": "sentence",
+      "dialect": "unknown",
+      "signer_id": "ngokimoanh_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube VSL conversational dialogue lesson (Teacher Ngo Kim Oanh); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ],
+      "download_status": "DOWNLOADED",
+      "local_file": "data/raw/youtube_vsl_v4/w7dnttju2IE.mp4"
+    },
+    {
+      "youtube_id": "0CIhypHnksg",
+      "url": "https://www.youtube.com/watch?v=0CIhypHnksg",
+      "channel": "AnhDai Vu",
+      "title": "Ngôn Ngữ Ký Hiệu Trong Bệnh Viện P1 ( Cổng vào )",
+      "type": "phrase",
+      "dialect": "unknown",
+      "signer_id": "anhdaivu_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube VSL hospital entrance phrases (AnhDai Vu); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ],
+      "download_status": "DOWNLOADED",
+      "local_file": "data/raw/youtube_vsl_v4/0CIhypHnksg.mp4"
+    },
+    {
+      "youtube_id": "7USRCVHeUsU",
+      "url": "https://www.youtube.com/watch?v=7USRCVHeUsU",
+      "channel": "Ban vận động Hội người Điếc Việt Nam",
+      "title": "Clip Ngôn ngữ ký hiệu về Phân loại cách ly Covid-19 theo khuyến cáo của Bộ Y Tế",
+      "type": "sentence",
+      "dialect": "unknown",
+      "signer_id": "bvdhndvn_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube VSL Ministry of Health guidance (Ban van dong Hoi nguoi Diec VN); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ],
+      "download_status": "DOWNLOADED",
+      "local_file": "data/raw/youtube_vsl_v4/7USRCVHeUsU.mp4"
+    },
+    {
+      "youtube_id": "F2UWljsNQNA",
+      "url": "https://www.youtube.com/watch?v=F2UWljsNQNA",
+      "channel": "Ban vận động Hội người Điếc Việt Nam",
+      "title": "Clip Ngôn ngữ ký hiệu về \"Tìm hiểu về Du lịch Phượt\"",
+      "type": "sentence",
+      "dialect": "unknown",
+      "signer_id": "bvdhndvn_signer_02",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube VSL backpacking/travel topic (Ban van dong Hoi nguoi Diec VN); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ]
+    },
+    {
+      "youtube_id": "9trjbdhheIo",
+      "url": "https://www.youtube.com/watch?v=9trjbdhheIo",
+      "channel": "NGHIÊN CỨU DEAF HCMSL",
+      "title": "HINH THAI DONG TU NGON NGU KY HIEU CHO NGUOI DIEC PHAN 1",
+      "type": "phrase",
+      "dialect": "south",
+      "signer_id": "hcmsl_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Public YouTube HCMSL verb morphology research video (NGHIEN CUU DEAF HCMSL); research use only",
+      "source_batches": [
+        "yt_batch1"
+      ],
+      "download_status": "PARTIAL_OVER_LIMIT"
+    },
+    {
+      "youtube_id": "sM-1XNtmYa0",
+      "url": "https://www.youtube.com/watch?v=sM-1XNtmYa0",
+      "channel": "CDS",
+      "title": "Các tính từ chỉ cảm xúc bằng Ngôn Ngữ Ký Hiệu",
+      "type": "phrase",
+      "dialect": "central",
+      "signer_id": "cds_danang_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCurriculumMaster.js); public YouTube educational video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "0J70N8uhUq4",
+      "url": "https://www.youtube.com/watch?v=0J70N8uhUq4",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "VỊ TRÍ - Ngôn ngữ người điếc",
+      "type": "word",
+      "dialect": "unknown",
+      "signer_id": "local_signer_07",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCorpusLessons.js, src\\data\\curriculum\\vslCurriculumMaster.js); public YouTube educational video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "1aFhqGGRJ4w",
+      "url": "https://www.youtube.com/watch?v=1aFhqGGRJ4w",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "GIA VỊ NẤU ĂN / KÝ HIỆU NGÓN TAY",
+      "type": "word",
+      "dialect": "unknown",
+      "signer_id": "local_signer_06",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCorpusLessons.js); public YouTube educational video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "4tJdqiDqhdI",
+      "url": "https://www.youtube.com/watch?v=4tJdqiDqhdI",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "Động vật (phần 1) - Ngôn ngữ ký hiệu",
+      "type": "word",
+      "dialect": "unknown",
+      "signer_id": "local_signer_07",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCorpusLessons.js); public YouTube educational video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "Cw3p-SRSzas",
+      "url": "https://www.youtube.com/watch?v=Cw3p-SRSzas",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "Ngôn ngữ ký hiệu chủ đề đồ dùng học tập phần 2",
+      "type": "word",
+      "dialect": "unknown",
+      "signer_id": "local_signer_05",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCorpusLessons.js); public YouTube educational video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "D6_MIH3WtwU",
+      "url": "https://www.youtube.com/watch?v=D6_MIH3WtwU",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "ĂN UỐNG / ký hiệu ngón tay",
+      "type": "word",
+      "dialect": "unknown",
+      "signer_id": "local_signer_02",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCorpusLessons.js, src\\data\\curriculum\\vslCurriculumMaster.js); public YouTube educational video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "Gb0pvRDdISI",
+      "url": "https://www.youtube.com/watch?v=Gb0pvRDdISI",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "Chủ đề: Gia đình - Họ hàng / Cộng đồng khiếm thính",
+      "type": "word",
+      "dialect": "unknown",
+      "signer_id": "local_signer_03",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCorpusLessons.js, src\\data\\curriculum\\vslCurriculumMaster.js); public YouTube educational video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "H3E-SvJ-wMo",
+      "url": "https://www.youtube.com/watch?v=H3E-SvJ-wMo",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "Ngôn ngữ ký hiệu - Chủ đề ngoại hình (phần 2)",
+      "type": "word",
+      "dialect": "unknown",
+      "signer_id": "local_signer_05",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCorpusLessons.js); public YouTube educational video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "HvOIe5j4r3o",
+      "url": "https://www.youtube.com/watch?v=HvOIe5j4r3o",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "Ngôn ngữ ký hiệu chủ đề: Gia đình - Họ hàng",
+      "type": "word",
+      "dialect": "unknown",
+      "signer_id": "local_signer_05",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCorpusLessons.js); public YouTube educational video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "KSLEKmLI81I",
+      "url": "https://www.youtube.com/watch?v=KSLEKmLI81I",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "Động vật (Phần 2) - Ngôn ngữ ký hiệu",
+      "type": "word",
+      "dialect": "unknown",
+      "signer_id": "local_signer_07",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCorpusLessons.js); public YouTube educational video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "KyqxLpbEs00",
+      "url": "https://www.youtube.com/watch?v=KyqxLpbEs00",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "THỜI GIAN (P3) Ngôn ngữ ký hiệu",
+      "type": "word",
+      "dialect": "unknown",
+      "signer_id": "local_signer_07",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCorpusLessons.js); public YouTube educational video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "MHoxBr6w1l4",
+      "url": "https://www.youtube.com/watch?v=MHoxBr6w1l4",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "Gia đình - Họ hàng (Phần 2) / Ngôn ngữ ký hiệu",
+      "type": "word",
+      "dialect": "unknown",
+      "signer_id": "local_signer_03",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCorpusLessons.js); public YouTube educational video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "NdM-7PUIRZE",
+      "url": "https://www.youtube.com/watch?v=NdM-7PUIRZE",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "Ngôn ngữ ký hiệu / Chủ đề: Thời gian - Mùa trong năm",
+      "type": "word",
+      "dialect": "unknown",
+      "signer_id": "local_signer_05",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCorpusLessons.js); public YouTube educational video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "O3kqi_EDTmQ",
+      "url": "https://www.youtube.com/watch?v=O3kqi_EDTmQ",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "Chủ đề : Sức khỏe (Phần 3) - Ngôn ngữ của người điếc",
+      "type": "phrase",
+      "dialect": "unknown",
+      "signer_id": "local_signer_02",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCorpusLessons.js, src\\data\\curriculum\\vslCurriculumMaster.js); public YouTube educational video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "OB42phkWV2E",
+      "url": "https://www.youtube.com/watch?v=OB42phkWV2E",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "Sức khỏe (phần 2) / ngôn ngữ ngón tay",
+      "type": "phrase",
+      "dialect": "unknown",
+      "signer_id": "local_signer_06",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCorpusLessons.js, src\\data\\curriculum\\vslCurriculumMaster.js); public YouTube educational video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "OVhXJIMN_JI",
+      "url": "https://www.youtube.com/watch?v=OVhXJIMN_JI",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "Ăn uống (p2) / Người điếc ký hiệu ngôn ngữ",
+      "type": "word",
+      "dialect": "unknown",
+      "signer_id": "local_signer_09",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCorpusLessons.js); public YouTube educational video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "SpHpHU093YU",
+      "url": "https://www.youtube.com/watch?v=SpHpHU093YU",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "Chủ đề TÌNH YÊU (Phần 4) - Ngôn ngữ ký hiệu - cộng đồng khiếm thính",
+      "type": "phrase",
+      "dialect": "unknown",
+      "signer_id": "local_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCorpusLessons.js, src\\data\\curriculum\\vslCurriculumMaster.js); public YouTube educational video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "TPU17Hl-GWw",
+      "url": "https://www.youtube.com/watch?v=TPU17Hl-GWw",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "Chủ đề TÌNH YÊU - Ngôn ngữ ký hiệu (Phần 1)",
+      "type": "phrase",
+      "dialect": "unknown",
+      "signer_id": "local_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCorpusLessons.js, src\\data\\curriculum\\vslCurriculumMaster.js); public YouTube educational video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "TnWCSEjinsQ",
+      "url": "https://www.youtube.com/watch?v=TnWCSEjinsQ",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "Các môn học - Ngôn ngữ ký hiệu",
+      "type": "word",
+      "dialect": "unknown",
+      "signer_id": "local_signer_05",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCorpusLessons.js); public YouTube educational video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "UPxQpqqjDLQ",
+      "url": "https://www.youtube.com/watch?v=UPxQpqqjDLQ",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "Ăn uống (p3) / Cộng đồng khiếm thính",
+      "type": "word",
+      "dialect": "unknown",
+      "signer_id": "local_signer_10",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCorpusLessons.js); public YouTube educational video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "Xb5Xg3YAat8",
+      "url": "https://www.youtube.com/watch?v=Xb5Xg3YAat8",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "Chủ đề: Thiên nhiên #1",
+      "type": "word",
+      "dialect": "unknown",
+      "signer_id": "local_signer_04",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCorpusLessons.js, src\\data\\curriculum\\vslCurriculumMaster.js); public YouTube educational video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "XpeoOiA_mts",
+      "url": "https://www.youtube.com/watch?v=XpeoOiA_mts",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "Ăn vặt / ngôn ngữ của người điếc",
+      "type": "word",
+      "dialect": "unknown",
+      "signer_id": "local_signer_10",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCorpusLessons.js); public YouTube educational video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "_IZtpqGIMvg",
+      "url": "https://www.youtube.com/watch?v=_IZtpqGIMvg",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "Cộng đồng khiếm thính / Các mối quan hệ",
+      "type": "phrase",
+      "dialect": "unknown",
+      "signer_id": "local_signer_03",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCorpusLessons.js, src\\data\\curriculum\\vslCurriculumMaster.js); public YouTube educational video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "_m8SBIZUDT4",
+      "url": "https://www.youtube.com/watch?v=_m8SBIZUDT4",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "Câu hỏi thường gặp trong giao tiếp (p1) - Ngôn ngữ ký hiệu",
+      "type": "sentence",
+      "dialect": "unknown",
+      "signer_id": "local_signer_05",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCorpusLessons.js, src\\data\\curriculum\\vslCurriculumMaster.js); public YouTube educational video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "a9_rKfJ0_nw",
+      "url": "https://www.youtube.com/watch?v=a9_rKfJ0_nw",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "Ăn uống (p5) / Ký hiệu ngón tay",
+      "type": "word",
+      "dialect": "unknown",
+      "signer_id": "local_signer_10",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCorpusLessons.js); public YouTube educational video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "cUoE9jgp3O8",
+      "url": "https://www.youtube.com/watch?v=cUoE9jgp3O8",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "Ăn uống (p4) / Học thủ ngữ",
+      "type": "word",
+      "dialect": "unknown",
+      "signer_id": "local_signer_11",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCorpusLessons.js); public YouTube educational video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "erY_OFixw-8",
+      "url": "https://www.youtube.com/watch?v=erY_OFixw-8",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "Tên ký hiệu - Cách gọi tên của người khiếm thính",
+      "type": "phrase",
+      "dialect": "unknown",
+      "signer_id": "local_signer_08",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCorpusLessons.js, src\\data\\curriculum\\vslCurriculumMaster.js); public YouTube educational video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "mHrWXAlIBeI",
+      "url": "https://www.youtube.com/watch?v=mHrWXAlIBeI",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "Các câu hỏi thường gặp trong giao tiếp (P2)",
+      "type": "sentence",
+      "dialect": "unknown",
+      "signer_id": "local_signer_05",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCorpusLessons.js, src\\data\\curriculum\\vslCurriculumMaster.js); public YouTube educational video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "ndvjYclH07U",
+      "url": "https://www.youtube.com/watch?v=ndvjYclH07U",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "Động vật (Phần 3) - Ngôn ngữ ký hiệu",
+      "type": "word",
+      "dialect": "unknown",
+      "signer_id": "local_signer_07",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCorpusLessons.js); public YouTube educational video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "nwMCRU9oAIo",
+      "url": "https://www.youtube.com/watch?v=nwMCRU9oAIo",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "Thời gian (Phần 1) - Ngôn ngữ ký hiệu",
+      "type": "word",
+      "dialect": "unknown",
+      "signer_id": "local_signer_07",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCorpusLessons.js); public YouTube educational video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "tiyss5oBY5Y",
+      "url": "https://www.youtube.com/watch?v=tiyss5oBY5Y",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "Thời gian (P2) - Thủ ngữ",
+      "type": "word",
+      "dialect": "unknown",
+      "signer_id": "local_signer_07",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCorpusLessons.js); public YouTube educational video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "wDH37pkcMCE",
+      "url": "https://www.youtube.com/watch?v=wDH37pkcMCE",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "NGÔN NGỮ KÝ HIỆU/ CHỦ ĐỀ : ĐỘNG VẬT",
+      "type": "word",
+      "dialect": "unknown",
+      "signer_id": "local_signer_05",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCorpusLessons.js, src\\data\\curriculum\\vslCurriculumMaster.js); public YouTube educational video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "yhrj036vLrI",
+      "url": "https://www.youtube.com/watch?v=yhrj036vLrI",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "Ngôn ngữ ký hiệu - Chủ đề: Đồ dùng học tập",
+      "type": "word",
+      "dialect": "unknown",
+      "signer_id": "local_signer_05",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCorpusLessons.js, src\\data\\curriculum\\vslCurriculumMaster.js); public YouTube educational video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "zxNwpTE_NuA",
+      "url": "https://www.youtube.com/watch?v=zxNwpTE_NuA",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "Ngôn ngữ ký hiệu chủ đề sức khỏe (Phần 6) / Cộng đồng khiếm thính",
+      "type": "phrase",
+      "dialect": "unknown",
+      "signer_id": "local_signer_03",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCorpusLessons.js, src\\data\\curriculum\\vslCurriculumMaster.js); public YouTube educational video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "eTnH5yPzdc4",
+      "url": "https://www.youtube.com/watch?v=eTnH5yPzdc4",
+      "channel": "Mẹ Hồng Nghĩa học NNKH",
+      "title": "2- Học 5 ngôn ngữ kí hiệu mỗi ngày: Xin lỗi, cám ơn, biết ơn,yêu thương, hạnh phúc",
+      "type": "phrase",
+      "dialect": "south",
+      "signer_id": "hongnghia_signer_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCurriculumMaster.js); public YouTube educational video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "ggQY-g4aQp8",
+      "url": "https://www.youtube.com/watch?v=ggQY-g4aQp8",
+      "channel": "Trung tâm đào tạo Ngôn ngữ ký hiệu Hà Nội",
+      "title": "Bảng chữ cái Ngôn ngữ ký hiệu",
+      "type": "word",
+      "dialect": "north",
+      "signer_id": "hsl_hanoi_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Existing repo VSL source (data\\processed\\curated_lesson_videos.json, src\\data\\curriculum\\vslCurriculumMaster.js); public YouTube educational video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "sShwhZiIsNU",
+      "url": "https://www.youtube.com/watch?v=sShwhZiIsNU",
+      "channel": "Alo Doctor",
+      "title": "NGÔN NGỮ KÝ HIỆU - THÔNG ĐIỆP TỪ ĐÔI TAY",
+      "type": "sentence",
+      "dialect": "south",
+      "signer_id": "alodoctor_vtv9_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (Alo Doctor); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ],
+      "download_status": "TIMEOUT"
+    },
+    {
+      "youtube_id": "Tx5qf6GO48g",
+      "url": "https://www.youtube.com/watch?v=Tx5qf6GO48g",
+      "channel": "Bé Khỏe Bé Ngoan",
+      "title": "[HỌC THỦ NGỮ - BUỔI 1] - Hỏi tên, tuổi.",
+      "type": "sentence",
+      "dialect": "unknown",
+      "signer_id": "bekhoebengoan_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (Bé Khỏe Bé Ngoan); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "d-O8HccdwDo",
+      "url": "https://www.youtube.com/watch?v=d-O8HccdwDo",
+      "channel": "Bé Khỏe Bé Ngoan",
+      "title": "[HỌC THỦ NGỮ - BUỔI 2] - Bài hát CẢ NHÀ THƯƠNG NHAU",
+      "type": "sentence",
+      "dialect": "unknown",
+      "signer_id": "bekhoebengoan_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (Bé Khỏe Bé Ngoan); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "8xDJqr4VjsU",
+      "url": "https://www.youtube.com/watch?v=8xDJqr4VjsU",
+      "channel": "CDS",
+      "title": "#14 Chủ đề \"Các Hoạt Động Thường Ngày\" (Phần 2) - 1O Ký Hiệu Mỗi Ngày",
+      "type": "phrase",
+      "dialect": "central",
+      "signer_id": "cds_danang_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (CDS); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "EiMXKttQTlg",
+      "url": "https://www.youtube.com/watch?v=EiMXKttQTlg",
+      "channel": "CDS",
+      "title": "#10 Chủ Đề \"Lịch\" - 1O Ký Hiệu Mỗi Ngày",
+      "type": "word",
+      "dialect": "central",
+      "signer_id": "cds_danang_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (CDS); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "F4W11wGeKyU",
+      "url": "https://www.youtube.com/watch?v=F4W11wGeKyU",
+      "channel": "CDS",
+      "title": "#7 Chủ Đề \"Phòng Ngủ\" - 1O Ký Hiệu Mỗi Ngày",
+      "type": "word",
+      "dialect": "central",
+      "signer_id": "cds_danang_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (CDS); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "N49q-vvPr7I",
+      "url": "https://www.youtube.com/watch?v=N49q-vvPr7I",
+      "channel": "CDS",
+      "title": "#20 Chủ đề \"Rau Củ\" (Phần 1) - 1O Ký Hiệu Mỗi Ngày",
+      "type": "word",
+      "dialect": "central",
+      "signer_id": "cds_danang_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (CDS); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "QZUSj2eIqIA",
+      "url": "https://www.youtube.com/watch?v=QZUSj2eIqIA",
+      "channel": "CDS",
+      "title": "#30 Chủ đề \"Thời Tiết\" (phần 2)- 1O Ký Hiệu Mỗi Ngày",
+      "type": "word",
+      "dialect": "central",
+      "signer_id": "cds_danang_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (CDS); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "WVNOP7GNh_Q",
+      "url": "https://www.youtube.com/watch?v=WVNOP7GNh_Q",
+      "channel": "CDS",
+      "title": "#35 Chủ đề \"Cắm Trại\" (Phần 1) - 1O Ký Hiệu Mỗi Ngày [10 CAMP SIGNS PART1]",
+      "type": "word",
+      "dialect": "central",
+      "signer_id": "cds_danang_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (CDS); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "s8s44xLyTT8",
+      "url": "https://www.youtube.com/watch?v=s8s44xLyTT8",
+      "channel": "CDS",
+      "title": "#2 Chủ đề \"Một Ngày Mới\" - 1O Ký Hiệu Mỗi Ngày",
+      "type": "phrase",
+      "dialect": "central",
+      "signer_id": "cds_danang_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (CDS); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "tLDUB5oTCfU",
+      "url": "https://www.youtube.com/watch?v=tLDUB5oTCfU",
+      "channel": "CDS",
+      "title": "#1 CHỦ ĐỀ \"CÁC KIỂU NHÀ\" - 10 KÝ HIỆU MỖI NGÀY",
+      "type": "word",
+      "dialect": "central",
+      "signer_id": "cds_danang_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (CDS); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "vg9viWAQmZw",
+      "url": "https://www.youtube.com/watch?v=vg9viWAQmZw",
+      "channel": "CDS",
+      "title": "#46 Chủ đề \"Nghề Nghiệp\"-1O Ký Hiệu Mỗi Ngày [10 JOBS SIGNS]",
+      "type": "word",
+      "dialect": "central",
+      "signer_id": "cds_danang_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (CDS); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "lqIrNd5J354",
+      "url": "https://www.youtube.com/watch?v=lqIrNd5J354",
+      "channel": "HTV Tin Tức",
+      "title": "CỬA HÀNG NGÔN NGỮ KÝ HIỆU ĐẦU TIÊN TẠI VIỆT NAM ĐƯỢC VẬN HÀNH BỞI NGƯỜI ĐIẾC VÀ NGƯỜI KHIẾM THÍNH",
+      "type": "sentence",
+      "dialect": "south",
+      "signer_id": "htv_news_deaf_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (HTV Tin Tức); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "QJKLNwhg6xE",
+      "url": "https://www.youtube.com/watch?v=QJKLNwhg6xE",
+      "channel": "HTV3",
+      "title": "LỰA CHỌN CỦA TÔI HTV_Hạnh Nguyễn - Người phiên dịch ngôn ngữ ký hiệu",
+      "type": "sentence",
+      "dialect": "south",
+      "signer_id": "htv3_interpreter_hanhnguyen",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (HTV3); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "0sOxYP2-KFo",
+      "url": "https://www.youtube.com/watch?v=0sOxYP2-KFo",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "TÌNH YÊU (P5) / Ngôn ngữ ký hiệu",
+      "type": "phrase",
+      "dialect": "unknown",
+      "signer_id": "haily_signer_ext",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (Hải Ly Sống Chậm); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "20NuLJf9R4Y",
+      "url": "https://www.youtube.com/watch?v=20NuLJf9R4Y",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "Chủ đề Tình Yêu (phần 2)  ngôn ngữ  ký hiệu - Cộng đồng khiếm thính",
+      "type": "phrase",
+      "dialect": "unknown",
+      "signer_id": "haily_signer_ext",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (Hải Ly Sống Chậm); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "527i4ygiBiM",
+      "url": "https://www.youtube.com/watch?v=527i4ygiBiM",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "Chủ đề thiên nhiên #2 ngôn ngữ ký hiệu",
+      "type": "word",
+      "dialect": "unknown",
+      "signer_id": "haily_signer_ext",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (Hải Ly Sống Chậm); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "RRt7XFLGuW8",
+      "url": "https://www.youtube.com/watch?v=RRt7XFLGuW8",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "Ngôn ngữ ký hiệu/ chủ đề số đếm - phép tính",
+      "type": "word",
+      "dialect": "unknown",
+      "signer_id": "haily_signer_ext",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (Hải Ly Sống Chậm); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "iIy-aCyu7bE",
+      "url": "https://www.youtube.com/watch?v=iIy-aCyu7bE",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "Chủ đề sức khỏe (phần 4) - Học thủ ngữ",
+      "type": "phrase",
+      "dialect": "unknown",
+      "signer_id": "haily_signer_ext",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (Hải Ly Sống Chậm); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "q0nGEGsryy4",
+      "url": "https://www.youtube.com/watch?v=q0nGEGsryy4",
+      "channel": "Hải Ly Sống Chậm",
+      "title": "BẢNG CHỮ CÁI ĐẦY ĐỦ - CÁC DẤU THANH TRONG TIẾNG VIỆT/ Thủ ngữ",
+      "type": "word",
+      "dialect": "unknown",
+      "signer_id": "haily_signer_ext",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (Hải Ly Sống Chậm); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "1xTltPlus10",
+      "url": "https://www.youtube.com/watch?v=1xTltPlus10",
+      "channel": "Intergenerational Deaf Education Outreach Vietnam",
+      "title": "5 ký hiệu mỗi ngày - chủ đề cảm xúc phần 2 - tập 4",
+      "type": "phrase",
+      "dialect": "north",
+      "signer_id": "ideo_vn_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (Intergenerational Deaf Education Outreach Vietnam); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "IJ8SHtzJags",
+      "url": "https://www.youtube.com/watch?v=IJ8SHtzJags",
+      "channel": "Intergenerational Deaf Education Outreach Vietnam",
+      "title": "5 ký hiệu mỗi ngày - chủ đề các loại quả - tập 7",
+      "type": "word",
+      "dialect": "north",
+      "signer_id": "ideo_vn_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (Intergenerational Deaf Education Outreach Vietnam); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "W5QhiFVtX4A",
+      "url": "https://www.youtube.com/watch?v=W5QhiFVtX4A",
+      "channel": "Intergenerational Deaf Education Outreach Vietnam",
+      "title": "5 ký hiệu mỗi ngày - chủ đề Động vật nuôi - tập 10",
+      "type": "word",
+      "dialect": "north",
+      "signer_id": "ideo_vn_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (Intergenerational Deaf Education Outreach Vietnam); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "YqNdmA1VXSM",
+      "url": "https://www.youtube.com/watch?v=YqNdmA1VXSM",
+      "channel": "Intergenerational Deaf Education Outreach Vietnam",
+      "title": "5 ký hiệu mỗi ngày - Gia đình - tập 2",
+      "type": "word",
+      "dialect": "north",
+      "signer_id": "ideo_vn_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (Intergenerational Deaf Education Outreach Vietnam); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "_aROuprQPks",
+      "url": "https://www.youtube.com/watch?v=_aROuprQPks",
+      "channel": "Intergenerational Deaf Education Outreach Vietnam",
+      "title": "5 ký hiệu mỗi ngày - chủ đề Mùi vị - tập 9",
+      "type": "word",
+      "dialect": "north",
+      "signer_id": "ideo_vn_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (Intergenerational Deaf Education Outreach Vietnam); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "ry4RcOfm0UA",
+      "url": "https://www.youtube.com/watch?v=ry4RcOfm0UA",
+      "channel": "Intergenerational Deaf Education Outreach Vietnam",
+      "title": "5 ký hiệu mỗi ngày - chủ đề Màu Sắc phần 1 - tập 5",
+      "type": "word",
+      "dialect": "north",
+      "signer_id": "ideo_vn_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (Intergenerational Deaf Education Outreach Vietnam); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "UnpUPmjNO6M",
+      "url": "https://www.youtube.com/watch?v=UnpUPmjNO6M",
+      "channel": "NGHE BẰNG MẮT",
+      "title": "[Chuyện Người Điếc] Thể thao không rào cản – Ngôn ngữ Ký hiệu tạo kết nối",
+      "type": "sentence",
+      "dialect": "unknown",
+      "signer_id": "nghebangmat_deaf_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (NGHE BẰNG MẮT); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "ZzqcJ-yMnKc",
+      "url": "https://www.youtube.com/watch?v=ZzqcJ-yMnKc",
+      "channel": "NGHE BẰNG MẮT",
+      "title": "[Chuyện người Điếc] Ngôn ngữ kí hiệu– từ cánh cửa tri thức đến hành trình khởi nghiệp",
+      "type": "sentence",
+      "dialect": "unknown",
+      "signer_id": "nghebangmat_deaf_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (NGHE BẰNG MẮT); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "fMZF8Ta9D7k",
+      "url": "https://www.youtube.com/watch?v=fMZF8Ta9D7k",
+      "channel": "NGHE BẰNG MẮT",
+      "title": "[Chuyện Người Điếc] Ngôn ngữ ký hiệu - Hành trình tìm thấy chính mình",
+      "type": "sentence",
+      "dialect": "unknown",
+      "signer_id": "nghebangmat_deaf_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (NGHE BẰNG MẮT); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "Q_Wp-Ea35lM",
+      "url": "https://www.youtube.com/watch?v=Q_Wp-Ea35lM",
+      "channel": "NGUYỄN NGỌC",
+      "title": "HỌC NGÔN NGỮ KÝ HIỆU - TÌNH HUỐNG GIAO TIẾP - SIGN LANGUAGE - Giáo viên: ĐỖ HOÀNG THÁI ANH-",
+      "type": "sentence",
+      "dialect": "north",
+      "signer_id": "nguyengoc_do_hoang_thai_anh",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (NGUYỄN NGỌC); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "VmyTyS7Z18g",
+      "url": "https://www.youtube.com/watch?v=VmyTyS7Z18g",
+      "channel": "NGUYỄN NGỌC",
+      "title": "HỌC NGÔN NGỮ KÝ HIỆU   CHỦ ĐỀ CẢM GIÁC -  SIGN LANGUAGE - Giáo viên: THÙY LINH",
+      "type": "phrase",
+      "dialect": "north",
+      "signer_id": "nguyengoc_thuy_linh",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (NGUYỄN NGỌC); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "fa7pjhwBjvg",
+      "url": "https://www.youtube.com/watch?v=fa7pjhwBjvg",
+      "channel": "NGUYỄN NGỌC",
+      "title": "HỌC NGÔN NGỮ KÝ HIỆU   TỪ ĐỂ HỎI - Giáo viên: Thùy Linh",
+      "type": "phrase",
+      "dialect": "north",
+      "signer_id": "nguyengoc_thuy_linh",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (NGUYỄN NGỌC); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "NQ_ooFISIxY",
+      "url": "https://www.youtube.com/watch?v=NQ_ooFISIxY",
+      "channel": "THVL Tổng Hợp",
+      "title": "Chàng trai khiếm thính dạy thủ ngữ miễn phí cho mọi người",
+      "type": "sentence",
+      "dialect": "south",
+      "signer_id": "thvl_deaf_teacher_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (THVL Tổng Hợp); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "ViA_98MeIjw",
+      "url": "https://www.youtube.com/watch?v=ViA_98MeIjw",
+      "channel": "Tay Nói Mắt Nghe",
+      "title": "NNKH | Ký hiệu các môn học của Tiểu học",
+      "type": "word",
+      "dialect": "south",
+      "signer_id": "taynoimatnghe_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (Tay Nói Mắt Nghe); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "iJ6_YjPaa00",
+      "url": "https://www.youtube.com/watch?v=iJ6_YjPaa00",
+      "channel": "Tay Nói Mắt Nghe",
+      "title": "HAI NĂM HOẠT ĐỘNG CỦA TAY NÓI MẮT NGHE 2020 - 2022",
+      "type": "sentence",
+      "dialect": "south",
+      "signer_id": "taynoimatnghe_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (Tay Nói Mắt Nghe); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "6cF6hKYpmRw",
+      "url": "https://www.youtube.com/watch?v=6cF6hKYpmRw",
+      "channel": "Thiên Thần Chậm Bước - Our Better Angels library",
+      "title": "TVS - Sách tranh - Ngôn ngữ ký hiệu - Châu chấu đá voi",
+      "type": "sentence",
+      "dialect": "south",
+      "signer_id": "tvs_oba_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (Thiên Thần Chậm Bước - Our Better Angels library); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "7znPYVlW3No",
+      "url": "https://www.youtube.com/watch?v=7znPYVlW3No",
+      "channel": "Thiên Thần Chậm Bước - Our Better Angels library",
+      "title": "TVS - Sách tranh - Ngôn ngữ ký hiệu - CHÚ BÉ HỀ",
+      "type": "sentence",
+      "dialect": "south",
+      "signer_id": "tvs_oba_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (Thiên Thần Chậm Bước - Our Better Angels library); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "9Le-Jjgcrao",
+      "url": "https://www.youtube.com/watch?v=9Le-Jjgcrao",
+      "channel": "Thiên Thần Chậm Bước - Our Better Angels library",
+      "title": "TVS - Sách tranh - Ngôn ngữ ký hiệu - Chiếc quạt khổng lồ",
+      "type": "sentence",
+      "dialect": "south",
+      "signer_id": "tvs_oba_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (Thiên Thần Chậm Bước - Our Better Angels library); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "AH3w_dEHlrI",
+      "url": "https://www.youtube.com/watch?v=AH3w_dEHlrI",
+      "channel": "Thiên Thần Chậm Bước - Our Better Angels library",
+      "title": "TVS - Truyện tranh - Ngôn ngữ ký hiệu - Buổi biểu diễn tuyệt vời",
+      "type": "sentence",
+      "dialect": "south",
+      "signer_id": "tvs_oba_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (Thiên Thần Chậm Bước - Our Better Angels library); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "GUmWmTZ_-jI",
+      "url": "https://www.youtube.com/watch?v=GUmWmTZ_-jI",
+      "channel": "Thiên Thần Chậm Bước - Our Better Angels library",
+      "title": "TVS - Sách tranh - Room to Read - Ngôn ngữ ký hiệu - Bo ở đây!",
+      "type": "sentence",
+      "dialect": "south",
+      "signer_id": "tvs_oba_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (Thiên Thần Chậm Bước - Our Better Angels library); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "Jaj0XF_4i60",
+      "url": "https://www.youtube.com/watch?v=Jaj0XF_4i60",
+      "channel": "Thiên Thần Chậm Bước - Our Better Angels library",
+      "title": "TVS - Sách tranh - Room to Read - Ngôn ngữ ký hiệu - Đi chợ cùng bố",
+      "type": "sentence",
+      "dialect": "south",
+      "signer_id": "tvs_oba_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (Thiên Thần Chậm Bước - Our Better Angels library); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "KwsFgqWuY-k",
+      "url": "https://www.youtube.com/watch?v=KwsFgqWuY-k",
+      "channel": "Thiên Thần Chậm Bước - Our Better Angels library",
+      "title": "TVS - Sách tranh - Ngôn ngữ ký hiệu - Cái lều của Tít",
+      "type": "sentence",
+      "dialect": "south",
+      "signer_id": "tvs_oba_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (Thiên Thần Chậm Bước - Our Better Angels library); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "L8_e-ha4380",
+      "url": "https://www.youtube.com/watch?v=L8_e-ha4380",
+      "channel": "Thiên Thần Chậm Bước - Our Better Angels library",
+      "title": "TVS - Sách tranh - Room to Read - Ngôn ngữ ký hiệu - Dột",
+      "type": "sentence",
+      "dialect": "south",
+      "signer_id": "tvs_oba_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (Thiên Thần Chậm Bước - Our Better Angels library); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "LIFs3Gl4rIQ",
+      "url": "https://www.youtube.com/watch?v=LIFs3Gl4rIQ",
+      "channel": "Thiên Thần Chậm Bước - Our Better Angels library",
+      "title": "TVS - Sách tranh - Room to Read - Ngôn ngữ ký hiệu - Câu chuyện về cái bóng",
+      "type": "sentence",
+      "dialect": "south",
+      "signer_id": "tvs_oba_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (Thiên Thần Chậm Bước - Our Better Angels library); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "N5VyaFTtXSs",
+      "url": "https://www.youtube.com/watch?v=N5VyaFTtXSs",
+      "channel": "Thiên Thần Chậm Bước - Our Better Angels library",
+      "title": "TVS - Sách tranh - Ngôn ngữ ký hiệu - Chiếc tổ mới",
+      "type": "sentence",
+      "dialect": "south",
+      "signer_id": "tvs_oba_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (Thiên Thần Chậm Bước - Our Better Angels library); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "T3lX7kR8VVM",
+      "url": "https://www.youtube.com/watch?v=T3lX7kR8VVM",
+      "channel": "Thiên Thần Chậm Bước - Our Better Angels library",
+      "title": "TVS - Sách tranh - Ngôn ngữ ký hiệu - Hành trình của Bibu",
+      "type": "sentence",
+      "dialect": "south",
+      "signer_id": "tvs_oba_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (Thiên Thần Chậm Bước - Our Better Angels library); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "TpzKKhP17_c",
+      "url": "https://www.youtube.com/watch?v=TpzKKhP17_c",
+      "channel": "Thiên Thần Chậm Bước - Our Better Angels library",
+      "title": "TVS - Câu chuyện - Ngôn ngữ ký hiệu - Thỏ và rùa",
+      "type": "sentence",
+      "dialect": "south",
+      "signer_id": "tvs_oba_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (Thiên Thần Chậm Bước - Our Better Angels library); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "U5rCoMTivdo",
+      "url": "https://www.youtube.com/watch?v=U5rCoMTivdo",
+      "channel": "Thiên Thần Chậm Bước - Our Better Angels library",
+      "title": "TVS - Sách tranh - Room to Read - Ngôn ngữ ký hiệu - Bến nước yêu thương",
+      "type": "sentence",
+      "dialect": "south",
+      "signer_id": "tvs_oba_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (Thiên Thần Chậm Bước - Our Better Angels library); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "WQPVMaNlnu4",
+      "url": "https://www.youtube.com/watch?v=WQPVMaNlnu4",
+      "channel": "Thiên Thần Chậm Bước - Our Better Angels library",
+      "title": "TVS - Sách tranh - Ngôn ngữ ký hiệu - Chú Sóc nâu",
+      "type": "sentence",
+      "dialect": "south",
+      "signer_id": "tvs_oba_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (Thiên Thần Chậm Bước - Our Better Angels library); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "YFGNdIY7PPA",
+      "url": "https://www.youtube.com/watch?v=YFGNdIY7PPA",
+      "channel": "Thiên Thần Chậm Bước - Our Better Angels library",
+      "title": "TVS - Sách tranh - Ngôn ngữ ký hiệu - Chuyện của Chuột Chũi",
+      "type": "sentence",
+      "dialect": "south",
+      "signer_id": "tvs_oba_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (Thiên Thần Chậm Bước - Our Better Angels library); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "fY8A5TLFPlE",
+      "url": "https://www.youtube.com/watch?v=fY8A5TLFPlE",
+      "channel": "Thiên Thần Chậm Bước - Our Better Angels library",
+      "title": "TVS - Sách tranh - Ngôn ngữ ký hiệu - Chuyện của tớ",
+      "type": "sentence",
+      "dialect": "south",
+      "signer_id": "tvs_oba_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (Thiên Thần Chậm Bước - Our Better Angels library); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "ifPxbKJHSTQ",
+      "url": "https://www.youtube.com/watch?v=ifPxbKJHSTQ",
+      "channel": "Thiên Thần Chậm Bước - Our Better Angels library",
+      "title": "TVS - Sách tranh - Room to Read - Ngôn ngữ ký hiệu - Khúc hát cầu mưa",
+      "type": "sentence",
+      "dialect": "south",
+      "signer_id": "tvs_oba_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (Thiên Thần Chậm Bước - Our Better Angels library); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "sc9WXvzA_qs",
+      "url": "https://www.youtube.com/watch?v=sc9WXvzA_qs",
+      "channel": "Thiên Thần Chậm Bước - Our Better Angels library",
+      "title": "TVS - Sách tranh - Ngôn ngữ ký hiệu -  Vũ công cánh nhỏ",
+      "type": "sentence",
+      "dialect": "south",
+      "signer_id": "tvs_oba_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (Thiên Thần Chậm Bước - Our Better Angels library); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "-dPVA7RXyxc",
+      "url": "https://www.youtube.com/watch?v=-dPVA7RXyxc",
+      "channel": "TokyoLife Channel",
+      "title": "HƯỚNG DẪN HỌC NGÔN NGỮ KÝ HIỆU ĐƠN GIẢN!",
+      "type": "phrase",
+      "dialect": "north",
+      "signer_id": "tokyolife_angels_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (TokyoLife Channel); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "4avGnxaLmb0",
+      "url": "https://www.youtube.com/watch?v=4avGnxaLmb0",
+      "channel": "TokyoLife Channel",
+      "title": "CÙNG HỌC NGÔN NGỮ KÝ HIỆU VỚI \"THIÊN THẦN\" TOKYOLIFE (P.1)",
+      "type": "phrase",
+      "dialect": "north",
+      "signer_id": "tokyolife_angels_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (TokyoLife Channel); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "K9DQNrieeeg",
+      "url": "https://www.youtube.com/watch?v=K9DQNrieeeg",
+      "channel": "TokyoLife Channel",
+      "title": "🎬 CÙNG HỌC NGÔN NGỮ KÝ HIỆU VỚI \"THIÊN THẦN\" TOKYOLIFE (Phần 2)",
+      "type": "phrase",
+      "dialect": "north",
+      "signer_id": "tokyolife_angels_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (TokyoLife Channel); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "bqIm86OobsM",
+      "url": "https://www.youtube.com/watch?v=bqIm86OobsM",
+      "channel": "TokyoLife Channel",
+      "title": "CÙNG HỌC NGÔN NGỮ KÝ HIỆU VỚI \"THIÊN THẦN\" TOKYOLIFE (Phần 7)",
+      "type": "phrase",
+      "dialect": "north",
+      "signer_id": "tokyolife_angels_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (TokyoLife Channel); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "chMMYhp39Ds",
+      "url": "https://www.youtube.com/watch?v=chMMYhp39Ds",
+      "channel": "TokyoLife Channel",
+      "title": "Cùng học NGÔN NGỮ KÝ HIỆU với \"THIÊN THẦN\" TOKYOLIFE (Phần 10)",
+      "type": "phrase",
+      "dialect": "north",
+      "signer_id": "tokyolife_angels_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (TokyoLife Channel); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "uSJBayjqsBA",
+      "url": "https://www.youtube.com/watch?v=uSJBayjqsBA",
+      "channel": "TokyoLife Channel",
+      "title": "Cùng học NGÔN NGỮ KÝ HIỆU với \"THIÊN THẦN\" TOKYOLIFE (Phần 3)",
+      "type": "phrase",
+      "dialect": "north",
+      "signer_id": "tokyolife_angels_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (TokyoLife Channel); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "tJU9GfghVA0",
+      "url": "https://www.youtube.com/watch?v=tJU9GfghVA0",
+      "channel": "Trung tâm Nhân Hòa",
+      "title": "Ngôn Ngữ Ký Hiệu (từ khóa) | Bài 7 Chủ đề động vật P2",
+      "type": "word",
+      "dialect": "south",
+      "signer_id": "nhanhoa_hcmc_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (Trung tâm Nhân Hòa); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "FUc2criLmzw",
+      "url": "https://www.youtube.com/watch?v=FUc2criLmzw",
+      "channel": "UNICEF Viet Nam",
+      "title": "Em cũng có tiếng nói | Phiên bản kèm Ngôn ngữ Ký hiệu Miền Nam",
+      "type": "sentence",
+      "dialect": "south",
+      "signer_id": "unicef_south_vsl_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (UNICEF Viet Nam); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "gmXPl6YmrnU",
+      "url": "https://www.youtube.com/watch?v=gmXPl6YmrnU",
+      "channel": "VTV3",
+      "title": "Đưa ngôn ngữ ký hiệu vào giảng đường",
+      "type": "sentence",
+      "dialect": "north",
+      "signer_id": "vtv3_broadcast_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (VTV3); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "4zdNkumZG8Q",
+      "url": "https://www.youtube.com/watch?v=4zdNkumZG8Q",
+      "channel": "VTV4",
+      "title": "Người điếc, người khiếm thính và lan tỏa ngôn ngữ ký hiệu | VTV4",
+      "type": "sentence",
+      "dialect": "north",
+      "signer_id": "vtv4_broadcast_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (VTV4); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "911GVU5o3HA",
+      "url": "https://www.youtube.com/watch?v=911GVU5o3HA",
+      "channel": "VTV4",
+      "title": "Người điếc và ngôn ngữ ký hiệu",
+      "type": "sentence",
+      "dialect": "north",
+      "signer_id": "vtv4_broadcast_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (VTV4); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "wRxQznM7vpg",
+      "url": "https://www.youtube.com/watch?v=wRxQznM7vpg",
+      "channel": "VTV5 - Tiếng dân tộc thiểu số",
+      "title": "LỚP HỌC NGÔN NGỮ KÝ HIỆU | VTV5",
+      "type": "sentence",
+      "dialect": "north",
+      "signer_id": "vtv5_broadcast_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (VTV5 - Tiếng dân tộc thiểu số); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "AmHHjzifjFo",
+      "url": "https://www.youtube.com/watch?v=AmHHjzifjFo",
+      "channel": "Viện Nghiên cứu phát triển cộng đồng",
+      "title": "Video 36: Đơn thuốc/ toa thuốc - Liều dùng - Đường dùng - Chống chỉ định - Dị ứng",
+      "type": "phrase",
+      "dialect": "unknown",
+      "signer_id": "acdc_medical_signer",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (Viện Nghiên cứu phát triển cộng đồng); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    },
+    {
+      "youtube_id": "oJCwQz-ESBY",
+      "url": "https://www.youtube.com/watch?v=oJCwQz-ESBY",
+      "channel": "duongfynn",
+      "title": "VLOG #27: THỬ HỌC THỦ NGỮ/ NGÔN NGỮ KÍ HIỆU | duongfynn",
+      "type": "phrase",
+      "dialect": "unknown",
+      "signer_id": "duongfynn_creator_01",
+      "camera_view": "observer",
+      "verified_status": "VERIFIED_OEMBED",
+      "license_note": "Newly discovered Batch 2 VSL source (duongfynn); public YouTube video — metadata/landmark research only",
+      "source_batches": [
+        "yt_batch2"
+      ]
+    }
+  ],
+  "download_summary": {
+    "attempted": 13,
+    "downloaded_count": 11,
+    "blocked_bot_count": 0,
+    "failed_count": 1,
+    "stopped_due_to_bot": false,
+    "stopped_due_to_budget": true,
+    "elapsed_sec": 150.7,
+    "downloaded_ids": [
+      "0CIhypHnksg",
+      "39HZLwEB2nA",
+      "7USRCVHeUsU",
+      "7YzrKFAQ9N4",
+      "_hKmeGqGc34",
+      "_RDDRMmyRDQ",
+      "Gc8rLkVjX6Q",
+      "LDS9emDoJRU",
+      "NBOorsNfoCg",
+      "NP9j2Ztb_nU",
+      "w7dnttju2IE"
+    ]
+  }
+}

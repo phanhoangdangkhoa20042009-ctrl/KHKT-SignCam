@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { focalPxFromHfov, estimateSizeDistance, estimateGroundDistance, fuseDistances, distanceToZone, medianOf, createDistanceSmoother, calibrateFocalPx, estimateForDetection } from '@/domains/blind-assist/distanceEstimator.js';
+import { focalPxFromHfov, estimateSizeDistance, estimateGroundDistance, fuseDistances, distanceToZone, medianOf, createDistanceSmoother, calibrateFocalPx, estimateForDetection } from '@/blind/distanceEstimator.js';
 describe('distanceEstimator - Khoang cach that Blind', () => {
   it('focal tu HFOV: 640px, 60 do -> khoang 554.26px; HFOV sai tra null', () => {
     expect(focalPxFromHfov(640, 60)).toBeCloseTo(554.26, 1);

@@ -9,9 +9,29 @@
  * 5. Tự động nhận diện từ mới, từ mượn hoặc danh từ riêng để chuyển sang chế độ đánh vần ngón tay (Fingerspelling).
  */
 
-// Danh sách hư từ tiếng Việt cần lược bỏ trong VSL
+// Danh sách hư từ tiếng Việt cần lược bỏ trong VSL (KHÔNG chứa 'làm' để tránh xung đột với động từ 'làm' và cụm 'làm ơn', 'làm quen', 'làm bài tập')
 export const VSL_STOPWORDS = new Set([
-  'thì', 'là', 'mà', 'của', 'và', 'đang', 'đã', 'sẽ', 'những', 'các', 'rằng', 'bị', 'được', 'với', 'cho', 'làm', 'ơn'
+  'một', 'cái', 'chiếc', 'thì', 'là', 'mà', 'của', 'và', 'đang', 'đã', 'sẽ',
+  'những', 'các', 'rằng', 'bị', 'được', 'với', 'cho', 'để', 'rồi', 'ở', 'tại', 'ơn'
+]);
+
+const GRAMMAR_TIME_TOKENS = new Set([
+  'hom_nay', 'ngay_mai', 'hom_qua', 'bay_gio', 'nam_ngoai', 'moi_ngay',
+  'buoi_chieu', 'buoi_trua', 'cuoi_thang', 'thoi_gian',
+  'mua_dong', 'mua_xuan', 'mua_thu'
+]);
+
+const GRAMMAR_NEGATION_TOKENS = new Set([
+  'khong', 'chua', 'dung_phu_dinh', 'khong_dong_y',
+  'khong_cho', 'khong_nen', 'khong_nghe_loi', 'khong_ngon', 'khong_quen', 'tu_choi'
+]);
+
+const GRAMMAR_QUESTION_TOKENS = new Set([
+  'o_dau', 'bao_nhieu_tien', 'ten_gi', 'khoe_khong', 'di_dau', 'hieu_khong', 'thich_khong',
+  'ai', 'ban_an_com_roi_chua', 'ban_bao_nhieu_tuoi', 'ban_dang_lam_gi', 'ban_di_dau_vay',
+  'ban_khong', 'bay_gio_ban_co_ban_khong', 'biet_khong', 'buon_khong', 'can_khong',
+  'cua_ai', 'dung_khong', 'duoc_khong', 'may_bao_nhieu', 'may_tuoi', 'phai_khong',
+  'ranh_khong', 'roi_hay_chua', 'tai_sao', 'thu_may', '1_ly_ca_phe_gia_bao_nhieu_tien'
 ]);
 
 // Danh sách từ vựng ký hiệu VSL chuẩn (Tokens có hoạt ảnh 3D trọn vẹn)
@@ -57,6 +77,9 @@ export const VSL_LEXICON = new Map([
   ['uống thuốc', 'uong_thuoc'],
 
   // Khẩn cấp & Y tế
+  ['làm ơn cứu tôi với', 'cuu_toi'],
+  ['làm ơn cứu tôi', 'cuu_toi'],
+  ['cứu tôi với', 'cuu_toi'],
   ['cứu tôi', 'cuu_toi'],
   ['cứu với', 'cuu_toi'],
   ['giúp đỡ', 'giup_do'],
@@ -84,27 +107,54 @@ export const VSL_LEXICON = new Map([
   ['trời nóng', 'troi_nong'],
   ['trời lạnh', 'troi_lanh'],
 
-  // Hành động & Trạng thái đơn lẻ
+  // Hành động, Định hướng, Ẩm thực & Trạng thái đời thường
   ['không', 'khong'],
   ['chưa', 'chua'],
+  ['đừng', 'khong'],
   ['có', 'co'],
   ['đi', 'di'],
   ['học', 'hoc'],
+  ['lớp', 'lop_hoc'],
   ['làm', 'lam'],
+  ['mua', 'ban_hang'],
+  ['sống', 'gia_dinh'],
+  ['áo', 'mac_quan_ao'],
+  ['màu', 'cau_vong'],
+  ['bánh mì', 'banh_mi'],
+  ['hiệu thuốc', 'hieu_thuoc'],
+  ['ngữ văn', 'ngu_van'],
+  ['bên trái', 'ben_trai'],
+  ['bên phải', 'ben_phai'],
+  ['năm ngoái', 'nam_ngoai'],
+  ['bầu trời', 'bau_troi'],
+  ['đẹp', 'dep_dep_de'],
+  ['bạn bao nhiêu tuổi', 'ban_bao_nhieu_tuoi'],
+  ['đi học', 'hoc_tap'],
   ['biết', 'biet'],
   ['hiểu', 'hieu'],
   ['thích', 'thich'],
-  ['khám bệnh', 'di_benh_vien'],
+  ['khám bệnh', 'kham_benh'],
   ['bệnh viện', 'di_benh_vien']
 ]);
 
+let _attachedParser = null;
+
 export class VSLGrammarEngine {
+  /**
+   * Kết nối bộ phân tích từ điển đầy đủ (curated + 321 motion library) từ `vietnameseToSignParser.js`
+   * mà không tạo vòng lặp phụ thuộc lúc khởi tạo module.
+   */
+  static attachParser(parserFn) {
+    _attachedParser = typeof parserFn === 'function' ? parserFn : null;
+  }
+
   /**
    * Chuẩn hóa văn bản đầu vào: loại bỏ dấu câu thừa, chuẩn hóa khoảng trắng và chuyển chữ thường.
    */
   static normalizeText(text) {
     if (!text || typeof text !== 'string') return '';
     return text
+      .normalize('NFC')
       .toLowerCase()
       .replace(/[.,?!;:""''()\[\]{}—–-]/g, ' ')
       .replace(/\s+/g, ' ')
@@ -112,63 +162,82 @@ export class VSLGrammarEngine {
   }
 
   /**
-   * Phân tích và chuyển câu tiếng Việt sang chuỗi Token VSL chuẩn kèm fallback Fingerspelling.
+   * Tách câu ghép/đa câu thành các mệnh đề độc lập để đảo ngữ pháp VSL đúng từng mệnh đề.
+   */
+  static splitClauses(rawText) {
+    if (!rawText || typeof rawText !== 'string') return [];
+    const clean = rawText.normalize('NFC').trim();
+    if (!clean) return [];
+    const sentences = clean.split(/[.!?;]+/).map((s) => s.trim()).filter(Boolean);
+    const clauses = [];
+    for (const sent of sentences) {
+      for (const part of sent.split(/\s*,\s*/).map((s) => s.trim()).filter(Boolean)) {
+        const subParts = part.split(/\s+(?:nhưng|nên|còn)\s+/iu).map((s) => s.trim()).filter(Boolean);
+        clauses.push(...subParts);
+      }
+    }
+    return clauses.length > 0 ? clauses : [clean];
+  }
+
+  /**
+   * Phân tích và chuyển câu tiếng Việt sang chuỗi Token VSL chuẩn theo từng mệnh đề kèm fallback Fingerspelling.
    */
   static parseToVSLSequence(rawText) {
-    const normalized = this.normalizeText(rawText);
-    if (!normalized) return [];
+    if (!rawText || typeof rawText !== 'string' || !rawText.trim()) return [];
 
-    const words = normalized.split(' ');
-    // 1. Lọc bỏ các hư từ
-    const filteredWords = words.filter(w => !VSL_STOPWORDS.has(w));
-    if (filteredWords.length === 0) return [];
-
-    // 2. Thuật toán Greedy Phrase Matching (Khớp cụm từ dài nhất trước: 3 từ -> 2 từ -> 1 từ)
-    const tokens = [];
-    let idx = 0;
-
-    while (idx < filteredWords.length) {
-      let matched = false;
-
-      // Thử cụm 3 từ
-      if (idx + 3 <= filteredWords.length) {
-        const trigram = filteredWords.slice(idx, idx + 3).join(' ');
-        if (VSL_LEXICON.has(trigram)) {
-          tokens.push(VSL_LEXICON.get(trigram));
-          idx += 3;
-          matched = true;
-          continue;
-        }
-      }
-
-      // Thử cụm 2 từ
-      if (idx + 2 <= filteredWords.length) {
-        const bigram = filteredWords.slice(idx, idx + 2).join(' ');
-        if (VSL_LEXICON.has(bigram)) {
-          tokens.push(VSL_LEXICON.get(bigram));
-          idx += 2;
-          matched = true;
-          continue;
-        }
-      }
-
-      // Thử 1 từ
-      const unigram = filteredWords[idx];
-      if (VSL_LEXICON.has(unigram)) {
-        tokens.push(VSL_LEXICON.get(unigram));
-        idx += 1;
-        matched = true;
-        continue;
-      }
-
-      // Nếu không khớp từ điển -> Fallback Fingerspelling (Đánh vần từng chữ cái)
-      const letters = this.wordToFingerspellingTokens(unigram);
-      tokens.push(...letters);
-      idx += 1;
+    if (_attachedParser) {
+      const parsed = _attachedParser(rawText, { vslGrammar: true, deduplicateConsecutive: false });
+      return Array.isArray(parsed?.tokens) ? parsed.tokens : [];
     }
 
-    // 3. Sắp xếp lại trật tự ngữ pháp VSL: Đưa trạng từ thời gian lên đầu nếu có
-    return this.reorderVSLGrammar(tokens);
+    const clauses = this.splitClauses(rawText);
+    const allTokens = [];
+
+    for (const clause of clauses) {
+      const normalized = this.normalizeText(clause);
+      if (!normalized) continue;
+
+      const words = normalized.split(' ').filter(Boolean);
+      if (words.length === 0) continue;
+
+      // Thuật toán Greedy Phrase Matching TRƯỚC khi lược bỏ hư từ (tránh gãy cụm 'làm ơn', 'cứu tôi với', 'bạn bao nhiêu tuổi')
+      const clauseTokens = [];
+      let idx = 0;
+
+      while (idx < words.length) {
+        let matched = false;
+        const maxN = Math.min(5, words.length - idx);
+        for (let n = maxN; n >= 2; n--) {
+          const phrase = words.slice(idx, idx + n).join(' ');
+          if (VSL_LEXICON.has(phrase)) {
+            clauseTokens.push(VSL_LEXICON.get(phrase));
+            idx += n;
+            matched = true;
+            break;
+          }
+        }
+        if (matched) continue;
+
+        const unigram = words[idx];
+        if (VSL_LEXICON.has(unigram)) {
+          clauseTokens.push(VSL_LEXICON.get(unigram));
+          idx += 1;
+          continue;
+        }
+        if (VSL_STOPWORDS.has(unigram)) {
+          idx += 1;
+          continue;
+        }
+
+        const letters = this.wordToFingerspellingTokens(unigram);
+        clauseTokens.push(...letters);
+        idx += 1;
+      }
+
+      allTokens.push(...this.reorderVSLGrammar(clauseTokens));
+    }
+
+    return allTokens;
   }
 
   /**
@@ -177,7 +246,6 @@ export class VSLGrammarEngine {
   static wordToFingerspellingTokens(word) {
     if (!word) return [];
     const letters = [];
-    // Khử dấu cơ bản để lấy chữ cái gốc tiếng Việt
     const normalizedWord = word.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
     for (const ch of normalizedWord) {
       if (/[a-z0-9]/.test(ch)) {
@@ -188,27 +256,30 @@ export class VSLGrammarEngine {
   }
 
   /**
-   * Tái sắp xếp câu theo cấu trúc VSL chuẩn: [Thời gian] [Chủ ngữ] [Bổ ngữ/Tân ngữ] [Vị ngữ] [Phủ định].
+   * Tái sắp xếp 1 mệnh đề theo cấu trúc VSL chuẩn:
+   * [Thời gian] -> [Chủ ngữ / Tân ngữ / Vị ngữ] -> [Phủ định] -> [Nghi vấn WH-Question].
    */
   static reorderVSLGrammar(tokens) {
-    if (tokens.length <= 1) return tokens;
+    if (!Array.isArray(tokens) || tokens.length <= 1) return Array.isArray(tokens) ? tokens : [];
 
     const timeTokens = [];
-    const negationTokens = [];
     const coreTokens = [];
+    const negationTokens = [];
+    const questionTokens = [];
 
     for (const tok of tokens) {
-      if (tok === 'hom_nay' || tok === 'ngay_mai' || tok === 'hom_qua') {
+      if (GRAMMAR_TIME_TOKENS.has(tok)) {
         timeTokens.push(tok);
-      } else if (tok === 'khong' || tok === 'chua') {
+      } else if (GRAMMAR_QUESTION_TOKENS.has(tok)) {
+        questionTokens.push(tok);
+      } else if (GRAMMAR_NEGATION_TOKENS.has(tok)) {
         negationTokens.push(tok);
       } else {
         coreTokens.push(tok);
       }
     }
 
-    // Đưa Thời gian lên đầu câu, Phủ định ra cuối câu
-    return [...timeTokens, ...coreTokens, ...negationTokens];
+    return [...timeTokens, ...coreTokens, ...negationTokens, ...questionTokens];
   }
 
   /**
@@ -216,10 +287,10 @@ export class VSLGrammarEngine {
    * phục vụ diễn hoạt biểu cảm khuôn mặt 3D Avatar (Lắc đầu khi phủ định, nhíu mày khi hỏi, v.v.).
    */
   static getNonManualMarkers(rawText) {
-    const text = (rawText || '').toLowerCase();
-    const hasNegation = /\b(không|chưa|chẳng|đâu)\b/.test(text);
-    const hasQuestion = /\b(sao|gì|đâu|nào|mấy|bao nhiêu|ai|không)\b|\?/.test(text);
-    const hasGreeting = /\b(chào|vui|cảm ơn|tuyệt)\b/.test(text);
+    const text = String(rawText || '').normalize('NFC').toLowerCase();
+    const hasNegation = /(?:^|[\s.,?!;:])(không|chưa|chẳng|đừng|chả)(?=$|[\s.,?!;:])/u.test(text);
+    const hasQuestion = /(?:^|[\s.,?!;:])(sao|gì|ở đâu|đi đâu|đâu|nào|mấy|bao nhiêu|ai|phải không|khỏe không|hiểu không|thích không)(?=$|[\s.,?!;:])/u.test(text) || text.includes('?');
+    const hasGreeting = /(?:^|[\s.,?!;:])(chào|vui|cảm ơn|cám ơn|tuyệt)(?=$|[\s.,?!;:])/u.test(text);
 
     return {
       headShake: hasNegation,

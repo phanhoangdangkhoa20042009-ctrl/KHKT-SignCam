@@ -1,0 +1,141 @@
+{
+  "complete_mp4_count": 11,
+  "extracted_count": 5,
+  "extracted_videos": [
+    {
+      "youtube_id": "Gc8rLkVjX6Q",
+      "channel": "Trung tâm đào tạo Ngôn ngữ ký hiệu Hà Nội",
+      "title": "[5 KÝ HIỆU MỖI TUẦN] 5 cụm từ thường dùng trong Ngôn ngữ ký hiệu",
+      "signer_id": "hsl_signer_02",
+      "type": "phrase",
+      "extracted_frames": 378,
+      "frame_stride": 4,
+      "elapsed_sec": 81.36,
+      "npz_path": "data/interim/youtube_vsl_v4/yt_Gc8rLkVjX6Q.npz",
+      "full_video_gate3": {
+        "passed": true,
+        "reasons": [],
+        "quality_score": 0.7325,
+        "metrics": {
+          "num_frames": 378,
+          "hand_ratio": 0.6455,
+          "upper_pose_vis": 0.6989,
+          "outlier_ratio": 0.0065,
+          "max_jump": 2.4545
+        }
+      },
+      "sliding_windows_total": 12,
+      "sliding_windows_passed": 10,
+      "sliding_window_pass_rate_pct": 83.33,
+      "best_window_quality_score": 0.9181
+    },
+    {
+      "youtube_id": "0CIhypHnksg",
+      "channel": "AnhDai Vu",
+      "title": "Ngôn Ngữ Ký Hiệu Trong Bệnh Viện P1 ( Cổng vào )",
+      "signer_id": "anhdaivu_signer_01",
+      "type": "phrase",
+      "extracted_frames": 684,
+      "frame_stride": 4,
+      "elapsed_sec": 55.36,
+      "npz_path": "data/interim/youtube_vsl_v4/yt_0CIhypHnksg.npz",
+      "full_video_gate3": {
+        "passed": true,
+        "reasons": [],
+        "quality_score": 0.7663,
+        "metrics": {
+          "num_frames": 684,
+          "hand_ratio": 0.6257,
+          "upper_pose_vis": 0.8161,
+          "outlier_ratio": 0.0022,
+          "max_jump": 1.9954
+        }
+      },
+      "sliding_windows_total": 22,
+      "sliding_windows_passed": 22,
+      "sliding_window_pass_rate_pct": 100.0,
+      "best_window_quality_score": 0.9505
+    },
+    {
+      "youtube_id": "w7dnttju2IE",
+      "channel": "NGUYỄN NGỌC",
+      "title": "HỌC NGÔN NGỮ KÝ HIỆU   HỘI THOẠI GIAO TIẾP - SIGN LANGUAGE -Giáo viên: NGÔ KIM OANH",
+      "signer_id": "ngokimoanh_signer_01",
+      "type": "sentence",
+      "extracted_frames": 452,
+      "frame_stride": 4,
+      "elapsed_sec": 25.88,
+      "npz_path": "data/interim/youtube_vsl_v4/yt_w7dnttju2IE.npz",
+      "full_video_gate3": {
+        "passed": true,
+        "reasons": [],
+        "quality_score": 0.6507,
+        "metrics": {
+          "num_frames": 452,
+          "hand_ratio": 0.354,
+          "upper_pose_vis": 0.8327,
+          "outlier_ratio": 0.0,
+          "max_jump": 0.9606
+        }
+      },
+      "sliding_windows_total": 14,
+      "sliding_windows_passed": 6,
+      "sliding_window_pass_rate_pct": 42.86,
+      "best_window_quality_score": 0.931
+    },
+    {
+      "youtube_id": "39HZLwEB2nA",
+      "channel": "PARD Vietnam",
+      "title": "BẢN TIN NGÔN NGỮ KÝ HIỆU - GIAO THÔNG",
+      "signer_id": "pard_signer_01",
+      "type": "sentence",
+      "extracted_frames": 829,
+      "frame_stride": 6,
+      "elapsed_sec": 69.86,
+      "npz_path": "data/interim/youtube_vsl_v4/yt_39HZLwEB2nA.npz",
+      "full_video_gate3": {
+        "passed": true,
+        "reasons": [],
+        "quality_score": 0.8988,
+        "metrics": {
+          "num_frames": 829,
+          "hand_ratio": 0.8275,
+          "upper_pose_vis": 0.9412,
+          "outlier_ratio": 0.0075,
+          "max_jump": 2.3188
+        }
+      },
+      "sliding_windows_total": 27,
+      "sliding_windows_passed": 26,
+      "sliding_window_pass_rate_pct": 96.3,
+      "best_window_quality_score": 0.9748
+    },
+    {
+      "youtube_id": "NP9j2Ztb_nU",
+      "channel": "Intergenerational Deaf Education Outreach Vietnam",
+      "title": "[CRPD-Deaf-VN] Câu 31: Từ năm ngoái đến nay bạn có đi làm kiếm ra tiền không?",
+      "signer_id": "ideo_signer_01",
+      "type": "sentence",
+      "extracted_frames": 529,
+      "frame_stride": 6,
+      "elapsed_sec": 42.7,
+      "npz_path": "data/interim/youtube_vsl_v4/yt_NP9j2Ztb_nU.npz",
+      "full_video_gate3": {
+        "passed": true,
+        "reasons": [],
+        "quality_score": 0.8709,
+        "metrics": {
+          "num_frames": 529,
+          "hand_ratio": 0.7713,
+          "upper_pose_vis": 0.9727,
+          "outlier_ratio": 0.0417,
+          "max_jump": 2.6573
+        }
+      },
+      "sliding_windows_total": 17,
+      "sliding_windows_passed": 17,
+      "sliding_window_pass_rate_pct": 100.0,
+      "best_window_quality_score": 0.9273
+    }
+  ]
+}

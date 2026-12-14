@@ -47,8 +47,17 @@ signcam-dev.log
 # --- Secret / credential — TUYET DOI KHONG DAY ---
 .env
 .env.*
+**/.env
+**/.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+**/.dev.vars
+**/.dev.vars.*
 *.key
 *.pem
+*.p12
+*firebase-adminsdk*.json
 oauth_creds.json
 google_accounts.json
 installation_id
@@ -63,6 +72,12 @@ apk/*.apk
 # Checkpoint training + dataset tong hop (sinh lai duoc)
 data/processed/checkpoints/
 data/processed/vsl_real_templates.json
+# Video goc tai tu YouTube / online VSL (khong commit video tho vao git)
+data/raw/**/*.mp4
+data/raw/**/*.mkv
+data/raw/**/*.webm
+data/raw/**/*.mov
+data/raw/youtube_vsl_v4/
 # Giao trinh PDF scan co ban quyen (223MB) - bo qua, test tu skip khi thieu
 /*.pdf
 !/dev_kit_ESP32_ver2.pdf

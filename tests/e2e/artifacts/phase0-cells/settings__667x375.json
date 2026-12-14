@@ -1,0 +1,337 @@
+{
+  "pageSlug": "settings",
+  "pagePath": "/app/cai-dat",
+  "pageLabel": "settings",
+  "viewportId": "667x375",
+  "width": 667,
+  "height": 375,
+  "isMobile": true,
+  "overflow": {
+    "hasOverflow": false,
+    "scrollWidth": 667,
+    "innerWidth": 667,
+    "overflowPx": 0,
+    "bodyScrollWidth": 667,
+    "offenders": []
+  },
+  "overlap": {
+    "count": 3,
+    "items": [
+      {
+        "selectorA": "button.hero-ctrl-btn.setting-font-btn.tactile-button-3d:nth-of-type(4)",
+        "selectorB": "#mobileBottomNav > button.mobile-nav-btn[data-mode=\"pov-avatar\"]:nth-of-type(2)",
+        "areaPx2": 5,
+        "rectA": {
+          "x": 46,
+          "y": 271,
+          "w": 575,
+          "h": 47
+        },
+        "rectB": {
+          "x": 167,
+          "y": 318,
+          "w": 72,
+          "h": 53
+        },
+        "posA": "static",
+        "posB": "relative"
+      },
+      {
+        "selectorA": "button.hero-ctrl-btn.setting-font-btn.tactile-button-3d:nth-of-type(4)",
+        "selectorB": "#mobileBottomNav > button.mobile-nav-btn[data-mode=\"observer\"]:nth-of-type(3)",
+        "areaPx2": 5,
+        "rectA": {
+          "x": 46,
+          "y": 271,
+          "w": 575,
+          "h": 47
+        },
+        "rectB": {
+          "x": 298,
+          "y": 318,
+          "w": 72,
+          "h": 53
+        },
+        "posA": "static",
+        "posB": "relative"
+      },
+      {
+        "selectorA": "button.hero-ctrl-btn.setting-font-btn.tactile-button-3d:nth-of-type(4)",
+        "selectorB": "#mobileBottomNav > button.mobile-nav-btn[data-mode=\"speech-tutor\"]:nth-of-type(4)",
+        "areaPx2": 5,
+        "rectA": {
+          "x": 46,
+          "y": 271,
+          "w": 575,
+          "h": 47
+        },
+        "rectB": {
+          "x": 428,
+          "y": 318,
+          "w": 72,
+          "h": 53
+        },
+        "posA": "static",
+        "posB": "relative"
+      }
+    ],
+    "overlayIntendedElements": []
+  },
+  "occluded": {
+    "count": 0,
+    "items": []
+  },
+  "smallTouch": {
+    "applicable": true,
+    "count": 19,
+    "items": [
+      {
+        "selector": "input#speechRateSettingsSlider",
+        "width": 531,
+        "height": 12,
+        "text": "Tốc độ đọc giọng nói phát âm"
+      },
+      {
+        "selector": "input#speakerVolumeSettingsSlider",
+        "width": 531,
+        "height": 12,
+        "text": "Độ lớn âm lượng loa phát âm"
+      },
+      {
+        "selector": "a.settings-guide-link",
+        "width": 247,
+        "height": 16,
+        "text": "http://localhost:5173/app/dich-pov"
+      },
+      {
+        "selector": "input#toggleTtsOnlineFallback",
+        "width": 20,
+        "height": 20,
+        "text": ""
+      },
+      {
+        "selector": "button#btnFlipScreen180",
+        "width": 143.5,
+        "height": 35,
+        "text": "screen_rotation Lật 180° Ngay"
+      },
+      {
+        "selector": "button#btnOpenSettings",
+        "width": 36,
+        "height": 36,
+        "text": "settings"
+      },
+      {
+        "selector": "button#btnMobileMenuToggle",
+        "width": 38,
+        "height": 38,
+        "text": "menu"
+      },
+      {
+        "selector": "button#btnVolPreset0",
+        "width": 66.8,
+        "height": 38,
+        "text": "🔇 0%"
+      },
+      {
+        "selector": "button#btnVolPreset30",
+        "width": 53.5,
+        "height": 38,
+        "text": "30%"
+      },
+      {
+        "selector": "button#btnVolPreset70",
+        "width": 53.5,
+        "height": 38,
+        "text": "70%"
+      },
+      {
+        "selector": "button#btnVolPreset100",
+        "width": 60.3,
+        "height": 38,
+        "text": "100%"
+      },
+      {
+        "selector": "button#btnRotPreset3",
+        "width": 140,
+        "height": 38,
+        "text": "🔄 Ngang Lật 180°"
+      },
+      {
+        "selector": "button#btnRotPreset1",
+        "width": 136.7,
+        "height": 38,
+        "text": "Ngang Thuận (90°)"
+      },
+      {
+        "selector": "button#btnRotPreset0",
+        "width": 116.5,
+        "height": 38,
+        "text": "Dọc Chuẩn (0°)"
+      },
+      {
+        "selector": "button#btnRotPreset2",
+        "width": 110.4,
+        "height": 38,
+        "text": "Dọc Lật (180°)"
+      },
+      {
+        "selector": "button#btnTestSpeakerVol",
+        "width": 119.5,
+        "height": 40,
+        "text": "🔊 Test Loa"
+      },
+      {
+        "selector": "select#selectVoiceSettings",
+        "width": 531,
+        "height": 41.8,
+        "text": "Microsoft An - Vietnamese (Vietnam) (vi-"
+      },
+      {
+        "selector": "input#mc-ip-input",
+        "width": 395.9,
+        "height": 42,
+        "text": "192.168.1.xxx"
+      },
+      {
+        "selector": "button#mc-scan-btn",
+        "width": 90.9,
+        "height": 42,
+        "text": "🔍 Scan"
+      }
+    ],
+    "blindPrimaryUnder56": [],
+    "tightSpacingCount": 8,
+    "tightSpacingSamples": [
+      {
+        "selectorA": "button#btnVolPreset0",
+        "selectorB": "button#btnVolPreset30",
+        "gapPx": 6,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "button#btnVolPreset30",
+        "selectorB": "button#btnVolPreset70",
+        "gapPx": 6,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "button#btnVolPreset70",
+        "selectorB": "button#btnVolPreset100",
+        "gapPx": 6,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "button#btnRotPreset3",
+        "selectorB": "button#btnRotPreset1",
+        "gapPx": 6,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "button#btnRotPreset3",
+        "selectorB": "button#btnRotPreset0",
+        "gapPx": 6,
+        "axis": "vertical"
+      },
+      {
+        "selectorA": "button#btnRotPreset3",
+        "selectorB": "button#btnRotPreset2",
+        "gapPx": 6,
+        "axis": "vertical"
+      },
+      {
+        "selectorA": "button#btnRotPreset1",
+        "selectorB": "button#btnRotPreset2",
+        "gapPx": 6,
+        "axis": "vertical"
+      },
+      {
+        "selectorA": "button#btnRotPreset0",
+        "selectorB": "button#btnRotPreset2",
+        "gapPx": 6,
+        "axis": "horizontal"
+      }
+    ]
+  },
+  "smallFont": {
+    "count": 14,
+    "items": [
+      {
+        "selector": "span.mobile-nav-label",
+        "fontSizePx": 10.24,
+        "text": "Dịch POV"
+      },
+      {
+        "selector": "#btnMobileMenuMore > span.mobile-nav-label",
+        "fontSizePx": 10.24,
+        "text": "Thêm"
+      },
+      {
+        "selector": "span.mobile-nav-badge-hot:nth-of-type(2)",
+        "fontSizePx": 10.4,
+        "text": "🔥"
+      },
+      {
+        "selector": "div.washi-tape.washi-tape-cyan.card-tape-header:nth-of-type(3)",
+        "fontSizePx": 10.88,
+        "text": "MÔ-ĐUN 01 · THỊ GIÁC & CỠ CHỮ"
+      },
+      {
+        "selector": "div.washi-tape.washi-tape-orange.card-tape-header:nth-of-type(3)",
+        "fontSizePx": 10.88,
+        "text": "MÔ-ĐUN 02 · GIAO DIỆN & PHONG CÁCH"
+      },
+      {
+        "selector": "span:nth-of-type(1)",
+        "fontSizePx": 10.88,
+        "text": "0.5x (Chậm)"
+      },
+      {
+        "selector": "span:nth-of-type(2)",
+        "fontSizePx": 10.88,
+        "text": "1.0x (Chuẩn)"
+      },
+      {
+        "selector": "span:nth-of-type(3)",
+        "fontSizePx": 10.88,
+        "text": "1.5x (Nhanh)"
+      },
+      {
+        "selector": "span:nth-of-type(4)",
+        "fontSizePx": 10.88,
+        "text": "100% (Cực đại)"
+      },
+      {
+        "selector": "div.washi-tape.washi-tape-purple.card-tape-header:nth-of-type(3)",
+        "fontSizePx": 10.88,
+        "text": "MÔ-ĐUN 07 · THÍCH ỨNG & DỮ LIỆU AI"
+      },
+      {
+        "selector": "#settingsConnectionGuideCard > div.washi-tape.washi-tape-cyan.card-tape-header:nth-of-type(3)",
+        "fontSizePx": 10.88,
+        "text": "MÔ-ĐUN 08 · CÀI ĐẶT PWA & KẾT NỐI ESP32-S3"
+      },
+      {
+        "selector": "span#fpsMeter",
+        "fontSizePx": 11.52,
+        "text": "60 FPS"
+      },
+      {
+        "selector": "label.tts-label",
+        "fontSizePx": 11.52,
+        "text": "CHỌN GIỌNG ĐỌC PHÁT ÂM TIẾNG VIỆT:"
+      },
+      {
+        "selector": "label.mc-label",
+        "fontSizePx": 11.84,
+        "text": "ĐỊA CHỈ ESP32 (IP)"
+      }
+    ],
+    "bodyFontSizePx": 16,
+    "bodyBelow14": false,
+    "subtitlesBelow18": []
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\phase0-mobile\\667x375\\settings.png"
+}

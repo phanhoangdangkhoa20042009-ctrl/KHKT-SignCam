@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
-import { REAL_VSL_METADATA, REAL_VSL_TEMPLATES, getRealVslDataset } from '@/data/realVslTemplates.js';
+import { REAL_VSL_METADATA, loadRealVslTemplates, getRealVslDataset } from '@/data/realVslTemplates.js';
+import { VSL_LABEL_MAP, getVslLabelVi } from '@/data/vslLabelMap.js';
 import { computeDtwDistance } from '@/recognition/dtwClassifier.js';
 
 describe('Real VSL Templates (Huấn luyện từ dữ liệu người Điếc VOYA_VSL)', () => {
@@ -11,8 +12,18 @@ describe('Real VSL Templates (Huấn luyện từ dữ liệu người Điếc V
     expect(REAL_VSL_METADATA.algorithm).toContain('DBA');
   });
 
-  it('Tất cả 161 biểu mẫu trọng tâm có cấu trúc 35 timesteps x 162 chiều', () => {
-    const dataset = getRealVslDataset();
+  it('vslLabelMap nhẹ chứa đầy đủ 161 nhãn khớp 1-1 với payload lazy JSON', async () => {
+    const templates = await loadRealVslTemplates();
+    const keys = Object.keys(templates);
+    expect(keys).toHaveLength(161);
+    expect(Object.keys(VSL_LABEL_MAP)).toHaveLength(161);
+    for (const key of keys) {
+      expect(getVslLabelVi(key)).toBe(templates[key].label_vi);
+    }
+  });
+
+  it('Tất cả 161 biểu mẫu trọng tâm có cấu trúc 35 timesteps x 162 chiều', async () => {
+    const dataset = await getRealVslDataset();
     expect(dataset.length).toBe(161);
 
     for (const sample of dataset) {
@@ -35,8 +46,8 @@ describe('Real VSL Templates (Huấn luyện từ dữ liệu người Điếc V
     }
   });
 
-  it('Hỗ trợ đầy đủ phương ngữ Bắc, Trung, Nam từ dữ liệu thực tế', () => {
-    const dataset = getRealVslDataset();
+  it('Hỗ trợ đầy đủ phương ngữ Bắc, Trung, Nam từ dữ liệu thực tế', async () => {
+    const dataset = await getRealVslDataset();
     const northSigns = dataset.filter(s => s.dialect === 'north');
     const southSigns = dataset.filter(s => s.dialect === 'south');
     const centralSigns = dataset.filter(s => s.dialect === 'central');
@@ -52,8 +63,8 @@ describe('Real VSL Templates (Huấn luyện từ dữ liệu người Điếc V
     expect(labels.has('dia_chi_trung')).toBe(true);
   });
 
-  it('Kiểm thử khoảng cách DTW phân biệt rõ ràng giữa các mẫu ký hiệu thật', () => {
-    const dataset = getRealVslDataset();
+  it('Kiểm thử khoảng cách DTW phân biệt rõ ràng giữa các mẫu ký hiệu thật', async () => {
+    const dataset = await getRealVslDataset();
     const diaChiBac = dataset.find(s => s.label === 'dia_chi_bac');
     const khongCan = dataset.find(s => s.label === 'khong_can');
 

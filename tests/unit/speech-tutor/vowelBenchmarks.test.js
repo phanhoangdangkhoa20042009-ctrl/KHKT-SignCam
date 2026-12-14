@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { PronunciationScorer, VOWEL_BENCHMARKS } from '@/domains/speech-tutor/pitchScorer.js';
+import { PronunciationScorer, VOWEL_BENCHMARKS } from '@/speechTutor/pitchScorer.js';
 
 describe('Vietnamese Vowel Benchmarks & Pronunciation Scorer (Full Phonetic Spectrum)', () => {
   const expectedVowels = ['A', 'Ă', 'Â', 'O', 'Ô', 'Ơ', 'U', 'Ư', 'E', 'Ê', 'I', 'IA', 'UA', 'ƯA'];

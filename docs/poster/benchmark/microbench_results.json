@@ -1,0 +1,102 @@
+{
+  "environment": {
+    "os": "Windows_NT 10.0.26300 (x64)",
+    "cpu": "AMD Ryzen 5 7535HS with Radeon Graphics (12 luồng)",
+    "nodeVersion": "v24.22.1",
+    "measurementCondition": "đo cục bộ trên PC — không phải điện thoại thực địa",
+    "timestamp": "2026-12-14T05:46:05.789Z"
+  },
+  "datasetContext": {
+    "sampleCount": 465,
+    "classCount": 93,
+    "clusterCount": 7,
+    "sequenceShape": "162 x 35"
+  },
+  "frameBudget60FpsMs": 16.6667,
+  "stages": [
+    {
+      "id": "smoothing",
+      "labelVi": "Làm mượt tọa độ 21 khớp bàn tay",
+      "iterations": 1500,
+      "meanMs": 0.0081,
+      "p50Ms": 0.0056,
+      "p95Ms": 0.0176,
+      "minMs": 0.0023,
+      "maxMs": 0.2911,
+      "totalFrameBudgetPct": 0.0488
+    },
+    {
+      "id": "pov_features",
+      "labelVi": "Trích xuất đặc trưng góc nhìn thứ nhất (162 chiều)",
+      "iterations": 1500,
+      "meanMs": 0.0053,
+      "p50Ms": 0.0018,
+      "p95Ms": 0.0039,
+      "minMs": 0.0005,
+      "maxMs": 4.3672,
+      "totalFrameBudgetPct": 0.0321
+    },
+    {
+      "id": "observer_features",
+      "labelVi": "Trích xuất đặc trưng quan sát đối diện (162 chiều)",
+      "iterations": 1500,
+      "meanMs": 0.0017,
+      "p50Ms": 0.001,
+      "p95Ms": 0.0042,
+      "minMs": 0.0005,
+      "maxMs": 0.0551,
+      "totalFrameBudgetPct": 0.0102
+    },
+    {
+      "id": "static_segment_resample",
+      "labelVi": "Nhận diện tĩnh, phân đoạn động học & chuẩn hóa 35 bước",
+      "iterations": 1000,
+      "meanMs": 0.0363,
+      "p50Ms": 0.0316,
+      "p95Ms": 0.0732,
+      "minMs": 0.0162,
+      "maxMs": 1.3845,
+      "totalFrameBudgetPct": 0.218
+    },
+    {
+      "id": "dtw_predict",
+      "labelVi": "Phân loại chuỗi cử chỉ DTW phân cấp (Sakoe-Chiba)",
+      "iterations": 600,
+      "meanMs": 1.7124,
+      "p50Ms": 1.4508,
+      "p95Ms": 3.3926,
+      "minMs": 0.5632,
+      "maxMs": 18.4618,
+      "totalFrameBudgetPct": 10.2743
+    },
+    {
+      "id": "sentence_assembly",
+      "labelVi": "Ghép câu tiếng Việt tự nhiên từ chuỗi từ khóa",
+      "iterations": 1500,
+      "meanMs": 0.0126,
+      "p50Ms": 0.0069,
+      "p95Ms": 0.0253,
+      "minMs": 0.001,
+      "maxMs": 1.3665,
+      "totalFrameBudgetPct": 0.0755
+    },
+    {
+      "id": "avatar_motion_constraints",
+      "labelVi": "Nội suy quỹ đạo & ràng buộc sinh cơ học cánh tay 3D",
+      "iterations": 1000,
+      "meanMs": 0.0628,
+      "p50Ms": 0.0525,
+      "p95Ms": 0.1221,
+      "minMs": 0.0247,
+      "maxMs": 1.0098,
+      "totalFrameBudgetPct": 0.3766
+    }
+  ],
+  "totalEndToEndMs": 1.8392,
+  "summary": {
+    "totalMeanMs": 1.8392,
+    "totalP50Ms": 1.5502,
+    "totalP95Ms": 3.6389,
+    "totalFrameBudgetPct": 11.0352
+  }
+}

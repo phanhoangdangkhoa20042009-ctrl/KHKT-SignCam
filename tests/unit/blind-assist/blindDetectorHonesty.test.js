@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { InfraredObjectDetector, OBJECT_LABELS_VN } from '@/domains/blind-assist/detector/InfraredObjectDetector.js';
+import { InfraredObjectDetector, OBJECT_LABELS_VN } from '@/blind/detector/InfraredObjectDetector.js';
 const SIMULATED_20 = ['bottle','cup','phone','chair','table','person','keys','wallet','backpack','cane','glasses','laptop','spoon','bowl','plate','door','stairs','watch','remote','medicine'];
 const COCO_80 = ['person','bicycle','car','motorcycle','airplane','bus','train','truck','boat','traffic light','fire hydrant','stop sign','parking meter','bench','bird','cat','dog','horse','sheep','cow','elephant','bear','zebra','giraffe','backpack','umbrella','handbag','tie','suitcase','frisbee','skis','snowboard','sports ball','kite','baseball bat','baseball glove','skateboard','surfboard','tennis racket','bottle','wine glass','cup','fork','knife','spoon','bowl','banana','apple','sandwich','orange','broccoli','carrot','hot dog','pizza','donut','cake','chair','couch','potted plant','bed','dining table','toilet','tv','laptop','mouse','remote','keyboard','cell phone','microwave','oven','toaster','sink','refrigerator','book','clock','vase','scissors','teddy bear','hair drier','toothbrush'];
 const alias = { phone: 'cell phone', table: 'dining table' };
@@ -28,7 +28,7 @@ describe('Blind detector honesty - Phase 5', () => {
     expect(COCO_80.includes('door')).toBe(false);
   });
   it('0 blip = UNKNOWN, khong phai SAFE', () => {
-    const mob = readFileSync('src/domains/blind-assist/mobilityAssistant.js', 'utf8');
+    const mob = readFileSync('src/blind/mobilityAssistant.js', 'utf8');
     expect(mob).toContain('UNKNOWN');
     expect(mob).toContain('this.isSimulated = true');
     expect(mob).toContain('this.radarObstacles = []');

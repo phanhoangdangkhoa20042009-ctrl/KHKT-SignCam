@@ -1,0 +1,103 @@
+{
+  "pageSlug": "pov-avatar",
+  "pagePath": "/app/robot-avatar",
+  "pageLabel": "pov-avatar",
+  "viewportId": "1280x800",
+  "width": 1280,
+  "height": 800,
+  "isMobile": false,
+  "overflow": {
+    "hasOverflow": false,
+    "viewportWidth": 1280,
+    "scrollWidth": 1280,
+    "innerWidth": 1280,
+    "zoomedOut": false,
+    "overflowPx": 0,
+    "bodyScrollWidth": 1280,
+    "offenders": []
+  },
+  "overlap": {
+    "count": 0,
+    "items": [],
+    "bottomClearanceCount": 0,
+    "overlayIntendedElements": []
+  },
+  "occluded": {
+    "count": 0,
+    "items": []
+  },
+  "smallTouch": {
+    "applicable": false,
+    "count": 0,
+    "items": [],
+    "blindPrimaryUnder56": [],
+    "tightSpacingCount": 0,
+    "tightSpacingSamples": []
+  },
+  "smallFont": {
+    "count": 5,
+    "items": [
+      {
+        "selector": "#sidebarNav > div.nav-group-header:nth-of-type(1)",
+        "fontSizePx": 10.4,
+        "text": "DỊCH & AVATAR"
+      },
+      {
+        "selector": "#sidebarNav > div.nav-group-header:nth-of-type(2)",
+        "fontSizePx": 10.4,
+        "text": "HỌC & LUYỆN"
+      },
+      {
+        "selector": "#sidebarNav > div.nav-group-header:nth-of-type(3)",
+        "fontSizePx": 10.4,
+        "text": "TRỢ NĂNG"
+      },
+      {
+        "selector": "#sidebarNav > div.nav-group-header:nth-of-type(4)",
+        "fontSizePx": 10.4,
+        "text": "HỆ THỐNG"
+      },
+      {
+        "selector": "span.nav-subtext:nth-of-type(2)",
+        "fontSizePx": 11.52,
+        "text": "Ký Hiệu ↔ Giọng Nói"
+      }
+    ],
+    "bodyFontSizePx": 16,
+    "bodyBelow14": false,
+    "subtitlesBelow18": []
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\desktop-1280x800-current\\pov-avatar.png",
+  "desktopDiff": {
+    "baselinePath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\baselines\\desktop-1280x800\\pov-avatar.png",
+    "currentPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\desktop-1280x800-current\\pov-avatar.png",
+    "baselineFound": true,
+    "dimensionMismatch": false,
+    "width": 1280,
+    "height": 800,
+    "totalPixels": 1024000,
+    "diffPixels": 44,
+    "diffPixelRatio": 0.00004,
+    "rawDiffPixels": 5834,
+    "rawDiffPixelRatio": 0.0057,
+    "maskedRegions": [
+      {
+        "label": "#heroAvatarCanvas",
+        "x": 298,
+        "y": 214,
+        "width": 934,
+        "height": 496
+      },
+      {
+        "label": "#appToast",
+        "x": 416,
+        "y": 68,
+        "width": 452,
+        "height": 62
+      }
+    ],
+    "channelThreshold": 16
+  }
+}

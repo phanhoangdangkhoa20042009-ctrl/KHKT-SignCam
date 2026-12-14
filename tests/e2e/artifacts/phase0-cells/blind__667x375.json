@@ -1,0 +1,474 @@
+{
+  "pageSlug": "blind",
+  "pagePath": "/app/dan-duong-khiem-thi",
+  "pageLabel": "blind",
+  "viewportId": "667x375",
+  "width": 667,
+  "height": 375,
+  "isMobile": true,
+  "overflow": {
+    "hasOverflow": false,
+    "scrollWidth": 667,
+    "innerWidth": 667,
+    "overflowPx": 0,
+    "bodyScrollWidth": 667,
+    "offenders": []
+  },
+  "overlap": {
+    "count": 3,
+    "items": [
+      {
+        "selectorA": "input#inputBlindGeminiApiKey",
+        "selectorB": "input#inputTargetObject",
+        "areaPx2": 3464,
+        "rectA": {
+          "x": 45,
+          "y": 1713,
+          "w": 448,
+          "h": 44
+        },
+        "rectB": {
+          "x": 32,
+          "y": 1749,
+          "w": 471,
+          "h": 40
+        },
+        "posA": "static",
+        "posB": "static"
+      },
+      {
+        "selectorA": "button#btnBlindSaveGeminiApiKey",
+        "selectorB": "button#btnStartFindObject",
+        "areaPx2": 856,
+        "rectA": {
+          "x": 501,
+          "y": 1713,
+          "w": 120,
+          "h": 44
+        },
+        "rectB": {
+          "x": 511,
+          "y": 1749,
+          "w": 124,
+          "h": 40
+        },
+        "posA": "static",
+        "posB": "static"
+      },
+      {
+        "selectorA": "button#btnBlindSaveGeminiApiKey",
+        "selectorB": "input#inputTargetObject",
+        "areaPx2": 13,
+        "rectA": {
+          "x": 501,
+          "y": 1713,
+          "w": 120,
+          "h": 44
+        },
+        "rectB": {
+          "x": 32,
+          "y": 1749,
+          "w": 471,
+          "h": 40
+        },
+        "posA": "static",
+        "posB": "static"
+      }
+    ],
+    "overlayIntendedElements": []
+  },
+  "occluded": {
+    "count": 0,
+    "items": []
+  },
+  "smallTouch": {
+    "applicable": true,
+    "count": 18,
+    "items": [
+      {
+        "selector": "button#btnBlindViewCamera",
+        "width": 149.1,
+        "height": 28.2,
+        "text": "videocam Camera Tracking"
+      },
+      {
+        "selector": "button#btnBlindViewRadar",
+        "width": 111.8,
+        "height": 28.2,
+        "text": "radar Radar 180°"
+      },
+      {
+        "selector": "button#btnBlindViewSplit",
+        "width": 98.1,
+        "height": 28.2,
+        "text": "splitscreen Xem Kép"
+      },
+      {
+        "selector": "button#btnBlindDayMode",
+        "width": 78.6,
+        "height": 29.2,
+        "text": "wb_sunny Ngày"
+      },
+      {
+        "selector": "button#btnBlindNightMode",
+        "width": 117.3,
+        "height": 29.2,
+        "text": "nightlight Đêm (NoIR)"
+      },
+      {
+        "selector": "button#btnBlindSosAlarm",
+        "width": 109.2,
+        "height": 34.2,
+        "text": "sos Còi SOS"
+      },
+      {
+        "selector": "button#btnOpenSettings",
+        "width": 36,
+        "height": 36,
+        "text": "settings"
+      },
+      {
+        "selector": "button#btnMobileMenuToggle",
+        "width": 38,
+        "height": 38,
+        "text": "menu"
+      },
+      {
+        "selector": "button.phrase-chip-btn.finder-quick-chip:nth-of-type(1)",
+        "width": 110.6,
+        "height": 38,
+        "text": "🍾 Chai nước"
+      },
+      {
+        "selector": "button.phrase-chip-btn.finder-quick-chip:nth-of-type(2)",
+        "width": 108,
+        "height": 38,
+        "text": "📱 Điện thoại"
+      },
+      {
+        "selector": "button.phrase-chip-btn.finder-quick-chip:nth-of-type(3)",
+        "width": 81.7,
+        "height": 38,
+        "text": "☕ Cái ly"
+      },
+      {
+        "selector": "button.phrase-chip-btn.finder-quick-chip:nth-of-type(4)",
+        "width": 107.4,
+        "height": 38,
+        "text": "🔑 Chìa khóa"
+      },
+      {
+        "selector": "button.phrase-chip-btn.finder-quick-chip:nth-of-type(5)",
+        "width": 102,
+        "height": 38,
+        "text": "🪑 Ghế ngồi"
+      },
+      {
+        "selector": "button.phrase-chip-btn.finder-quick-chip:nth-of-type(6)",
+        "width": 105.4,
+        "height": 38,
+        "text": "🚪 Cánh cửa"
+      },
+      {
+        "selector": "button#btnNextBlindLesson2",
+        "width": 102.2,
+        "height": 38,
+        "text": "Bài tiếp theo"
+      },
+      {
+        "selector": "button#btnSpeakLesson2",
+        "width": 602.2,
+        "height": 38,
+        "text": "volume_up Nghe Hướng Dẫn Ký Hiệu"
+      },
+      {
+        "selector": "input#inputTargetObject",
+        "width": 470.5,
+        "height": 39.6,
+        "text": "Nhập tên đồ vật cần tìm kiếm"
+      },
+      {
+        "selector": "button#btnStartFindObject",
+        "width": 123.7,
+        "height": 39.6,
+        "text": "mic Tìm Ngay"
+      }
+    ],
+    "blindPrimaryUnder56": [
+      {
+        "selector": "button#btnBlindThreeZoneScan",
+        "width": 135.6,
+        "height": 44,
+        "text": "🧭 Quét 3 hướng"
+      },
+      {
+        "selector": "button#btnBlindSosAlarm",
+        "width": 109.2,
+        "height": 34.2,
+        "text": "sos Còi SOS"
+      },
+      {
+        "selector": "button#btnBlindGeminiLive",
+        "width": 602.2,
+        "height": 48,
+        "text": "🔍 Tìm Đồ Thông Minh"
+      },
+      {
+        "selector": "button#btnBlindLiveTargetSubmit",
+        "width": 99.3,
+        "height": 44,
+        "text": "Xác nhận"
+      },
+      {
+        "selector": "button#btnStartFindObject",
+        "width": 123.7,
+        "height": 39.6,
+        "text": "mic Tìm Ngay"
+      },
+      {
+        "selector": "button#btnSpeakLesson2",
+        "width": 602.2,
+        "height": 38,
+        "text": "volume_up Nghe Hướng Dẫn Ký Hiệu"
+      }
+    ],
+    "tightSpacingCount": 13,
+    "tightSpacingSamples": [
+      {
+        "selectorA": "button#btnBlindEnvStreet",
+        "selectorB": "button#btnBlindEnvHome",
+        "gapPx": 6.4,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "button#btnBlindEnvStreet",
+        "selectorB": "button#btnBlindThreeZoneScan",
+        "gapPx": 6.4,
+        "axis": "vertical"
+      },
+      {
+        "selectorA": "button#btnBlindEnvHome",
+        "selectorB": "button#btnBlindEnvPublic",
+        "gapPx": 6.4,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "button#btnBlindEnvHome",
+        "selectorB": "button#btnBlindThreeZoneScan",
+        "gapPx": 6.4,
+        "axis": "vertical"
+      },
+      {
+        "selectorA": "button#btnBlindEnvPublic",
+        "selectorB": "button#btnBlindEnvQuiet",
+        "gapPx": 6.4,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "button#btnBlindEnvQuiet",
+        "selectorB": "button#btnBlindEnvVoice",
+        "gapPx": 6.4,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "button#btnBlindViewCamera",
+        "selectorB": "button#btnBlindViewRadar",
+        "gapPx": 3,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "button#btnBlindViewRadar",
+        "selectorB": "button#btnBlindViewSplit",
+        "gapPx": 3,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "button.phrase-chip-btn.finder-quick-chip:nth-of-type(1)",
+        "selectorB": "button.phrase-chip-btn.finder-quick-chip:nth-of-type(2)",
+        "gapPx": 5.6,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "button.phrase-chip-btn.finder-quick-chip:nth-of-type(1)",
+        "selectorB": "button.phrase-chip-btn.finder-quick-chip:nth-of-type(6)",
+        "gapPx": 5.6,
+        "axis": "vertical"
+      },
+      {
+        "selectorA": "button.phrase-chip-btn.finder-quick-chip:nth-of-type(2)",
+        "selectorB": "button.phrase-chip-btn.finder-quick-chip:nth-of-type(3)",
+        "gapPx": 5.6,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "button.phrase-chip-btn.finder-quick-chip:nth-of-type(3)",
+        "selectorB": "button.phrase-chip-btn.finder-quick-chip:nth-of-type(4)",
+        "gapPx": 5.6,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "button.phrase-chip-btn.finder-quick-chip:nth-of-type(4)",
+        "selectorB": "button.phrase-chip-btn.finder-quick-chip:nth-of-type(5)",
+        "gapPx": 5.6,
+        "axis": "horizontal"
+      }
+    ]
+  },
+  "smallFont": {
+    "count": 27,
+    "items": [
+      {
+        "selector": "span.mobile-nav-label",
+        "fontSizePx": 10.24,
+        "text": "Dịch POV"
+      },
+      {
+        "selector": "#btnMobileMenuMore > span.mobile-nav-label",
+        "fontSizePx": 10.24,
+        "text": "Thêm"
+      },
+      {
+        "selector": "span.mobile-nav-badge-hot:nth-of-type(2)",
+        "fontSizePx": 10.4,
+        "text": "🔥"
+      },
+      {
+        "selector": "div:nth-of-type(2)",
+        "fontSizePx": 10.88,
+        "text": "Model: EfficientDet Lite0 (score ≥ 0.40) • Vi"
+      },
+      {
+        "selector": "#blindVisionStatusBadge > span:nth-of-type(2)",
+        "fontSizePx": 10.88,
+        "text": "AI Tracking: Đang Nhận Diện Đồ Vật & Người"
+      },
+      {
+        "selector": "#blindDetectedCountBadge > span:nth-of-type(2)",
+        "fontSizePx": 10.88,
+        "text": "Đang theo dõi:"
+      },
+      {
+        "selector": "strong#blindTrackedCountText",
+        "fontSizePx": 10.88,
+        "text": "Mô phỏng — 0 đồ vật thật"
+      },
+      {
+        "selector": "div#safetyLevelBadge",
+        "fontSizePx": 10.88,
+        "text": "MÔ PHỎNG — CHƯA CÓ DỮ LIỆU THẬT"
+      },
+      {
+        "selector": "span#blindNearestObjectLabel",
+        "fontSizePx": 11.2,
+        "text": "Gần nhất: --"
+      },
+      {
+        "selector": "span",
+        "fontSizePx": 11.2,
+        "text": "Opt-in · Mặc định tắt"
+      },
+      {
+        "selector": "span#fpsMeter",
+        "fontSizePx": 11.52,
+        "text": "23 FPS"
+      },
+      {
+        "selector": "div:nth-of-type(1)",
+        "fontSizePx": 11.52,
+        "text": "Quét 180° mặt đường phía trước, cảnh báo bậc "
+      },
+      {
+        "selector": "div:nth-of-type(2)",
+        "fontSizePx": 11.52,
+        "text": "Bật camera và cấp quyền để nhận diện thật. Kh"
+      },
+      {
+        "selector": "code:nth-of-type(1)",
+        "fontSizePx": 11.52,
+        "text": "AIza..."
+      },
+      {
+        "selector": "code:nth-of-type(2)",
+        "fontSizePx": 11.52,
+        "text": "AQ."
+      },
+      {
+        "selector": "code:nth-of-type(3)",
+        "fontSizePx": 11.52,
+        "text": "localStorage"
+      },
+      {
+        "selector": "span#blindFocusModeBadge",
+        "fontSizePx": 11.68,
+        "text": "🧭 Dẫn đường bình thường"
+      },
+      {
+        "selector": "span#blindPowerSaveBadge",
+        "fontSizePx": 11.68,
+        "text": "⚡ Quét chủ động"
+      },
+      {
+        "selector": "#blindActiveDetectorsList > span.blind-detector-chip.is-enabled[role=\"listitem\"]:nth-of-type(1)",
+        "fontSizePx": 11.68,
+        "text": "● Vật cản: BẬT"
+      },
+      {
+        "selector": "#blindActiveDetectorsList > span.blind-detector-chip.is-enabled[role=\"listitem\"]:nth-of-type(2)",
+        "fontSizePx": 11.68,
+        "text": "● Qua đường: BẬT"
+      },
+      {
+        "selector": "#blindActiveDetectorsList > span.blind-detector-chip.is-enabled[role=\"listitem\"]:nth-of-type(3)",
+        "fontSizePx": 11.68,
+        "text": "● Biển báo: BẬT"
+      },
+      {
+        "selector": "#blindActiveDetectorsList > span.blind-detector-chip.is-enabled[role=\"listitem\"]:nth-of-type(4)",
+        "fontSizePx": 11.68,
+        "text": "● Chống lao tới: BẬT"
+      },
+      {
+        "selector": "#blindActiveDetectorsList > span.blind-detector-chip.is-disabled[role=\"listitem\"]:nth-of-type(5)",
+        "fontSizePx": 11.68,
+        "text": "○ Tìm đồ: TẮT"
+      },
+      {
+        "selector": "span#blindVoiceSyncBadge",
+        "fontSizePx": 11.68,
+        "text": "🔊 1 giọng Tiếng Việt đồng nhất"
+      },
+      {
+        "selector": "button#btnBlindViewCamera",
+        "fontSizePx": 11.84,
+        "text": "Camera Tracking"
+      },
+      {
+        "selector": "button#btnBlindViewRadar",
+        "fontSizePx": 11.84,
+        "text": "Radar 180°"
+      },
+      {
+        "selector": "button#btnBlindViewSplit",
+        "fontSizePx": 11.84,
+        "text": "Xem Kép"
+      }
+    ],
+    "bodyFontSizePx": 16,
+    "bodyBelow14": false,
+    "subtitlesBelow18": [
+      {
+        "selector": "div#blindVoiceTranscript",
+        "fontSizePx": 12.8,
+        "text": "Đang ở chế độ mô phỏng — chưa có dữ liệu camera th"
+      },
+      {
+        "selector": "div#blindGeminiLiveTranscript",
+        "fontSizePx": 12.48,
+        "text": "Chế độ đám mây mặc định TẮT. Chỉ khi bạn bấm bắt đ"
+      }
+    ]
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\phase0-mobile\\667x375\\blind.png"
+}

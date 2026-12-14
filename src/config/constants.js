@@ -15,8 +15,8 @@ export const PATHS = {
 };
 
 export const RESOLUTION = {
-  PROCESS_WIDTH: 256,
-  PROCESS_HEIGHT: 192,
+  PROCESS_WIDTH: 480,
+  PROCESS_HEIGHT: 360,
   TARGET_FPS: 60
 };
 

@@ -1,0 +1,78 @@
+{
+  "pageSlug": "landing",
+  "pagePath": "/",
+  "pageLabel": "Landing (/)",
+  "viewportId": "1280x800",
+  "width": 1280,
+  "height": 800,
+  "isMobile": false,
+  "overflow": {
+    "hasOverflow": false,
+    "viewportWidth": 1280,
+    "scrollWidth": 1280,
+    "innerWidth": 1280,
+    "zoomedOut": false,
+    "overflowPx": 0,
+    "bodyScrollWidth": 1280,
+    "offenders": []
+  },
+  "overlap": {
+    "count": 0,
+    "items": [],
+    "bottomClearanceCount": 0,
+    "overlayIntendedElements": []
+  },
+  "occluded": {
+    "count": 0,
+    "items": []
+  },
+  "smallTouch": {
+    "applicable": false,
+    "count": 0,
+    "items": [],
+    "blindPrimaryUnder56": [],
+    "tightSpacingCount": 0,
+    "tightSpacingSamples": []
+  },
+  "smallFont": {
+    "count": 3,
+    "items": [
+      {
+        "selector": "div.nav-brand-sub:nth-of-type(2)",
+        "fontSizePx": 11.2,
+        "text": "DỰ ÁN KHOA HỌC KỸ THUẬT (KHKT)"
+      },
+      {
+        "selector": "div.meter-tag:nth-of-type(1)",
+        "fontSizePx": 11.52,
+        "text": "Tốc Độ Suy Luận"
+      },
+      {
+        "selector": "#hwImgWrap > div.hw-img-hint",
+        "fontSizePx": 11.52,
+        "text": "Chạm phóng to"
+      }
+    ],
+    "bodyFontSizePx": 16,
+    "bodyBelow14": false,
+    "subtitlesBelow18": []
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\desktop-1280x800-current\\landing.png",
+  "desktopDiff": {
+    "baselinePath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\baselines\\desktop-1280x800\\landing.png",
+    "currentPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\desktop-1280x800-current\\landing.png",
+    "baselineFound": true,
+    "dimensionMismatch": false,
+    "width": 1280,
+    "height": 800,
+    "totalPixels": 1024000,
+    "diffPixels": 0,
+    "diffPixelRatio": 0,
+    "rawDiffPixels": 0,
+    "rawDiffPixelRatio": 0,
+    "maskedRegions": [],
+    "channelThreshold": 16
+  }
+}

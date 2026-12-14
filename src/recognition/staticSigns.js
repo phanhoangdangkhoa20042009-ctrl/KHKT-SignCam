@@ -30,7 +30,8 @@ export function detectStaticSign(handPoints) {
   const indexMiddleDist = dist3D(handPoints[8], handPoints[12]) / palmScale;
 
   // 0. Open Hand / Xin chào: Bàn tay giơ cao, các ngón tay hướng lên trên và xòe thẳng (tư thế vẫy chào)
-  const isUpright = handPoints[12].y < wrist.y - 0.10 && handPoints[8].y < wrist.y - 0.08;
+  // Chuẩn hóa ngưỡng độ cao ngón tay theo palmScale để bất biến khoảng cách camera
+  const isUpright = handPoints[12].y < wrist.y - 0.9 * palmScale && handPoints[8].y < wrist.y - 0.75 * palmScale;
   const isElevated = wrist.y < 0.78; // Không nằm ở đáy màn hình
   if (isUpright && isElevated && thumbTipDist > 0.95 && indexTipDist > 1.15 && middleTipDist > 1.20 && ringTipDist > 1.10 && pinkyTipDist > 0.95 && thumbIndexDist > 0.45) {
     return {
@@ -59,9 +60,10 @@ export function detectStaticSign(handPoints) {
     };
   }
 
-  // 2. Thumbs Up / Đồng ý: Ngón cái giơ lên cao, 4 ngón còn lại nắm gập sát lòng bàn tay
-  // Kiểm tra ngón cái mở ra và cao hơn các khớp gốc ngón tay
-  const isThumbHigher = handPoints[4].y < handPoints[3].y && handPoints[4].y < handPoints[2].y;
+  // 2. Thumbs Up / Đồng ý: Ngón cái giơ lên cao hẳn trên nắm tay (tránh nhầm với chữ A đặt ngón cái ngang cạnh ngón trỏ)
+  const isThumbHigher = handPoints[4].y < handPoints[3].y
+    && handPoints[4].y < handPoints[2].y
+    && handPoints[4].y < handPoints[5].y - 0.35 * palmScale;
   const areFingersFolded = indexTipDist < 1.15 && middleTipDist < 1.15 && ringTipDist < 1.15 && pinkyTipDist < 1.15;
   if (isThumbHigher && thumbTipDist > 1.05 && areFingersFolded) {
     return {

@@ -13,7 +13,7 @@ export class GeminiConfig {
    * @param {number} [options.rpmLimit=30] - Giới hạn số request mỗi phút (RPM)
    */
   constructor(options = {}) {
-    // Tìm API key từ options, process.env hoặc import.meta.env
+    // Tìm API key từ options hoặc biến môi trường server-side (process.env)
     this.apiKey = options.apiKey || this._resolveApiKey();
     this.model = options.model || 'gemini-2.5-flash';
     this.timeoutMs = options.timeoutMs ?? 25000;
@@ -35,10 +35,6 @@ export class GeminiConfig {
       if (process.env.GEMINI_API_KEY) return process.env.GEMINI_API_KEY;
       if (process.env.VITE_GEMINI_API_KEY) return process.env.VITE_GEMINI_API_KEY;
       if (process.env.GOOGLE_API_KEY) return process.env.GOOGLE_API_KEY;
-    }
-    // Hỗ trợ browser / Vite environment
-    if (typeof window !== 'undefined' && window.__GEMINI_API_KEY__) {
-      return window.__GEMINI_API_KEY__;
     }
     return '';
   }

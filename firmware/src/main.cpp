@@ -41,6 +41,7 @@
 
 #include <Arduino.h>
 #include <WiFi.h>
+#include <Preferences.h>
 #include <SPI.h>
 #include <Adafruit_GFX.h>
 #include <Adafruit_ST7735.h>
@@ -58,14 +59,22 @@ extern "C" void esp_brownout_init(void) {
   // Rỗng: Triệt tiêu hoàn toàn BOD ngay từ giai đoạn khởi động hệ thống
 }
 
-// === BASELINE CONFIRMED WORKING 2026-11-19 ===
-// TFT ST7735 OK + Loa MAX98357A OK + Mic INMP441 OK + Camera OV2640 OK
-// Xóa comment này = bạn đang sửa baseline đã xác thực, cẩn thận!
-#define FW_VERSION "2026-11-19-STABLE-ALL4"
+// === VSL v4 PHASE 5: MULTICORE FIX + TFT ROBOT STREAMING ===
+// Baseline confirmed 2026-11-19 (backup: firmware/backups/main_pre_tftbot_20261214.cpp)
+// TFT ST7735 + Loa MAX98357A + Mic INMP441 + Camera OV2640
+#define FW_VERSION "2026-12-14-VSL-V4-TFTBOT"
 
-// ======================= CẤU HÌNH WIFI =======================
+// ======================= CẤU HÌNH WIFI (AP + STA) =======================
 const char* AP_SSID = "SignCam-AI";
 const char* AP_PASS = "12345678";
+const char* WIFI_NVS_NAMESPACE = "signcam_wifi";
+const uint32_t WIFI_STA_CONNECT_TIMEOUT_MS = 6000;
+
+bool g_wifi_initialized = false;
+String g_sta_ssid = "";
+
+void drawTftStaIpAt(int16_t y, uint16_t color);
+void updateTftWifiStatus();
 
 // Đèn LED NeoPixel RGB trên bo mạch
 #define LED_PIN 48
@@ -83,10 +92,164 @@ void setLedColor(uint8_t r, uint8_t g, uint8_t b) {
 #define TFT_DC   38 // DC (A0)    - Hàng Dưới, lỗ 12
 #define TFT_RST  14 // RES (RST)  - Hàng Trên, lỗ 2
 
+// D4 Safety Default: Software SPI (0) confirmed safe with OV2640 DVP + Octal PSRAM.
+// Optional Hardware HSPI (1) on GPIO 21/47 @ 16MHz compile-tested and ready for 1 physical bench check.
+#ifndef TFT_USE_HW_HSPI
+#define TFT_USE_HW_HSPI 0
+#endif
+
+#if TFT_USE_HW_HSPI
+static SPIClass g_tft_spi(HSPI);
+Adafruit_ST7735 g_tft(&g_tft_spi, TFT_CS, TFT_DC, TFT_RST);
+#else
 // Sử dụng Software SPI 5 tham số chuẩn để độc lập hoàn toàn phần cứng (không chiếm dụng FSPI)
 Adafruit_ST7735 g_tft(TFT_CS, TFT_DC, TFT_MOSI, TFT_SCLK, TFT_RST);
+#endif
 bool g_tft_ready = false;
 uint8_t g_tft_rotation = 3; // Chế độ ngang lật 180 độ xuôi mắt nhìn
+
+// ======================= FREERTOS SYNCHRONIZATION & BOT STREAM STATE =======================
+// Core 0 (wifi_ws_task) owns ALL g_ws_server.* calls.
+// Core 1 (loop) owns ALL g_tft.* and I2S speaker calls.
+static SemaphoreHandle_t g_cam_mutex = NULL;
+static SemaphoreHandle_t g_cmd_mutex = NULL;
+static SemaphoreHandle_t g_bot_mutex = NULL;
+static SemaphoreHandle_t g_ws_ack_mutex = NULL;
+
+struct PendingCore1Commands {
+  bool has_disp;
+  char disp_text[128];
+  bool has_rot;
+  uint8_t rot_val;
+  bool has_botmode;
+  bool botmode_val;
+  bool has_beep;
+  bool has_led;
+  uint8_t led_r;
+  uint8_t led_g;
+  uint8_t led_b;
+};
+
+static PendingCore1Commands g_pending_cmds = {};
+
+struct PendingWsBotAck {
+  bool pending;
+  uint8_t client_num;
+  uint8_t frame_id;
+};
+
+static PendingWsBotAck g_pending_bot_ack = { false, 0, 0 };
+
+// TFT Robot Streaming constants (Y=0..97 robot 128x98, Y=98 divider, Y=99..127 subtitle)
+#define BOT_FB_WIDTH       128
+#define BOT_FB_HEIGHT       98
+#define BOT_DIVIDER_Y       98
+#define BOT_SUBTITLE_Y      99
+#define BOT_SUBTITLE_H      29
+#define BOT_FB_PIXELS      (BOT_FB_WIDTH * BOT_FB_HEIGHT)
+#define BOT_FB_BYTES       (BOT_FB_PIXELS * 2)
+#define BOT_PKT_MAGIC_0    0x53 // 'S'
+#define BOT_PKT_MAGIC_1    0x43 // 'C'
+#define BOT_PKT_HEADER_LEN 8
+#define BOT_FLAG_FINAL     0x01
+
+static uint16_t* g_bot_fb[2] = { NULL, NULL };
+static volatile bool g_bot_mode = false;           // Core 1 active TFT mode (default OFF)
+static volatile bool g_bot_mode_requested = false; // Desired mode (visible to Core 0 WStype_BIN)
+static uint8_t g_bot_write_idx = 0;
+static uint8_t g_bot_blit_idx = 1;
+static bool g_bot_blitting = false;
+static bool g_bot_frame_dirty = false;
+static uint8_t g_bot_dirty_ymin = 0;
+static uint8_t g_bot_dirty_ymax = BOT_FB_HEIGHT - 1;
+static uint8_t g_bot_frame_ymin = BOT_FB_HEIGHT;
+static uint8_t g_bot_frame_ymax = 0;
+static bool g_bot_has_strip_bounds = false;
+static uint8_t g_bot_cur_frame_id = 0;
+static bool g_bot_cur_frame_valid = false;
+static uint8_t g_bot_ready_frame_id = 0;
+static uint8_t g_bot_ws_client_num = 0;
+static uint32_t g_bot_rx_errors = 0;
+
+void initSyncPrimitives() {
+  if (!g_cam_mutex)    g_cam_mutex    = xSemaphoreCreateMutex();
+  if (!g_cmd_mutex)    g_cmd_mutex    = xSemaphoreCreateMutex();
+  if (!g_bot_mutex)    g_bot_mutex    = xSemaphoreCreateMutex();
+  if (!g_ws_ack_mutex) g_ws_ack_mutex = xSemaphoreCreateMutex();
+}
+
+bool initBotFrameBuffers() {
+  if (g_bot_fb[0] && g_bot_fb[1]) return true;
+  if (!g_bot_fb[0]) g_bot_fb[0] = (uint16_t*)ps_malloc(BOT_FB_BYTES);
+  if (!g_bot_fb[1]) g_bot_fb[1] = (uint16_t*)ps_malloc(BOT_FB_BYTES);
+  if (!g_bot_fb[0] || !g_bot_fb[1]) {
+    Serial.println("[BOT] ps_malloc failed for PSRAM double-buffer!");
+    return false;
+  }
+  memset(g_bot_fb[0], 0, BOT_FB_BYTES);
+  memset(g_bot_fb[1], 0, BOT_FB_BYTES);
+  Serial.printf("[BOT] PSRAM double-buffer allocated: 2 x %u bytes (%ux%u RGB565)\n",
+                (unsigned)BOT_FB_BYTES, (unsigned)BOT_FB_WIDTH, (unsigned)BOT_FB_HEIGHT);
+  return true;
+}
+
+void queuePendingDisplayText(const char* text) {
+  if (!text || !g_cmd_mutex) return;
+  if (xSemaphoreTake(g_cmd_mutex, pdMS_TO_TICKS(50)) == pdTRUE) {
+    strncpy(g_pending_cmds.disp_text, text, sizeof(g_pending_cmds.disp_text) - 1);
+    g_pending_cmds.disp_text[sizeof(g_pending_cmds.disp_text) - 1] = '\0';
+    g_pending_cmds.has_disp = true;
+    xSemaphoreGive(g_cmd_mutex);
+  }
+}
+
+void queuePendingRotation(uint8_t rot) {
+  if (!g_cmd_mutex) return;
+  if (xSemaphoreTake(g_cmd_mutex, pdMS_TO_TICKS(50)) == pdTRUE) {
+    g_pending_cmds.rot_val = (uint8_t)(rot & 0x03);
+    g_pending_cmds.has_rot = true;
+    xSemaphoreGive(g_cmd_mutex);
+  }
+}
+
+void queuePendingBotMode(bool enable) {
+  g_bot_mode_requested = enable;
+  if (!g_cmd_mutex) return;
+  if (xSemaphoreTake(g_cmd_mutex, pdMS_TO_TICKS(50)) == pdTRUE) {
+    g_pending_cmds.botmode_val = enable;
+    g_pending_cmds.has_botmode = true;
+    xSemaphoreGive(g_cmd_mutex);
+  }
+}
+
+void queuePendingBeep() {
+  if (!g_cmd_mutex) return;
+  if (xSemaphoreTake(g_cmd_mutex, pdMS_TO_TICKS(50)) == pdTRUE) {
+    g_pending_cmds.has_beep = true;
+    xSemaphoreGive(g_cmd_mutex);
+  }
+}
+
+void queuePendingLed(uint8_t r, uint8_t g, uint8_t b) {
+  if (!g_cmd_mutex) return;
+  if (xSemaphoreTake(g_cmd_mutex, pdMS_TO_TICKS(50)) == pdTRUE) {
+    g_pending_cmds.led_r = r;
+    g_pending_cmds.led_g = g;
+    g_pending_cmds.led_b = b;
+    g_pending_cmds.has_led = true;
+    xSemaphoreGive(g_cmd_mutex);
+  }
+}
+
+void queueWsBotAck(uint8_t client_num, uint8_t frame_id) {
+  if (!g_ws_ack_mutex) return;
+  if (xSemaphoreTake(g_ws_ack_mutex, pdMS_TO_TICKS(20)) == pdTRUE) {
+    g_pending_bot_ack.client_num = client_num;
+    g_pending_bot_ack.frame_id = frame_id;
+    g_pending_bot_ack.pending = true;
+    xSemaphoreGive(g_ws_ack_mutex);
+  }
+}
 
 // Khai báo trước biến âm lượng để hiển thị lên màn hình TFT
 volatile float g_speaker_vol = 0.30f; // Mặc định 30%, chỉ khi người dùng yêu cầu max loa mới mở full
@@ -95,9 +258,45 @@ void updateTftVolume(float vol) {
   // Tránh đè lên bus khi camera đang capture
 }
 
+void drawIdleTftScreen() {
+  if (TFT_CS >= 0) {
+    pinMode(TFT_CS, OUTPUT);
+    digitalWrite(TFT_CS, LOW);
+    delayMicroseconds(20);
+  }
+  g_tft.setRotation(g_tft_rotation);
+
+  // Xóa màn hình đen êm dịu, không gây sốc dòng nguồn
+  g_tft.fillScreen(ST77XX_BLACK);
+
+  // Hiển thị giao diện khởi động tối giản, tinh tế, không viền rườm rà
+  drawVietCentered(g_tft, 8, "SIGNCAM AI", 0x07FF, ST77XX_BLACK, 1);
+  g_tft.drawFastHLine(0, 22, 128, 0x31A6);
+  drawVietCentered(g_tft, 36, "[SẴN SÀNG]", ST77XX_GREEN, ST77XX_BLACK, 1);
+  drawVietCentered(g_tft, 62, "Đang quan sát", ST77XX_WHITE, ST77XX_BLACK, 1);
+  drawVietCentered(g_tft, 82, "Làm ký hiệu", ST77XX_YELLOW, ST77XX_BLACK, 2);
+  g_tft.drawFastHLine(0, 110, 128, 0x31A6);
+  drawVietCentered(g_tft, 114, "Hệ thống sẽ nói", 0xCE59, ST77XX_BLACK, 1);
+
+  // Nếu WiFi STA đã kết nối (ví dụ khi xoay màn hình lúc đang chạy), hiển thị thêm IP Hotspot không đè chữ Việt
+  if (g_wifi_initialized && WiFi.status() == WL_CONNECTED) {
+    drawTftStaIpAt(51, 0x07FF);
+  }
+
+  if (TFT_CS >= 0) {
+    delayMicroseconds(20);
+    digitalWrite(TFT_CS, HIGH);
+    pinMode(TFT_CS, INPUT_PULLUP);
+  }
+}
+
 void initTftDisplay(uint8_t rot = 3) {
   g_tft_rotation = rot;
+#if TFT_USE_HW_HSPI
+  Serial.printf("[TFT] Dang khoi tao man hinh TFT ST7735 1.44 inch (Hardware HSPI 16MHz, Rotation=%d)...\n", rot);
+#else
   Serial.printf("[TFT] Dang khoi tao man hinh TFT ST7735 1.44 inch (Software SPI 5 tham so, Rotation=%d)...\n", rot);
+#endif
 
   pinMode(TFT_RST, OUTPUT);
   digitalWrite(TFT_RST, HIGH);
@@ -116,8 +315,15 @@ void initTftDisplay(uint8_t rot = 3) {
   gpio_set_drive_capability((gpio_num_t)TFT_MOSI, GPIO_DRIVE_CAP_3);
   gpio_set_drive_capability((gpio_num_t)TFT_DC, GPIO_DRIVE_CAP_3);
 
+#if TFT_USE_HW_HSPI
+  g_tft_spi.begin(TFT_SCLK, -1, TFT_MOSI, TFT_CS);
+#endif
+
   // Khởi tạo ST7735 chuẩn 1.44" (Green Tab) với hướng ngang (Landscape lật 180°)
   g_tft.initR(INITR_144GREENTAB);
+#if TFT_USE_HW_HSPI
+  g_tft.setSPISpeed(16000000);
+#endif
   g_tft.setRotation(g_tft_rotation);
 
   // Tinh chỉnh thanh ghi Charge Pump nội của ST7735 chống sụp áp nguồn (Low-Voltage Tolerance)
@@ -127,23 +333,8 @@ void initTftDisplay(uint8_t rot = 3) {
   g_tft.sendCommand(0xC1, pw2, 1); // PWCTR2: Power Control 2
   const uint8_t vm1[] = { 0x3C, 0x38 };
   g_tft.sendCommand(0xC5, vm1, 2); // VMCTR1: VCOM Control 1
-  
-  // Xóa màn hình đen êm dịu, không gây sốc dòng nguồn
-  g_tft.fillScreen(ST77XX_BLACK);
 
-  // Hiển thị giao diện khởi động tối giản, tinh tế, không viền rườm rà
-  drawVietCentered(g_tft, 8, "SIGNCAM AI", 0x07FF, ST77XX_BLACK, 1);
-  g_tft.drawFastHLine(0, 22, 128, 0x31A6);
-  drawVietCentered(g_tft, 36, "[SẴN SÀNG]", ST77XX_GREEN, ST77XX_BLACK, 1);
-  drawVietCentered(g_tft, 62, "Đang quan sát", ST77XX_WHITE, ST77XX_BLACK, 1);
-  drawVietCentered(g_tft, 82, "Làm ký hiệu", ST77XX_YELLOW, ST77XX_BLACK, 2);
-  g_tft.drawFastHLine(0, 110, 128, 0x31A6);
-  drawVietCentered(g_tft, 114, "Hệ thống sẽ nói", 0xCE59, ST77XX_BLACK, 1);
-
-  if (TFT_CS >= 0) {
-    digitalWrite(TFT_CS, HIGH);
-    pinMode(TFT_CS, INPUT_PULLUP);
-  }
+  drawIdleTftScreen();
 
   g_tft_ready = true;
   Serial.println("✅ [TFT] Màn hình ST7735 khởi tạo THÀNH CÔNG và đã hiển thị GUI!");
@@ -166,8 +357,198 @@ struct TftWordTicker {
 
 static TftWordTicker g_tft_ticker = { "", {}, 0, 0, 0, false, false };
 
+// Cắt chuỗi UTF-8 theo số pixel tối đa ở size 1..2 trên ranh giới codepoint (không bao giờ cắt giữa ký tự tiếng Việt)
+static void truncateUtf8ToWidth(const char* src, char* dst, size_t dst_size, int16_t max_px, uint8_t size) {
+  if (!dst || dst_size == 0) return;
+  dst[0] = '\0';
+  if (!src) return;
+  const int16_t char_w = (int16_t)(8 * size);
+  int16_t used_px = 0;
+  size_t out_len = 0;
+  const char* p = src;
+  while (*p) {
+    const char* prev = p;
+    uint32_t cp = nextUtf8Char(p);
+    if (cp == 0) break;
+    size_t clen = (size_t)(p - prev);
+    if (used_px + char_w > max_px || out_len + clen >= dst_size) break;
+    memcpy(dst + out_len, prev, clen);
+    out_len += clen;
+    used_px += char_w;
+  }
+  dst[out_len] = '\0';
+}
+
+// Chỉ vẽ vùng phụ đề đáy Y=98..127 (Y=98 divider, Y=99..127 chữ Việt). TUYỆT ĐỐI không xóa Y=0..97!
+void renderTftBotSubtitle() {
+  if (!g_tft_ready) return;
+
+  if (TFT_CS >= 0) {
+    pinMode(TFT_CS, OUTPUT);
+    digitalWrite(TFT_CS, LOW);
+    delayMicroseconds(20);
+  }
+  g_tft.setRotation(g_tft_rotation);
+  g_tft.drawFastHLine(0, BOT_DIVIDER_Y, BOT_FB_WIDTH, 0x31A6);
+  g_tft.fillRect(0, BOT_SUBTITLE_Y, BOT_FB_WIDTH, BOT_SUBTITLE_H, ST77XX_BLACK);
+
+  if (!g_tft_ticker.is_active || g_tft_ticker.word_count == 0) {
+    drawVietCentered(g_tft, 108, "SignCam Robot", 0x07FF, ST77XX_BLACK, 1);
+  } else {
+    const char* full = g_tft_ticker.full_text;
+    int16_t full_w2 = getVietStringWidth(full, 2);
+    int16_t full_w1 = getVietStringWidth(full, 1);
+    if (full_w2 <= 124) {
+      // Câu ngắn (<= 7 ký tự): Size 2 rõ nét căn giữa trong Y=99..127 (y=101..124)
+      int16_t sx = max(2, (128 - full_w2) / 2);
+      drawVietString(g_tft, sx, 101, full, ST77XX_YELLOW, ST77XX_BLACK, 2);
+    } else if (full_w1 <= 124) {
+      // Câu vừa (<= 15 ký tự): Size 1 đầy đủ cả câu không cần nháy ticker (y=108..119)
+      int16_t sx = max(2, (128 - full_w1) / 2);
+      drawVietString(g_tft, sx, 108, full, ST77XX_YELLOW, ST77XX_BLACK, 1);
+    } else {
+      // Câu dài (> 15 ký tự): chạy từng từ tuần tự, ưu tiên Size 2 nếu vừa
+      const char* cur_word = g_tft_ticker.words[g_tft_ticker.current_idx];
+      int16_t w2 = getVietStringWidth(cur_word, 2);
+      if (w2 <= 124) {
+        int16_t sx = max(2, (128 - w2) / 2);
+        drawVietString(g_tft, sx, 101, cur_word, ST77XX_YELLOW, ST77XX_BLACK, 2);
+      } else {
+        char clipped[64];
+        truncateUtf8ToWidth(cur_word, clipped, sizeof(clipped), 124, 1);
+        int16_t cw = getVietStringWidth(clipped, 1);
+        int16_t sx = max(2, (128 - cw) / 2);
+        drawVietString(g_tft, sx, 108, clipped, ST77XX_YELLOW, ST77XX_BLACK, 1);
+      }
+    }
+  }
+
+  g_tft_ticker.dirty_full_redraw = false;
+
+  if (TFT_CS >= 0) {
+    delayMicroseconds(20);
+    digitalWrite(TFT_CS, HIGH);
+    pinMode(TFT_CS, INPUT_PULLUP);
+  }
+}
+
+void renderTftTickerFrame();
+
+// Chuyển đổi chế độ Bot Mode trên Core 1 (chủ sở hữu duy nhất của TFT)
+void applyBotModeTransition(bool enable) {
+  g_bot_mode_requested = enable;
+  if (!g_tft_ready) {
+    g_bot_mode = enable;
+    return;
+  }
+
+  if (enable) {
+    bool entering = !g_bot_mode;
+    g_bot_mode = true;
+    if (entering) {
+      if (TFT_CS >= 0) {
+        pinMode(TFT_CS, OUTPUT);
+        digitalWrite(TFT_CS, LOW);
+        delayMicroseconds(20);
+      }
+      g_tft.setRotation(g_tft_rotation);
+      g_tft.fillScreen(ST77XX_BLACK);
+      g_tft.drawFastHLine(0, BOT_DIVIDER_Y, BOT_FB_WIDTH, 0x31A6);
+      if (TFT_CS >= 0) {
+        delayMicroseconds(20);
+        digitalWrite(TFT_CS, HIGH);
+        pinMode(TFT_CS, INPUT_PULLUP);
+      }
+    }
+    renderTftBotSubtitle();
+    Serial.println("[BOT] TFT Bot Mode: ON (Y=0..97 robot 128x98, Y=98..127 subtitle)");
+  } else {
+    g_bot_mode = false;
+    if (g_bot_mutex && xSemaphoreTake(g_bot_mutex, pdMS_TO_TICKS(50)) == pdTRUE) {
+      g_bot_frame_dirty = false;
+      g_bot_cur_frame_valid = false;
+      if (g_bot_fb[0]) memset(g_bot_fb[0], 0, BOT_FB_BYTES);
+      if (g_bot_fb[1]) memset(g_bot_fb[1], 0, BOT_FB_BYTES);
+      xSemaphoreGive(g_bot_mutex);
+    }
+    if (g_tft_ticker.is_active && g_tft_ticker.word_count > 0) {
+      g_tft_ticker.dirty_full_redraw = true;
+      g_tft_ticker.current_idx = 0;
+      g_tft_ticker.last_step_ms = millis();
+      renderTftTickerFrame();
+    } else {
+      drawIdleTftScreen();
+    }
+    Serial.println("[BOT] TFT Bot Mode: OFF (restored Size 3 text screen)");
+  }
+}
+
+// Core 1: Blit khung hình robot RGB565 từ PSRAM double-buffer lên vùng Y=0..97, sau đó đẩy ACK về Core 0
+void processBotFrameBlit() {
+  if (!g_tft_ready || !g_bot_mode || !g_bot_mutex || !g_bot_fb[0] || !g_bot_fb[1]) return;
+
+  uint8_t read_idx = 0;
+  uint8_t frame_id = 0;
+  uint8_t client_num = 0;
+  uint8_t y_min = 0;
+  uint8_t y_max = BOT_FB_HEIGHT - 1;
+  bool should_blit = false;
+
+  if (xSemaphoreTake(g_bot_mutex, pdMS_TO_TICKS(10)) == pdTRUE) {
+    if (g_bot_frame_dirty) {
+      read_idx = g_bot_write_idx;
+      g_bot_blit_idx = read_idx;
+      g_bot_write_idx = (uint8_t)(1 - read_idx);
+      g_bot_blitting = true;
+      g_bot_frame_dirty = false;
+      frame_id = g_bot_ready_frame_id;
+      client_num = g_bot_ws_client_num;
+      y_min = g_bot_dirty_ymin;
+      y_max = g_bot_dirty_ymax;
+      should_blit = true;
+    }
+    xSemaphoreGive(g_bot_mutex);
+  }
+
+  if (!should_blit) return;
+
+  if (y_min >= BOT_FB_HEIGHT) y_min = 0;
+  if (y_max >= BOT_FB_HEIGHT) y_max = BOT_FB_HEIGHT - 1;
+  if (y_max < y_min) {
+    y_min = 0;
+    y_max = BOT_FB_HEIGHT - 1;
+  }
+  uint8_t blit_h = (uint8_t)(y_max - y_min + 1);
+
+  if (TFT_CS >= 0) {
+    pinMode(TFT_CS, OUTPUT);
+    digitalWrite(TFT_CS, LOW);
+    delayMicroseconds(20);
+  }
+  g_tft.setRotation(g_tft_rotation);
+  g_tft.drawRGBBitmap(0, y_min, g_bot_fb[read_idx] + ((size_t)y_min * BOT_FB_WIDTH), BOT_FB_WIDTH, blit_h);
+  if (TFT_CS >= 0) {
+    delayMicroseconds(20);
+    digitalWrite(TFT_CS, HIGH);
+    pinMode(TFT_CS, INPUT_PULLUP);
+  }
+
+  if (xSemaphoreTake(g_bot_mutex, pdMS_TO_TICKS(20)) == pdTRUE) {
+    g_bot_blitting = false;
+    xSemaphoreGive(g_bot_mutex);
+  }
+
+  queueWsBotAck(client_num, frame_id);
+}
+
 void renderTftTickerFrame() {
   if (!g_tft_ready || !g_tft_ticker.is_active || g_tft_ticker.word_count == 0) return;
+
+  // Khi Bot Mode đang bật: CHỈ cập nhật vùng phụ đề đáy Y=98..127, TUYỆT ĐỐI không xóa Y=0..97
+  if (g_bot_mode) {
+    renderTftBotSubtitle();
+    return;
+  }
 
   if (TFT_CS >= 0) {
     pinMode(TFT_CS, OUTPUT);
@@ -212,6 +593,7 @@ void renderTftTickerFrame() {
 
   // 3. Xóa vùng giữa (Zero-flicker: chỉ xóa Y=18..105, giữ nguyên header & footer)
   g_tft.fillRect(0, 18, 128, 87, ST77XX_BLACK);
+  drawTftStaIpAt(21, 0x07FF);
 
   // 4. Lấy từ hiện tại và hiển thị CỠ CHỮ KHỔNG LỒ (Size 3 hoặc Size 2 cho từ dài)
   const char* cur_word = g_tft_ticker.words[g_tft_ticker.current_idx];
@@ -280,6 +662,8 @@ void updateTftText(const char* title, const char* text) {
 // Bước tuần tự sang từ tiếp theo trong vòng lặp loop()
 void tickTftSequential() {
   if (!g_tft_ready || !g_tft_ticker.is_active || g_tft_ticker.word_count <= 1) return;
+  // Trong Bot Mode, nếu cả câu đã vừa trên 1 dòng Size 1/2 thì giữ nguyên để không chiếm bus SPI của robot
+  if (g_bot_mode && getVietStringWidth(g_tft_ticker.full_text, 1) <= 124) return;
   uint32_t now = millis();
   // Dừng 1800ms ở từ cuối câu; các từ giữa dừng 950ms
   uint32_t interval = (g_tft_ticker.current_idx == g_tft_ticker.word_count - 1) ? 1800 : 950;
@@ -288,6 +672,149 @@ void tickTftSequential() {
     g_tft_ticker.current_idx = (g_tft_ticker.current_idx + 1) % g_tft_ticker.word_count;
     renderTftTickerFrame();
   }
+}
+
+// Vẽ dòng "STA: <ip>" bằng font 6x8 (tối đa 21 ký tự/dòng, vừa khít màn 128px không đè chữ Việt)
+void drawTftStaIpAt(int16_t y, uint16_t color) {
+  if (!g_wifi_initialized || WiFi.status() != WL_CONNECTED) return;
+  char ip_line[32];
+  snprintf(ip_line, sizeof(ip_line), "STA: %s", WiFi.localIP().toString().c_str());
+  int16_t text_w = (int16_t)strlen(ip_line) * 6;
+  int16_t x = (128 > text_w) ? (128 - text_w) / 2 : 0;
+  g_tft.setTextSize(1);
+  g_tft.setTextWrap(false);
+  g_tft.setTextColor(color, ST77XX_BLACK);
+  g_tft.setCursor(x, y);
+  g_tft.print(ip_line);
+}
+
+// Cập nhật vùng hiển thị IP Hotspot trên TFT ST7735 (không làm vỡ layout Tiếng Việt hiện có)
+void updateTftWifiStatus() {
+  if (!g_tft_ready || g_bot_mode) return;
+
+  if (TFT_CS >= 0) {
+    pinMode(TFT_CS, OUTPUT);
+    digitalWrite(TFT_CS, LOW);
+    delayMicroseconds(20);
+  }
+  g_tft.setRotation(g_tft_rotation);
+
+  if (!g_tft_ticker.is_active) {
+    // Màn hình chờ: khe trống y=49..59 giữa "[SẴN SÀNG]" (y=36..47) và "Đang quan sát" (y=62..73)
+    g_tft.fillRect(0, 49, 128, 11, ST77XX_BLACK);
+    drawTftStaIpAt(51, 0x07FF);
+  } else {
+    // Màn hình ticker: khe trống y=20..29 giữa header (y=4..15) và từ cỡ lớn (y=43..78)
+    g_tft.fillRect(0, 20, 128, 10, ST77XX_BLACK);
+    drawTftStaIpAt(21, 0x07FF);
+  }
+
+  if (TFT_CS >= 0) {
+    delayMicroseconds(20);
+    digitalWrite(TFT_CS, HIGH);
+    pinMode(TFT_CS, INPUT_PULLUP);
+  }
+}
+
+// ======================= QUẢN LÝ WIFI AP + STA (HOTSPOT + NVS) =======================
+void loadSavedStaCredentials(String& out_ssid, String& out_pass) {
+  out_ssid = "";
+  out_pass = "";
+  Preferences prefs;
+  if (prefs.begin(WIFI_NVS_NAMESPACE, true)) {
+    out_ssid = prefs.getString("ssid", "");
+    out_pass = prefs.getString("pass", "");
+    prefs.end();
+  }
+}
+
+bool saveStaCredentials(const String& ssid, const String& pass) {
+  Preferences prefs;
+  if (!prefs.begin(WIFI_NVS_NAMESPACE, false)) return false;
+  prefs.putString("ssid", ssid);
+  prefs.putString("pass", pass);
+  prefs.end();
+  return true;
+}
+
+bool clearStaCredentials() {
+  Preferences prefs;
+  if (!prefs.begin(WIFI_NVS_NAMESPACE, false)) return false;
+  prefs.clear();
+  prefs.end();
+  return true;
+}
+
+void printWifiStatusLine() {
+  String sta_ip = (g_wifi_initialized && WiFi.status() == WL_CONNECTED)
+                    ? WiFi.localIP().toString()
+                    : String("0.0.0.0");
+  String ap_ip = g_wifi_initialized ? WiFi.softAPIP().toString() : String("192.168.4.1");
+  Serial.printf("STA_IP:%s|AP_IP:%s\n", sta_ip.c_str(), ap_ip.c_str());
+}
+
+bool connectWifiSta(const String& ssid, const String& pass, uint32_t timeout_ms = WIFI_STA_CONNECT_TIMEOUT_MS) {
+  if (!g_wifi_initialized || ssid.length() == 0) return false;
+
+  g_sta_ssid = ssid;
+  Serial.printf("[WIFI STA] Dang ket noi Hotspot: %s (toi da %ums)...\n", ssid.c_str(), (unsigned)timeout_ms);
+
+  WiFi.disconnect(false);
+  delay(50);
+  WiFi.setTxPower(WIFI_POWER_2dBm);
+  WiFi.setAutoReconnect(true);
+
+  if (pass.length() > 0) {
+    WiFi.begin(ssid.c_str(), pass.c_str());
+  } else {
+    WiFi.begin(ssid.c_str());
+  }
+
+  uint32_t start_ms = millis();
+  while (WiFi.status() != WL_CONNECTED && (millis() - start_ms) < timeout_ms) {
+    delay(100);
+    yield();
+  }
+
+  // Đảm bảo công suất phát luôn giữ mức 2dBm chống sụt áp nguồn 3.3V
+  WiFi.setTxPower(WIFI_POWER_2dBm);
+
+  if (WiFi.status() == WL_CONNECTED) {
+    Serial.printf("✅ [WIFI STA] Ket noi Hotspot THANH CONG! IP: %s\n", WiFi.localIP().toString().c_str());
+    updateTftWifiStatus();
+    return true;
+  }
+
+  // Quá thời gian chờ (<= 6 giây): ngắt quét STA để không treo boot và không làm gián đoạn SoftAP
+  WiFi.setAutoReconnect(false);
+  WiFi.disconnect(false);
+  Serial.printf("⚠️ [WIFI STA] Khong tim thay Hotspot '%s' sau %ums — duy tri SoftAP du phong.\n",
+                ssid.c_str(), (unsigned)timeout_ms);
+  updateTftWifiStatus();
+  return false;
+}
+
+void initWifiApSta() {
+  WiFi.persistent(false);
+  WiFi.mode(WIFI_AP_STA);
+  WiFi.setTxPower(WIFI_POWER_2dBm); // Giảm dòng đỉnh từ 350mA xuống <90mA, ray 3.3V phẳng tuyệt đối!
+  WiFi.softAPConfig(IPAddress(192, 168, 4, 1), IPAddress(192, 168, 4, 1), IPAddress(255, 255, 255, 0));
+  WiFi.softAP(AP_SSID, AP_PASS, 1, 0, 4);
+  g_wifi_initialized = true;
+
+  Serial.printf("\n[WIFI AP] Da phat mang du phong: %s\n", AP_SSID);
+  Serial.printf("[WIFI AP] Mat khau:              %s\n", AP_PASS);
+  Serial.printf("[WIFI AP] Dia chi Web:           http://%s/\n", WiFi.softAPIP().toString().c_str());
+
+  String saved_ssid;
+  String saved_pass;
+  loadSavedStaCredentials(saved_ssid, saved_pass);
+  if (saved_ssid.length() > 0) {
+    connectWifiSta(saved_ssid, saved_pass, WIFI_STA_CONNECT_TIMEOUT_MS);
+  } else {
+    Serial.println("[WIFI STA] Chua luu Hotspot trong NVS (gui WIFI:<ssid>,<pass> qua Serial de cau hinh).");
+  }
+  printWifiStatusLine();
 }
 
 // ======================= CẤU HÌNH CHÂN CAMERA OV2640 =======================
@@ -376,33 +903,39 @@ bool initCameraHardware() {
 }
 
 // Hàm lấy ảnh JPEG siêu tốc từ camera (Mã hóa frame2jpg chất lượng 75 sắc nét, ~24KB/frame)
+// Bảo vệ bằng g_cam_mutex để an toàn tuyệt đối giữa HTTP Server, WebSocket Core 0 và USB Serial Core 1
 bool captureLatestJpeg(uint8_t **out_buf, size_t *out_len) {
-  if (!g_camera_ready) return false;
+  if (!g_camera_ready || !out_buf || !out_len) return false;
+  *out_buf = NULL;
+  *out_len = 0;
 
-  camera_fb_t *fb = esp_camera_fb_get();
-  if (!fb || fb->len == 0) {
-    if (fb) esp_camera_fb_return(fb);
-    return false;
-  }
-
-  // 1. Nếu cảm biến đã là JPEG:
-  if (fb->format == PIXFORMAT_JPEG) {
-    *out_buf = (uint8_t *)malloc(fb->len);
-    if (*out_buf) {
-      memcpy(*out_buf, fb->buf, fb->len);
-      *out_len = fb->len;
-      esp_camera_fb_return(fb);
-      return true;
+  if (g_cam_mutex) {
+    if (xSemaphoreTake(g_cam_mutex, pdMS_TO_TICKS(250)) != pdTRUE) {
+      return false;
     }
-    esp_camera_fb_return(fb);
-    return false;
   }
 
-  // 2. Chế độ RAW RGB565: Nén phần mềm frame2jpg trong PSRAM (chất lượng 75 nét đẹp, không bao giờ OVF)
-  bool ok = frame2jpg(fb, 75, out_buf, out_len);
-  esp_camera_fb_return(fb);
+  bool ok_result = false;
+  camera_fb_t *fb = esp_camera_fb_get();
+  if (fb && fb->len > 0) {
+    // 1. Nếu cảm biến đã là JPEG:
+    if (fb->format == PIXFORMAT_JPEG) {
+      *out_buf = (uint8_t *)malloc(fb->len);
+      if (*out_buf) {
+        memcpy(*out_buf, fb->buf, fb->len);
+        *out_len = fb->len;
+        ok_result = true;
+      }
+    } else {
+      // 2. Chế độ RAW RGB565: Nén phần mềm frame2jpg trong PSRAM (chất lượng 75 nét đẹp, không bao giờ OVF)
+      bool ok = frame2jpg(fb, 75, out_buf, out_len);
+      ok_result = (ok && *out_buf && *out_len > 0);
+    }
+  }
 
-  return (ok && *out_buf && *out_len > 0);
+  if (fb) esp_camera_fb_return(fb);
+  if (g_cam_mutex) xSemaphoreGive(g_cam_mutex);
+  return ok_result;
 }
 
 // ======================= LOA I2S MAX98357A (I2S0) =======================
@@ -716,13 +1249,48 @@ static esp_err_t signcamIdHandler(httpd_req_t *req) {
   return httpd_resp_send(req, json, strlen(json));
 }
 
+static int hexNibble(char c) {
+  if (c >= '0' && c <= '9') return c - '0';
+  if (c >= 'a' && c <= 'f') return 10 + (c - 'a');
+  if (c >= 'A' && c <= 'F') return 10 + (c - 'A');
+  return -1;
+}
+
+// Giải mã URL percent-encoding (%XX và '+') giữ nguyên UTF-8 tiếng Việt có dấu
+static void urlDecodeToBuf(const char* src, char* dst, size_t dst_size) {
+  if (!dst || dst_size == 0) return;
+  dst[0] = '\0';
+  if (!src) return;
+  size_t out = 0;
+  for (size_t i = 0; src[i] != '\0' && out + 1 < dst_size; i++) {
+    char c = src[i];
+    if (c == '+') {
+      dst[out++] = ' ';
+    } else if (c == '%' && src[i + 1] != '\0' && src[i + 2] != '\0') {
+      int hi = hexNibble(src[i + 1]);
+      int lo = hexNibble(src[i + 2]);
+      if (hi >= 0 && lo >= 0) {
+        char decoded = (char)((hi << 4) | lo);
+        if (decoded == '\r' || decoded == '\n') decoded = ' ';
+        if (decoded != '\0') dst[out++] = decoded;
+        i += 2;
+      } else {
+        dst[out++] = c;
+      }
+    } else {
+      dst[out++] = c;
+    }
+  }
+  dst[out] = '\0';
+}
+
 static esp_err_t ledHandler(httpd_req_t *req) {
   char query[32];
   if (httpd_req_get_url_query_str(req, query, sizeof(query)) == ESP_OK) {
     char val[4];
     if (httpd_query_key_value(query, "val", val, sizeof(val)) == ESP_OK) {
-      if (atoi(val) == 1) setLedColor(0, 255, 0);
-      else setLedColor(0, 0, 0);
+      if (atoi(val) == 1) queuePendingLed(0, 255, 0);
+      else queuePendingLed(0, 0, 0);
     }
   }
   httpd_resp_send(req, "OK", 2);
@@ -730,16 +1298,17 @@ static esp_err_t ledHandler(httpd_req_t *req) {
 }
 
 static esp_err_t beepHandler(httpd_req_t *req) {
-  playBeepAudio(1000, 300);
+  queuePendingBeep();
   httpd_resp_send(req, "OK", 2);
   return ESP_OK;
 }
 
 static esp_err_t statusHandler(httpd_req_t *req) {
-  char buf[128];
+  char buf[192];
   snprintf(buf, sizeof(buf),
-           "{\"mic_rms\":%d,\"mic_peak\":%d,\"volume\":%.2f,\"free_heap\":%u,\"free_psram\":%u}",
-           g_mic_rms, g_mic_peak, g_speaker_vol, ESP.getFreeHeap(), ESP.getFreePsram());
+           "{\"mic_rms\":%d,\"mic_peak\":%d,\"volume\":%.2f,\"free_heap\":%u,\"free_psram\":%u,\"bot_mode\":%d,\"fw_version\":\"%s\"}",
+           g_mic_rms, g_mic_peak, g_speaker_vol, ESP.getFreeHeap(), ESP.getFreePsram(),
+           g_bot_mode ? 1 : 0, FW_VERSION);
   httpd_resp_set_type(req, "application/json");
   return httpd_resp_send(req, buf, strlen(buf));
 }
@@ -767,30 +1336,32 @@ static esp_err_t volumeHandler(httpd_req_t *req) {
 }
 
 static esp_err_t rotateHandler(httpd_req_t *req) {
+  uint8_t target_rot = g_tft_rotation;
   char query[32];
   if (httpd_req_get_url_query_str(req, query, sizeof(query)) == ESP_OK) {
     char val[8];
     if (httpd_query_key_value(query, "r", val, sizeof(val)) == ESP_OK) {
       int r = atoi(val);
-      initTftDisplay((uint8_t)r);
+      target_rot = (uint8_t)(r & 0x03);
+      queuePendingRotation(target_rot);
     }
   }
   char buf[48];
-  snprintf(buf, sizeof(buf), "{\"status\":\"ok\",\"rotation\":%d}", g_tft_rotation);
+  snprintf(buf, sizeof(buf), "{\"status\":\"ok\",\"rotation\":%d}", (int)target_rot);
   httpd_resp_set_type(req, "application/json");
   return httpd_resp_send(req, buf, strlen(buf));
 }
 
 static esp_err_t displayHandler(httpd_req_t *req) {
-  char query[128] = {0};
-  char text_buf[64] = "SAN SANG";
+  char query[384] = {0};
+  char text_buf[128] = "SAN SANG";
   if (httpd_req_get_url_query_str(req, query, sizeof(query)) == ESP_OK) {
-    char val[64];
-    if (httpd_query_key_value(query, "text", val, sizeof(val)) == ESP_OK) {
-      strncpy(text_buf, val, sizeof(text_buf) - 1);
+    char encoded_val[320] = {0};
+    if (httpd_query_key_value(query, "text", encoded_val, sizeof(encoded_val)) == ESP_OK) {
+      urlDecodeToBuf(encoded_val, text_buf, sizeof(text_buf));
     }
   }
-  updateTftText("SIGNCAM AI:", text_buf);
+  queuePendingDisplayText(text_buf);
   httpd_resp_set_type(req, "application/json");
   return httpd_resp_send(req, "{\"status\":\"ok\"}", 15);
 }
@@ -827,18 +1398,93 @@ void startHttpWebServer() {
   }
 }
 
-// ======================= WEBSOCKET SERVER (PORT 81) =======================
+// ======================= WEBSOCKET SERVER (PORT 81 — CORE 0 EXCLUSIVE) =======================
 WebSocketsServer g_ws_server(81);
+
+// Core 0: Nhận gói nhị phân strip RGB565 (little-endian uint16_t) cho TFT Robot Streaming
+// Wire header (8 bytes): [0]='S'(0x53), [1]='C'(0x43), [2]=frameId, [3]=y0(0..97),
+//                        [4]=height(1..98), [5]=flags(bit0=final), [6..7]=payloadBytes LE
+static void handleBotBinaryStrip(uint8_t num, const uint8_t* payload, size_t length) {
+  if (!payload || length < BOT_PKT_HEADER_LEN || !g_bot_fb[0] || !g_bot_fb[1] || !g_bot_mutex) {
+    g_bot_rx_errors++;
+    return;
+  }
+  if (payload[0] != BOT_PKT_MAGIC_0 || payload[1] != BOT_PKT_MAGIC_1) {
+    g_bot_rx_errors++;
+    return;
+  }
+
+  uint8_t frame_id = payload[2];
+  uint8_t y0       = payload[3];
+  uint8_t height   = payload[4];
+  uint8_t flags    = payload[5];
+  uint16_t payload_bytes = (uint16_t)payload[6] | ((uint16_t)payload[7] << 8);
+
+  if (y0 >= BOT_FB_HEIGHT || height < 1 || ((uint16_t)y0 + (uint16_t)height) > BOT_FB_HEIGHT) {
+    g_bot_rx_errors++;
+    return;
+  }
+
+  uint32_t expected_bytes = (uint32_t)BOT_FB_WIDTH * (uint32_t)height * 2U;
+  if ((uint32_t)payload_bytes != expected_bytes || length != (size_t)(BOT_PKT_HEADER_LEN + expected_bytes)) {
+    g_bot_rx_errors++;
+    return;
+  }
+
+  if (!g_bot_mode_requested) {
+    return;
+  }
+
+  if (xSemaphoreTake(g_bot_mutex, pdMS_TO_TICKS(20)) != pdTRUE) {
+    return;
+  }
+
+  if (!g_bot_cur_frame_valid || g_bot_cur_frame_id != frame_id) {
+    g_bot_cur_frame_id = frame_id;
+    g_bot_cur_frame_valid = true;
+    g_bot_frame_ymin = y0;
+    g_bot_frame_ymax = (uint8_t)(y0 + height - 1);
+    g_bot_has_strip_bounds = true;
+  } else {
+    if (y0 < g_bot_frame_ymin) g_bot_frame_ymin = y0;
+    uint8_t y_end = (uint8_t)(y0 + height - 1);
+    if (y_end > g_bot_frame_ymax) g_bot_frame_ymax = y_end;
+  }
+
+  // RGB565 little-endian uint16_t trên dây khớp native Xtensa LX7 -> memcpy trực tiếp
+  memcpy(g_bot_fb[g_bot_write_idx] + ((size_t)y0 * BOT_FB_WIDTH), payload + BOT_PKT_HEADER_LEN, payload_bytes);
+
+  if ((flags & BOT_FLAG_FINAL) != 0) {
+    g_bot_ready_frame_id = frame_id;
+    g_bot_ws_client_num = num;
+    g_bot_dirty_ymin = g_bot_has_strip_bounds ? g_bot_frame_ymin : 0;
+    g_bot_dirty_ymax = g_bot_has_strip_bounds ? g_bot_frame_ymax : (BOT_FB_HEIGHT - 1);
+    g_bot_frame_dirty = true;
+    g_bot_cur_frame_valid = false;
+  }
+
+  xSemaphoreGive(g_bot_mutex);
+}
 
 void onWebSocketEvent(uint8_t num, WStype_t type, uint8_t * payload, size_t length) {
   switch (type) {
     case WStype_DISCONNECTED:
       Serial.printf("[WS] Client #%u disconnected\n", num);
+      if (g_ws_ack_mutex && xSemaphoreTake(g_ws_ack_mutex, pdMS_TO_TICKS(10)) == pdTRUE) {
+        if (g_pending_bot_ack.pending && g_pending_bot_ack.client_num == num) {
+          g_pending_bot_ack.pending = false;
+        }
+        xSemaphoreGive(g_ws_ack_mutex);
+      }
       break;
 
     case WStype_CONNECTED:
       Serial.printf("[WS] Client #%u connected!\n", num);
       g_ws_server.sendTXT(num, "status:connected");
+      break;
+
+    case WStype_BIN:
+      handleBotBinaryStrip(num, payload, length);
       break;
 
     case WStype_TEXT: {
@@ -854,15 +1500,15 @@ void onWebSocketEvent(uint8_t num, WStype_t type, uint8_t * payload, size_t leng
           free(jpg_buf);
         }
       }
-      // 2. Chỉnh đèn LED ('ir:<val>')
+      // 2. Chỉnh đèn LED ('ir:<val>') — đẩy về Core 1
       else if (msg.startsWith("ir:")) {
         int duty = msg.substring(3).toInt();
         duty = constrain(duty, 0, 255);
-        setLedColor(0, duty, 0);
+        queuePendingLed(0, (uint8_t)duty, 0);
       }
-      // 3. Phát âm thanh loa ('play' / 'play:<id>')
+      // 3. Phát âm thanh loa ('play' / 'play:<id>') — đẩy về Core 1 (không block Core 0 WS!)
       else if (msg.startsWith("play")) {
-        playBeepAudio(1000, 300);
+        queuePendingBeep();
       }
       // 4. Đo pin ('bat')
       else if (msg == "bat") {
@@ -874,10 +1520,10 @@ void onWebSocketEvent(uint8_t num, WStype_t type, uint8_t * payload, size_t leng
         snprintf(buf, sizeof(buf), "mic:%d,%d", g_mic_rms, g_mic_peak);
         g_ws_server.sendTXT(num, buf);
       }
-      // 6. Hiển thị văn bản / kết quả nhận diện lên Màn hình TFT ('disp:<text>')
+      // 6. Hiển thị văn bản / kết quả nhận diện lên Màn hình TFT ('disp:<text>') — đẩy về Core 1
       else if (msg.startsWith("disp:")) {
         String txt = msg.substring(5);
-        updateTftText("SIGNCAM AI:", txt.c_str());
+        queuePendingDisplayText(txt.c_str());
         g_ws_server.sendTXT(num, "status:disp_ok");
       }
       // 7. Chỉnh âm lượng loa ('vol:<val>')
@@ -895,16 +1541,72 @@ void onWebSocketEvent(uint8_t num, WStype_t type, uint8_t * payload, size_t leng
         updateTftVolume(g_speaker_vol);
         g_ws_server.sendTXT(num, "status:vol_ok");
       }
-      // 8. Đổi xoay màn hình ('rot:<0-3>')
+      // 8. Đổi xoay màn hình ('rot:<0-3>') — đẩy về Core 1
       else if (msg.startsWith("rot:")) {
         int r = msg.substring(4).toInt();
-        initTftDisplay((uint8_t)r);
+        queuePendingRotation((uint8_t)r);
         g_ws_server.sendTXT(num, "status:rot_ok");
+      }
+      // 9. Bật/tắt chế độ TFT Robot Streaming ('botmode:on|off') — đẩy về Core 1
+      else if (msg.startsWith("botmode:")) {
+        String val = msg.substring(8);
+        val.trim();
+        if (val.equalsIgnoreCase("on") || val == "1") {
+          queuePendingBotMode(true);
+          g_ws_server.sendTXT(num, "status:botmode_on");
+        } else if (val.equalsIgnoreCase("off") || val == "0") {
+          queuePendingBotMode(false);
+          g_ws_server.sendTXT(num, "status:botmode_off");
+        } else {
+          g_ws_server.sendTXT(num, g_bot_mode ? "botmode:on" : "botmode:off");
+        }
       }
       break;
     }
     default:
       break;
+  }
+}
+
+// Core 1: Thực thi các lệnh TFT / Loa / LED được xếp hàng an toàn từ Core 0 WS hoặc HTTP Server
+void processPendingCore1Commands() {
+  if (!g_cmd_mutex) return;
+
+  PendingCore1Commands local = {};
+  if (xSemaphoreTake(g_cmd_mutex, pdMS_TO_TICKS(5)) == pdTRUE) {
+    local = g_pending_cmds;
+    g_pending_cmds.has_disp = false;
+    g_pending_cmds.has_rot = false;
+    g_pending_cmds.has_botmode = false;
+    g_pending_cmds.has_beep = false;
+    g_pending_cmds.has_led = false;
+    xSemaphoreGive(g_cmd_mutex);
+  } else {
+    return;
+  }
+
+  if (local.has_led) {
+    setLedColor(local.led_r, local.led_g, local.led_b);
+  }
+  if (local.has_rot) {
+    bool was_bot = g_bot_mode;
+    initTftDisplay(local.rot_val);
+    if (was_bot && !local.has_botmode) {
+      g_bot_mode = false;
+      applyBotModeTransition(true);
+    } else if (!was_bot && !local.has_botmode && g_tft_ticker.is_active && g_tft_ticker.word_count > 0) {
+      g_tft_ticker.dirty_full_redraw = true;
+      renderTftTickerFrame();
+    }
+  }
+  if (local.has_botmode) {
+    applyBotModeTransition(local.botmode_val);
+  }
+  if (local.has_disp) {
+    updateTftText("SIGNCAM AI:", local.disp_text);
+  }
+  if (local.has_beep) {
+    playBeepAudio(1000, 300);
   }
 }
 
@@ -915,13 +1617,14 @@ void setup() {
   Serial.begin(921600);
   delay(1000);
 
+  initSyncPrimitives();
   setLedColor(0, 0, 50); // Xanh dương lúc boot
 
   Serial.println("\n\n=======================================================");
-  Serial.println("  SignCam V2.0 — FIRMWARE CHINH THUC CUA SAN PHAM  ");
+  Serial.printf("  SignCam V2.0 — FW %s\n", FW_VERSION);
   Serial.println("=======================================================");
 
-  // 1. Khởi động Màn hình TFT 1.44" ST7735 (SPI Hàng Trên: SCLK=12, MOSI=11, CS=10, DC=9, RST=14)
+  // 1. Khởi động Màn hình TFT 1.44" ST7735 (SCL=21, SDA=47, CS=-1, DC=38, RST=14)
   initTftDisplay();
 
   // 2. Khởi động Loa & Mic
@@ -933,7 +1636,7 @@ void setup() {
     Serial.println("✅ Micro INMP441 (I2S1): OK! San sang thu am...");
   }
 
-  // 3. Khởi động Camera OV2640 chuẩn màu sắc và đúng hướng nhìn (D3 trên GPIO 10 là Input cho Camera)
+  // 3. Khởi động Camera OV2640 chuẩn màu sắc và đúng hướng nhìn (DVP 8-bit)
   g_camera_ready = initCameraHardware();
   if (g_camera_ready) {
     Serial.println("✅ Camera OV2640 (DVP): OK! San sang hoat dong song song.");
@@ -941,53 +1644,75 @@ void setup() {
     Serial.println("❌ Camera OV2640 khoi tao that bai!");
   }
 
-  // 3. Phát WiFi Access Point công suất phát thấp (2dBm) chống triệt để sụt áp nguồn 3.3V
-  WiFi.mode(WIFI_AP);
-  WiFi.setTxPower(WIFI_POWER_2dBm); // Giảm dòng đỉnh từ 350mA xuống <90mA, ray 3.3V phẳng tuyệt đối!
-  WiFi.softAPConfig(IPAddress(192, 168, 4, 1), IPAddress(192, 168, 4, 1), IPAddress(255, 255, 255, 0));
-  WiFi.softAP(AP_SSID, AP_PASS, 1, 0, 4);
+  // 3b. Cấp phát PSRAM double-buffer cho TFT Robot Streaming (2 x 25,088 bytes)
+  initBotFrameBuffers();
 
-  Serial.printf("\n[WIFI AP] Da phat mang: %s\n", AP_SSID);
-  Serial.printf("[WIFI AP] Mat khau:     %s\n", AP_PASS);
-  Serial.printf("[WIFI AP] Dia chi Web:   http://%s/\n", WiFi.softAPIP().toString().c_str());
+  // 4. Phát WiFi AP+STA công suất phát thấp (2dBm) chống triệt để sụt áp nguồn 3.3V
+  // Giữ SoftAP SignCam-AI (192.168.4.1) dự phòng + tự động nối Hotspot từ NVS (tối đa 6 giây)
+  initWifiApSta();
 
-  // 4. Khởi động HTTP Web Server & WebSocket Server
+  // 5. Khởi động HTTP Web Server & WebSocket Server
   startHttpWebServer();
   g_ws_server.begin();
   g_ws_server.onEvent(onWebSocketEvent);
   Serial.println("[WS] WebSocket Server port 81 da khoi dong!");
 
-  // Phân tách 2 Lõi CPU: Ghim tác vụ WebSocket lên Core 0 (Network Core) để stream video siêu mượt không lag
+  // Phân tách 2 Lõi CPU: Ghim tác vụ WebSocket ĐỘC QUYỀN lên Core 0 (stack 8192, không gọi lại trên Core 1!)
   xTaskCreatePinnedToCore(
     [](void *param) {
       while (true) {
         g_ws_server.loop();
+
+        // Gửi bot:ack:<frameId> từ Core 0 sau khi Core 1 blit xong (100% thread-safe)
+        bool send_ack = false;
+        uint8_t ack_client = 0;
+        uint8_t ack_frame = 0;
+        if (g_ws_ack_mutex && xSemaphoreTake(g_ws_ack_mutex, 0) == pdTRUE) {
+          if (g_pending_bot_ack.pending) {
+            ack_client = g_pending_bot_ack.client_num;
+            ack_frame = g_pending_bot_ack.frame_id;
+            g_pending_bot_ack.pending = false;
+            send_ack = true;
+          }
+          xSemaphoreGive(g_ws_ack_mutex);
+        }
+        if (send_ack) {
+          char ack_msg[24];
+          snprintf(ack_msg, sizeof(ack_msg), "bot:ack:%u", (unsigned)ack_frame);
+          g_ws_server.sendTXT(ack_client, ack_msg);
+        }
+
         vTaskDelay(pdMS_TO_TICKS(2));
       }
     },
     "wifi_ws_task",
-    4096,
+    8192,
     NULL,
     2,
     NULL,
-    0 // Ghim vào Core 0!
+    0 // Ghim vào Core 0 độc quyền!
   );
-  Serial.println("⚡ [RTOS] Da ghim WebSocket Server len Core 0 doc quyen (Dual-Core Zero-Lag)!");
+  Serial.println("⚡ [RTOS] Da ghim WebSocket Server len Core 0 doc quyen (stack=8192, Zero-Race)!");
 
   // Báo hiệu hệ thống sẵn sàng: LED Xanh lá
   setLedColor(0, 255, 0);
   Serial.println("\n>>> SIGNCAM V2.0 DA SAN SANG 100%! <<<");
 }
 
-// ======================= LOOP =======================
+// ======================= LOOP (CORE 1 EXCLUSIVE FOR TFT + AUDIO + SERIAL) =======================
 void loop() {
-  // 0. Bước tuần tự từ ngữ hiển thị trên Màn hình TFT (Ticker khổng lồ)
+  // 0. Thực thi các lệnh từ Core 0 WS / HTTP trên Core 1 (chủ sở hữu duy nhất của TFT & Loa)
+  processPendingCore1Commands();
+
+  // 0b. Nếu Bot Mode đang bật và có frame robot mới từ PSRAM double-buffer -> blit lên TFT
+  processBotFrameBlit();
+
+  // 1. Bước tuần tự từ ngữ hiển thị trên Màn hình TFT (Ticker khổng lồ hoặc phụ đề Bot Mode)
   tickTftSequential();
 
-  // 1. Phục vụ WebSocket phụ trên Core 1 (nếu cần hỗ trợ tức thời)
-  g_ws_server.loop();
+  // (Đã gỡ g_ws_server.loop() trùng lặp khỏi Core 1 — WS chạy độc quyền trên Core 0 wifi_ws_task!)
 
-  // 2. Lắng nghe lệnh qua USB Serial (SNAP / PING / BEEP)
+  // 2. Lắng nghe lệnh qua USB Serial (SNAP / PING / BEEP / BOTMODE)
   if (Serial.available()) {
     String cmd = Serial.readStringUntil('\n');
     cmd.trim();
@@ -1032,6 +1757,7 @@ void loop() {
       if (comma > 0) {
         int vf = cmd.substring(idx + 1, comma).toInt();
         int hm = cmd.substring(comma + 1).toInt();
+        bool locked = (g_cam_mutex && xSemaphoreTake(g_cam_mutex, pdMS_TO_TICKS(250)) == pdTRUE);
         sensor_t *cam_s = esp_camera_sensor_get();
         if (cam_s) {
           cam_s->set_vflip(cam_s, vf);
@@ -1039,12 +1765,36 @@ void loop() {
           Serial.printf("OK:CAM_FLIP:%d,%d\n", vf, hm);
           Serial.flush();
         }
+        if (locked) xSemaphoreGive(g_cam_mutex);
       }
     } else if (cmd.startsWith("ROT:")) {
       int r = cmd.substring(4).toInt();
-      initTftDisplay((uint8_t)r);
-      Serial.printf("OK:ROT:%d\n", r);
+      bool was_bot = g_bot_mode;
+      initTftDisplay((uint8_t)(r & 0x03));
+      if (was_bot) {
+        g_bot_mode = false;
+        applyBotModeTransition(true);
+      } else if (g_tft_ticker.is_active && g_tft_ticker.word_count > 0) {
+        g_tft_ticker.dirty_full_redraw = true;
+        renderTftTickerFrame();
+      }
+      Serial.printf("OK:ROT:%d\n", r & 0x03);
       Serial.flush();
+    } else if (cmd.startsWith("BOTMODE:")) {
+      String mode_val = cmd.substring(8);
+      mode_val.trim();
+      if (mode_val.equalsIgnoreCase("ON") || mode_val == "1") {
+        applyBotModeTransition(true);
+        Serial.println("OK:BOTMODE:ON");
+        Serial.flush();
+      } else if (mode_val.equalsIgnoreCase("OFF") || mode_val == "0") {
+        applyBotModeTransition(false);
+        Serial.println("OK:BOTMODE:OFF");
+        Serial.flush();
+      } else {
+        Serial.printf("BOTMODE:%s\n", g_bot_mode ? "ON" : "OFF");
+        Serial.flush();
+      }
     } else if (cmd.startsWith("AUDIO:")) {
       size_t total_samples = cmd.substring(6).toInt();
       playPcmAudio(total_samples);
@@ -1054,10 +1804,73 @@ void loop() {
       updateTftText("SIGNCAM AI:", txt.c_str());
       Serial.println("OK:DISP");
       Serial.flush();
+    } else if (cmd == "WIFI:CLEAR") {
+      clearStaCredentials();
+      g_sta_ssid = "";
+      WiFi.setAutoReconnect(false);
+      WiFi.disconnect(false);
+      updateTftWifiStatus();
+      Serial.println("OK:WIFI_CLEARED");
+      printWifiStatusLine();
+      Serial.flush();
+    } else if (cmd == "WIFI:STATUS") {
+      Serial.printf("[WIFI STATUS] mode=AP_STA sta_connected=%d sta_ssid=%s\n",
+                    (WiFi.status() == WL_CONNECTED) ? 1 : 0,
+                    g_sta_ssid.length() > 0 ? g_sta_ssid.c_str() : "(none)");
+      printWifiStatusLine();
+      Serial.flush();
+    } else if (cmd.startsWith("WIFI:")) {
+      String args = cmd.substring(5);
+      int comma = args.indexOf(',');
+      if (comma > 0) {
+        String ssid = args.substring(0, comma);
+        String pass = args.substring(comma + 1);
+        ssid.trim();
+        if (ssid.length() > 0 && ssid.length() <= 32 && pass.length() <= 63) {
+          if (saveStaCredentials(ssid, pass)) {
+            Serial.println("OK:WIFI_SAVED");
+            Serial.flush();
+            if (connectWifiSta(ssid, pass, WIFI_STA_CONNECT_TIMEOUT_MS)) {
+              printWifiStatusLine();
+            } else {
+              Serial.println("ERR:WIFI_CONNECT_TIMEOUT");
+              printWifiStatusLine();
+            }
+            Serial.flush();
+          } else {
+            Serial.println("ERR:WIFI_NVS_FAIL");
+            Serial.flush();
+          }
+        } else {
+          Serial.println("ERR:WIFI_FORMAT");
+          Serial.flush();
+        }
+      } else {
+        Serial.println("ERR:WIFI_FORMAT");
+        Serial.flush();
+      }
     } else if (cmd == "PING") {
       Serial.printf("PONG:cam=%d,heap=%u,psram=%u\n",
                     g_camera_ready ? 1 : 0, ESP.getFreeHeap(), ESP.getFreePsram());
       Serial.flush();
+    }
+  }
+
+  // 2b. Theo dõi thay đổi trạng thái STA để đồng bộ IP trên màn hình TFT (không block)
+  if (g_wifi_initialized) {
+    static uint32_t last_wifi_check_ms = 0;
+    static wl_status_t last_wifi_status = WL_IDLE_STATUS;
+    uint32_t now_ms = millis();
+    if (now_ms - last_wifi_check_ms >= 1000) {
+      last_wifi_check_ms = now_ms;
+      wl_status_t cur_status = WiFi.status();
+      if (cur_status != last_wifi_status) {
+        bool was_connected = (last_wifi_status == WL_CONNECTED);
+        last_wifi_status = cur_status;
+        if (cur_status == WL_CONNECTED || was_connected) {
+          updateTftWifiStatus();
+        }
+      }
     }
   }
 

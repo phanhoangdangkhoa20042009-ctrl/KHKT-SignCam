@@ -1,0 +1,2531 @@
+{
+  "0": {
+    "class_id": "gallery_0000",
+    "name": "1_ly_ca_phe_gia_bao_nhieu_tien",
+    "label_vi": "1 ly cà phê giá bao nhiêu tiền ?",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "1": {
+    "class_id": "gallery_0001",
+    "name": "ai",
+    "label_vi": "Ai ?",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "2": {
+    "class_id": "gallery_0002",
+    "name": "an_vua",
+    "label_vi": "Ăn vừa",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "3": {
+    "class_id": "gallery_0003",
+    "name": "an_vung",
+    "label_vi": "Ăn vụng",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "4": {
+    "class_id": "gallery_0004",
+    "name": "anh_chi",
+    "label_vi": "Anh chị",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "5": {
+    "class_id": "gallery_0005",
+    "name": "anh_em",
+    "label_vi": "Anh em",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "6": {
+    "class_id": "gallery_0006",
+    "name": "anh_ho",
+    "label_vi": "Anh họ",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "7": {
+    "class_id": "gallery_0007",
+    "name": "anh_re",
+    "label_vi": "Anh rể",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "8": {
+    "class_id": "gallery_0008",
+    "name": "anh_ruot",
+    "label_vi": "Anh ruột",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "9": {
+    "class_id": "gallery_0009",
+    "name": "anh_trai",
+    "label_vi": "Anh trai",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "10": {
+    "class_id": "gallery_0010",
+    "name": "anh_vo",
+    "label_vi": "Anh vợ",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "11": {
+    "class_id": "gallery_0011",
+    "name": "ba",
+    "label_vi": "Bà",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "12": {
+    "class_id": "gallery_0012",
+    "name": "ba_bo",
+    "label_vi": "Ba (bố)",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "13": {
+    "class_id": "gallery_0013",
+    "name": "ba_duong_bo_duong",
+    "label_vi": "Ba dượng (bố dượng)",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "14": {
+    "class_id": "gallery_0014",
+    "name": "ba_lo",
+    "label_vi": "Ba lô",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "15": {
+    "class_id": "gallery_0015",
+    "name": "ba_me_bo_me",
+    "label_vi": "Ba mẹ (bố mẹ)",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "16": {
+    "class_id": "gallery_0016",
+    "name": "ban_an_com_roi_chua",
+    "label_vi": "Bạn ăn cơm rồi chưa ?",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "17": {
+    "class_id": "gallery_0017",
+    "name": "ban_bao_nhieu_tuoi",
+    "label_vi": "Bạn bao nhiêu tuổi ?",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "18": {
+    "class_id": "gallery_0018",
+    "name": "ban_be_ban",
+    "label_vi": "Bạn bè (bạn)",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "19": {
+    "class_id": "gallery_0019",
+    "name": "ban_dang_lam_gi",
+    "label_vi": "Bạn đang làm gì ?",
+    "num_samples": 3,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "20": {
+    "class_id": "gallery_0020",
+    "name": "ban_di_dau_vay",
+    "label_vi": "Bạn đi đâu vậy ?",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "21": {
+    "class_id": "gallery_0021",
+    "name": "ban_do_the_gioi",
+    "label_vi": "Bản đồ thế giới",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "22": {
+    "class_id": "gallery_0022",
+    "name": "ban_gai_nguoi_yeu_gai",
+    "label_vi": "Bạn gái / người yêu (gái)",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "23": {
+    "class_id": "gallery_0023",
+    "name": "ban_khong",
+    "label_vi": "Bận không ?",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "24": {
+    "class_id": "gallery_0024",
+    "name": "ban_than",
+    "label_vi": "Bản thân",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "25": {
+    "class_id": "gallery_0025",
+    "name": "ban_than_2",
+    "label_vi": "Bạn thân",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "26": {
+    "class_id": "gallery_0026",
+    "name": "ban_trai_nguoi_yeu_trai",
+    "label_vi": "Bạn trai / người yêu (trai)",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "27": {
+    "class_id": "gallery_0027",
+    "name": "bang_con",
+    "label_vi": "Bảng con",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "28": {
+    "class_id": "gallery_0028",
+    "name": "bang_keo",
+    "label_vi": "Băng keo",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "29": {
+    "class_id": "gallery_0029",
+    "name": "banh_bot_loc",
+    "label_vi": "Bánh bột lọc",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "30": {
+    "class_id": "gallery_0030",
+    "name": "banh_canh",
+    "label_vi": "Bánh canh",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "31": {
+    "class_id": "gallery_0031",
+    "name": "banh_cuon",
+    "label_vi": "Bánh cuốn",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "32": {
+    "class_id": "gallery_0032",
+    "name": "banh_duc",
+    "label_vi": "Bánh đúc",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "33": {
+    "class_id": "gallery_0033",
+    "name": "banh_gai",
+    "label_vi": "Bánh gai",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "34": {
+    "class_id": "gallery_0034",
+    "name": "banh_giay",
+    "label_vi": "Bánh giầy",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "35": {
+    "class_id": "gallery_0035",
+    "name": "banh_gio",
+    "label_vi": "Bánh giò",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "36": {
+    "class_id": "gallery_0036",
+    "name": "banh_pizza",
+    "label_vi": "Bánh Pizza",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "37": {
+    "class_id": "gallery_0037",
+    "name": "banh_sandwich",
+    "label_vi": "Bánh Sandwich",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "38": {
+    "class_id": "gallery_0038",
+    "name": "banh_trang",
+    "label_vi": "Bánh tráng",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "39": {
+    "class_id": "gallery_0039",
+    "name": "banh_trung_thu",
+    "label_vi": "Bánh Trung thu",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "40": {
+    "class_id": "gallery_0040",
+    "name": "bau_troi",
+    "label_vi": "Bầu trời",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "41": {
+    "class_id": "gallery_0041",
+    "name": "bay_gio",
+    "label_vi": "Bây giờ",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "42": {
+    "class_id": "gallery_0042",
+    "name": "bay_gio_ban_co_ban_khong",
+    "label_vi": "Bây giờ bạn có bận không ?",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "43": {
+    "class_id": "gallery_0043",
+    "name": "ben_duoi",
+    "label_vi": "Bên dưới",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "44": {
+    "class_id": "gallery_0044",
+    "name": "ben_trai",
+    "label_vi": "Bên trái",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "45": {
+    "class_id": "gallery_0045",
+    "name": "ben_tren",
+    "label_vi": "Bên trên",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "46": {
+    "class_id": "gallery_0046",
+    "name": "benh_nhan",
+    "label_vi": "Bệnh nhân",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "47": {
+    "class_id": "gallery_0047",
+    "name": "benh_vien",
+    "label_vi": "Bệnh viện",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "48": {
+    "class_id": "gallery_0048",
+    "name": "biet_khong",
+    "label_vi": "Biết không ?",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "49": {
+    "class_id": "gallery_0049",
+    "name": "bo_tot",
+    "label_vi": "Bò tót",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "50": {
+    "class_id": "gallery_0050",
+    "name": "bong",
+    "label_vi": "Bỏng",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "51": {
+    "class_id": "gallery_0051",
+    "name": "bong_ngo_bap_rang",
+    "label_vi": "Bỏng ngô (Bắp rang)",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "52": {
+    "class_id": "gallery_0052",
+    "name": "bot_ngot",
+    "label_vi": "Bột ngọt",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "53": {
+    "class_id": "gallery_0053",
+    "name": "bua_com",
+    "label_vi": "Bữa cơm",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "54": {
+    "class_id": "gallery_0054",
+    "name": "bun_dau",
+    "label_vi": "bún đậu",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "55": {
+    "class_id": "gallery_0055",
+    "name": "bun_mam",
+    "label_vi": "bún mắm",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "56": {
+    "class_id": "gallery_0056",
+    "name": "bun_oc",
+    "label_vi": "bún ốc",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "57": {
+    "class_id": "gallery_0057",
+    "name": "buoi_chieu",
+    "label_vi": "Buổi chiều",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "58": {
+    "class_id": "gallery_0058",
+    "name": "buon_khong",
+    "label_vi": "Buồn không ?",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "59": {
+    "class_id": "gallery_0059",
+    "name": "but_bi",
+    "label_vi": "Bút bi",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "60": {
+    "class_id": "gallery_0060",
+    "name": "ca_kho",
+    "label_vi": "Cá kho",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "61": {
+    "class_id": "gallery_0061",
+    "name": "cac_ban",
+    "label_vi": "Các bạn",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "62": {
+    "class_id": "gallery_0062",
+    "name": "cac_ban_2_nguoi",
+    "label_vi": "Các bạn (2 người)",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "63": {
+    "class_id": "gallery_0063",
+    "name": "cac_moi_quan_he",
+    "label_vi": "Các mối quan hệ",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "64": {
+    "class_id": "gallery_0064",
+    "name": "cam_on",
+    "label_vi": "Cảm ơn",
+    "num_samples": 3,
+    "num_videos": 3,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "65": {
+    "class_id": "gallery_0065",
+    "name": "cao_hay_thap",
+    "label_vi": "Cao hay thấp ?",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "66": {
+    "class_id": "gallery_0066",
+    "name": "cau_vong",
+    "label_vi": "Cầu vồng",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "67": {
+    "class_id": "gallery_0067",
+    "name": "chao_suon",
+    "label_vi": "cháo sườn",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "68": {
+    "class_id": "gallery_0068",
+    "name": "chau_gai",
+    "label_vi": "Cháu gái",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "69": {
+    "class_id": "gallery_0069",
+    "name": "chau_ngoai",
+    "label_vi": "Cháu ngoại",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "70": {
+    "class_id": "gallery_0070",
+    "name": "chau_noi",
+    "label_vi": "Cháu nội",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "71": {
+    "class_id": "gallery_0071",
+    "name": "chau_trai",
+    "label_vi": "Cháu trai",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "72": {
+    "class_id": "gallery_0072",
+    "name": "che_cho",
+    "label_vi": "Che chở",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "73": {
+    "class_id": "gallery_0073",
+    "name": "chi_chong",
+    "label_vi": "Chị chồng",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "74": {
+    "class_id": "gallery_0074",
+    "name": "chi_dau",
+    "label_vi": "Chị dâu",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "75": {
+    "class_id": "gallery_0075",
+    "name": "chia_cat",
+    "label_vi": "Chia cắt",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "76": {
+    "class_id": "gallery_0076",
+    "name": "chien",
+    "label_vi": "Chiên",
+    "num_samples": 3,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "77": {
+    "class_id": "gallery_0077",
+    "name": "cho_soi",
+    "label_vi": "Chó sói",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "78": {
+    "class_id": "gallery_0078",
+    "name": "cho_xu",
+    "label_vi": "Chó xù",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "79": {
+    "class_id": "gallery_0079",
+    "name": "chon_lua",
+    "label_vi": "Chọn lựa",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "80": {
+    "class_id": "gallery_0080",
+    "name": "chung_toi",
+    "label_vi": "Chúng tôi",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "81": {
+    "class_id": "gallery_0081",
+    "name": "chung_toi_2_nguoi",
+    "label_vi": "Chúng tôi (2 người)",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "82": {
+    "class_id": "gallery_0082",
+    "name": "chung_toi_3_nguoi",
+    "label_vi": "Chúng tôi (3 người)",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "83": {
+    "class_id": "gallery_0083",
+    "name": "chung_toi_4_nguoi",
+    "label_vi": "Chúng tôi (4 người)",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "84": {
+    "class_id": "gallery_0084",
+    "name": "chung_toi_5_nguoi",
+    "label_vi": "Chúng tôi (5 người)",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "85": {
+    "class_id": "gallery_0085",
+    "name": "chuot_nhat",
+    "label_vi": "Chuột nhắt",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "86": {
+    "class_id": "gallery_0086",
+    "name": "chuyen_tro_tro_chuyen",
+    "label_vi": "Chuyện trò / trò chuyện",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "87": {
+    "class_id": "gallery_0087",
+    "name": "co",
+    "label_vi": "Cỗ",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "88": {
+    "class_id": "gallery_0088",
+    "name": "co_chuyen_gi_xay_ra",
+    "label_vi": "Có chuyện gì xảy ra ?",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "89": {
+    "class_id": "gallery_0089",
+    "name": "co_dinh",
+    "label_vi": "Cố định",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "90": {
+    "class_id": "gallery_0090",
+    "name": "co_may_con_chim_dang_bay",
+    "label_vi": "Có mấy con chim đang bay ?",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "91": {
+    "class_id": "gallery_0091",
+    "name": "com",
+    "label_vi": "Cốm",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "92": {
+    "class_id": "gallery_0092",
+    "name": "com_hop",
+    "label_vi": "Cơm hộp",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "93": {
+    "class_id": "gallery_0093",
+    "name": "compa",
+    "label_vi": "Compa",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "94": {
+    "class_id": "gallery_0094",
+    "name": "con_ba_ba",
+    "label_vi": "Con ba ba",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "95": {
+    "class_id": "gallery_0095",
+    "name": "con_bao",
+    "label_vi": "Con báo",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "96": {
+    "class_id": "gallery_0096",
+    "name": "con_bo",
+    "label_vi": "Con bò",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "97": {
+    "class_id": "gallery_0097",
+    "name": "con_buom_buom",
+    "label_vi": "Con bươm bướm",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "98": {
+    "class_id": "gallery_0098",
+    "name": "con_chim",
+    "label_vi": "Con chim",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "99": {
+    "class_id": "gallery_0099",
+    "name": "con_chuot",
+    "label_vi": "Con chuột",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "100": {
+    "class_id": "gallery_0100",
+    "name": "con_coc",
+    "label_vi": "Con cóc",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "101": {
+    "class_id": "gallery_0101",
+    "name": "con_cong",
+    "label_vi": "Con công",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "102": {
+    "class_id": "gallery_0102",
+    "name": "con_cop_con_ho",
+    "label_vi": "Con cọp / Con hổ",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "103": {
+    "class_id": "gallery_0103",
+    "name": "con_cua",
+    "label_vi": "Con cua",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "104": {
+    "class_id": "gallery_0104",
+    "name": "con_cuu",
+    "label_vi": "Con cừu",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "105": {
+    "class_id": "gallery_0105",
+    "name": "con_dau",
+    "label_vi": "Con dâu",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "106": {
+    "class_id": "gallery_0106",
+    "name": "con_de",
+    "label_vi": "Con đẻ",
+    "num_samples": 3,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "107": {
+    "class_id": "gallery_0107",
+    "name": "con_de_2",
+    "label_vi": "Con dê",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "108": {
+    "class_id": "gallery_0108",
+    "name": "con_doi",
+    "label_vi": "Con dơi",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "109": {
+    "class_id": "gallery_0109",
+    "name": "con_ech",
+    "label_vi": "Con ếch",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "110": {
+    "class_id": "gallery_0110",
+    "name": "con_gai",
+    "label_vi": "Con gái",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "111": {
+    "class_id": "gallery_0111",
+    "name": "con_hoang",
+    "label_vi": "Con hoẵng",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "112": {
+    "class_id": "gallery_0112",
+    "name": "con_huou",
+    "label_vi": "Con hươu",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "113": {
+    "class_id": "gallery_0113",
+    "name": "con_khi",
+    "label_vi": "Con khỉ",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "114": {
+    "class_id": "gallery_0114",
+    "name": "con_kien",
+    "label_vi": "Con kiến",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "115": {
+    "class_id": "gallery_0115",
+    "name": "con_meo",
+    "label_vi": "Con mèo",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "116": {
+    "class_id": "gallery_0116",
+    "name": "con_muc",
+    "label_vi": "Con mực",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "117": {
+    "class_id": "gallery_0117",
+    "name": "con_nai",
+    "label_vi": "Con nai",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "118": {
+    "class_id": "gallery_0118",
+    "name": "con_ngong",
+    "label_vi": "Con ngỗng",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "119": {
+    "class_id": "gallery_0119",
+    "name": "con_nhim",
+    "label_vi": "Con nhím",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "120": {
+    "class_id": "gallery_0120",
+    "name": "con_nuoi",
+    "label_vi": "Con nuôi",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "121": {
+    "class_id": "gallery_0121",
+    "name": "con_ong",
+    "label_vi": "Con ong",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "122": {
+    "class_id": "gallery_0122",
+    "name": "con_ran",
+    "label_vi": "Con rắn",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "123": {
+    "class_id": "gallery_0123",
+    "name": "con_soc",
+    "label_vi": "Con sóc",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "124": {
+    "class_id": "gallery_0124",
+    "name": "con_tho",
+    "label_vi": "Con thỏ",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "125": {
+    "class_id": "gallery_0125",
+    "name": "con_tran",
+    "label_vi": "Con trăn",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "126": {
+    "class_id": "gallery_0126",
+    "name": "con_trau",
+    "label_vi": "Con trâu",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "127": {
+    "class_id": "gallery_0127",
+    "name": "con_voi",
+    "label_vi": "Con voi",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "128": {
+    "class_id": "gallery_0128",
+    "name": "con_vuon",
+    "label_vi": "Con vượn",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "129": {
+    "class_id": "gallery_0129",
+    "name": "cua_ai",
+    "label_vi": "Của ai ?",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "130": {
+    "class_id": "gallery_0130",
+    "name": "cuoi_thang",
+    "label_vi": "Cuối tháng",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "131": {
+    "class_id": "gallery_0131",
+    "name": "dai_hay_ngan",
+    "label_vi": "Dài hay ngắn ?",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "132": {
+    "class_id": "gallery_0132",
+    "name": "dang_sau_phia_sau",
+    "label_vi": "Đằng sau / Phía sau",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "133": {
+    "class_id": "gallery_0133",
+    "name": "dang_truoc_phia_truoc",
+    "label_vi": "Đằng trước / Phía trước",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "134": {
+    "class_id": "gallery_0134",
+    "name": "dau_bung",
+    "label_vi": "Đau bụng",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "135": {
+    "class_id": "gallery_0135",
+    "name": "dau_dau",
+    "label_vi": "Đau đầu",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "136": {
+    "class_id": "gallery_0136",
+    "name": "dau_mat",
+    "label_vi": "Đau mắt",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "137": {
+    "class_id": "gallery_0137",
+    "name": "dau_mat_do",
+    "label_vi": "Đau mắt đỏ",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "138": {
+    "class_id": "gallery_0138",
+    "name": "dau_tai",
+    "label_vi": "Đau tai",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "139": {
+    "class_id": "gallery_0139",
+    "name": "dau_tay",
+    "label_vi": "Đau tay",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "140": {
+    "class_id": "gallery_0140",
+    "name": "de_con",
+    "label_vi": "Dê con",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "141": {
+    "class_id": "gallery_0141",
+    "name": "de_me",
+    "label_vi": "Dê mẹ",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "142": {
+    "class_id": "gallery_0142",
+    "name": "dep_dep_de",
+    "label_vi": "Đẹp / Đẹp đẽ",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "143": {
+    "class_id": "gallery_0143",
+    "name": "dep_hay_xau",
+    "label_vi": "Đẹp hay xấu ?",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "144": {
+    "class_id": "gallery_0144",
+    "name": "dep_khong",
+    "label_vi": "Đẹp không ?",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "145": {
+    "class_id": "gallery_0145",
+    "name": "dep_me_hon",
+    "label_vi": "Đẹp mê hồn",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "146": {
+    "class_id": "gallery_0146",
+    "name": "dia_li",
+    "label_vi": "Địa lí",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "147": {
+    "class_id": "gallery_0147",
+    "name": "do_an",
+    "label_vi": "Đồ ăn",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "148": {
+    "class_id": "gallery_0148",
+    "name": "do_chuot_but_chi",
+    "label_vi": "Đồ chuốt bút chì",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "149": {
+    "class_id": "gallery_0149",
+    "name": "doi",
+    "label_vi": "Đợi",
+    "num_samples": 3,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "150": {
+    "class_id": "gallery_0150",
+    "name": "doi_2",
+    "label_vi": "Đói",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "151": {
+    "class_id": "gallery_0151",
+    "name": "doi_dien",
+    "label_vi": "Đối diện",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "152": {
+    "class_id": "gallery_0152",
+    "name": "dong_ho",
+    "label_vi": "Dòng họ",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "153": {
+    "class_id": "gallery_0153",
+    "name": "dong_vat",
+    "label_vi": "Động vật",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "154": {
+    "class_id": "gallery_0154",
+    "name": "dua_don",
+    "label_vi": "Đưa đón",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "155": {
+    "class_id": "gallery_0155",
+    "name": "duoc_khong",
+    "label_vi": "Được không ?",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "156": {
+    "class_id": "gallery_0156",
+    "name": "duong",
+    "label_vi": "Đường",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "157": {
+    "class_id": "gallery_0157",
+    "name": "ga_mai",
+    "label_vi": "Gà mái",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "158": {
+    "class_id": "gallery_0158",
+    "name": "ga_tay",
+    "label_vi": "Gà tây",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "159": {
+    "class_id": "gallery_0159",
+    "name": "ga_trong",
+    "label_vi": "Gà trống",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "160": {
+    "class_id": "gallery_0160",
+    "name": "gap_thuc_an",
+    "label_vi": "Gắp thức ăn",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "161": {
+    "class_id": "gallery_0161",
+    "name": "gay_chan",
+    "label_vi": "Gãy chân",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "162": {
+    "class_id": "gallery_0162",
+    "name": "gia_dinh",
+    "label_vi": "Gia đình",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "163": {
+    "class_id": "gallery_0163",
+    "name": "gia_hay_tre",
+    "label_vi": "Già hay trẻ ?",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "164": {
+    "class_id": "gallery_0164",
+    "name": "gian_cach_xa_hoi",
+    "label_vi": "Giãn cách xã hội",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "165": {
+    "class_id": "gallery_0165",
+    "name": "giao_tiep",
+    "label_vi": "Giao tiếp",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "166": {
+    "class_id": "gallery_0166",
+    "name": "giay",
+    "label_vi": "Giấy",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "167": {
+    "class_id": "gallery_0167",
+    "name": "goi",
+    "label_vi": "Gỏi",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "168": {
+    "class_id": "gallery_0168",
+    "name": "hai_san",
+    "label_vi": "Hải sản",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "169": {
+    "class_id": "gallery_0169",
+    "name": "hap_dan",
+    "label_vi": "hấp dẫn",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "170": {
+    "class_id": "gallery_0170",
+    "name": "hieu_khong",
+    "label_vi": "Hiểu không ?",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "171": {
+    "class_id": "gallery_0171",
+    "name": "hieu_thuoc",
+    "label_vi": "Hiệu thuốc",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "172": {
+    "class_id": "gallery_0172",
+    "name": "ho",
+    "label_vi": "Họ",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "173": {
+    "class_id": "gallery_0173",
+    "name": "ho_hang",
+    "label_vi": "Họ hàng",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "174": {
+    "class_id": "gallery_0174",
+    "name": "hoa_hoc",
+    "label_vi": "Hóa học",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "175": {
+    "class_id": "gallery_0175",
+    "name": "hom_qua_ngay_hom_qua",
+    "label_vi": "Hôm qua / Ngày hôm qua",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "176": {
+    "class_id": "gallery_0176",
+    "name": "hop_but",
+    "label_vi": "Hộp bút",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "177": {
+    "class_id": "gallery_0177",
+    "name": "keo",
+    "label_vi": "Kẹo",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "178": {
+    "class_id": "gallery_0178",
+    "name": "khau_khinh",
+    "label_vi": "Kháu khỉnh",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "179": {
+    "class_id": "gallery_0179",
+    "name": "khoe_khong",
+    "label_vi": "Khỏe không ?",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "180": {
+    "class_id": "gallery_0180",
+    "name": "khoe_manh",
+    "label_vi": "Khỏe mạnh",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "181": {
+    "class_id": "gallery_0181",
+    "name": "khong_ngon",
+    "label_vi": "Không ngon",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "182": {
+    "class_id": "gallery_0182",
+    "name": "khu_vuc_cach_ly",
+    "label_vi": "Khu vực cách ly",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "183": {
+    "class_id": "gallery_0183",
+    "name": "lam_quen",
+    "label_vi": "Làm quen",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "184": {
+    "class_id": "gallery_0184",
+    "name": "lau",
+    "label_vi": "Lâu",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "185": {
+    "class_id": "gallery_0185",
+    "name": "lau_2",
+    "label_vi": "Lẩu",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "186": {
+    "class_id": "gallery_0186",
+    "name": "lay_benh",
+    "label_vi": "Lây bệnh",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "187": {
+    "class_id": "gallery_0187",
+    "name": "lich_su",
+    "label_vi": "Lịch sử",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "188": {
+    "class_id": "gallery_0188",
+    "name": "lien_sau",
+    "label_vi": "Liền sau",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "189": {
+    "class_id": "gallery_0189",
+    "name": "lien_truoc",
+    "label_vi": "Liền trước",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "190": {
+    "class_id": "gallery_0190",
+    "name": "liet",
+    "label_vi": "Liệt",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "191": {
+    "class_id": "gallery_0191",
+    "name": "long_lanh_mat",
+    "label_vi": "Long lanh (mắt)",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "192": {
+    "class_id": "gallery_0192",
+    "name": "luoc",
+    "label_vi": "Luộc",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "193": {
+    "class_id": "gallery_0193",
+    "name": "ma_hong",
+    "label_vi": "Má hồng",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "194": {
+    "class_id": "gallery_0194",
+    "name": "mam",
+    "label_vi": "Mắm",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "195": {
+    "class_id": "gallery_0195",
+    "name": "mam_com",
+    "label_vi": "Mâm cơm",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "196": {
+    "class_id": "gallery_0196",
+    "name": "map_hay_om",
+    "label_vi": "Mập hay ốm ?",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "197": {
+    "class_id": "gallery_0197",
+    "name": "mat_ngu",
+    "label_vi": "Mất ngủ",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "198": {
+    "class_id": "gallery_0198",
+    "name": "mat_troi",
+    "label_vi": "Mặt trời",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "199": {
+    "class_id": "gallery_0199",
+    "name": "mat_troi_lan",
+    "label_vi": "Mặt trời lặn",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "200": {
+    "class_id": "gallery_0200",
+    "name": "mau_gi",
+    "label_vi": "Màu gì ?",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "201": {
+    "class_id": "gallery_0201",
+    "name": "may_bao_nhieu",
+    "label_vi": "Mấy ? Bao nhiêu ?",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "202": {
+    "class_id": "gallery_0202",
+    "name": "may_dam_may",
+    "label_vi": "Mây / Đám mây",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "203": {
+    "class_id": "gallery_0203",
+    "name": "may_tinh",
+    "label_vi": "Máy tính",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "204": {
+    "class_id": "gallery_0204",
+    "name": "may_tro_thinh",
+    "label_vi": "Máy trợ thính",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "205": {
+    "class_id": "gallery_0205",
+    "name": "may_tuoi",
+    "label_vi": "Mấy tuổi ?",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "206": {
+    "class_id": "gallery_0206",
+    "name": "met_moi",
+    "label_vi": "Mệt mỏi",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "207": {
+    "class_id": "gallery_0207",
+    "name": "mi_thuat",
+    "label_vi": "Mĩ thuật",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "208": {
+    "class_id": "gallery_0208",
+    "name": "mien",
+    "label_vi": "Miến",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "209": {
+    "class_id": "gallery_0209",
+    "name": "mo_coi",
+    "label_vi": "Mồ côi",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "210": {
+    "class_id": "gallery_0210",
+    "name": "moi_ngay_hang_ngay",
+    "label_vi": "Mỗi ngày / Hằng ngày",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "211": {
+    "class_id": "gallery_0211",
+    "name": "moi_quan_he",
+    "label_vi": "Mối quan hệ",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "212": {
+    "class_id": "gallery_0212",
+    "name": "mua",
+    "label_vi": "Mùa",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "213": {
+    "class_id": "gallery_0213",
+    "name": "mua_thu",
+    "label_vi": "Mùa thu",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "214": {
+    "class_id": "gallery_0214",
+    "name": "mua_xuan",
+    "label_vi": "Mùa xuân",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "215": {
+    "class_id": "gallery_0215",
+    "name": "mum_mim",
+    "label_vi": "Mũm mĩm",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "216": {
+    "class_id": "gallery_0216",
+    "name": "muoi",
+    "label_vi": "Muối",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "217": {
+    "class_id": "gallery_0217",
+    "name": "mut",
+    "label_vi": "Mứt",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "218": {
+    "class_id": "gallery_0218",
+    "name": "nam_ngoai",
+    "label_vi": "Năm ngoái",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "219": {
+    "class_id": "gallery_0219",
+    "name": "nam_ngoai_nam_truoc",
+    "label_vi": "Năm ngoái / Năm trước",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "220": {
+    "class_id": "gallery_0220",
+    "name": "ngu_van",
+    "label_vi": "Ngữ văn",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "221": {
+    "class_id": "gallery_0221",
+    "name": "nguoi_do_la_ai",
+    "label_vi": "Người đó là ai ?",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "222": {
+    "class_id": "gallery_0222",
+    "name": "nguoi_yeu",
+    "label_vi": "Người yêu",
+    "num_samples": 3,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "223": {
+    "class_id": "gallery_0223",
+    "name": "nha_ban_o_dau",
+    "label_vi": "Nhà bạn ở đâu ?",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "224": {
+    "class_id": "gallery_0224",
+    "name": "nhu_hinh_voi_bong",
+    "label_vi": "Như hình với bóng",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "225": {
+    "class_id": "gallery_0225",
+    "name": "nong_khong",
+    "label_vi": "Nóng không ?",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "226": {
+    "class_id": "gallery_0226",
+    "name": "nuoc_mam",
+    "label_vi": "Nước mắm",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "227": {
+    "class_id": "gallery_0227",
+    "name": "nuoc_tuong",
+    "label_vi": "Nước tương",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "228": {
+    "class_id": "gallery_0228",
+    "name": "nuong",
+    "label_vi": "Nướng",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "229": {
+    "class_id": "gallery_0229",
+    "name": "o_dau",
+    "label_vi": "Ở đâu ?",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "230": {
+    "class_id": "gallery_0230",
+    "name": "o_ngoai_ben_ngoai",
+    "label_vi": "Ở ngoài / Bên ngoài",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "231": {
+    "class_id": "gallery_0231",
+    "name": "o_trong_ben_trong",
+    "label_vi": "Ở trong / Bên trong",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "232": {
+    "class_id": "gallery_0232",
+    "name": "ong_noi",
+    "label_vi": "Ông nội",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "233": {
+    "class_id": "gallery_0233",
+    "name": "phut",
+    "label_vi": "Phút",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "234": {
+    "class_id": "gallery_0234",
+    "name": "ranh_khong",
+    "label_vi": "Rảnh không ?",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "235": {
+    "class_id": "gallery_0235",
+    "name": "roi_hay_chua",
+    "label_vi": "Rồi hay chưa ?",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "236": {
+    "class_id": "gallery_0236",
+    "name": "ruc_ro",
+    "label_vi": "Rực rỡ",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "237": {
+    "class_id": "gallery_0237",
+    "name": "sau_rang",
+    "label_vi": "Sâu răng",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "238": {
+    "class_id": "gallery_0238",
+    "name": "so_khong",
+    "label_vi": "Sợ không ?",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "239": {
+    "class_id": "gallery_0239",
+    "name": "sot",
+    "label_vi": "Sốt",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "240": {
+    "class_id": "gallery_0240",
+    "name": "suc_khoe",
+    "label_vi": "Sức khỏe",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "241": {
+    "class_id": "gallery_0241",
+    "name": "tai_nan_tai_nan_giao_thong",
+    "label_vi": "Tai nạn / Tai nạn giao thông",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "242": {
+    "class_id": "gallery_0242",
+    "name": "tai_sao",
+    "label_vi": "Tại sao ?",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "243": {
+    "class_id": "gallery_0243",
+    "name": "tai_sao_ban_cuoi",
+    "label_vi": "Tại sao bạn cười ?",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "244": {
+    "class_id": "gallery_0244",
+    "name": "tap_lam_van",
+    "label_vi": "Tập làm văn",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "245": {
+    "class_id": "gallery_0245",
+    "name": "ten_ky_hieu_cua_toi_la",
+    "label_vi": "Tên ký hiệu của tôi là...",
+    "num_samples": 4,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "246": {
+    "class_id": "gallery_0246",
+    "name": "thang",
+    "label_vi": "Tháng",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "247": {
+    "class_id": "gallery_0247",
+    "name": "the_duc",
+    "label_vi": "Thể dục",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "248": {
+    "class_id": "gallery_0248",
+    "name": "the_he",
+    "label_vi": "Thế hệ",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "249": {
+    "class_id": "gallery_0249",
+    "name": "them",
+    "label_vi": "thèm",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "250": {
+    "class_id": "gallery_0250",
+    "name": "them_nho_dai",
+    "label_vi": "Thèm nhỏ dãi",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "251": {
+    "class_id": "gallery_0251",
+    "name": "thich",
+    "label_vi": "Thích",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "252": {
+    "class_id": "gallery_0252",
+    "name": "thich_khong",
+    "label_vi": "Thích không ?",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "253": {
+    "class_id": "gallery_0253",
+    "name": "thoi_gian",
+    "label_vi": "Thời gian",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "254": {
+    "class_id": "gallery_0254",
+    "name": "thu_2",
+    "label_vi": "Thứ 2",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "255": {
+    "class_id": "gallery_0255",
+    "name": "thu_may",
+    "label_vi": "Thứ mấy ?",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "256": {
+    "class_id": "gallery_0256",
+    "name": "thuong_thuong_yeu",
+    "label_vi": "Thương / Thương yêu",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "257": {
+    "class_id": "gallery_0257",
+    "name": "thuong_xuyen",
+    "label_vi": "Thường xuyên",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "258": {
+    "class_id": "gallery_0258",
+    "name": "to_hay_nho",
+    "label_vi": "To hay nhỏ ?",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "259": {
+    "class_id": "gallery_0259",
+    "name": "to_tien",
+    "label_vi": "Tổ tiên",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "260": {
+    "class_id": "gallery_0260",
+    "name": "toi",
+    "label_vi": "Tôi",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "261": {
+    "class_id": "gallery_0261",
+    "name": "tram_y_te",
+    "label_vi": "Trạm y tế",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "262": {
+    "class_id": "gallery_0262",
+    "name": "tron",
+    "label_vi": "Tròn",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "263": {
+    "class_id": "gallery_0263",
+    "name": "tron_tria_mat",
+    "label_vi": "Tròn trịa (mặt)",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "264": {
+    "class_id": "gallery_0264",
+    "name": "truoc",
+    "label_vi": "Trước",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "265": {
+    "class_id": "gallery_0265",
+    "name": "truyen_nhiem",
+    "label_vi": "Truyền nhiễm",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "266": {
+    "class_id": "gallery_0266",
+    "name": "tu_bo",
+    "label_vi": "Từ bỏ",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "267": {
+    "class_id": "gallery_0267",
+    "name": "tuong_ot",
+    "label_vi": "Tương ớt",
+    "num_samples": 3,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "268": {
+    "class_id": "gallery_0268",
+    "name": "vi_tri",
+    "label_vi": "Vị trí",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "269": {
+    "class_id": "gallery_0269",
+    "name": "vit_quay",
+    "label_vi": "Vịt quay",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "270": {
+    "class_id": "gallery_0270",
+    "name": "vo",
+    "label_vi": "Vợ",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "271": {
+    "class_id": "gallery_0271",
+    "name": "vui_khong",
+    "label_vi": "Vui không ?",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "272": {
+    "class_id": "gallery_0272",
+    "name": "xa_xa_xoi",
+    "label_vi": "Xa / Xa xôi",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "273": {
+    "class_id": "gallery_0273",
+    "name": "xao",
+    "label_vi": "Xào",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "274": {
+    "class_id": "gallery_0274",
+    "name": "xinh",
+    "label_vi": "Xinh",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "275": {
+    "class_id": "gallery_0275",
+    "name": "xinh_xan",
+    "label_vi": "Xinh xắn",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "276": {
+    "class_id": "gallery_0276",
+    "name": "xoi",
+    "label_vi": "Xôi",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "277": {
+    "class_id": "gallery_0277",
+    "name": "xoi_gac",
+    "label_vi": "xôi gấc",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "278": {
+    "class_id": "gallery_0278",
+    "name": "y_te",
+    "label_vi": "Y tế",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "279": {
+    "class_id": "gallery_0279",
+    "name": "yeu",
+    "label_vi": "Yêu",
+    "num_samples": 1,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  },
+  "280": {
+    "class_id": "gallery_0280",
+    "name": "yeu_2",
+    "label_vi": "Yếu",
+    "num_samples": 2,
+    "num_videos": 1,
+    "num_signers": 1,
+    "role": "dtw_retrieval_gallery_only"
+  }
+}

@@ -1,0 +1,16 @@
+// Xử lý Robot Hero
+    if (isAvatarHeroMode) {
+      this._initHeroAvatarWorkspace();
+      if (this.heroAvatarRenderer && typeof this.heroAvatarRenderer.setLiveMirror === 'function') {
+        this.heroAvatarRenderer.setLiveMirror(true);
+      }
+      // Delay 2 rAF để display:flex kịp layout → canvas.clientWidth có giá trị thực
+      requestAnimationFrame(() => requestAnimationFrame(() => {
+        if (this.heroAvatarRenderer) {
+          this.heroAvatarRenderer.forceResizeAndRender(
+            this.heroAvatarRenderer.currentPoseKey || 'chao_ban'
+          );
+        }
+      }));
+      if (this.avatarRenderer) this.avatarRenderer.stop();
+      if (this.tutorAvatarRenderer) this.tutorAvat

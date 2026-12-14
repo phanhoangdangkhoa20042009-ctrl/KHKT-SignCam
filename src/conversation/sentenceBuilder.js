@@ -714,13 +714,110 @@ export const GRAMMAR_RULES = [
 export class SentenceBuilder {
   constructor(options = {}) {
     this.bufferWindowMs = options.bufferWindowMs || 3200;
+    this.clauseSilenceMs = options.clauseSilenceMs || this.bufferWindowMs;
     this.recentTokens = [];
+    this.committedClauses = [];
+    this._lastBeamTimestamp = 0;
     this.politeMode = options.politeMode !== undefined ? options.politeMode : true;
     this.onSentenceReady = options.onSentenceReady || null;
+    this.onClauseCommitted = options.onClauseCommitted || null;
     this.dialectAdapter = options.dialectAdapter || new VslDialectAdapter();
     this.locusTracker = options.locusTracker || new SpatialLocusTracker();
     this.beamDecoder = options.beamDecoder || new VslBeamSearchDecoder();
     this.geminiOrchestrator = options.geminiOrchestrator || null;
+  }
+
+  _normalizeGrammaticalMarker(markerOrNmm) {
+    if (!markerOrNmm) return null;
+    const raw = typeof markerOrNmm === 'object'
+      ? (markerOrNmm.marker || markerOrNmm.grammaticalMarker || markerOrNmm.type || null)
+      : markerOrNmm;
+    if (!raw || typeof raw !== 'string') return null;
+    const upper = raw.trim().toUpperCase();
+    if (!upper || upper === 'NEUTRAL' || upper === 'NONE') return null;
+    if (upper === 'QUESTION' || upper === 'POLAR_QUESTION') return 'POLAR_QUESTION';
+    if (upper === 'WH_QUESTION') return 'WH_QUESTION';
+    if (upper === 'NEGATION' || upper === 'NEGATIVE') return 'NEGATION';
+    if (upper === 'EMPHASIS' || upper === 'EXCLAMATION') return 'EMPHASIS';
+    return upper;
+  }
+
+  _canonicalizeToken(rawToken) {
+    if (!rawToken || typeof rawToken !== 'string') return null;
+    const rawKey = rawToken.toLowerCase().trim();
+    if (!rawKey || rawKey === 'none' || rawKey === 'unknown') return null;
+    return this.dialectAdapter ? this.dialectAdapter.resolveCanonicalToken(rawKey) : rawKey;
+  }
+
+  /**
+   * Kết thúc mệnh đề hiện tại, lưu vào lịch sử câu đã hoàn tất với dấu câu chuẩn và reset cho mệnh đề tiếp theo.
+   * @param {Object} [options={}]
+   */
+  commitClause(options = {}) {
+    if (this.recentTokens.length === 0) {
+      if (this.beamDecoder) this.beamDecoder.reset();
+      this._lastBeamTimestamp = 0;
+      return null;
+    }
+
+    const result = this.synthesizeSentence(options);
+    const finalizedHyp = this.beamDecoder ? this.beamDecoder.finalize() : null;
+    const commitTs = typeof options.timestamp === 'number' && Number.isFinite(options.timestamp)
+      ? options.timestamp
+      : (this._lastBeamTimestamp || (typeof performance !== 'undefined' ? performance.now() : Date.now()));
+
+    let committedText = result?.text || '';
+    if (committedText && !/[.!?]$/.test(committedText)) {
+      committedText += '.';
+    }
+
+    const committed = result
+      ? {
+          ...result,
+          text: committedText,
+          committed: true,
+          timestamp: commitTs,
+          beamTokens: finalizedHyp?.tokens?.length ? finalizedHyp.tokens : [...result.rawTokens]
+        }
+      : null;
+
+    if (committed) {
+      this.committedClauses.push(committed);
+      if (this.committedClauses.length > 25) {
+        this.committedClauses.shift();
+      }
+      if (this.onClauseCommitted) {
+        this.onClauseCommitted(committed);
+      }
+    }
+
+    this.recentTokens = [];
+    this._lastBeamTimestamp = 0;
+    return committed;
+  }
+
+  /**
+   * Kiểm tra khoảng lặng giữa các câu để tự động chốt mệnh đề trước và sẵn sàng cho câu mới liền mạch.
+   * @param {number} [nowTimestamp=performance.now()]
+   */
+  checkSilenceTimeout(nowTimestamp = (typeof performance !== 'undefined' ? performance.now() : Date.now())) {
+    if (this.recentTokens.length === 0 || this._lastBeamTimestamp <= 0) return null;
+    if ((nowTimestamp - this._lastBeamTimestamp) > this.clauseSilenceMs) {
+      return this.commitClause({ timestamp: nowTimestamp });
+    }
+    return null;
+  }
+
+  /**
+   * Lấy toàn bộ văn bản nhiều mệnh đề đã chốt + mệnh đề đang ghép hiện tại.
+   */
+  getFullTranscript() {
+    const parts = this.committedClauses.map(c => c.text).filter(Boolean);
+    if (this.recentTokens.length > 0) {
+      const active = this.synthesizeSentence();
+      if (active && active.text) parts.push(active.text);
+    }
+    return parts.join(' ');
   }
 
   /**
@@ -740,23 +837,111 @@ export class SentenceBuilder {
   }
 
   /**
-   * Tiếp nhận danh sách ứng viên cử chỉ từ bộ phân loại DTW qua thuật toán giải mã Beam Search
-   * Khắc phục hiện tượng đồng cấu âm (Co-articulation) và chuyển dịch khung hình trong chuỗi cử chỉ liên tục
-   * @param {Array<{token: string, distance?: number, confidence?: number}>} candidates
-   * @param {number} [timestamp=performance.now()]
-   * @param {Object} [options={}]
+   * Tiếp nhận danh sách ứng viên cử chỉ từ bộ phân loại DTW / SignNet Ensemble qua thuật toán giải mã Beam Search.
+   * Hỗ trợ cả 2 chữ ký:
+   *   - addBeamStep(candidates, timestamp, options)
+   *   - addBeamStep(candidates, { nmm, grammaticalMarker, directionalAgreement, timestamp })
+   * Tự động chốt mệnh đề cũ khi vượt quá `clauseSilenceMs` và đồng bộ hồi tố (retroactive revision) toàn bộ chuỗi giả thuyết tốt nhất.
+   * @param {Array<{token?: string, label?: string, distance?: number, confidence?: number, prob?: number}>} candidates
+   * @param {number|Object} [timestampOrOptions]
+   * @param {Object} [maybeOptions]
    */
-  addBeamStep(candidates, timestamp = performance.now(), options = {}) {
+  addBeamStep(candidates, timestampOrOptions = (typeof performance !== 'undefined' ? performance.now() : Date.now()), maybeOptions = {}) {
     if (!this.beamDecoder) {
       this.beamDecoder = new VslBeamSearchDecoder();
     }
-    const bestHyp = this.beamDecoder.step(candidates, timestamp);
+
+    let timestamp = typeof performance !== 'undefined' ? performance.now() : Date.now();
+    let options = {};
+    if (typeof timestampOrOptions === 'number' && Number.isFinite(timestampOrOptions)) {
+      timestamp = timestampOrOptions;
+      options = maybeOptions || {};
+    } else if (timestampOrOptions && typeof timestampOrOptions === 'object') {
+      options = timestampOrOptions;
+      if (typeof options.timestamp === 'number' && Number.isFinite(options.timestamp)) {
+        timestamp = options.timestamp;
+      }
+    }
+
+    const rawList = Array.isArray(candidates) ? candidates : (candidates ? [candidates] : []);
+    const normalizedCandidates = [];
+    for (let i = 0; i < rawList.length; i++) {
+      const c = rawList[i];
+      if (!c) continue;
+      const rawTok = typeof c === 'string' ? c : (c.token || c.label);
+      const canonical = this._canonicalizeToken(rawTok);
+      if (!canonical) continue;
+      const conf = typeof c === 'object'
+        ? (c.confidence !== undefined ? c.confidence : c.prob)
+        : 0.85;
+      normalizedCandidates.push({
+        token: canonical,
+        label: canonical,
+        confidence: typeof conf === 'number' && Number.isFinite(conf) ? conf : undefined,
+        distance: typeof c === 'object' ? c.distance : undefined,
+        spatialRegion: typeof c === 'object' ? c.spatialRegion : undefined
+      });
+    }
+
+    if (normalizedCandidates.length === 0) {
+      return null;
+    }
+
+    // Chốt mệnh đề trước một cách mượt mà nếu người dùng ngừng tay vượt quá ngưỡng khoảng lặng
+    let committedPrevious = null;
+    if (this.recentTokens.length > 0 && this._lastBeamTimestamp > 0 && (timestamp - this._lastBeamTimestamp) > this.clauseSilenceMs) {
+      committedPrevious = this.commitClause({ timestamp: this._lastBeamTimestamp });
+    }
+
+    const bestHyp = this.beamDecoder.step(normalizedCandidates, timestamp);
     if (!bestHyp || !bestHyp.tokens || bestHyp.tokens.length === 0) {
       return null;
     }
 
-    const latestToken = bestHyp.tokens[bestHyp.tokens.length - 1];
-    return this.addToken(latestToken, timestamp, options);
+    const marker = this._normalizeGrammaticalMarker(options.grammaticalMarker || options.nmm || options.marker);
+    const directionalAgreement = options.directionalAgreement || null;
+
+    // Đồng bộ hồi tố toàn bộ chuỗi giả thuyết tốt nhất của Beam Search vào recentTokens
+    // (khử lặp liền kề khi người dùng giữ nguyên 1 cử chỉ liên tiếp)
+    const prevEntries = this.recentTokens;
+    const syncedTokens = [];
+    for (let i = 0; i < bestHyp.tokens.length; i++) {
+      const tok = bestHyp.tokens[i];
+      if (syncedTokens.length > 0 && syncedTokens[syncedTokens.length - 1].token === tok) {
+        continue;
+      }
+      const isLast = i === bestHyp.tokens.length - 1;
+      const prevEntry = prevEntries[i];
+      syncedTokens.push({
+        token: tok,
+        timestamp: isLast ? timestamp : (prevEntry?.timestamp ?? timestamp),
+        marker: isLast ? marker : (prevEntry?.marker ?? null),
+        directionalAgreement: isLast ? directionalAgreement : (prevEntry?.directionalAgreement ?? null)
+      });
+    }
+
+    this.recentTokens = syncedTokens;
+    this._lastBeamTimestamp = timestamp;
+
+    const sentenceResult = this.synthesizeSentence({
+      ...options,
+      grammaticalMarker: marker,
+      directionalAgreement
+    });
+
+    if (sentenceResult) {
+      sentenceResult.beamTokens = bestHyp.tokens.slice();
+      sentenceResult.beamScore = bestHyp.score;
+      sentenceResult.clauseIndex = this.committedClauses.length;
+      if (committedPrevious) {
+        sentenceResult.committedPrevious = committedPrevious;
+      }
+      if (this.onSentenceReady) {
+        this.onSentenceReady(sentenceResult);
+      }
+    }
+
+    return sentenceResult;
   }
 
   /**
@@ -818,23 +1003,27 @@ export class SentenceBuilder {
       };
     }
 
-    // 1. Kiểm tra đối sánh đa token (từ ghép nhiều cử chỉ liên tiếp)
+    // 1. Kiểm tra đối sánh đa token (ưu tiên quy tắc khớp nhiều token nhất trong mệnh đề hiện tại)
+    let bestMultiRule = null;
     for (const rule of GRAMMAR_RULES) {
       if (rule.tokens.length > 1) {
         const matchesAll = rule.tokens.every(tk => currentTokenList.includes(tk));
-        if (matchesAll) {
-          const res = {
-            text: rule.output,
-            tokens: rule.tokens,
-            urgency: rule.urgency,
-            rawTokens: [...currentTokenList]
-          };
-          return this._applyNonManualModulation(res, currentTokenList[currentTokenList.length - 1], marker);
+        if (matchesAll && (!bestMultiRule || rule.tokens.length > bestMultiRule.tokens.length)) {
+          bestMultiRule = rule;
         }
       }
     }
+    if (bestMultiRule) {
+      const res = {
+        text: bestMultiRule.output,
+        tokens: bestMultiRule.tokens,
+        urgency: bestMultiRule.urgency,
+        rawTokens: [...currentTokenList]
+      };
+      return this._applyNonManualModulation(res, currentTokenList[currentTokenList.length - 1], marker);
+    }
 
-    // 1b. Khớp mô hình ngữ pháp FST VSL đa token (Ý tưởng 16: SOV, Negation, Time-First)
+    // 1b. Khớp mô hình ngữ pháp FST VSL đa token (Ý tưởng 16: SOV, Negation, Time-First) & ghép mệnh đề đa từ
     if (currentTokenList.length > 1) {
       const fstRes = parseSignGlossToVietnamese(currentTokenList, { politeMode: this.politeMode });
       if (fstRes && fstRes.pattern && fstRes.pattern !== 'GENERAL_SYNTHESIS' && fstRes.pattern !== 'EMPTY' && fstRes.pattern !== 'SINGLE_TOKEN') {
@@ -843,6 +1032,19 @@ export class SentenceBuilder {
           tokens: fstRes.tokens,
           urgency: 'low',
           pattern: fstRes.pattern,
+          rawTokens: [...currentTokenList]
+        };
+        return this._applyNonManualModulation(res, currentTokenList[currentTokenList.length - 1], marker);
+      }
+
+      // Ghép mệnh đề đa từ tự nhiên khi chuỗi 2-5 ký hiệu không trùng quy tắc cố định (không bỏ rơi các từ đứng trước)
+      const assembledText = this._assembleMultiWordClause(currentTokenList, fstRes);
+      if (assembledText) {
+        const res = {
+          text: assembledText,
+          tokens: [...currentTokenList],
+          urgency: this._inferClauseUrgency(currentTokenList),
+          pattern: 'CONTINUOUS_CLAUSE',
           rawTokens: [...currentTokenList]
         };
         return this._applyNonManualModulation(res, currentTokenList[currentTokenList.length - 1], marker);
@@ -877,6 +1079,105 @@ export class SentenceBuilder {
       rawTokens: [...currentTokenList]
     };
     return this._applyNonManualModulation(res, lastToken, marker);
+  }
+
+  /**
+   * Ghép mệnh đề đa từ liên tục thành câu tiếng Việt tự nhiên, không bị lặp từ "tôi" hoặc ký tự gạch dưới.
+   * @private
+   */
+  _assembleMultiWordClause(tokenList, fstRes = null) {
+    if (!Array.isArray(tokenList) || tokenList.length < 2) return null;
+
+    if (fstRes && typeof fstRes.text === 'string' && fstRes.text.trim() && !fstRes.text.includes('_')) {
+      let text = fstRes.text.trim();
+      if (!/[.!?]$/.test(text)) {
+        const isQuestion = tokenList.some(t => t === 'o_dau' || t === 'di_dau' || t === 'bao_nhieu' || t === 'khi_nao');
+        text += isQuestion ? '?' : '.';
+      }
+      return text;
+    }
+
+    const compactLexicon = {
+      toi: 'tôi',
+      ban: 'bạn',
+      me: 'mẹ',
+      bo: 'bố',
+      chao: 'xin chào',
+      chao_ban: 'xin chào bạn',
+      cam_on: 'cảm ơn',
+      xin_loi: 'xin lỗi',
+      tam_biet: 'tạm biệt',
+      hen_gap_lai: 'hẹn gặp lại',
+      khoe: 'khỏe',
+      met: 'mệt',
+      vui: 'rất vui',
+      buon: 'buồn',
+      yeu: 'yêu',
+      an: 'ăn',
+      uong: 'uống',
+      com: 'cơm',
+      banh_mi: 'bánh mì',
+      nuoc_loc: 'nước lọc',
+      ngon: 'rất ngon',
+      no_roi: 'no rồi',
+      ve_sinh: 'nhà vệ sinh',
+      nha_ve_sinh: 'nhà vệ sinh',
+      o_dau: 'ở đâu',
+      di_dau: 'đi đâu',
+      bao_nhieu: 'bao nhiêu',
+      tien: 'tiền',
+      cho_hoi: 'cho tôi hỏi',
+      cuu: 'cứu tôi với',
+      can_gap: 'cần gấp',
+      bac_si: 'bác sĩ',
+      cap_cuu: 'xe cấp cứu',
+      benh_vien: 'bệnh viện',
+      thuoc: 'thuốc',
+      dau: 'bị đau',
+      dau_dau: 'đau đầu',
+      dau_bung: 'đau bụng',
+      sot: 'bị sốt',
+      giup: 'giúp đỡ',
+      dong_y: 'đồng ý',
+      khong_dong_y: 'không đồng ý',
+      hieu_roi: 'đã hiểu rồi',
+      chua_hieu: 'chưa hiểu',
+      noi_lai: 'nói lại giúp tôi',
+      viet_ra: 'viết ra giấy',
+      xe_bus: 'xe buýt',
+      ngu: 'nghỉ ngơi',
+      hoc_tap: 'học tập',
+      ten_toi: 'tên tôi là'
+    };
+
+    const parts = [];
+    for (let i = 0; i < tokenList.length; i++) {
+      const tk = tokenList[i];
+      let word = compactLexicon[tk] || TOKEN_VIETNAMESE_MAP[tk] || tk.replace(/_/g, ' ');
+      if (i > 0 && word.startsWith('tôi ') && parts.some(p => p === 'tôi' || p.startsWith('tôi '))) {
+        word = word.slice(4);
+      }
+      if (word) parts.push(word);
+    }
+    if (parts.length === 0) return null;
+
+    let joined = parts.join(' ').replace(/\s+/g, ' ').trim();
+    joined = joined.charAt(0).toUpperCase() + joined.slice(1);
+    const isQuestion = tokenList.some(t => t === 'o_dau' || t === 'di_dau' || t === 'bao_nhieu' || t === 'khi_nao');
+    if (this.politeMode && isQuestion && !joined.endsWith('ạ')) {
+      joined += ' ạ?';
+    } else if (!/[.!?]$/.test(joined)) {
+      joined += isQuestion ? '?' : '.';
+    }
+    return joined;
+  }
+
+  _inferClauseUrgency(tokenList) {
+    const highSet = new Set(['cuu', 'cap_cuu', 'nguy_hiem', 'can_gap', 'benh_vien', 'kho_tho']);
+    const medSet = new Set(['dau', 'dau_dau', 'dau_bung', 'sot', 'thuoc', 'bac_si', 'giup', 've_sinh', 'nha_ve_sinh']);
+    if (tokenList.some(t => highSet.has(t))) return 'high';
+    if (tokenList.some(t => medSet.has(t))) return 'medium';
+    return 'low';
   }
 
   /**
@@ -948,6 +1249,13 @@ export class SentenceBuilder {
       return res;
     }
 
+    // 4. Nhấn mạnh / Cảm thán (EMPHASIS)
+    if (marker === 'EMPHASIS') {
+      res.text = res.text.replace(/[\.!?]+$/, '') + '!';
+      res.grammaticalMarker = marker;
+      return res;
+    }
+
     return res;
   }
 
@@ -956,6 +1264,8 @@ export class SentenceBuilder {
    */
   clear() {
     this.recentTokens = [];
+    this.committedClauses = [];
+    this._lastBeamTimestamp = 0;
     if (this.beamDecoder) {
       this.beamDecoder.reset();
     }

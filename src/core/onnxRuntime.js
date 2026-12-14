@@ -12,7 +12,15 @@ export function loadOnnxRuntime() {
       // Chi ro thu muc wasm that: public/ort-wasm/ (copy-wasm.mjs copy tu node_modules/onnxruntime-web/dist).
       // Neu khong set, ORT tim wasm o cung thu muc bundle, dev server tra HTML fallback (text/html)
       // nen InferenceSession.create() fail 'no available backend found'.
-      try { if (ort && ort.env && ort.env.wasm) ort.env.wasm.wasmPaths = '/ort-wasm/'; } catch (_) {}
+      try {
+        if (ort && ort.env && ort.env.wasm) {
+          ort.env.wasm.wasmPaths = '/ort-wasm/';
+          // Offload ONNX WASM inference off main thread when Web Workers are available
+          if (typeof window !== 'undefined' && typeof Worker !== 'undefined') {
+            ort.env.wasm.proxy = true;
+          }
+        }
+      } catch (_) {}
       if (typeof window !== 'undefined') window.ort = ort;
       return ort;
     }).catch((err) => {

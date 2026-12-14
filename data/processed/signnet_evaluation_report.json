@@ -3,7 +3,81 @@
   "framework": "PyTorch -> ONNX Runtime",
   "total_test_samples": 966,
   "num_classes": 161,
-  "top1_accuracy": 86.13,
+  "val_loss": 0.2593,
+  "top1_accuracy": 90.27,
   "top3_accuracy": 100.0,
+  "macro_f1": 87.16,
+  "top_confused_pairs": [
+    {
+      "true_id": 7,
+      "true_class": "mien_dien_nuoc_mi_an_ma_nam",
+      "pred_id": 8,
+      "pred_class": "mien_dien_nuoc_mi_an_ma_trung",
+      "count": 6
+    },
+    {
+      "true_id": 24,
+      "true_class": "ghen_ti_trung",
+      "pred_id": 23,
+      "pred_class": "ghen_ti_nam",
+      "count": 6
+    },
+    {
+      "true_id": 42,
+      "true_class": "khong_nghe_loi_nam",
+      "pred_id": 43,
+      "pred_class": "khong_nghe_loi_trung",
+      "count": 6
+    },
+    {
+      "true_id": 47,
+      "true_class": "khong_cho_trung",
+      "pred_id": 46,
+      "pred_class": "khong_cho_nam",
+      "count": 6
+    },
+    {
+      "true_id": 65,
+      "true_class": "ngay_giai_phong_thu_do_10_10_trung",
+      "pred_id": 63,
+      "pred_class": "ngay_giai_phong_thu_do_10_10_bac",
+      "count": 6
+    },
+    {
+      "true_id": 68,
+      "true_class": "ngay_giai_phong_mien_nam_30_4_trung",
+      "pred_id": 66,
+      "pred_class": "ngay_giai_phong_mien_nam_30_4_bac",
+      "count": 6
+    },
+    {
+      "true_id": 75,
+      "true_class": "le_halloween_31_10_bac",
+      "pred_id": 77,
+      "pred_class": "le_halloween_31_10_trung",
+      "count": 6
+    },
+    {
+      "true_id": 90,
+      "true_class": "tuan_le_nguoi_diec_the_gioi_bac",
+      "pred_id": 92,
+      "pred_class": "tuan_le_nguoi_diec_the_gioi_trung",
+      "count": 6
+    },
+    {
+      "true_id": 95,
+      "true_class": "ngay_cua_me_trung",
+      "pred_id": 93,
+      "pred_class": "ngay_cua_me_bac",
+      "count": 6
+    },
+    {
+      "true_id": 103,
+      "true_class": "ngay_thay_thuoc_viet_nam_nam",
+      "pred_id": 104,
+      "pred_class": "ngay_thay_thuoc_viet_nam_trung",
+      "count": 6
+    }
+  ],
   "test_dataset": "data/processed/real_vsl_test.npz"
 }

@@ -1,0 +1,362 @@
+{
+  "0": {
+    "class_id": "online_0000",
+    "name": "ban_hang",
+    "label_vi": "bán hàng",
+    "train_samples": 1,
+    "val_samples": 1,
+    "test_samples": 1,
+    "num_videos": 3,
+    "num_signers": 3
+  },
+  "1": {
+    "class_id": "online_0001",
+    "name": "banh_mi",
+    "label_vi": "bánh mì",
+    "train_samples": 1,
+    "val_samples": 1,
+    "test_samples": 2,
+    "num_videos": 3,
+    "num_signers": 3
+  },
+  "2": {
+    "class_id": "online_0002",
+    "name": "buoi_trua",
+    "label_vi": "Buổi trưa",
+    "train_samples": 1,
+    "val_samples": 0,
+    "test_samples": 1,
+    "num_videos": 2,
+    "num_signers": 2
+  },
+  "3": {
+    "class_id": "online_0003",
+    "name": "can_khong",
+    "label_vi": "cần không?",
+    "train_samples": 1,
+    "val_samples": 1,
+    "test_samples": 1,
+    "num_videos": 3,
+    "num_signers": 3
+  },
+  "4": {
+    "class_id": "online_0004",
+    "name": "cham_soc_suc_khoe",
+    "label_vi": "chăm sóc sức khỏe",
+    "train_samples": 1,
+    "val_samples": 1,
+    "test_samples": 1,
+    "num_videos": 3,
+    "num_signers": 3
+  },
+  "5": {
+    "class_id": "online_0005",
+    "name": "chao_moi_nguoi",
+    "label_vi": "Chào mọi người",
+    "train_samples": 2,
+    "val_samples": 1,
+    "test_samples": 0,
+    "num_videos": 2,
+    "num_signers": 2
+  },
+  "6": {
+    "class_id": "online_0006",
+    "name": "con_ga",
+    "label_vi": "Con gà",
+    "train_samples": 1,
+    "val_samples": 0,
+    "test_samples": 1,
+    "num_videos": 2,
+    "num_signers": 2
+  },
+  "7": {
+    "class_id": "online_0007",
+    "name": "con_gau",
+    "label_vi": "Con gấu",
+    "train_samples": 1,
+    "val_samples": 0,
+    "test_samples": 1,
+    "num_videos": 2,
+    "num_signers": 2
+  },
+  "8": {
+    "class_id": "online_0008",
+    "name": "con_heo",
+    "label_vi": "Con heo",
+    "train_samples": 1,
+    "val_samples": 0,
+    "test_samples": 1,
+    "num_videos": 2,
+    "num_signers": 2
+  },
+  "9": {
+    "class_id": "online_0009",
+    "name": "con_rua",
+    "label_vi": "Con rùa",
+    "train_samples": 1,
+    "val_samples": 0,
+    "test_samples": 1,
+    "num_videos": 2,
+    "num_signers": 2
+  },
+  "10": {
+    "class_id": "online_0010",
+    "name": "con_su_tu",
+    "label_vi": "Con sư tử",
+    "train_samples": 1,
+    "val_samples": 0,
+    "test_samples": 1,
+    "num_videos": 2,
+    "num_signers": 2
+  },
+  "11": {
+    "class_id": "online_0011",
+    "name": "con_vit",
+    "label_vi": "Con vịt",
+    "train_samples": 1,
+    "val_samples": 0,
+    "test_samples": 1,
+    "num_videos": 2,
+    "num_signers": 2
+  },
+  "12": {
+    "class_id": "online_0012",
+    "name": "dia_chi",
+    "label_vi": "địa chỉ",
+    "train_samples": 1,
+    "val_samples": 1,
+    "test_samples": 1,
+    "num_videos": 3,
+    "num_signers": 3
+  },
+  "13": {
+    "class_id": "online_0013",
+    "name": "dung_khong",
+    "label_vi": "đúng không?",
+    "train_samples": 1,
+    "val_samples": 1,
+    "test_samples": 1,
+    "num_videos": 3,
+    "num_signers": 3
+  },
+  "14": {
+    "class_id": "online_0014",
+    "name": "ghen_ti",
+    "label_vi": "ghen tị",
+    "train_samples": 1,
+    "val_samples": 1,
+    "test_samples": 1,
+    "num_videos": 3,
+    "num_signers": 3
+  },
+  "15": {
+    "class_id": "online_0015",
+    "name": "giup_do",
+    "label_vi": "giúp đỡ",
+    "train_samples": 1,
+    "val_samples": 1,
+    "test_samples": 1,
+    "num_videos": 3,
+    "num_signers": 3
+  },
+  "16": {
+    "class_id": "online_0016",
+    "name": "hoi",
+    "label_vi": "hỏi",
+    "train_samples": 1,
+    "val_samples": 1,
+    "test_samples": 1,
+    "num_videos": 3,
+    "num_signers": 3
+  },
+  "17": {
+    "class_id": "online_0017",
+    "name": "huou_cao_co",
+    "label_vi": "Hươu cao cổ",
+    "train_samples": 1,
+    "val_samples": 0,
+    "test_samples": 2,
+    "num_videos": 2,
+    "num_signers": 2
+  },
+  "18": {
+    "class_id": "online_0018",
+    "name": "khoi_benh",
+    "label_vi": "khỏi bệnh",
+    "train_samples": 2,
+    "val_samples": 1,
+    "test_samples": 1,
+    "num_videos": 3,
+    "num_signers": 3
+  },
+  "19": {
+    "class_id": "online_0019",
+    "name": "khong_cho",
+    "label_vi": "không cho",
+    "train_samples": 1,
+    "val_samples": 1,
+    "test_samples": 1,
+    "num_videos": 3,
+    "num_signers": 3
+  },
+  "20": {
+    "class_id": "online_0020",
+    "name": "khong_nen",
+    "label_vi": "không nên",
+    "train_samples": 1,
+    "val_samples": 1,
+    "test_samples": 1,
+    "num_videos": 3,
+    "num_signers": 3
+  },
+  "21": {
+    "class_id": "online_0021",
+    "name": "khong_nghe_loi",
+    "label_vi": "không nghe lời",
+    "train_samples": 1,
+    "val_samples": 1,
+    "test_samples": 1,
+    "num_videos": 3,
+    "num_signers": 3
+  },
+  "22": {
+    "class_id": "online_0022",
+    "name": "khong_quen",
+    "label_vi": "không quen",
+    "train_samples": 2,
+    "val_samples": 1,
+    "test_samples": 1,
+    "num_videos": 4,
+    "num_signers": 4
+  },
+  "23": {
+    "class_id": "online_0023",
+    "name": "ki_ten",
+    "label_vi": "kí tên",
+    "train_samples": 1,
+    "val_samples": 1,
+    "test_samples": 1,
+    "num_videos": 3,
+    "num_signers": 3
+  },
+  "24": {
+    "class_id": "online_0024",
+    "name": "mua_dong",
+    "label_vi": "Mùa đông",
+    "train_samples": 1,
+    "val_samples": 0,
+    "test_samples": 1,
+    "num_videos": 2,
+    "num_signers": 2
+  },
+  "25": {
+    "class_id": "online_0025",
+    "name": "my_tom",
+    "label_vi": "mỳ tôm",
+    "train_samples": 1,
+    "val_samples": 1,
+    "test_samples": 1,
+    "num_videos": 3,
+    "num_signers": 3
+  },
+  "26": {
+    "class_id": "online_0026",
+    "name": "nham",
+    "label_vi": "nhầm",
+    "train_samples": 2,
+    "val_samples": 2,
+    "test_samples": 1,
+    "num_videos": 3,
+    "num_signers": 3
+  },
+  "27": {
+    "class_id": "online_0027",
+    "name": "phai_khong",
+    "label_vi": "phải không?",
+    "train_samples": 1,
+    "val_samples": 1,
+    "test_samples": 1,
+    "num_videos": 3,
+    "num_signers": 3
+  },
+  "28": {
+    "class_id": "online_0028",
+    "name": "tam_biet",
+    "label_vi": "Tạm biệt",
+    "train_samples": 4,
+    "val_samples": 2,
+    "test_samples": 1,
+    "num_videos": 7,
+    "num_signers": 4
+  },
+  "29": {
+    "class_id": "online_0029",
+    "name": "thich_thu",
+    "label_vi": "thích thú",
+    "train_samples": 1,
+    "val_samples": 1,
+    "test_samples": 1,
+    "num_videos": 3,
+    "num_signers": 3
+  },
+  "30": {
+    "class_id": "online_0030",
+    "name": "thoi_quen",
+    "label_vi": "thói quen",
+    "train_samples": 1,
+    "val_samples": 1,
+    "test_samples": 1,
+    "num_videos": 3,
+    "num_signers": 3
+  },
+  "31": {
+    "class_id": "online_0031",
+    "name": "thuong_yeu",
+    "label_vi": "thương yêu",
+    "train_samples": 2,
+    "val_samples": 2,
+    "test_samples": 2,
+    "num_videos": 6,
+    "num_signers": 3
+  },
+  "32": {
+    "class_id": "online_0032",
+    "name": "toi_yeu_ban",
+    "label_vi": "tôi yêu bạn",
+    "train_samples": 1,
+    "val_samples": 1,
+    "test_samples": 1,
+    "num_videos": 3,
+    "num_signers": 3
+  },
+  "33": {
+    "class_id": "online_0033",
+    "name": "tre_con_con_nit",
+    "label_vi": "trẻ con/con nít",
+    "train_samples": 1,
+    "val_samples": 1,
+    "test_samples": 1,
+    "num_videos": 3,
+    "num_signers": 3
+  },
+  "34": {
+    "class_id": "online_0034",
+    "name": "tu_choi",
+    "label_vi": "từ chối",
+    "train_samples": 1,
+    "val_samples": 1,
+    "test_samples": 2,
+    "num_videos": 3,
+    "num_signers": 3
+  },
+  "35": {
+    "class_id": "online_0035",
+    "name": "vui_mung",
+    "label_vi": "vui mừng",
+    "train_samples": 1,
+    "val_samples": 1,
+    "test_samples": 1,
+    "num_videos": 3,
+    "num_signers": 3
+  }
+}

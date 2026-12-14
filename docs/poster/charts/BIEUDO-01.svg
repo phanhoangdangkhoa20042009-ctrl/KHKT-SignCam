@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" width="920" height="520" role="img" aria-labelledby="bieudo01-title bieudo01-desc">
+  <title id="bieudo01-title">Biểu đồ 01: Chỉ số kiểm chứng hệ thống và độ phủ dữ liệu đã đo</title>
+  <desc id="bieudo01-desc">Biểu đồ thanh ngang trình bày các chỉ số kiểm định giải phẫu Robot 3D, giáo trình video VSL cốt lõi, bộ kiểm thử Vitest, độ phủ vật thể hỗ trợ khiếm thị và quy mô thư viện Robot 3D.</desc>
+  <style>
+    text { font-family: 'Be Vietnam Pro', sans-serif; }
+  </style>
+
+  <!-- Outer Card Background -->
+  <rect x="0" y="0" width="920" height="520" rx="8" fill="#FFFFFF" />
+  <rect x="0.75" y="0.75" width="918.5" height="518.5" rx="8" fill="none" stroke="#CBD5E1" stroke-width="1.5" />
+
+  <!-- Header -->
+  <rect x="20" y="16" width="140" height="32" rx="6" fill="#0E7490" />
+  <text x="90" y="38.5" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF" letter-spacing="0.4">BIỂU ĐỒ 01</text>
+
+  <text x="172" y="39.5" font-size="23" font-weight="800" fill="#1F3A5F">Chỉ Số Kiểm Chứng Hệ Thống &amp; Độ Phủ Dữ Liệu</text>
+  <text x="20" y="72" font-size="18" font-weight="500" fill="#475569">Số liệu kiểm định đã đo trực tiếp trên hệ thống</text>
+
+  <!-- Legend pills (right aligned) -->
+  <g transform="translate(534, 56)">
+    <rect x="0" y="1" width="14" height="14" rx="3" fill="#15803D" />
+    <text x="20" y="15" font-size="18" font-weight="600" fill="#1F3A5F">Đạt 100%</text>
+    <rect x="120" y="1" width="14" height="14" rx="3" fill="#0E7490" />
+    <text x="140" y="15" font-size="18" font-weight="600" fill="#1F3A5F">Kiểm thử</text>
+    <rect x="236" y="1" width="14" height="14" rx="3" fill="#C2410C" />
+    <text x="256" y="15" font-size="18" font-weight="600" fill="#1F3A5F">Độ phủ</text>
+  </g>
+
+  <line x1="20" y1="86" x2="900" y2="86" stroke="#CBD5E1" stroke-width="1" />
+
+  <!-- Column headers -->
+  <text x="20" y="106" font-size="18" font-weight="700" fill="#475569">HẠNG MỤC KIỂM ĐỊNH</text>
+  <text x="526" y="106" text-anchor="middle" font-size="18" font-weight="700" fill="#475569">TỶ LỆ (%)</text>
+  <text x="780" y="106" text-anchor="middle" font-size="18" font-weight="700" fill="#475569">KẾT QUẢ ĐÃ ĐO</text>
+
+  <!-- Gridlines & X-Axis -->
+  <g>
+    <line x1="406.0" y1="114" x2="406.0" y2="352" stroke="#1F3A5F" stroke-width="1.5" />
+    <text x="406.0" y="375" text-anchor="middle" font-size="18" font-weight="600" fill="#475569">0%</text>
+    <line x1="466.0" y1="114" x2="466.0" y2="352" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4" />
+    <text x="466.0" y="375" text-anchor="middle" font-size="18" font-weight="600" fill="#475569">25%</text>
+    <line x1="526.0" y1="114" x2="526.0" y2="352" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4" />
+    <text x="526.0" y="375" text-anchor="middle" font-size="18" font-weight="600" fill="#475569">50%</text>
+    <line x1="586.0" y1="114" x2="586.0" y2="352" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4" />
+    <text x="586.0" y="375" text-anchor="middle" font-size="18" font-weight="600" fill="#475569">75%</text>
+    <line x1="646.0" y1="114" x2="646.0" y2="352" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4" />
+    <text x="646.0" y="375" text-anchor="middle" font-size="18" font-weight="600" fill="#475569">100%</text>
+  </g>
+
+  <!-- Data Bars -->
+  <g>
+    
+    <!-- Row 1: Kiểm định giải phẫu Robot 3D (Gate 4) -->
+    <g>
+      <text x="20" y="136" font-size="18.5" font-weight="700" fill="#1F3A5F">Kiểm định giải phẫu Robot 3D (Gate 4)</text>
+      <text x="20" y="160" font-size="18" font-weight="400" fill="#475569">612 mẫu kiểm tra · 0 lỗi khớp &amp; trục</text>
+
+      <rect x="406" y="126" width="240" height="28" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+      <rect x="406" y="126" width="240.0" height="28" rx="6" fill="#15803D" />
+
+      <rect x="660" y="123" width="240" height="34" rx="6" fill="#DCFCE7" stroke="#15803D" stroke-width="1" />
+      <text x="670" y="146" font-size="18" font-weight="800" fill="#15803D">100%</text>
+      <text x="890" y="146" text-anchor="end" font-size="18" font-weight="600" fill="#1F3A5F">153/153 pose đạt</text>
+    </g>
+
+    <!-- Row 2: Giáo trình video VSL cốt lõi -->
+    <g>
+      <text x="20" y="196" font-size="18.5" font-weight="700" fill="#1F3A5F">Giáo trình video VSL cốt lõi</text>
+      <text x="20" y="220" font-size="18" font-weight="400" fill="#475569">24 bài học ngôn ngữ ký hiệu</text>
+
+      <rect x="406" y="186" width="240" height="28" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+      <rect x="406" y="186" width="240.0" height="28" rx="6" fill="#15803D" />
+
+      <rect x="660" y="183" width="240" height="34" rx="6" fill="#DCFCE7" stroke="#15803D" stroke-width="1" />
+      <text x="670" y="206" font-size="18" font-weight="800" fill="#15803D">100%</text>
+      <text x="890" y="206" text-anchor="end" font-size="18" font-weight="600" fill="#1F3A5F">24/24 bài học đạt</text>
+    </g>
+
+    <!-- Row 3: Bộ kiểm thử tự động (Vitest) -->
+    <g>
+      <text x="20" y="256" font-size="18.5" font-weight="700" fill="#1F3A5F">Bộ kiểm thử tự động (Vitest)</text>
+      <text x="20" y="280" font-size="18" font-weight="400" fill="#475569">Kiểm thử đơn vị &amp; tích hợp</text>
+
+      <rect x="406" y="246" width="240" height="28" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+      <rect x="406" y="246" width="240.0" height="28" rx="6" fill="#0E7490" />
+
+      <rect x="660" y="243" width="240" height="34" rx="6" fill="#E0F2FE" stroke="#0E7490" stroke-width="1" />
+      <text x="670" y="266" font-size="18" font-weight="800" fill="#0E7490">100%</text>
+      <text x="890" y="266" text-anchor="end" font-size="18" font-weight="600" fill="#1F3A5F">1.039/1.039 đạt</text>
+    </g>
+
+    <!-- Row 4: Độ phủ vật thể hỗ trợ khiếm thị -->
+    <g>
+      <text x="20" y="316" font-size="18.5" font-weight="700" fill="#1F3A5F">Độ phủ vật thể hỗ trợ khiếm thị</text>
+      <text x="20" y="340" font-size="18" font-weight="400" fill="#475569">EfficientDet-Lite0 · vật thể sinh hoạt</text>
+
+      <rect x="406" y="306" width="240" height="28" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+      <rect x="406" y="306" width="132.0" height="28" rx="6" fill="#C2410C" />
+
+      <rect x="660" y="303" width="240" height="34" rx="6" fill="#FFEDD5" stroke="#C2410C" stroke-width="1" />
+      <text x="670" y="326" font-size="18" font-weight="800" fill="#C2410C">55%</text>
+      <text x="890" y="326" text-anchor="end" font-size="18" font-weight="600" fill="#1F3A5F">11/20 nhóm đạt</text>
+    </g>
+  </g>
+
+  <!-- Sub-caption Card: Quy mô thư viện Robot 3D -->
+  <g>
+    <rect x="20" y="390" width="880" height="114" rx="8" fill="#FAF7F0" stroke="#CBD5E1" stroke-width="1.5" />
+    <rect x="20" y="390" width="6" height="114" rx="3" fill="#0E7490" />
+    <text x="38" y="418" font-size="18" font-weight="700" fill="#1F3A5F">Quy mô thư viện chuyển động Robot 3D &amp; Hiệu năng kết xuất (đã đo)</text>
+    
+      
+      <text x="112.0" y="459" text-anchor="middle" font-size="24" font-weight="800" fill="#0E7490">379</text>
+      <text x="112.0" y="485" text-anchor="middle" font-size="18" font-weight="500" fill="#475569">ký hiệu VSL</text>
+
+      <line x1="190.0" y1="434" x2="190.0" y2="490" stroke="#CBD5E1" stroke-width="1" />
+      <text x="268.0" y="459" text-anchor="middle" font-size="24" font-weight="800" fill="#1F3A5F">3.032</text>
+      <text x="268.0" y="485" text-anchor="middle" font-size="18" font-weight="500" fill="#475569">khung khóa</text>
+
+      <line x1="346.0" y1="434" x2="346.0" y2="490" stroke="#CBD5E1" stroke-width="1" />
+      <text x="424.0" y="459" text-anchor="middle" font-size="24" font-weight="800" fill="#1F3A5F">14.712</text>
+      <text x="424.0" y="485" text-anchor="middle" font-size="18" font-weight="500" fill="#475569">quaternion</text>
+
+      <line x1="502.0" y1="434" x2="502.0" y2="490" stroke="#CBD5E1" stroke-width="1" />
+      <text x="584.0" y="459" text-anchor="middle" font-size="24" font-weight="800" fill="#15803D">0</text>
+      <text x="584.0" y="485" text-anchor="middle" font-size="18" font-weight="500" fill="#475569">vi phạm ROM</text>
+
+      <line x1="666.0" y1="434" x2="666.0" y2="490" stroke="#CBD5E1" stroke-width="1" />
+      <text x="778.0" y="459" text-anchor="middle" font-size="24" font-weight="800" fill="#C2410C">56 FPS</text>
+      <text x="778.0" y="485" text-anchor="middle" font-size="18" font-weight="500" fill="#475569">trình duyệt headless</text>
+  </g>
+</svg>

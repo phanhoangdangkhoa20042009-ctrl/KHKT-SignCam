@@ -1,5 +1,5 @@
 import { describe, it, expect, vi } from 'vitest';
-import { GestureEvaluator } from '../../src/domains/speech-tutor/gestureEvaluator.js';
+import { GestureEvaluator } from '../../src/speechTutor/gestureEvaluator.js';
 
 // Bai CHIN_FORWARD nam trong nhom 10/24 bai roi nhanh default score=85 cua GestureEvaluator.
 const chinLesson = { id: 'honesty_chin', title: 'Bai kiem tra trung thuc', targetRule: { type: 'CHIN_FORWARD', minScore: 76 } };

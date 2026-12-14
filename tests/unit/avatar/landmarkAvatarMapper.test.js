@@ -30,8 +30,8 @@ describe('Landmark Avatar Mapper (MediaPipe -> avatar 3D)', () => {
   it('tra ve goc xoay vai/khuyu/cot tay + du 5 ngon', () => {
     const pose = mapHandToArmPose(makeHand({ x: 0.5, y: 0.4 }), { side: 'right' });
     expect(pose.side).toBe('right');
-    expect(pose.shoulder.x).toBeTypeOf('number');
-    expect(pose.elbow.x).toBeGreaterThan(0);
+    expect(pose.shoulder.x).toBeLessThanOrEqual(-0.15);
+    expect(pose.elbow.x).toBeLessThan(0);
     expect(pose.wrist.z).toBeTypeOf('number');
     expect(Object.keys(pose.fingers)).toHaveLength(5);
     expect(FINGER_ORDER).toEqual(['thumb', 'index', 'middle', 'ring', 'pinky']);

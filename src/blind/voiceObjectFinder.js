@@ -64,9 +64,19 @@ export class VoiceObjectFinder {
    * @param {string} objectName - Tên đồ vật cần tìm (ví dụ: "chai nước", "điện thoại", "cái ly")
    */
   startSearch(objectName) {
-    if (!objectName || !objectName.trim()) return;
+    if (!objectName || !objectName.trim()) return { supported: false, found: false, targetName: '', guidance: 'Chưa có tên đồ vật để tìm.' };
     this.targetQuery = objectName.trim();
     this.targetNorm = this._normalizeStr(objectName);
+    const targetKey = this._resolveTargetKey(this.targetNorm);
+    const supported = new Set(['bottle', 'cup', 'phone', 'chair', 'table', 'person', 'backpack', 'laptop', 'spoon', 'bowl', 'remote', 'wallet', 'glasses']);
+    if (!targetKey || !supported.has(targetKey)) {
+      this.isSearching = false;
+      this.targetKey = targetKey || null;
+      const msg = `Món "${this.targetQuery}" chưa được hỗ trợ tìm bằng camera — EfficientDet Lite0 (COCO) không có class này nên không thể nhìn thấy nó. Hãy thử chai nước, điện thoại, ghế, bàn, ba lô hoặc điều khiển.`;
+      this._speak(msg, true);
+      return { supported: false, found: false, targetName: this.targetQuery, targetKey: targetKey || null, guidance: msg };
+    }
+    this.targetKey = targetKey;
     this.isSearching = true;
     this.lastAnnouncementTime = 0;
     this.lastNotFoundTime = Date.now();
@@ -77,6 +87,28 @@ export class VoiceObjectFinder {
     const msg = `Bắt đầu tìm kiếm ${this.targetQuery}. Hãy cầm camera hướng ra phía trước và quét chậm xung quanh.`;
     this._speak(msg, true);
     HapticFeedback.trigger('pulse');
+    return { supported: true, found: false, targetName: this.targetQuery, targetKey, guidance: msg };
+  }
+
+  _resolveTargetKey(norm) {
+    if (!norm) return null;
+    const escapeRegExp = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    // 1. Khop chinh xac truoc cho toan bo key/synonym: 'chia khoa' phai ve keys, khong duoc roi vao person vi chua 'chi'.
+    for (const [key, syns] of Object.entries(OBJECT_SYNONYMS)) {
+      if (norm === key || norm === this._normalizeStr(key)) return key;
+      for (const syn of syns || []) {
+        if (norm === this._normalizeStr(syn)) return key;
+      }
+    }
+    // 2. Khop cum tu nguyen ven theo ranh gioi tu, bo includes() tran cho tu ngan (chi, co, em, dt...).
+    for (const [key, syns] of Object.entries(OBJECT_SYNONYMS)) {
+      for (const syn of syns || []) {
+        const sn = this._normalizeStr(syn);
+        if (!sn) continue;
+        if (new RegExp(`\\b${escapeRegExp(sn)}\\b`).test(norm)) return key;
+      }
+    }
+    return null;
   }
 
   /**

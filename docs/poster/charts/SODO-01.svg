@@ -1,0 +1,151 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 830" width="1120" height="830" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">Kiến trúc giao tiếp hai chiều và đường ống xử lý 6 bước SignCam</title>
+  <desc id="svg-desc">Sơ đồ luồng xử lý từ người ký hiệu đến người nghe, luồng phản hồi qua giọng nói và Avatar 3D, cùng nhánh trợ năng khiếm thị.</desc>
+  <defs>
+    <style>
+      text { font-family: 'Be Vietnam Pro', sans-serif; }
+
+      .title { font-size: 24px; font-weight: 800; }
+      .subtitle { font-size: 20px; font-weight: 500; }
+      .sec-title { font-size: 21px; font-weight: 700; }
+      .card-title { font-size: 21px; font-weight: 700; }
+      .body { font-size: 20px; font-weight: 400; }
+      .muted { font-size: 20px; font-weight: 500; }
+      .badge { font-size: 20px; font-weight: 700; }
+    </style>
+    <marker id="arrow-primary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0E7490" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#C2410C" />
+    </marker>
+    <marker id="arrow-pass" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#15803D" />
+    </marker>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1F3A5F" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1120" height="830" rx="12" fill="#FAF7F0" />
+
+    <!-- Header -->
+    <text x="24" y="38" class="title" fill="#1F3A5F">KIẾN TRÚC GIAO TIẾP HAI CHIỀU &amp; ĐƯỜNG ỐNG 6 BƯỚC</text>
+    <rect x="836" y="14" width="260" height="36" rx="18" fill="#F0FDF4" stroke="#15803D" stroke-width="1.6" />
+    <text x="966" y="39" text-anchor="middle" class="badge" fill="#15803D">100% XỬ LÝ CỤC BỘ</text>
+    <text x="24" y="68" class="subtitle" fill="#475569">Kết nối đồng thời người khiếm thính, người nghe và người khiếm thị trên thiết bị</text>
+
+    <!-- Upper Panel: Luong 1 + 6-step pipeline -->
+    <rect x="24" y="88" width="1072" height="398" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6" />
+    <rect x="42" y="102" width="14" height="24" rx="4" fill="#0E7490" />
+    <text x="66" y="122" class="sec-title" fill="#1F3A5F">LUỒNG 1: NGƯỜI KÝ HIỆU SANG NGƯỜI NGHE (ĐƯỜNG ỐNG 6 BƯỚC)</text>
+
+    <rect x="42" y="138" width="504" height="34" rx="8" fill="#ECFEFF" stroke="#A5F3FC" stroke-width="1.2" />
+    <text x="294" y="162" text-anchor="middle" class="badge" fill="#0E7490">ĐẦU VÀO: Mũ OV2640 / Camera điện thoại</text>
+
+    <rect x="572" y="138" width="504" height="34" rx="8" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="1.2" />
+    <text x="824" y="162" text-anchor="middle" class="badge" fill="#15803D">ĐẦU RA: Loa mũ · TFT ST7735 · Phụ đề lớn</text>
+
+    
+      <rect x="43" y="188" width="326" height="124" rx="10" fill="#FFFFFF" stroke="#0E7490" stroke-width="1.8" />
+      <rect x="43" y="188" width="326" height="38" rx="10" fill="#ECFEFF" />
+      <rect x="43" y="214" width="326" height="12" fill="#ECFEFF" />
+      <circle cx="67" cy="207" r="13" fill="#0E7490" />
+      <text x="67" y="214" text-anchor="middle" class="badge" fill="#FFFFFF">1</text>
+      <text x="91" y="214" class="card-title" fill="#1F3A5F">Thu hình &amp; âm thanh</text>
+      <text x="206" y="256" text-anchor="middle" class="body" fill="#475569"><tspan x="206" dy="0">Camera 640×480 &amp; micro</tspan><tspan x="206" dy="26">thu tín hiệu cục bộ</tspan></text>
+      <line x1="371" y1="250" x2="394" y2="250" stroke="#0E7490" stroke-width="2.4" marker-end="url(#arrow-primary)" />
+
+      <rect x="397" y="188" width="326" height="124" rx="10" fill="#FFFFFF" stroke="#0E7490" stroke-width="1.8" />
+      <rect x="397" y="188" width="326" height="38" rx="10" fill="#ECFEFF" />
+      <rect x="397" y="214" width="326" height="12" fill="#ECFEFF" />
+      <circle cx="421" cy="207" r="13" fill="#0E7490" />
+      <text x="421" y="214" text-anchor="middle" class="badge" fill="#FFFFFF">2</text>
+      <text x="445" y="214" class="card-title" fill="#1F3A5F">Kiểm soát &amp; làm mượt</text>
+      <text x="560" y="256" text-anchor="middle" class="body" fill="#475569"><tspan x="560" dy="0">Cân bằng ánh sáng,</tspan><tspan x="560" dy="26">lọc nhiễu rung tay</tspan></text>
+      <line x1="725" y1="250" x2="748" y2="250" stroke="#0E7490" stroke-width="2.4" marker-end="url(#arrow-primary)" />
+
+      <rect x="751" y="188" width="326" height="124" rx="10" fill="#FFFFFF" stroke="#0E7490" stroke-width="1.8" />
+      <rect x="751" y="188" width="326" height="38" rx="10" fill="#ECFEFF" />
+      <rect x="751" y="214" width="326" height="12" fill="#ECFEFF" />
+      <circle cx="775" cy="207" r="13" fill="#0E7490" />
+      <text x="775" y="214" text-anchor="middle" class="badge" fill="#FFFFFF">3</text>
+      <text x="799" y="214" class="card-title" fill="#1F3A5F">Tách khung góc nhìn</text>
+      <text x="914" y="256" text-anchor="middle" class="body" fill="#475569"><tspan x="914" dy="0">21 khớp tay &amp; vai/khuỷu</tspan><tspan x="914" dy="26">chuẩn hóa 162 chiều</tspan></text>
+      
+
+      <rect x="43" y="344" width="326" height="124" rx="10" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.8" />
+      <rect x="43" y="344" width="326" height="38" rx="10" fill="#FFF7ED" />
+      <rect x="43" y="370" width="326" height="12" fill="#FFF7ED" />
+      <circle cx="67" cy="363" r="13" fill="#C2410C" />
+      <text x="67" y="370" text-anchor="middle" class="badge" fill="#FFFFFF">4</text>
+      <text x="91" y="370" class="card-title" fill="#1F3A5F">Suy luận &amp; quyết định</text>
+      <text x="206" y="412" text-anchor="middle" class="body" fill="#475569"><tspan x="206" dy="0">Phân đoạn, đối sánh mẫu</tspan><tspan x="206" dy="26">&amp; lọc ngưỡng tin cậy</tspan></text>
+      <line x1="371" y1="406" x2="394" y2="406" stroke="#0E7490" stroke-width="2.4" marker-end="url(#arrow-primary)" />
+
+      <rect x="397" y="344" width="326" height="124" rx="10" fill="#FFFFFF" stroke="#15803D" stroke-width="1.8" />
+      <rect x="397" y="344" width="326" height="38" rx="10" fill="#F0FDF4" />
+      <rect x="397" y="370" width="326" height="12" fill="#F0FDF4" />
+      <circle cx="421" cy="363" r="13" fill="#15803D" />
+      <text x="421" y="370" text-anchor="middle" class="badge" fill="#FFFFFF">5</text>
+      <text x="445" y="370" class="card-title" fill="#1F3A5F">Ghép câu tiếng Việt</text>
+      <text x="560" y="412" text-anchor="middle" class="body" fill="#475569"><tspan x="560" dy="0">Chuẩn hóa chuỗi ký hiệu</tspan><tspan x="560" dy="26">đúng ngữ pháp tiếng Việt</tspan></text>
+      <line x1="725" y1="406" x2="748" y2="406" stroke="#0E7490" stroke-width="2.4" marker-end="url(#arrow-primary)" />
+
+      <rect x="751" y="344" width="326" height="124" rx="10" fill="#FFFFFF" stroke="#15803D" stroke-width="1.8" />
+      <rect x="751" y="344" width="326" height="38" rx="10" fill="#F0FDF4" />
+      <rect x="751" y="370" width="326" height="12" fill="#F0FDF4" />
+      <circle cx="775" cy="363" r="13" fill="#15803D" />
+      <text x="775" y="370" text-anchor="middle" class="badge" fill="#FFFFFF">6</text>
+      <text x="799" y="370" class="card-title" fill="#1F3A5F">Xuất đa phương thức</text>
+      <text x="914" y="412" text-anchor="middle" class="body" fill="#475569"><tspan x="914" dy="0">Loa mũ/điện thoại, TFT</tspan><tspan x="914" dy="26">chữ lớn &amp; Avatar 3D</tspan></text>
+      
+    <polyline points="914,312 914,328 206,328 206,340" fill="none" stroke="#C2410C" stroke-width="2.4" marker-end="url(#arrow-accent)" />
+
+    <!-- Middle Panel: Luong 2 Return Path -->
+    <rect x="24" y="502" width="1072" height="134" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6" />
+    <rect x="42" y="514" width="14" height="24" rx="4" fill="#C2410C" />
+    <text x="66" y="534" class="sec-title" fill="#1F3A5F">LUỒNG 2: NGƯỜI NGHE SANG NGƯỜI KÝ HIỆU (PHẢN HỒI HAI CHIỀU)</text>
+
+    <rect x="43" y="548" width="326" height="74" rx="10" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.5" />
+    <text x="206" y="575" text-anchor="middle" class="card-title" fill="#C2410C">1. Thu giọng nói</text>
+    <text x="206" y="604" text-anchor="middle" class="body" fill="#1F3A5F">Micro INMP441 &amp; lọc ồn</text>
+
+    <line x1="371" y1="585" x2="394" y2="585" stroke="#C2410C" stroke-width="2.4" marker-end="url(#arrow-accent)" />
+
+    <rect x="397" y="548" width="326" height="74" rx="10" fill="#ECFEFF" stroke="#0E7490" stroke-width="1.5" />
+    <text x="560" y="575" text-anchor="middle" class="card-title" fill="#0E7490">2. Phân tích ngữ nghĩa</text>
+    <text x="560" y="604" text-anchor="middle" class="body" fill="#1F3A5F">Tách từ khóa VSL tiếng Việt</text>
+
+    <line x1="725" y1="585" x2="748" y2="585" stroke="#C2410C" stroke-width="2.4" marker-end="url(#arrow-accent)" />
+
+    <rect x="751" y="548" width="326" height="74" rx="10" fill="#F0FDF4" stroke="#15803D" stroke-width="1.5" />
+    <text x="914" y="575" text-anchor="middle" class="card-title" fill="#15803D">3. Robot Avatar 3D</text>
+    <text x="914" y="604" text-anchor="middle" class="body" fill="#1F3A5F">379 ký hiệu &amp; phụ đề chữ lớn</text>
+
+    <!-- Lower Panel: Blind Assist Path -->
+    <rect x="24" y="650" width="1072" height="134" rx="12" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6" />
+    <rect x="42" y="662" width="14" height="24" rx="4" fill="#15803D" />
+    <text x="66" y="682" class="sec-title" fill="#1F3A5F">NHÁNH TRỢ NĂNG KHIẾM THỊ (RADAR 180° &amp; TÙY CHỌN MỞ RỘNG)</text>
+
+    <rect x="43" y="696" width="326" height="74" rx="10" fill="#ECFEFF" stroke="#0E7490" stroke-width="1.5" />
+    <text x="206" y="723" text-anchor="middle" class="card-title" fill="#0E7490">EfficientDet-Lite0</text>
+    <text x="206" y="752" text-anchor="middle" class="body" fill="#1F3A5F">11/20 nhóm đồ vật sinh hoạt</text>
+
+    <line x1="371" y1="733" x2="394" y2="733" stroke="#15803D" stroke-width="2.4" marker-end="url(#arrow-pass)" />
+
+    <rect x="397" y="696" width="326" height="74" rx="10" fill="#F0FDF4" stroke="#15803D" stroke-width="1.5" />
+    <text x="560" y="723" text-anchor="middle" class="card-title" fill="#15803D">Radar 180° định hướng</text>
+    <text x="560" y="752" text-anchor="middle" class="body" fill="#1F3A5F">Cảnh báo âm thanh &amp; rung</text>
+
+    <line x1="725" y1="733" x2="748" y2="733" stroke="#C2410C" stroke-width="2.2" stroke-dasharray="5 3" marker-end="url(#arrow-accent)" />
+
+    <rect x="751" y="696" width="326" height="74" rx="10" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.5" stroke-dasharray="6 4" />
+    <text x="914" y="723" text-anchor="middle" class="card-title" fill="#C2410C">Gemini Live (tùy chọn)</text>
+    <text x="914" y="752" text-anchor="middle" class="body" fill="#475569">Chủ động bật, mặc định tắt</text>
+
+    <!-- Footer privacy note -->
+    <rect x="24" y="794" width="1072" height="28" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+    <text x="560" y="815" text-anchor="middle" class="muted" fill="#475569">Bảo mật: Camera, micro và điểm mốc bàn tay xử lý trực tiếp trên thiết bị, không lưu vết.</text>
+  
+</svg>

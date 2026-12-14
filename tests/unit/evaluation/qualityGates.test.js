@@ -94,6 +94,57 @@ describe('Quality Gate 1 - Signer Independent Evaluation', () => {
     const all = [...s1.trainSigners, ...s1.valSigners, ...s1.testSigners];
     expect(new Set(all).size).toBe(all.length);
   });
+
+  it('tinh top5Accuracy trung thuc tu probability scores theo tung mau (>5 lop)', () => {
+    const gate = new QualityGate1();
+    const labels = ['c0', 'c1', 'c2', 'c3', 'c4', 'c5'];
+    // Top-1 confusion matrix: class 0 chi dung 1/4, 3 mau sai sang c1/c2/c3
+    const cm = [
+      [1, 1, 1, 1, 0, 0],
+      [0, 4, 0, 0, 0, 0],
+      [0, 0, 4, 0, 0, 0],
+      [0, 0, 0, 4, 0, 0],
+      [0, 0, 0, 0, 4, 0],
+      [0, 0, 0, 0, 0, 4]
+    ];
+    const samples = [
+      // c0: 1 top-1 hit, 2 rank-2..5 hits, 1 rank-6 miss => c0 top5 = 3/4 = 0.75
+      { trueLabel: 'c0', scores: [0.9, 0.02, 0.02, 0.02, 0.02, 0.02] },
+      { trueLabel: 'c0', scores: [0.2, 0.5, 0.1, 0.08, 0.07, 0.05] },
+      { trueLabel: 'c0', scores: [0.1, 0.05, 0.4, 0.2, 0.15, 0.1] },
+      { trueLabel: 'c0', scores: [0.01, 0.25, 0.22, 0.2, 0.17, 0.15] },
+      // c1..c5: 20/20 top-1 & top-5 hits
+      ...['c1', 'c2', 'c3', 'c4', 'c5'].flatMap((lbl) =>
+        Array.from({ length: 4 }, () => ({ trueLabel: lbl, top5Correct: true }))
+      )
+    ];
+
+    const res = gate.evaluate(goodSplit, cm, labels, { samples });
+    expect(res.top1Accuracy).toBeCloseTo(21 / 24, 6);
+    expect(res.top5Accuracy).toBeCloseTo(23 / 24, 6);
+    expect(res.top5Accuracy).toBeGreaterThan(res.top1Accuracy);
+    expect(res.perClassMetrics[0].top1).toBeCloseTo(0.25, 6);
+    expect(res.perClassMetrics[0].top5).toBeCloseTo(0.75, 6);
+  });
+
+  it('khong bao gio cho top5 < top1 khi chi co confusion matrix nhieu lop', () => {
+    const gate = new QualityGate1();
+    const labels = ['c0', 'c1', 'c2', 'c3', 'c4', 'c5'];
+    // c0 co tp=1 nho hon 5 cot nham lan (moi cot = 2): thuat toan cu sort row se ra top5=0 < top1!
+    const cm = [
+      [1, 2, 2, 2, 2, 2],
+      [0, 11, 0, 0, 0, 0],
+      [0, 0, 11, 0, 0, 0],
+      [0, 0, 0, 11, 0, 0],
+      [0, 0, 0, 0, 11, 0],
+      [0, 0, 0, 0, 0, 11]
+    ];
+    const res = gate.evaluate(goodSplit, cm, labels);
+    expect(res.perClassMetrics[0].top1).toBeCloseTo(1 / 11, 6);
+    expect(res.perClassMetrics[0].top5).toBeCloseTo(1 / 11, 6);
+    expect(res.top5Accuracy).toBeGreaterThanOrEqual(res.top1Accuracy);
+    expect(res.top5Accuracy).toBeLessThanOrEqual(1);
+  });
 });
 
 describe('Quality Gate 2 - Loss Curve & Overfitting', () => {
@@ -171,5 +222,33 @@ describe('Quality Gate 3 - MediaPipe Quality Control', () => {
     const res = gate.evaluate([]);
     expect(res.passed).toBe(false);
     expect(res.warnings.length).toBeGreaterThan(0);
+  });
+
+  it('edgeProximityRate luon nam trong [0, 1] ngay ca khi ca 2 tay deu cham bien (khong bao gio 200%)', () => {
+    const gate = new QualityGate3();
+    const bothHandsNearEdge = [
+      frameFlag(0, {
+        leftHand: handFlags({ detected: true, edgeProximity: 0.95 }),
+        rightHand: handFlags({ detected: true, edgeProximity: 0.92 })
+      }),
+      frameFlag(1, {
+        leftHand: handFlags({ detected: true, edgeProximity: 0.88 }),
+        rightHand: handFlags({ detected: true, edgeProximity: 0.91 })
+      })
+    ];
+    const allBad = gate.evaluate(bothHandsNearEdge);
+    expect(allBad.mpQualityStats.edgeProximityRate).toBe(1);
+    expect(allBad.mpQualityStats.edgeProximityRate).toBeLessThanOrEqual(1);
+    expect(allBad.mpQualityStats.edgeProximityRate).toBeGreaterThanOrEqual(0);
+    expect(allBad.passed).toBe(false);
+
+    // 1/4 frame co ca 2 tay cham bien => ty le dung 0.25 (khong phai 0.50)
+    const oneOfFour = gate.evaluate([
+      bothHandsNearEdge[0],
+      frameFlag(1),
+      frameFlag(2),
+      frameFlag(3)
+    ]);
+    expect(oneOfFour.mpQualityStats.edgeProximityRate).toBeCloseTo(0.25, 6);
   });
 });

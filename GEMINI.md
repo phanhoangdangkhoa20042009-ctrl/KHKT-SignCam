@@ -60,18 +60,25 @@ GATE D: Before done/xong -> confirm: tests pass, files read, no stubs, scope cor
   Thu tu phase con lai: S -> 9A deploy -> 3 robot -> 1 cu chi that -> 5 mu that -> 6 lag -> 4+video -> D tai nghe -> E5/E6 nut + audit mat -> Offline/IoT -> 7 Android -> 8 firmware WS/BLE -> hoi quy cuoi. Chi tiet: reports/phaseS-skills.md, progress.md, task_plan.md.
 
 
-## AUTO-DETECT INTENT (Vi + En — KHKT context)
+## AUTO-DETECT INTENT (Vi + En — KHKT Keyword Routing)
 
-  them tinh nang/add feature/build -> GATE B -> TDD
-  sua loi/fix/bug/error            -> read full error log first
-  review/check/xem lai             -> read ALL related files first
-  viet test/test/coverage          -> failing test FIRST
-  cham/lag/memory/perf             -> measure first
-  bao mat/security/key             -> security checklist
-  UI/giao dien/thiet ke/layout     -> ecc-frontend-patterns SKILL.md
-  a11y/khiem thi/accessible        -> ecc-agent-a11y-architect SKILL.md
-  ML/model/train/nhan dien         -> ecc-mle-workflow SKILL.md
-  plan/architect/ke hoach          -> write plan, wait approval
+| Nhóm công việc | Câu nói Newbie / Keywords (Vi + En) | Skill bắt buộc | Rule & Workflow | Plugin / MCP |
+|---|---|---|---|---|
+| **Giao diện & Thiết kế mới** | `xấu quá`, `sửa giao diện`, `đổi màu/font`, `làm màn hình mới`, `vẽ mockup`, `UI`, `layout`, `CSS` | `ecc-frontend-patterns` + `frontend-design` (+ `google-stitch` nếu tạo màn mới) | `ecc-web-design-quality.md` + `ecc-web-patterns.md` \| `signcam-development.md` | `StitchMCP` |
+| **Robot 3D & Avatar** | `con robot`, `avatar 3D`, `lệch tay/khớp`, `cử động cứng`, `Three.js`, `GLB`, `Blender` | `threeui-design` + `ecc-frontend-patterns` | `01-signcam-vsl-ai-architecture.md` \| `signcam-3d-robot.md` | — |
+| **Hiệu năng & Giật lag** | `lag quá`, `giật`, `chậm`, `tụt FPS`, `nặng máy`, `tốn RAM`, `slow`, `perf`, `memory` | `ecc-agent-performance-optimizer` | `ecc-web-performance.md` \| `fix-bug.md` | `chrome-devtools-mcp` |
+| **Người khiếm thị (A11y)** | `người mù`, `khiếm thị`, `khó bấm`, `đọc to lên`, `rung phản hồi`, `a11y`, `blind`, `TTS` | `ecc-agent-a11y-architect` | `ecc-web-design-quality.md` \| `signcam-development.md` | — |
+| **Nhận diện VSL & Train AI** | `nhận sai ký hiệu`, `thêm từ mới`, `train lại`, `mô hình ngu quá`, `dataset`, `ONNX`, `DTW`, `MediaPipe` | `ecc-mle-workflow` + `ecc-agent-mle-reviewer` | `01-signcam-vsl-ai-architecture.md` + `ecc-python-*` \| `signcam-ml-pipeline.md` | — |
+| **Phần cứng ESP32 & Mạch** | `trắng màn hình`, `loa rè`, `mic không thu`, `cam bị ngược/sọc`, `nạp code`, `GPIO`, `TFT`, `ST7735`, `INMP441`, `MAX98357A`, `COM8` | `ecc-agent-introspection-debugging` + `mp-diagnosing-bugs` | `docs/HARDWARE_SIGNCAM.md` (BẮT BUỘC đọc trước) + `ANCHOR.md` \| `fix-bug.md` | — |
+| **Sửa lỗi & Build fail** | `bị lỗi rồi`, `không chạy`, `đỏ màn hình`, `crash`, `build fail`, `bug`, `error`, `fix` | `mp-diagnosing-bugs` + `ecc-agent-build-error-resolver` + `ecc-agent-silent-failure-hunter` | `00-gemini-discipline.md` \| `fix-bug.md` | `chrome-devtools-mcp` |
+| **Test & Bấm thử Web** | `chạy thử xem`, `bấm thử nút`, `kiểm tra web`, `viết test`, `test`, `E2E`, `Playwright`, `coverage` | `ecc-tdd-workflow` + `ecc-e2e-testing` + `webapp-testing` | `ecc-common-testing.md` + `ecc-web-testing.md` \| `verify-and-release.md` | `chrome-devtools-mcp` (`/browser`) |
+| **Review, Bảo mật & Dọn code** | `xem lại code`, `có lộ key không`, `dọn code thừa`, `code rối quá`, `review`, `security`, `refactor` | `ecc-agent-code-reviewer` + `ecc-agent-security-reviewer` + `ecc-agent-refactor-cleaner` | `ecc-common-code-review.md` + `ecc-common-security.md` \| `review-project.md` | — |
+| **Tự kiểm tra lại sau khi làm** | `kiểm tra`, `kiểm tra lại`, `check lại`, `soi lại`, `verify` | `prompt-upgrader` (Chế độ 2: Self-Verification) + `ecc-verification-loop` + `ecc-agent-code-reviewer` | `00-gemini-discipline.md` \| `review-project.md` / `verify-and-release.md` | — |
+| **Lập kế hoạch & Tính năng lớn** | `làm thêm tính năng`, `tính làm cái này`, `lên kế hoạch`, `hỏi kỹ lại đi`, `plan`, `architect` | `ecc-agent-planner` + `ecc-agent-architect` + `ecc-plan-canvas` (+ `mp-grill-me`) | `00-gemini-discipline.md` + `02-teamwork-token-discipline-and-cross-check.md` \| `signcam-development.md` | `/plan`, `/grill-me`, `/teamwork` |
+| **Deploy & Phát hành** | `đưa lên mạng`, `cập nhật web live`, `đóng gói`, `xuất APK`, `deploy`, `release`, `Firebase` | `ecc-verification-loop` | `ecc-common-git-workflow.md` \| `verify-and-release.md` | `firebase-mcp-server` |
+| **Tài liệu & Báo cáo KHKT** | `làm slide`, `viết báo cáo Word`, `đọc file PDF`, `bảng Excel`, `pptx`, `docx`, `pdf`, `xlsx` | `pptx` / `docx` / `pdf` / `xlsx` / `doc-coauthoring` | — | — |
+| **Trí nhớ, Token & Prompt** | `hội thoại dài quá`, `tiết kiệm token`, `nhớ lại lúc trước`, `nâng cấp prompt`, `viết prompt` | `ecc-strategic-compact` + `tencent-agent-memory` + `token-saver` + `prompt-upgrader` | `02-teamwork-token-discipline-and-cross-check.md` | `/compact`, `/learn` |
+
   file .py dang mo / vua sua       -> ecc-agent-python-reviewer after change
   file .js/.ts dang mo / vua sua   -> ecc-agent-typescript-reviewer after change
 
@@ -98,6 +105,37 @@ DEBUG: full error -> root cause -> trace stack -> repro test -> fix -> verify
 REVIEW: read fully -> check types/errors/security/perf/coverage
 VERIFY: all tests pass, no TODO, diff minimal -> report count+links
 SECURITY: no keys in src, local camera/mic, validate inputs, no eval/innerHTML
+
+---
+
+## MANDATORY PRE-TASK PROTOCOL (BẮT BUỘC TRƯỚC MỖI TASK)
+
+Mỗi task bắt đầu BẮT BUỘC tuân thủ quy trình sau — KHÔNG NGƯỢC LẠI:
+
+**BƯỚC 0 — ĐỌC HỆ THỐNG (READ SYSTEM FIRST):**
+1. Đọc `GEMINI.md` (dự án) — file điều hành duy nhất.
+2. Đọc `ANCHOR.md` — context anchor phiên làm việc.
+3. Đọc `.agents/PROJECT_MEMORY.md` — brain kiến thức dự án (L1-L5).
+4. Xác định nhiệm vụ → Tra bảng ROLE TABLE (GEMINI.md §6) chọn **Skill** + **Rule** + **Workflow** phù hợp.
+5. Đọc `SKILL.md` đầy đủ của skill được chọn (không chỉ nhắc tên).
+6. Đọc file `rule` tương ứng trong `.agents/rules/`.
+7. Đọc file `workflow` tương ứng trong `.agents/workflows/`.
+
+**BƯỚC 1 — HỢP ĐỒNG PHẠM VI (SCOPE LOCK):**
+- Viết rõ: việc được yêu cầu, file/module trong phạm vi, việc NGOÀI phạm vi, lệnh được phép chạy, điều kiện dừng.
+- Ghi vào `BACKLOG.md` mọi vấn đề phát hiện nhưng NGOÀI phạm vi — TUYỆT ĐỐI không tự xử lý.
+
+**BƯỚC 2 — THỰC THI (EXECUTE):**
+- GATE A: view_file() + grep_search() TRƯỚC KHI sửa file bất kỳ.
+- GATE B: Nếu >2 file → viết plan, chờ duyệt (ecc-plan-canvas).
+- GATE C: Sau sửa → chạy test, paste output THỰC TẾ.
+- GATE D: Trước khi báo xong → confirm: tests pass, files read, no stubs, scope correct.
+
+**BƯỚC 3 — CẬP NHẬT NÃO BỘ (UPDATE BRAIN):**
+- NGAY LẬP TỨC ghi trạng thái code đang chạy vào `PROJECT_MEMORY.md` (L5+) và `ANCHOR.md` khi thiết bị/tính năng xác nhận hoạt động thực tế (R8).
+- Cập nhật `BACKLOG.md` với vấn đề mới, root cause, trạng thái.
+
+**QUAN TRỌNG:** Bất kỳ AI/hành động nào bỏ qua BƯỚC 0 sẽ bị coi là VI PHẠM HỆ THỐNG — phải đọc lại từ đầu trước khi tiếp tục.
 
 ---
 
@@ -133,6 +171,7 @@ Backup: firmware/backups/main_working_20261119_all4devices.cpp | FW_VERSION="202
   [!] MediaPipe/TF.js models: load locally, no CDN calls for model weights.
   [!] User movement data: not logged, not stored beyond session.
   [!] Audio output: validate text before TTS to prevent injection.
+  [!] Ngoại lệ Opt-in: Chế độ 'Tìm Đồ Thông Minh (Gemini Live)' chỉ gửi 1 FPS JPEG + audio khi người dùng chủ động kích hoạt; mặc định luôn tắt.
 
 ---
 

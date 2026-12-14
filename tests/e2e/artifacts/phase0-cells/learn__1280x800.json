@@ -1,0 +1,196 @@
+{
+  "pageSlug": "learn",
+  "pagePath": "/app/hoc-ky-hieu",
+  "pageLabel": "learn",
+  "viewportId": "1280x800",
+  "width": 1280,
+  "height": 800,
+  "isMobile": false,
+  "overflow": {
+    "hasOverflow": false,
+    "scrollWidth": 1280,
+    "innerWidth": 1280,
+    "overflowPx": 0,
+    "bodyScrollWidth": 1280,
+    "offenders": []
+  },
+  "overlap": {
+    "count": 0,
+    "items": [],
+    "overlayIntendedElements": []
+  },
+  "occluded": {
+    "count": 0,
+    "items": []
+  },
+  "smallTouch": {
+    "applicable": false,
+    "count": 0,
+    "items": [],
+    "blindPrimaryUnder56": [],
+    "tightSpacingCount": 0,
+    "tightSpacingSamples": []
+  },
+  "smallFont": {
+    "count": 26,
+    "items": [
+      {
+        "selector": "#sidebarNav > div.nav-group-header:nth-of-type(1)",
+        "fontSizePx": 10.4,
+        "text": "DỊCH & AVATAR"
+      },
+      {
+        "selector": "#sidebarNav > div.nav-group-header:nth-of-type(2)",
+        "fontSizePx": 10.4,
+        "text": "HỌC & LUYỆN"
+      },
+      {
+        "selector": "#sidebarNav > div.nav-group-header:nth-of-type(3)",
+        "fontSizePx": 10.4,
+        "text": "TRỢ NĂNG"
+      },
+      {
+        "selector": "#sidebarNav > div.nav-group-header:nth-of-type(4)",
+        "fontSizePx": 10.4,
+        "text": "HỆ THỐNG"
+      },
+      {
+        "selector": "span#tutorPoseBadge",
+        "fontSizePx": 10.88,
+        "text": "Xin chào · Cơ bản"
+      },
+      {
+        "selector": "span.tutor-step-badge:nth-of-type(1)",
+        "fontSizePx": 11.2,
+        "text": "Bước 1"
+      },
+      {
+        "selector": "span.nav-subtext:nth-of-type(2)",
+        "fontSizePx": 11.52,
+        "text": "Ký Hiệu ↔ Giọng Nói"
+      },
+      {
+        "selector": "div.micro-step-desc:nth-of-type(2)",
+        "fontSizePx": 11.52,
+        "text": "Xem Robot Avatar thực hiện chậm 0.5x để ghi n"
+      },
+      {
+        "selector": "span#tutorWebcamStatus",
+        "fontSizePx": 11.52,
+        "text": "Đang Chấm Điểm"
+      },
+      {
+        "selector": "div.score-tray-label:nth-of-type(1)",
+        "fontSizePx": 11.52,
+        "text": "Điểm Khớp Cử Chỉ Của Bạn"
+      },
+      {
+        "selector": "a#linkDirectYoutube",
+        "fontSizePx": 11.68,
+        "text": "Mở YouTube"
+      },
+      {
+        "selector": "a#linkExternalCourse",
+        "fontSizePx": 11.68,
+        "text": "Khóa học"
+      },
+      {
+        "selector": "button#btnEditLessonLink",
+        "fontSizePx": 11.84,
+        "text": "Gắn Link Video / Khóa Học"
+      },
+      {
+        "selector": "#curriculumTopicTabs > button.phrase-chip-btn.tutor-topic-pill.active[role=\"tab\"]:nth-of-type(1)",
+        "fontSizePx": 11.84,
+        "text": "Tất cả (163)"
+      },
+      {
+        "selector": "#curriculumTopicTabs > button.phrase-chip-btn.tutor-topic-pill[role=\"tab\"]:nth-of-type(2)",
+        "fontSizePx": 11.84,
+        "text": "Cơ bản chuẩn (24)"
+      },
+      {
+        "selector": "#curriculumTopicTabs > button.phrase-chip-btn.tutor-topic-pill[role=\"tab\"]:nth-of-type(3)",
+        "fontSizePx": 11.84,
+        "text": "Ăn uống & Món ăn Việt (17)"
+      },
+      {
+        "selector": "#curriculumTopicTabs > button.phrase-chip-btn.tutor-topic-pill[role=\"tab\"]:nth-of-type(4)",
+        "fontSizePx": 11.84,
+        "text": "Ăn vặt (6)"
+      },
+      {
+        "selector": "#curriculumTopicTabs > button.phrase-chip-btn.tutor-topic-pill[role=\"tab\"]:nth-of-type(5)",
+        "fontSizePx": 11.84,
+        "text": "Gia vị nấu ăn (6)"
+      },
+      {
+        "selector": "#curriculumTopicTabs > button.phrase-chip-btn.tutor-topic-pill[role=\"tab\"]:nth-of-type(6)",
+        "fontSizePx": 11.84,
+        "text": "Câu hỏi thường gặp (14)"
+      },
+      {
+        "selector": "#curriculumTopicTabs > button.phrase-chip-btn.tutor-topic-pill[role=\"tab\"]:nth-of-type(7)",
+        "fontSizePx": 11.84,
+        "text": "Gia đình - Họ hàng (12)"
+      },
+      {
+        "selector": "div.studio-card-sub:nth-of-type(2)",
+        "fontSizePx": 11.84,
+        "text": "Thực hiện ký hiệu trước webcam để AI chấm điể"
+      },
+      {
+        "selector": "span.doodle-mini-pill:nth-of-type(1)",
+        "fontSizePx": 11.84,
+        "text": "Điểm:"
+      },
+      {
+        "selector": "strong#quizScoreVal",
+        "fontSizePx": 11.84,
+        "text": "0"
+      },
+      {
+        "selector": "span.doodle-mini-pill:nth-of-type(2)",
+        "fontSizePx": 11.84,
+        "text": "Chuỗi:"
+      },
+      {
+        "selector": "strong#quizStreakVal",
+        "fontSizePx": 11.84,
+        "text": "0 🔥"
+      },
+      {
+        "selector": "span#quizProgressRatio",
+        "fontSizePx": 11.84,
+        "text": "Câu 1/5"
+      }
+    ],
+    "bodyFontSizePx": 16,
+    "bodyBelow14": false,
+    "subtitlesBelow18": [
+      {
+        "selector": "div.brand-subtitle:nth-of-type(2)",
+        "fontSizePx": 14.72,
+        "text": "Trợ Lý Ký Hiệu AI"
+      },
+      {
+        "selector": "div#pageSubtitle",
+        "fontSizePx": 17.6,
+        "text": "Luyện phát âm theo khẩu hình miệng & tần số giọng "
+      },
+      {
+        "selector": "div#lessonVideoMetaCaption",
+        "fontSizePx": 12.16,
+        "text": "🎬 [5 KÝ HIỆU MỖI TUẦN] Giới thiệu bản thân bằng N"
+      },
+      {
+        "selector": "div#lessonDescriptionText",
+        "fontSizePx": 12.48,
+        "text": "Cử chỉ vẫy tay chào hỏi lịch sự trong giao tiếp hà"
+      }
+    ]
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\baselines\\desktop-1280x800\\learn.png"
+}

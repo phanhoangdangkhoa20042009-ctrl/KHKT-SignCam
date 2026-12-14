@@ -1,0 +1,5035 @@
+{
+  "generatedAt": "2026-12-12T13:02:06.482Z",
+  "summary": {
+    "totalSentences": 100,
+    "passedSentences": 100,
+    "overallAccuracyPct": 100,
+    "semanticAccuracyPct": 100,
+    "nmmAccuracyPct": 100,
+    "poseResolutionPassPct": 100,
+    "totalTokensEmitted": 491,
+    "totalUnresolvableTokens": 0,
+    "totalCorruptedLetters": 0,
+    "tokenResolutionRatePct": 100,
+    "categories": [
+      {
+        "id": "greetings_social",
+        "name": "1. Chào hỏi & Xã giao",
+        "total": 10,
+        "passed": 10,
+        "semanticPassed": 10,
+        "nmmPassed": 10,
+        "posePassed": 10,
+        "accuracyPct": 100
+      },
+      {
+        "id": "questions_nmm",
+        "name": "2. Câu hỏi Wh- & Yes/No (question NMM)",
+        "total": 10,
+        "passed": 10,
+        "semanticPassed": 10,
+        "nmmPassed": 10,
+        "posePassed": 10,
+        "accuracyPct": 100
+      },
+      {
+        "id": "negation_nmm",
+        "name": "3. Phủ định (negation NMM)",
+        "total": 10,
+        "passed": 10,
+        "semanticPassed": 10,
+        "nmmPassed": 10,
+        "posePassed": 10,
+        "accuracyPct": 100
+      },
+      {
+        "id": "food_daily",
+        "name": "4. Ăn uống & Sinh hoạt",
+        "total": 10,
+        "passed": 10,
+        "semanticPassed": 10,
+        "nmmPassed": 10,
+        "posePassed": 10,
+        "accuracyPct": 100
+      },
+      {
+        "id": "health_sos",
+        "name": "5. Sức khỏe & Cấp cứu SOS",
+        "total": 10,
+        "passed": 10,
+        "semanticPassed": 10,
+        "nmmPassed": 10,
+        "posePassed": 10,
+        "accuracyPct": 100
+      },
+      {
+        "id": "family_emotion",
+        "name": "6. Gia đình & Tình cảm",
+        "total": 10,
+        "passed": 10,
+        "semanticPassed": 10,
+        "nmmPassed": 10,
+        "posePassed": 10,
+        "accuracyPct": 100
+      },
+      {
+        "id": "education_work",
+        "name": "7. Học tập & Nghề nghiệp",
+        "total": 10,
+        "passed": 10,
+        "semanticPassed": 10,
+        "nmmPassed": 10,
+        "posePassed": 10,
+        "accuracyPct": 100
+      },
+      {
+        "id": "time_weather_nature",
+        "name": "8. Thời gian, Thời tiết & Thiên nhiên",
+        "total": 10,
+        "passed": 10,
+        "semanticPassed": 10,
+        "nmmPassed": 10,
+        "posePassed": 10,
+        "accuracyPct": 100
+      },
+      {
+        "id": "transport_location_shop",
+        "name": "9. Giao thông, Vị trí & Mua sắm",
+        "total": 10,
+        "passed": 10,
+        "semanticPassed": 10,
+        "nmmPassed": 10,
+        "posePassed": 10,
+        "accuracyPct": 100
+      },
+      {
+        "id": "complex_names_nodiacritic",
+        "name": "10. Câu phức dài, Tên riêng & Không dấu",
+        "total": 10,
+        "passed": 10,
+        "semanticPassed": 10,
+        "nmmPassed": 10,
+        "posePassed": 10,
+        "accuracyPct": 100
+      }
+    ]
+  },
+  "results": [
+    {
+      "id": 1,
+      "category": "greetings_social",
+      "sentence": "Xin chào bạn, rất vui được làm quen",
+      "expectedTokens": [
+        "chao_ban",
+        "lam_quen"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "chao_ban",
+        "rat_vui",
+        "lam_quen"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "chao_ban",
+          "resolvedPose": "chao_ban"
+        },
+        {
+          "token": "rat_vui",
+          "resolvedPose": "rat_vui"
+        },
+        {
+          "token": "lam_quen",
+          "resolvedPose": "lam_quen"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 2,
+      "category": "greetings_social",
+      "sentence": "Chào bạn, hôm nay bạn có khỏe không?",
+      "expectedTokens": [
+        "chao_ban",
+        "hom_nay",
+        "khoe_khong"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "question",
+      "actualTokens": [
+        "chao_ban",
+        "hom_nay",
+        "khoe_khong"
+      ],
+      "actualNmm": "question",
+      "resolvedPoses": [
+        {
+          "token": "chao_ban",
+          "resolvedPose": "chao_ban"
+        },
+        {
+          "token": "hom_nay",
+          "resolvedPose": "hom_nay"
+        },
+        {
+          "token": "khoe_khong",
+          "resolvedPose": "khoe_khong"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 3,
+      "category": "greetings_social",
+      "sentence": "Cảm ơn bạn rất nhiều",
+      "expectedTokens": [
+        "cam_on"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "affirmation",
+      "actualTokens": [
+        "cam_on"
+      ],
+      "actualNmm": "affirmation",
+      "resolvedPoses": [
+        {
+          "token": "cam_on",
+          "resolvedPose": "cam_on"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 4,
+      "category": "greetings_social",
+      "sentence": "Tôi xin lỗi bạn nhé",
+      "expectedTokens": [
+        "xin_loi"
+      ],
+      "forbiddenTokens": [
+        "gia_dinh"
+      ],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "xin_loi"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "xin_loi",
+          "resolvedPose": "xin_loi"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 5,
+      "category": "greetings_social",
+      "sentence": "Tạm biệt và hẹn gặp lại ngày mai",
+      "expectedTokens": [
+        "tam_biet",
+        "hen_gap_lai",
+        "ngay_mai"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "tam_biet",
+        "hen_gap_lai",
+        "ngay_mai"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "tam_biet",
+          "resolvedPose": "tam_biet"
+        },
+        {
+          "token": "hen_gap_lai",
+          "resolvedPose": "hen_gap_lai"
+        },
+        {
+          "token": "ngay_mai",
+          "resolvedPose": "ngay_mai"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 6,
+      "category": "greetings_social",
+      "sentence": "Chào thầy cô giáo, em cảm ơn ạ",
+      "expectedTokens": [
+        "chao_ban",
+        [
+          "thay_co",
+          "giao_vien"
+        ],
+        "toi",
+        "cam_on"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "affirmation",
+      "actualTokens": [
+        "chao_ban",
+        "thay_co",
+        "toi",
+        "cam_on"
+      ],
+      "actualNmm": "affirmation",
+      "resolvedPoses": [
+        {
+          "token": "chao_ban",
+          "resolvedPose": "chao_ban"
+        },
+        {
+          "token": "thay_co",
+          "resolvedPose": "thay_co"
+        },
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "cam_on",
+          "resolvedPose": "cam_on"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 7,
+      "category": "greetings_social",
+      "sentence": "Cố lên bạn nhé, rất tuyệt vời!",
+      "expectedTokens": [
+        "co_len",
+        "ban",
+        "tuyet_voi"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "affirmation",
+      "actualTokens": [
+        "co_len",
+        "ban",
+        "tuyet_voi"
+      ],
+      "actualNmm": "affirmation",
+      "resolvedPoses": [
+        {
+          "token": "co_len",
+          "resolvedPose": "co_len"
+        },
+        {
+          "token": "ban",
+          "resolvedPose": "ban"
+        },
+        {
+          "token": "tuyet_voi",
+          "resolvedPose": "tuyet_voi"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 8,
+      "category": "greetings_social",
+      "sentence": "Hãy bình tĩnh và chờ một chút",
+      "expectedTokens": [
+        "binh_tinh",
+        "cho_mot_chut"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "binh_tinh",
+        "cho_mot_chut"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "binh_tinh",
+          "resolvedPose": "binh_tinh"
+        },
+        {
+          "token": "cho_mot_chut",
+          "resolvedPose": "cho_mot_chut"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 9,
+      "category": "greetings_social",
+      "sentence": "Tôi đồng ý, ý kiến này rất tốt",
+      "expectedTokens": [
+        "dong_y",
+        "tuyet_voi"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "affirmation",
+      "actualTokens": [
+        "dong_y",
+        "letter_y",
+        "letter_k",
+        "letter_i",
+        "letter_e",
+        "letter_n",
+        "tuyet_voi"
+      ],
+      "actualNmm": "affirmation",
+      "resolvedPoses": [
+        {
+          "token": "dong_y",
+          "resolvedPose": "dong_y"
+        },
+        {
+          "token": "letter_y",
+          "resolvedPose": "letter_y"
+        },
+        {
+          "token": "letter_k",
+          "resolvedPose": "letter_k"
+        },
+        {
+          "token": "letter_i",
+          "resolvedPose": "letter_i"
+        },
+        {
+          "token": "letter_e",
+          "resolvedPose": "letter_e"
+        },
+        {
+          "token": "letter_n",
+          "resolvedPose": "letter_n"
+        },
+        {
+          "token": "tuyet_voi",
+          "resolvedPose": "tuyet_voi"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 10,
+      "category": "greetings_social",
+      "sentence": "Xin chú ý và dừng lại ngay",
+      "expectedTokens": [
+        "chu_y",
+        "dung_lai"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "chu_y",
+        "dung_lai",
+        "letter_n",
+        "letter_g",
+        "letter_a",
+        "letter_y"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "chu_y",
+          "resolvedPose": "chu_y"
+        },
+        {
+          "token": "dung_lai",
+          "resolvedPose": "dung_lai"
+        },
+        {
+          "token": "letter_n",
+          "resolvedPose": "letter_n"
+        },
+        {
+          "token": "letter_g",
+          "resolvedPose": "letter_g"
+        },
+        {
+          "token": "letter_a",
+          "resolvedPose": "letter_a"
+        },
+        {
+          "token": "letter_y",
+          "resolvedPose": "letter_y"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 11,
+      "category": "questions_nmm",
+      "sentence": "Bạn tên là gì?",
+      "expectedTokens": [
+        "ten_gi"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "question",
+      "actualTokens": [
+        "ten_gi"
+      ],
+      "actualNmm": "question",
+      "resolvedPoses": [
+        {
+          "token": "ten_gi",
+          "resolvedPose": "ten_gi"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 12,
+      "category": "questions_nmm",
+      "sentence": "Nhà vệ sinh ở đâu vậy?",
+      "expectedTokens": [
+        "ve_sinh",
+        "o_dau"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "question",
+      "actualTokens": [
+        "ve_sinh",
+        "o_dau"
+      ],
+      "actualNmm": "question",
+      "resolvedPoses": [
+        {
+          "token": "ve_sinh",
+          "resolvedPose": "ve_sinh"
+        },
+        {
+          "token": "o_dau",
+          "resolvedPose": "o_dau"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 13,
+      "category": "questions_nmm",
+      "sentence": "Hôm nay bạn đi đâu?",
+      "expectedTokens": [
+        "hom_nay",
+        "ban",
+        "di_dau"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "question",
+      "actualTokens": [
+        "hom_nay",
+        "ban",
+        "di_dau"
+      ],
+      "actualNmm": "question",
+      "resolvedPoses": [
+        {
+          "token": "hom_nay",
+          "resolvedPose": "hom_nay"
+        },
+        {
+          "token": "ban",
+          "resolvedPose": "ban"
+        },
+        {
+          "token": "di_dau",
+          "resolvedPose": "di_dau"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 14,
+      "category": "questions_nmm",
+      "sentence": "Cái này hết bao nhiêu tiền?",
+      "expectedTokens": [
+        "bao_nhieu_tien"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "question",
+      "actualTokens": [
+        "bao_nhieu_tien"
+      ],
+      "actualNmm": "question",
+      "resolvedPoses": [
+        {
+          "token": "bao_nhieu_tien",
+          "resolvedPose": "bao_nhieu_tien"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 15,
+      "category": "questions_nmm",
+      "sentence": "Bạn có hiểu không?",
+      "expectedTokens": [
+        "ban",
+        "hieu_khong"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "question",
+      "actualTokens": [
+        "ban",
+        "hieu_khong"
+      ],
+      "actualNmm": "question",
+      "resolvedPoses": [
+        {
+          "token": "ban",
+          "resolvedPose": "ban"
+        },
+        {
+          "token": "hieu_khong",
+          "resolvedPose": "hieu_khong"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 16,
+      "category": "questions_nmm",
+      "sentence": "Bạn có thích không?",
+      "expectedTokens": [
+        "ban",
+        "thich_khong"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "question",
+      "actualTokens": [
+        "ban",
+        "thich_khong"
+      ],
+      "actualNmm": "question",
+      "resolvedPoses": [
+        {
+          "token": "ban",
+          "resolvedPose": "ban"
+        },
+        {
+          "token": "thich_khong",
+          "resolvedPose": "thich_khong"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 17,
+      "category": "questions_nmm",
+      "sentence": "Bệnh viện ở đâu",
+      "expectedTokens": [
+        "di_benh_vien",
+        "o_dau"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "question",
+      "actualTokens": [
+        "di_benh_vien",
+        "o_dau"
+      ],
+      "actualNmm": "question",
+      "resolvedPoses": [
+        {
+          "token": "di_benh_vien",
+          "resolvedPose": "di_benh_vien"
+        },
+        {
+          "token": "o_dau",
+          "resolvedPose": "o_dau"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 18,
+      "category": "questions_nmm",
+      "sentence": "Bố mẹ bạn có khỏe không",
+      "expectedTokens": [
+        "bo_oi",
+        "me_oi",
+        "khoe_khong"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "question",
+      "actualTokens": [
+        "bo_oi",
+        "me_oi",
+        "khoe_khong"
+      ],
+      "actualNmm": "question",
+      "resolvedPoses": [
+        {
+          "token": "bo_oi",
+          "resolvedPose": "bo_oi"
+        },
+        {
+          "token": "me_oi",
+          "resolvedPose": "me_oi"
+        },
+        {
+          "token": "khoe_khong",
+          "resolvedPose": "khoe_khong"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 19,
+      "category": "questions_nmm",
+      "sentence": "Bạn ăn sáng chưa?",
+      "expectedTokens": [
+        "ban",
+        "an_sang"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "question",
+      "actualTokens": [
+        "ban",
+        "an_sang",
+        "khong_dong_y"
+      ],
+      "actualNmm": "question",
+      "resolvedPoses": [
+        {
+          "token": "ban",
+          "resolvedPose": "ban"
+        },
+        {
+          "token": "an_sang",
+          "resolvedPose": "an_sang"
+        },
+        {
+          "token": "khong_dong_y",
+          "resolvedPose": "khong_dong_y"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 20,
+      "category": "questions_nmm",
+      "sentence": "Trạm xe buýt ở chỗ nào?",
+      "expectedTokens": [
+        "tram_xe_buyt",
+        "o_dau"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "question",
+      "actualTokens": [
+        "tram_xe_buyt",
+        "o_dau"
+      ],
+      "actualNmm": "question",
+      "resolvedPoses": [
+        {
+          "token": "tram_xe_buyt",
+          "resolvedPose": "tram_xe_buyt"
+        },
+        {
+          "token": "o_dau",
+          "resolvedPose": "o_dau"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 21,
+      "category": "negation_nmm",
+      "sentence": "Tôi không đồng ý",
+      "expectedTokens": [
+        "khong_dong_y"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "negation",
+      "actualTokens": [
+        "khong_dong_y"
+      ],
+      "actualNmm": "negation",
+      "resolvedPoses": [
+        {
+          "token": "khong_dong_y",
+          "resolvedPose": "khong_dong_y"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 22,
+      "category": "negation_nmm",
+      "sentence": "Tôi không muốn ăn cơm",
+      "expectedTokens": [
+        "toi",
+        "khong_dong_y",
+        [
+          "doi_bung",
+          "an"
+        ]
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "negation",
+      "actualTokens": [
+        "toi",
+        "khong_dong_y",
+        "doi_bung"
+      ],
+      "actualNmm": "negation",
+      "resolvedPoses": [
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "khong_dong_y",
+          "resolvedPose": "khong_dong_y"
+        },
+        {
+          "token": "doi_bung",
+          "resolvedPose": "doi_bung"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 23,
+      "category": "negation_nmm",
+      "sentence": "Hôm nay tôi không đi học",
+      "expectedTokens": [
+        "hom_nay",
+        "toi",
+        "khong_dong_y",
+        "hoc_tap"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "negation",
+      "actualTokens": [
+        "hom_nay",
+        "toi",
+        "khong_dong_y",
+        "hoc_tap"
+      ],
+      "actualNmm": "negation",
+      "resolvedPoses": [
+        {
+          "token": "hom_nay",
+          "resolvedPose": "hom_nay"
+        },
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "khong_dong_y",
+          "resolvedPose": "khong_dong_y"
+        },
+        {
+          "token": "hoc_tap",
+          "resolvedPose": "hoc_tap"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 24,
+      "category": "negation_nmm",
+      "sentence": "Tôi chưa uống thuốc",
+      "expectedTokens": [
+        "toi",
+        "khong_dong_y",
+        "uong_thuoc"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "negation",
+      "actualTokens": [
+        "toi",
+        "khong_dong_y",
+        "uong_thuoc"
+      ],
+      "actualNmm": "negation",
+      "resolvedPoses": [
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "khong_dong_y",
+          "resolvedPose": "khong_dong_y"
+        },
+        {
+          "token": "uong_thuoc",
+          "resolvedPose": "uong_thuoc"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 25,
+      "category": "negation_nmm",
+      "sentence": "Tôi không đói bụng",
+      "expectedTokens": [
+        "toi",
+        "khong_dong_y",
+        "doi_bung"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "negation",
+      "actualTokens": [
+        "toi",
+        "khong_dong_y",
+        "doi_bung"
+      ],
+      "actualNmm": "negation",
+      "resolvedPoses": [
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "khong_dong_y",
+          "resolvedPose": "khong_dong_y"
+        },
+        {
+          "token": "doi_bung",
+          "resolvedPose": "doi_bung"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 26,
+      "category": "negation_nmm",
+      "sentence": "Đừng đi xe máy khi trời mưa to",
+      "expectedTokens": [
+        "khong_dong_y",
+        "xe_may",
+        "troi_mua"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "negation",
+      "actualTokens": [
+        "khong_dong_y",
+        "xe_may",
+        "troi_mua"
+      ],
+      "actualNmm": "negation",
+      "resolvedPoses": [
+        {
+          "token": "khong_dong_y",
+          "resolvedPose": "khong_dong_y"
+        },
+        {
+          "token": "xe_may",
+          "resolvedPose": "xe_may"
+        },
+        {
+          "token": "troi_mua",
+          "resolvedPose": "troi_mua"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 27,
+      "category": "negation_nmm",
+      "sentence": "Tôi không bị đau bụng",
+      "expectedTokens": [
+        "toi",
+        "khong_dong_y",
+        "dau_bung"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "negation",
+      "actualTokens": [
+        "toi",
+        "khong_dong_y",
+        "dau_bung"
+      ],
+      "actualNmm": "negation",
+      "resolvedPoses": [
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "khong_dong_y",
+          "resolvedPose": "khong_dong_y"
+        },
+        {
+          "token": "dau_bung",
+          "resolvedPose": "dau_bung"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 28,
+      "category": "negation_nmm",
+      "sentence": "Mẹ tôi không mệt mỏi",
+      "expectedTokens": [
+        "me_oi",
+        "toi",
+        "khong_dong_y",
+        "dau_met"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "negation",
+      "actualTokens": [
+        "me_oi",
+        "toi",
+        "khong_dong_y",
+        "dau_met"
+      ],
+      "actualNmm": "negation",
+      "resolvedPoses": [
+        {
+          "token": "me_oi",
+          "resolvedPose": "me_oi"
+        },
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "khong_dong_y",
+          "resolvedPose": "khong_dong_y"
+        },
+        {
+          "token": "dau_met",
+          "resolvedPose": "dau_met"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 29,
+      "category": "negation_nmm",
+      "sentence": "Tôi chưa ăn sáng",
+      "expectedTokens": [
+        "toi",
+        "khong_dong_y",
+        "an_sang"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "negation",
+      "actualTokens": [
+        "toi",
+        "khong_dong_y",
+        "an_sang"
+      ],
+      "actualNmm": "negation",
+      "resolvedPoses": [
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "khong_dong_y",
+          "resolvedPose": "khong_dong_y"
+        },
+        {
+          "token": "an_sang",
+          "resolvedPose": "an_sang"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 30,
+      "category": "negation_nmm",
+      "sentence": "Bạn đừng dừng lại, hãy cố lên",
+      "expectedTokens": [
+        "ban",
+        "khong_dong_y",
+        "dung_lai",
+        "co_len"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "negation",
+      "actualTokens": [
+        "ban",
+        "khong_dong_y",
+        "dung_lai",
+        "co_len"
+      ],
+      "actualNmm": "negation",
+      "resolvedPoses": [
+        {
+          "token": "ban",
+          "resolvedPose": "ban"
+        },
+        {
+          "token": "khong_dong_y",
+          "resolvedPose": "khong_dong_y"
+        },
+        {
+          "token": "dung_lai",
+          "resolvedPose": "dung_lai"
+        },
+        {
+          "token": "co_len",
+          "resolvedPose": "co_len"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 31,
+      "category": "food_daily",
+      "sentence": "Tôi đói bụng muốn ăn cơm",
+      "expectedTokens": [
+        "toi",
+        "doi_bung"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "toi",
+        "doi_bung"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "doi_bung",
+          "resolvedPose": "doi_bung"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 32,
+      "category": "food_daily",
+      "sentence": "Tôi muốn uống nước mát",
+      "expectedTokens": [
+        "uong_nuoc"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "uong_nuoc",
+        "letter_m",
+        "letter_a",
+        "letter_t"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "uong_nuoc",
+          "resolvedPose": "can_nuoc"
+        },
+        {
+          "token": "letter_m",
+          "resolvedPose": "letter_m"
+        },
+        {
+          "token": "letter_a",
+          "resolvedPose": "letter_a"
+        },
+        {
+          "token": "letter_t",
+          "resolvedPose": "letter_t"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 33,
+      "category": "food_daily",
+      "sentence": "Buổi sáng tôi ăn sáng và uống trà",
+      "expectedTokens": [
+        "toi",
+        "an_sang",
+        "uong_tra"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "letter_b",
+        "letter_u",
+        "letter_o",
+        "letter_i",
+        "letter_s",
+        "letter_a",
+        "letter_n",
+        "letter_g",
+        "toi",
+        "an_sang",
+        "uong_tra"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "letter_b",
+          "resolvedPose": "letter_b"
+        },
+        {
+          "token": "letter_u",
+          "resolvedPose": "letter_u"
+        },
+        {
+          "token": "letter_o",
+          "resolvedPose": "letter_o"
+        },
+        {
+          "token": "letter_i",
+          "resolvedPose": "letter_i"
+        },
+        {
+          "token": "letter_s",
+          "resolvedPose": "letter_s"
+        },
+        {
+          "token": "letter_a",
+          "resolvedPose": "letter_a"
+        },
+        {
+          "token": "letter_n",
+          "resolvedPose": "letter_n"
+        },
+        {
+          "token": "letter_g",
+          "resolvedPose": "letter_g"
+        },
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "an_sang",
+          "resolvedPose": "an_sang"
+        },
+        {
+          "token": "uong_tra",
+          "resolvedPose": "uong_tra"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 34,
+      "category": "food_daily",
+      "sentence": "Mẹ đang nấu ăn trong bếp",
+      "expectedTokens": [
+        "me_oi",
+        "nau_an"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "me_oi",
+        "nau_an",
+        "letter_b",
+        "letter_e",
+        "letter_p"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "me_oi",
+          "resolvedPose": "me_oi"
+        },
+        {
+          "token": "nau_an",
+          "resolvedPose": "nau_an"
+        },
+        {
+          "token": "letter_b",
+          "resolvedPose": "letter_b"
+        },
+        {
+          "token": "letter_e",
+          "resolvedPose": "letter_e"
+        },
+        {
+          "token": "letter_p",
+          "resolvedPose": "letter_p"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 35,
+      "category": "food_daily",
+      "sentence": "Tôi muốn đi vệ sinh",
+      "expectedTokens": [
+        "toi",
+        "muon",
+        "ve_sinh"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "toi",
+        "muon",
+        "ve_sinh"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "muon",
+          "resolvedPose": "muon"
+        },
+        {
+          "token": "ve_sinh",
+          "resolvedPose": "ve_sinh"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 36,
+      "category": "food_daily",
+      "sentence": "Hôm nay tôi mệt, muốn đi ngủ nghỉ ngơi",
+      "expectedTokens": [
+        "hom_nay",
+        "toi",
+        "dau_met",
+        "muon",
+        "nghi_ngoi"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "hom_nay",
+        "toi",
+        "dau_met",
+        "muon",
+        "nghi_ngoi"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "hom_nay",
+          "resolvedPose": "hom_nay"
+        },
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "dau_met",
+          "resolvedPose": "dau_met"
+        },
+        {
+          "token": "muon",
+          "resolvedPose": "muon"
+        },
+        {
+          "token": "nghi_ngoi",
+          "resolvedPose": "nghi_ngoi"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 37,
+      "category": "food_daily",
+      "sentence": "Em đi tắm rửa rồi mặc quần áo",
+      "expectedTokens": [
+        "toi",
+        "tam_rua",
+        "mac_quan_ao"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "toi",
+        "letter_d",
+        "letter_i",
+        "tam_rua",
+        "mac_quan_ao"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "letter_d",
+          "resolvedPose": "letter_d"
+        },
+        {
+          "token": "letter_i",
+          "resolvedPose": "letter_i"
+        },
+        {
+          "token": "tam_rua",
+          "resolvedPose": "tam_rua"
+        },
+        {
+          "token": "mac_quan_ao",
+          "resolvedPose": "mac_quan_ao"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 38,
+      "category": "food_daily",
+      "sentence": "Tôi thèm ăn con cá và con gà",
+      "expectedTokens": [
+        "toi",
+        "them",
+        "con_ca",
+        "con_ga"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "toi",
+        "them",
+        "con_ca",
+        "con_ga"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "them",
+          "resolvedPose": "them"
+        },
+        {
+          "token": "con_ca",
+          "resolvedPose": "con_ca"
+        },
+        {
+          "token": "con_ga",
+          "resolvedPose": "con_ga"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 39,
+      "category": "food_daily",
+      "sentence": "Tôi rất khát nước, cho tôi uống nước",
+      "expectedTokens": [
+        "toi",
+        "uong_nuoc"
+      ],
+      "forbiddenTokens": [
+        "cho_mua_ban",
+        "con_cho"
+      ],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "toi",
+        "uong_nuoc",
+        "toi",
+        "uong_nuoc"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "uong_nuoc",
+          "resolvedPose": "can_nuoc"
+        },
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "uong_nuoc",
+          "resolvedPose": "can_nuoc"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 40,
+      "category": "food_daily",
+      "sentence": "Gia đình tôi cùng ăn cơm rất vui vẻ",
+      "expectedTokens": [
+        "gia_dinh",
+        "toi",
+        "doi_bung",
+        [
+          "vui_ve",
+          "rat_vui"
+        ]
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "gia_dinh",
+        "toi",
+        "doi_bung",
+        "rat_vui"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "gia_dinh",
+          "resolvedPose": "gia_dinh"
+        },
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "doi_bung",
+          "resolvedPose": "doi_bung"
+        },
+        {
+          "token": "rat_vui",
+          "resolvedPose": "rat_vui"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 41,
+      "category": "health_sos",
+      "sentence": "Làm ơn cứu tôi với, khẩn cấp!",
+      "expectedTokens": [
+        "cuu_toi"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "cuu_toi"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "cuu_toi",
+          "resolvedPose": "cuu_toi"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 42,
+      "category": "health_sos",
+      "sentence": "Hãy giúp tôi với, tôi bị đau đầu",
+      "expectedTokens": [
+        "giup_do",
+        "toi",
+        "dau_met"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "giup_do",
+        "toi",
+        "dau_met"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "giup_do",
+          "resolvedPose": "giup_do"
+        },
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "dau_met",
+          "resolvedPose": "dau_met"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 43,
+      "category": "health_sos",
+      "sentence": "Tôi bị đau bụng, cần đi bệnh viện",
+      "expectedTokens": [
+        "toi",
+        "dau_bung",
+        "di_benh_vien"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "toi",
+        "dau_bung",
+        "di_benh_vien"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "dau_bung",
+          "resolvedPose": "dau_bung"
+        },
+        {
+          "token": "di_benh_vien",
+          "resolvedPose": "di_benh_vien"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 44,
+      "category": "health_sos",
+      "sentence": "Ngày mai tôi đi khám bệnh gặp bác sĩ",
+      "expectedTokens": [
+        "ngay_mai",
+        "toi",
+        "kham_benh",
+        "bac_si"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "ngay_mai",
+        "toi",
+        "kham_benh",
+        "letter_g",
+        "letter_a",
+        "letter_p",
+        "bac_si"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "ngay_mai",
+          "resolvedPose": "ngay_mai"
+        },
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "kham_benh",
+          "resolvedPose": "kham_benh"
+        },
+        {
+          "token": "letter_g",
+          "resolvedPose": "letter_g"
+        },
+        {
+          "token": "letter_a",
+          "resolvedPose": "letter_a"
+        },
+        {
+          "token": "letter_p",
+          "resolvedPose": "letter_p"
+        },
+        {
+          "token": "bac_si",
+          "resolvedPose": "bac_si"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 45,
+      "category": "health_sos",
+      "sentence": "Cô y tá đưa tôi uống thuốc",
+      "expectedTokens": [
+        "y_ta",
+        "toi",
+        "uong_thuoc"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "y_ta",
+        "letter_d",
+        "letter_u",
+        "letter_a",
+        "toi",
+        "uong_thuoc"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "y_ta",
+          "resolvedPose": "y_ta"
+        },
+        {
+          "token": "letter_d",
+          "resolvedPose": "letter_d"
+        },
+        {
+          "token": "letter_u",
+          "resolvedPose": "letter_u"
+        },
+        {
+          "token": "letter_a",
+          "resolvedPose": "letter_a"
+        },
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "uong_thuoc",
+          "resolvedPose": "uong_thuoc"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 46,
+      "category": "health_sos",
+      "sentence": "Bố bị mệt mỏi, cần nghỉ ngơi và uống nước",
+      "expectedTokens": [
+        "bo_oi",
+        "dau_met",
+        "nghi_ngoi",
+        "uong_nuoc"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "bo_oi",
+        "dau_met",
+        "nghi_ngoi",
+        "uong_nuoc"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "bo_oi",
+          "resolvedPose": "bo_oi"
+        },
+        {
+          "token": "dau_met",
+          "resolvedPose": "dau_met"
+        },
+        {
+          "token": "nghi_ngoi",
+          "resolvedPose": "nghi_ngoi"
+        },
+        {
+          "token": "uong_nuoc",
+          "resolvedPose": "can_nuoc"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 47,
+      "category": "health_sos",
+      "sentence": "Gọi công an và bác sĩ cứu tôi khẩn cấp",
+      "expectedTokens": [
+        "cong_an",
+        "bac_si",
+        "cuu_toi"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "letter_g",
+        "letter_o",
+        "letter_i",
+        "cong_an",
+        "bac_si",
+        "cuu_toi"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "letter_g",
+          "resolvedPose": "letter_g"
+        },
+        {
+          "token": "letter_o",
+          "resolvedPose": "letter_o"
+        },
+        {
+          "token": "letter_i",
+          "resolvedPose": "letter_i"
+        },
+        {
+          "token": "cong_an",
+          "resolvedPose": "cong_an"
+        },
+        {
+          "token": "bac_si",
+          "resolvedPose": "bac_si"
+        },
+        {
+          "token": "cuu_toi",
+          "resolvedPose": "cuu_toi"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 48,
+      "category": "health_sos",
+      "sentence": "Tôi bị đau mệt, hãy giúp đỡ tôi",
+      "expectedTokens": [
+        "toi",
+        "dau_met",
+        "giup_do"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "toi",
+        "dau_met",
+        "giup_do",
+        "toi"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "dau_met",
+          "resolvedPose": "dau_met"
+        },
+        {
+          "token": "giup_do",
+          "resolvedPose": "giup_do"
+        },
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 49,
+      "category": "health_sos",
+      "sentence": "Bác sĩ bảo tôi phải uống thuốc hôm nay",
+      "expectedTokens": [
+        "bac_si",
+        "toi",
+        "uong_thuoc",
+        "hom_nay"
+      ],
+      "forbiddenTokens": [
+        "gio_bao"
+      ],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "bac_si",
+        "letter_b",
+        "letter_a",
+        "letter_o",
+        "toi",
+        "uong_thuoc",
+        "hom_nay"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "bac_si",
+          "resolvedPose": "bac_si"
+        },
+        {
+          "token": "letter_b",
+          "resolvedPose": "letter_b"
+        },
+        {
+          "token": "letter_a",
+          "resolvedPose": "letter_a"
+        },
+        {
+          "token": "letter_o",
+          "resolvedPose": "letter_o"
+        },
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "uong_thuoc",
+          "resolvedPose": "uong_thuoc"
+        },
+        {
+          "token": "hom_nay",
+          "resolvedPose": "hom_nay"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 50,
+      "category": "health_sos",
+      "sentence": "Y tá đang chăm sóc người khiếm thính ở bệnh viện",
+      "expectedTokens": [
+        "y_ta",
+        "khiem_thinh",
+        "di_benh_vien"
+      ],
+      "forbiddenTokens": [
+        "bac_si"
+      ],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "y_ta",
+        "letter_c",
+        "letter_h",
+        "letter_a",
+        "letter_m",
+        "letter_s",
+        "letter_o",
+        "letter_c",
+        "khiem_thinh",
+        "di_benh_vien"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "y_ta",
+          "resolvedPose": "y_ta"
+        },
+        {
+          "token": "letter_c",
+          "resolvedPose": "letter_c"
+        },
+        {
+          "token": "letter_h",
+          "resolvedPose": "letter_h"
+        },
+        {
+          "token": "letter_a",
+          "resolvedPose": "letter_a"
+        },
+        {
+          "token": "letter_m",
+          "resolvedPose": "letter_m"
+        },
+        {
+          "token": "letter_s",
+          "resolvedPose": "letter_s"
+        },
+        {
+          "token": "letter_o",
+          "resolvedPose": "letter_o"
+        },
+        {
+          "token": "letter_c",
+          "resolvedPose": "letter_c"
+        },
+        {
+          "token": "khiem_thinh",
+          "resolvedPose": "khiem_thinh"
+        },
+        {
+          "token": "di_benh_vien",
+          "resolvedPose": "di_benh_vien"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 51,
+      "category": "family_emotion",
+      "sentence": "Tôi yêu thương gia đình của tôi",
+      "expectedTokens": [
+        "toi",
+        "yeu_thuong",
+        "gia_dinh"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "toi",
+        "yeu_thuong",
+        "gia_dinh",
+        "toi"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "yeu_thuong",
+          "resolvedPose": "yeu_thuong"
+        },
+        {
+          "token": "gia_dinh",
+          "resolvedPose": "gia_dinh"
+        },
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 52,
+      "category": "family_emotion",
+      "sentence": "Ông bà rất yêu thương con cái",
+      "expectedTokens": [
+        "ong_ba",
+        "yeu_thuong",
+        "con_cai"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "ong_ba",
+        "yeu_thuong",
+        "con_cai"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "ong_ba",
+          "resolvedPose": "ong_ba"
+        },
+        {
+          "token": "yeu_thuong",
+          "resolvedPose": "yeu_thuong"
+        },
+        {
+          "token": "con_cai",
+          "resolvedPose": "con_cai"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 53,
+      "category": "family_emotion",
+      "sentence": "Anh trai và chị gái chăm sóc em út",
+      "expectedTokens": [
+        "anh_trai",
+        "chi_gai",
+        "em_ut"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "anh_trai",
+        "chi_gai",
+        "letter_c",
+        "letter_h",
+        "letter_a",
+        "letter_m",
+        "letter_s",
+        "letter_o",
+        "letter_c",
+        "em_ut"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "anh_trai",
+          "resolvedPose": "anh_trai"
+        },
+        {
+          "token": "chi_gai",
+          "resolvedPose": "chi_gai"
+        },
+        {
+          "token": "letter_c",
+          "resolvedPose": "letter_c"
+        },
+        {
+          "token": "letter_h",
+          "resolvedPose": "letter_h"
+        },
+        {
+          "token": "letter_a",
+          "resolvedPose": "letter_a"
+        },
+        {
+          "token": "letter_m",
+          "resolvedPose": "letter_m"
+        },
+        {
+          "token": "letter_s",
+          "resolvedPose": "letter_s"
+        },
+        {
+          "token": "letter_o",
+          "resolvedPose": "letter_o"
+        },
+        {
+          "token": "letter_c",
+          "resolvedPose": "letter_c"
+        },
+        {
+          "token": "em_ut",
+          "resolvedPose": "em_ut"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 54,
+      "category": "family_emotion",
+      "sentence": "Hôm nay bố mẹ đi thăm chú bác",
+      "expectedTokens": [
+        "hom_nay",
+        "bo_oi",
+        "me_oi",
+        "chu_bac"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "hom_nay",
+        "bo_oi",
+        "me_oi",
+        "letter_d",
+        "letter_i",
+        "letter_t",
+        "letter_h",
+        "letter_a",
+        "letter_m",
+        "chu_bac"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "hom_nay",
+          "resolvedPose": "hom_nay"
+        },
+        {
+          "token": "bo_oi",
+          "resolvedPose": "bo_oi"
+        },
+        {
+          "token": "me_oi",
+          "resolvedPose": "me_oi"
+        },
+        {
+          "token": "letter_d",
+          "resolvedPose": "letter_d"
+        },
+        {
+          "token": "letter_i",
+          "resolvedPose": "letter_i"
+        },
+        {
+          "token": "letter_t",
+          "resolvedPose": "letter_t"
+        },
+        {
+          "token": "letter_h",
+          "resolvedPose": "letter_h"
+        },
+        {
+          "token": "letter_a",
+          "resolvedPose": "letter_a"
+        },
+        {
+          "token": "letter_m",
+          "resolvedPose": "letter_m"
+        },
+        {
+          "token": "chu_bac",
+          "resolvedPose": "chu_bac"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 55,
+      "category": "family_emotion",
+      "sentence": "Tôi yêu bạn rất nhiều",
+      "expectedTokens": [
+        "yeu_thuong"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "yeu_thuong",
+        "letter_n",
+        "letter_h",
+        "letter_i",
+        "letter_e",
+        "letter_u"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "yeu_thuong",
+          "resolvedPose": "yeu_thuong"
+        },
+        {
+          "token": "letter_n",
+          "resolvedPose": "letter_n"
+        },
+        {
+          "token": "letter_h",
+          "resolvedPose": "letter_h"
+        },
+        {
+          "token": "letter_i",
+          "resolvedPose": "letter_i"
+        },
+        {
+          "token": "letter_e",
+          "resolvedPose": "letter_e"
+        },
+        {
+          "token": "letter_u",
+          "resolvedPose": "letter_u"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 56,
+      "category": "family_emotion",
+      "sentence": "Người yêu tôi là người khiếm thính",
+      "expectedTokens": [
+        "nguoi_yeu",
+        "toi",
+        "khiem_thinh"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "nguoi_yeu",
+        "toi",
+        "khiem_thinh"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "nguoi_yeu",
+          "resolvedPose": "nguoi_yeu"
+        },
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "khiem_thinh",
+          "resolvedPose": "khiem_thinh"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 57,
+      "category": "family_emotion",
+      "sentence": "Anh chị em trong gia đình rất vui vẻ",
+      "expectedTokens": [
+        "anh_chi_em",
+        "gia_dinh",
+        [
+          "rat_vui",
+          "vui_ve"
+        ]
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "anh_chi_em",
+        "gia_dinh",
+        "rat_vui"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "anh_chi_em",
+          "resolvedPose": "anh_chi_em"
+        },
+        {
+          "token": "gia_dinh",
+          "resolvedPose": "gia_dinh"
+        },
+        {
+          "token": "rat_vui",
+          "resolvedPose": "rat_vui"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 58,
+      "category": "family_emotion",
+      "sentence": "Mẹ ơi, hôm nay em rất vui",
+      "expectedTokens": [
+        "me_oi",
+        "hom_nay",
+        "toi",
+        "rat_vui"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "me_oi",
+        "hom_nay",
+        "toi",
+        "rat_vui"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "me_oi",
+          "resolvedPose": "me_oi"
+        },
+        {
+          "token": "hom_nay",
+          "resolvedPose": "hom_nay"
+        },
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "rat_vui",
+          "resolvedPose": "rat_vui"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 59,
+      "category": "family_emotion",
+      "sentence": "Bố ơi, bạn bè tôi đến nhà chơi",
+      "expectedTokens": [
+        "bo_oi",
+        "ban_be",
+        "toi",
+        "gia_dinh"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "bo_oi",
+        "ban_be",
+        "toi",
+        "letter_d",
+        "letter_e",
+        "letter_n",
+        "gia_dinh",
+        "letter_c",
+        "letter_h",
+        "letter_o",
+        "letter_i"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "bo_oi",
+          "resolvedPose": "bo_oi"
+        },
+        {
+          "token": "ban_be",
+          "resolvedPose": "ban_be"
+        },
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "letter_d",
+          "resolvedPose": "letter_d"
+        },
+        {
+          "token": "letter_e",
+          "resolvedPose": "letter_e"
+        },
+        {
+          "token": "letter_n",
+          "resolvedPose": "letter_n"
+        },
+        {
+          "token": "gia_dinh",
+          "resolvedPose": "gia_dinh"
+        },
+        {
+          "token": "letter_c",
+          "resolvedPose": "letter_c"
+        },
+        {
+          "token": "letter_h",
+          "resolvedPose": "letter_h"
+        },
+        {
+          "token": "letter_o",
+          "resolvedPose": "letter_o"
+        },
+        {
+          "token": "letter_i",
+          "resolvedPose": "letter_i"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 60,
+      "category": "family_emotion",
+      "sentence": "Tôi muốn giao tiếp và làm quen với bạn bè",
+      "expectedTokens": [
+        "toi",
+        "muon",
+        "giao_tiep",
+        "lam_quen",
+        "ban_be"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "toi",
+        "muon",
+        "giao_tiep",
+        "lam_quen",
+        "ban_be"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "muon",
+          "resolvedPose": "muon"
+        },
+        {
+          "token": "giao_tiep",
+          "resolvedPose": "giao_tiep"
+        },
+        {
+          "token": "lam_quen",
+          "resolvedPose": "lam_quen"
+        },
+        {
+          "token": "ban_be",
+          "resolvedPose": "ban_be"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 61,
+      "category": "education_work",
+      "sentence": "Hôm nay tôi đi học ở trường học",
+      "expectedTokens": [
+        "hom_nay",
+        "toi",
+        "hoc_tap",
+        "truong_hoc"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "hom_nay",
+        "toi",
+        "hoc_tap",
+        "truong_hoc"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "hom_nay",
+          "resolvedPose": "hom_nay"
+        },
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "hoc_tap",
+          "resolvedPose": "hoc_tap"
+        },
+        {
+          "token": "truong_hoc",
+          "resolvedPose": "truong_hoc"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 62,
+      "category": "education_work",
+      "sentence": "Thầy cô giáo dạy tôi học bài trong lớp học",
+      "expectedTokens": [
+        [
+          "thay_co",
+          "giao_vien"
+        ],
+        "toi",
+        "hoc_tap",
+        "lop_hoc"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "thay_co",
+        "letter_d",
+        "letter_a",
+        "letter_y",
+        "toi",
+        "hoc_tap",
+        "lop_hoc"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "thay_co",
+          "resolvedPose": "thay_co"
+        },
+        {
+          "token": "letter_d",
+          "resolvedPose": "letter_d"
+        },
+        {
+          "token": "letter_a",
+          "resolvedPose": "letter_a"
+        },
+        {
+          "token": "letter_y",
+          "resolvedPose": "letter_y"
+        },
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "hoc_tap",
+          "resolvedPose": "hoc_tap"
+        },
+        {
+          "token": "lop_hoc",
+          "resolvedPose": "lop_hoc"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 63,
+      "category": "education_work",
+      "sentence": "Tôi mang sách vở và bút viết đến thư viện",
+      "expectedTokens": [
+        "toi",
+        "sach_vo",
+        "but_viet",
+        "thu_vien"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "toi",
+        "letter_m",
+        "letter_a",
+        "letter_n",
+        "letter_g",
+        "sach_vo",
+        "but_viet",
+        "letter_d",
+        "letter_e",
+        "letter_n",
+        "thu_vien"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "letter_m",
+          "resolvedPose": "letter_m"
+        },
+        {
+          "token": "letter_a",
+          "resolvedPose": "letter_a"
+        },
+        {
+          "token": "letter_n",
+          "resolvedPose": "letter_n"
+        },
+        {
+          "token": "letter_g",
+          "resolvedPose": "letter_g"
+        },
+        {
+          "token": "sach_vo",
+          "resolvedPose": "sach_vo"
+        },
+        {
+          "token": "but_viet",
+          "resolvedPose": "but_viet"
+        },
+        {
+          "token": "letter_d",
+          "resolvedPose": "letter_d"
+        },
+        {
+          "token": "letter_e",
+          "resolvedPose": "letter_e"
+        },
+        {
+          "token": "letter_n",
+          "resolvedPose": "letter_n"
+        },
+        {
+          "token": "thu_vien",
+          "resolvedPose": "thu_vien"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 64,
+      "category": "education_work",
+      "sentence": "Ngày mai tôi có kỳ thi nên phải làm bài tập",
+      "expectedTokens": [
+        "ngay_mai",
+        "toi",
+        "thi_cu",
+        "bai_tap"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "ngay_mai",
+        "toi",
+        "thi_cu",
+        "bai_tap"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "ngay_mai",
+          "resolvedPose": "ngay_mai"
+        },
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "thi_cu",
+          "resolvedPose": "thi_cu"
+        },
+        {
+          "token": "bai_tap",
+          "resolvedPose": "bai_tap"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 65,
+      "category": "education_work",
+      "sentence": "Bố tôi là kỹ sư, mẹ tôi là giáo viên",
+      "expectedTokens": [
+        "bo_oi",
+        "toi",
+        "ky_su",
+        "me_oi",
+        "giao_vien"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "bo_oi",
+        "toi",
+        "ky_su",
+        "me_oi",
+        "toi",
+        "giao_vien"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "bo_oi",
+          "resolvedPose": "bo_oi"
+        },
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "ky_su",
+          "resolvedPose": "ky_su"
+        },
+        {
+          "token": "me_oi",
+          "resolvedPose": "me_oi"
+        },
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "giao_vien",
+          "resolvedPose": "giao_vien"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 66,
+      "category": "education_work",
+      "sentence": "Chú bộ đội và công an bảo vệ hòa bình",
+      "expectedTokens": [
+        "bo_doi",
+        "cong_an",
+        "chien_thang"
+      ],
+      "forbiddenTokens": [
+        "gio_bao"
+      ],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "letter_c",
+        "letter_h",
+        "letter_u",
+        "bo_doi",
+        "cong_an",
+        "letter_b",
+        "letter_a",
+        "letter_o",
+        "letter_v",
+        "letter_e",
+        "chien_thang"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "letter_c",
+          "resolvedPose": "letter_c"
+        },
+        {
+          "token": "letter_h",
+          "resolvedPose": "letter_h"
+        },
+        {
+          "token": "letter_u",
+          "resolvedPose": "letter_u"
+        },
+        {
+          "token": "bo_doi",
+          "resolvedPose": "bo_doi"
+        },
+        {
+          "token": "cong_an",
+          "resolvedPose": "cong_an"
+        },
+        {
+          "token": "letter_b",
+          "resolvedPose": "letter_b"
+        },
+        {
+          "token": "letter_a",
+          "resolvedPose": "letter_a"
+        },
+        {
+          "token": "letter_o",
+          "resolvedPose": "letter_o"
+        },
+        {
+          "token": "letter_v",
+          "resolvedPose": "letter_v"
+        },
+        {
+          "token": "letter_e",
+          "resolvedPose": "letter_e"
+        },
+        {
+          "token": "chien_thang",
+          "resolvedPose": "chien_thang"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 67,
+      "category": "education_work",
+      "sentence": "Bác nông dân và công nhân làm việc chăm chỉ",
+      "expectedTokens": [
+        "nong_dan",
+        "cong_nhan"
+      ],
+      "forbiddenTokens": [
+        "ban"
+      ],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "nong_dan",
+        "cong_nhan",
+        "letter_l",
+        "letter_a",
+        "letter_m",
+        "letter_v",
+        "letter_i",
+        "letter_e",
+        "letter_c",
+        "letter_c",
+        "letter_h",
+        "letter_a",
+        "letter_m",
+        "letter_c",
+        "letter_h",
+        "letter_i"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "nong_dan",
+          "resolvedPose": "nong_dan"
+        },
+        {
+          "token": "cong_nhan",
+          "resolvedPose": "cong_nhan"
+        },
+        {
+          "token": "letter_l",
+          "resolvedPose": "letter_l"
+        },
+        {
+          "token": "letter_a",
+          "resolvedPose": "letter_a"
+        },
+        {
+          "token": "letter_m",
+          "resolvedPose": "letter_m"
+        },
+        {
+          "token": "letter_v",
+          "resolvedPose": "letter_v"
+        },
+        {
+          "token": "letter_i",
+          "resolvedPose": "letter_i"
+        },
+        {
+          "token": "letter_e",
+          "resolvedPose": "letter_e"
+        },
+        {
+          "token": "letter_c",
+          "resolvedPose": "letter_c"
+        },
+        {
+          "token": "letter_c",
+          "resolvedPose": "letter_c"
+        },
+        {
+          "token": "letter_h",
+          "resolvedPose": "letter_h"
+        },
+        {
+          "token": "letter_a",
+          "resolvedPose": "letter_a"
+        },
+        {
+          "token": "letter_m",
+          "resolvedPose": "letter_m"
+        },
+        {
+          "token": "letter_c",
+          "resolvedPose": "letter_c"
+        },
+        {
+          "token": "letter_h",
+          "resolvedPose": "letter_h"
+        },
+        {
+          "token": "letter_i",
+          "resolvedPose": "letter_i"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 68,
+      "category": "education_work",
+      "sentence": "Bác tài xế lái xe rất bình tĩnh",
+      "expectedTokens": [
+        "tai_xe",
+        "binh_tinh"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "tai_xe",
+        "binh_tinh"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "tai_xe",
+          "resolvedPose": "tai_xe"
+        },
+        {
+          "token": "binh_tinh",
+          "resolvedPose": "binh_tinh"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 69,
+      "category": "education_work",
+      "sentence": "Họ và tên giáo viên của lớp học này",
+      "expectedTokens": [
+        "ho_ten",
+        "giao_vien",
+        "lop_hoc"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "ho_ten",
+        "giao_vien",
+        "lop_hoc"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "ho_ten",
+          "resolvedPose": "ho_ten"
+        },
+        {
+          "token": "giao_vien",
+          "resolvedPose": "giao_vien"
+        },
+        {
+          "token": "lop_hoc",
+          "resolvedPose": "lop_hoc"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 70,
+      "category": "education_work",
+      "sentence": "Bạn bè cùng học tập tại thư viện trường học",
+      "expectedTokens": [
+        "ban_be",
+        "hoc_tap",
+        "thu_vien",
+        "truong_hoc"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "ban_be",
+        "hoc_tap",
+        "thu_vien",
+        "truong_hoc"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "ban_be",
+          "resolvedPose": "ban_be"
+        },
+        {
+          "token": "hoc_tap",
+          "resolvedPose": "hoc_tap"
+        },
+        {
+          "token": "thu_vien",
+          "resolvedPose": "thu_vien"
+        },
+        {
+          "token": "truong_hoc",
+          "resolvedPose": "truong_hoc"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 71,
+      "category": "time_weather_nature",
+      "sentence": "Hôm nay trời nắng và nóng quá",
+      "expectedTokens": [
+        "hom_nay",
+        "troi_nang",
+        "troi_nong"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "hom_nay",
+        "troi_nang",
+        "troi_nong"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "hom_nay",
+          "resolvedPose": "hom_nay"
+        },
+        {
+          "token": "troi_nang",
+          "resolvedPose": "troi_nang"
+        },
+        {
+          "token": "troi_nong",
+          "resolvedPose": "troi_nong"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 72,
+      "category": "time_weather_nature",
+      "sentence": "Mùa đông trời lạnh và có gió bão",
+      "expectedTokens": [
+        "mua_dong",
+        "troi_lanh",
+        "gio_bao"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "mua_dong",
+        "troi_lanh",
+        "gio_bao"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "mua_dong",
+          "resolvedPose": "mua_dong"
+        },
+        {
+          "token": "troi_lanh",
+          "resolvedPose": "troi_lanh"
+        },
+        {
+          "token": "gio_bao",
+          "resolvedPose": "gio_bao"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 73,
+      "category": "time_weather_nature",
+      "sentence": "Trời mưa to có sấm chớp ngoài trời",
+      "expectedTokens": [
+        "troi_mua",
+        "sam_chop"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "troi_mua",
+        "sam_chop",
+        "letter_n",
+        "letter_g",
+        "letter_o",
+        "letter_a",
+        "letter_i",
+        "letter_t",
+        "letter_r",
+        "letter_o",
+        "letter_i"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "troi_mua",
+          "resolvedPose": "troi_mua"
+        },
+        {
+          "token": "sam_chop",
+          "resolvedPose": "sam_chop"
+        },
+        {
+          "token": "letter_n",
+          "resolvedPose": "letter_n"
+        },
+        {
+          "token": "letter_g",
+          "resolvedPose": "letter_g"
+        },
+        {
+          "token": "letter_o",
+          "resolvedPose": "letter_o"
+        },
+        {
+          "token": "letter_a",
+          "resolvedPose": "letter_a"
+        },
+        {
+          "token": "letter_i",
+          "resolvedPose": "letter_i"
+        },
+        {
+          "token": "letter_t",
+          "resolvedPose": "letter_t"
+        },
+        {
+          "token": "letter_r",
+          "resolvedPose": "letter_r"
+        },
+        {
+          "token": "letter_o",
+          "resolvedPose": "letter_o"
+        },
+        {
+          "token": "letter_i",
+          "resolvedPose": "letter_i"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 74,
+      "category": "time_weather_nature",
+      "sentence": "Sau cơn mưa có mặt trời và cầu vồng",
+      "expectedTokens": [
+        "troi_mua",
+        "mat_troi",
+        "cau_vong"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "letter_s",
+        "letter_a",
+        "letter_u",
+        "letter_c",
+        "letter_o",
+        "letter_n",
+        "troi_mua",
+        "mat_troi",
+        "cau_vong"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "letter_s",
+          "resolvedPose": "letter_s"
+        },
+        {
+          "token": "letter_a",
+          "resolvedPose": "letter_a"
+        },
+        {
+          "token": "letter_u",
+          "resolvedPose": "letter_u"
+        },
+        {
+          "token": "letter_c",
+          "resolvedPose": "letter_c"
+        },
+        {
+          "token": "letter_o",
+          "resolvedPose": "letter_o"
+        },
+        {
+          "token": "letter_n",
+          "resolvedPose": "letter_n"
+        },
+        {
+          "token": "troi_mua",
+          "resolvedPose": "troi_mua"
+        },
+        {
+          "token": "mat_troi",
+          "resolvedPose": "mat_troi"
+        },
+        {
+          "token": "cau_vong",
+          "resolvedPose": "cau_vong"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 75,
+      "category": "time_weather_nature",
+      "sentence": "Mùa xuân cây xanh và bông hoa rất tốt",
+      "expectedTokens": [
+        "mua_xuan",
+        "cay_xanh",
+        "bong_hoa",
+        "tuyet_voi"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "affirmation",
+      "actualTokens": [
+        "mua_xuan",
+        "cay_xanh",
+        "bong_hoa",
+        "tuyet_voi"
+      ],
+      "actualNmm": "affirmation",
+      "resolvedPoses": [
+        {
+          "token": "mua_xuan",
+          "resolvedPose": "mua_xuan"
+        },
+        {
+          "token": "cay_xanh",
+          "resolvedPose": "cay_xanh"
+        },
+        {
+          "token": "bong_hoa",
+          "resolvedPose": "bong_hoa"
+        },
+        {
+          "token": "tuyet_voi",
+          "resolvedPose": "tuyet_voi"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 76,
+      "category": "time_weather_nature",
+      "sentence": "Mùa thu có mây trắng và mặt trăng",
+      "expectedTokens": [
+        "mua_thu",
+        "may_troi",
+        "mat_trang"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "mua_thu",
+        "may_troi",
+        "mat_trang"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "mua_thu",
+          "resolvedPose": "mua_thu"
+        },
+        {
+          "token": "may_troi",
+          "resolvedPose": "may_troi"
+        },
+        {
+          "token": "mat_trang",
+          "resolvedPose": "mat_trang"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 77,
+      "category": "time_weather_nature",
+      "sentence": "Con chó và con mèo chơi dưới cây xanh",
+      "expectedTokens": [
+        "con_cho",
+        "con_meo",
+        "cay_xanh"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "con_cho",
+        "con_meo",
+        "letter_c",
+        "letter_h",
+        "letter_o",
+        "letter_i",
+        "letter_d",
+        "letter_u",
+        "letter_o",
+        "letter_i",
+        "cay_xanh"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "con_cho",
+          "resolvedPose": "con_cho"
+        },
+        {
+          "token": "con_meo",
+          "resolvedPose": "con_meo"
+        },
+        {
+          "token": "letter_c",
+          "resolvedPose": "letter_c"
+        },
+        {
+          "token": "letter_h",
+          "resolvedPose": "letter_h"
+        },
+        {
+          "token": "letter_o",
+          "resolvedPose": "letter_o"
+        },
+        {
+          "token": "letter_i",
+          "resolvedPose": "letter_i"
+        },
+        {
+          "token": "letter_d",
+          "resolvedPose": "letter_d"
+        },
+        {
+          "token": "letter_u",
+          "resolvedPose": "letter_u"
+        },
+        {
+          "token": "letter_o",
+          "resolvedPose": "letter_o"
+        },
+        {
+          "token": "letter_i",
+          "resolvedPose": "letter_i"
+        },
+        {
+          "token": "cay_xanh",
+          "resolvedPose": "cay_xanh"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 78,
+      "category": "time_weather_nature",
+      "sentence": "Con chim bay gần mây trời",
+      "expectedTokens": [
+        "con_chim",
+        "may_troi"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "con_chim",
+        "letter_b",
+        "letter_a",
+        "letter_y",
+        "letter_g",
+        "letter_a",
+        "letter_n",
+        "may_troi"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "con_chim",
+          "resolvedPose": "con_chim"
+        },
+        {
+          "token": "letter_b",
+          "resolvedPose": "letter_b"
+        },
+        {
+          "token": "letter_a",
+          "resolvedPose": "letter_a"
+        },
+        {
+          "token": "letter_y",
+          "resolvedPose": "letter_y"
+        },
+        {
+          "token": "letter_g",
+          "resolvedPose": "letter_g"
+        },
+        {
+          "token": "letter_a",
+          "resolvedPose": "letter_a"
+        },
+        {
+          "token": "letter_n",
+          "resolvedPose": "letter_n"
+        },
+        {
+          "token": "may_troi",
+          "resolvedPose": "may_troi"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 79,
+      "category": "time_weather_nature",
+      "sentence": "Nông dân nuôi con bò, con lợn và con ngựa",
+      "expectedTokens": [
+        "nong_dan",
+        "con_bo",
+        "con_lon",
+        "con_ngua"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "nong_dan",
+        "letter_n",
+        "letter_u",
+        "letter_o",
+        "letter_i",
+        "con_bo",
+        "con_lon",
+        "con_ngua"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "nong_dan",
+          "resolvedPose": "nong_dan"
+        },
+        {
+          "token": "letter_n",
+          "resolvedPose": "letter_n"
+        },
+        {
+          "token": "letter_u",
+          "resolvedPose": "letter_u"
+        },
+        {
+          "token": "letter_o",
+          "resolvedPose": "letter_o"
+        },
+        {
+          "token": "letter_i",
+          "resolvedPose": "letter_i"
+        },
+        {
+          "token": "con_bo",
+          "resolvedPose": "con_bo"
+        },
+        {
+          "token": "con_lon",
+          "resolvedPose": "con_lon"
+        },
+        {
+          "token": "con_ngua",
+          "resolvedPose": "con_ngua"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 80,
+      "category": "time_weather_nature",
+      "sentence": "Ngày mai trời nắng, tôi xem bông hoa",
+      "expectedTokens": [
+        "ngay_mai",
+        "troi_nang",
+        "toi",
+        "bong_hoa"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "ngay_mai",
+        "troi_nang",
+        "toi",
+        "letter_x",
+        "letter_e",
+        "letter_m",
+        "bong_hoa"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "ngay_mai",
+          "resolvedPose": "ngay_mai"
+        },
+        {
+          "token": "troi_nang",
+          "resolvedPose": "troi_nang"
+        },
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "letter_x",
+          "resolvedPose": "letter_x"
+        },
+        {
+          "token": "letter_e",
+          "resolvedPose": "letter_e"
+        },
+        {
+          "token": "letter_m",
+          "resolvedPose": "letter_m"
+        },
+        {
+          "token": "bong_hoa",
+          "resolvedPose": "bong_hoa"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 81,
+      "category": "transport_location_shop",
+      "sentence": "Hôm nay tôi đi xe máy đến trường học",
+      "expectedTokens": [
+        "hom_nay",
+        "toi",
+        "xe_may",
+        "truong_hoc"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "hom_nay",
+        "toi",
+        "xe_may",
+        "letter_d",
+        "letter_e",
+        "letter_n",
+        "truong_hoc"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "hom_nay",
+          "resolvedPose": "hom_nay"
+        },
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "xe_may",
+          "resolvedPose": "xe_may"
+        },
+        {
+          "token": "letter_d",
+          "resolvedPose": "letter_d"
+        },
+        {
+          "token": "letter_e",
+          "resolvedPose": "letter_e"
+        },
+        {
+          "token": "letter_n",
+          "resolvedPose": "letter_n"
+        },
+        {
+          "token": "truong_hoc",
+          "resolvedPose": "truong_hoc"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 82,
+      "category": "transport_location_shop",
+      "sentence": "Anh trai đi xe đạp đến thư viện",
+      "expectedTokens": [
+        "anh_trai",
+        "xe_dap",
+        "thu_vien"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "anh_trai",
+        "xe_dap",
+        "letter_d",
+        "letter_e",
+        "letter_n",
+        "thu_vien"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "anh_trai",
+          "resolvedPose": "anh_trai"
+        },
+        {
+          "token": "xe_dap",
+          "resolvedPose": "xe_dap"
+        },
+        {
+          "token": "letter_d",
+          "resolvedPose": "letter_d"
+        },
+        {
+          "token": "letter_e",
+          "resolvedPose": "letter_e"
+        },
+        {
+          "token": "letter_n",
+          "resolvedPose": "letter_n"
+        },
+        {
+          "token": "thu_vien",
+          "resolvedPose": "thu_vien"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 83,
+      "category": "transport_location_shop",
+      "sentence": "Gia đình tôi đi ô tô về thăm ông bà",
+      "expectedTokens": [
+        "gia_dinh",
+        "toi",
+        "o_to",
+        "ong_ba"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "gia_dinh",
+        "toi",
+        "o_to",
+        "letter_t",
+        "letter_h",
+        "letter_a",
+        "letter_m",
+        "ong_ba"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "gia_dinh",
+          "resolvedPose": "gia_dinh"
+        },
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "o_to",
+          "resolvedPose": "o_to"
+        },
+        {
+          "token": "letter_t",
+          "resolvedPose": "letter_t"
+        },
+        {
+          "token": "letter_h",
+          "resolvedPose": "letter_h"
+        },
+        {
+          "token": "letter_a",
+          "resolvedPose": "letter_a"
+        },
+        {
+          "token": "letter_m",
+          "resolvedPose": "letter_m"
+        },
+        {
+          "token": "ong_ba",
+          "resolvedPose": "ong_ba"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 84,
+      "category": "transport_location_shop",
+      "sentence": "Ngày mai tôi đi máy bay hoặc tàu hỏa",
+      "expectedTokens": [
+        "ngay_mai",
+        "toi",
+        "may_bay",
+        "tau_hoa"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "ngay_mai",
+        "toi",
+        "may_bay",
+        "tau_hoa"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "ngay_mai",
+          "resolvedPose": "ngay_mai"
+        },
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "may_bay",
+          "resolvedPose": "may_bay"
+        },
+        {
+          "token": "tau_hoa",
+          "resolvedPose": "tau_hoa"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 85,
+      "category": "transport_location_shop",
+      "sentence": "Trạm xe buýt ở đối diện bệnh viện",
+      "expectedTokens": [
+        "tram_xe_buyt",
+        "doi_dien",
+        "di_benh_vien"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "tram_xe_buyt",
+        "doi_dien",
+        "di_benh_vien"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "tram_xe_buyt",
+          "resolvedPose": "tram_xe_buyt"
+        },
+        {
+          "token": "doi_dien",
+          "resolvedPose": "doi_dien"
+        },
+        {
+          "token": "di_benh_vien",
+          "resolvedPose": "di_benh_vien"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 86,
+      "category": "transport_location_shop",
+      "sentence": "Mẹ đi chợ mua con cá và hoa tươi",
+      "expectedTokens": [
+        "me_oi",
+        "cho_mua_ban",
+        "con_ca",
+        "bong_hoa"
+      ],
+      "forbiddenTokens": [
+        "troi_mua"
+      ],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "me_oi",
+        "cho_mua_ban",
+        "letter_m",
+        "letter_u",
+        "letter_a",
+        "con_ca",
+        "bong_hoa"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "me_oi",
+          "resolvedPose": "me_oi"
+        },
+        {
+          "token": "cho_mua_ban",
+          "resolvedPose": "cho_mua_ban"
+        },
+        {
+          "token": "letter_m",
+          "resolvedPose": "letter_m"
+        },
+        {
+          "token": "letter_u",
+          "resolvedPose": "letter_u"
+        },
+        {
+          "token": "letter_a",
+          "resolvedPose": "letter_a"
+        },
+        {
+          "token": "con_ca",
+          "resolvedPose": "con_ca"
+        },
+        {
+          "token": "bong_hoa",
+          "resolvedPose": "bong_hoa"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 87,
+      "category": "transport_location_shop",
+      "sentence": "Siêu thị ở đối diện trường học phải không?",
+      "expectedTokens": [
+        "cho_mua_ban",
+        "doi_dien",
+        "truong_hoc"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "question",
+      "actualTokens": [
+        "cho_mua_ban",
+        "doi_dien",
+        "truong_hoc",
+        "khong_dong_y"
+      ],
+      "actualNmm": "question",
+      "resolvedPoses": [
+        {
+          "token": "cho_mua_ban",
+          "resolvedPose": "cho_mua_ban"
+        },
+        {
+          "token": "doi_dien",
+          "resolvedPose": "doi_dien"
+        },
+        {
+          "token": "truong_hoc",
+          "resolvedPose": "truong_hoc"
+        },
+        {
+          "token": "khong_dong_y",
+          "resolvedPose": "khong_dong_y"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 88,
+      "category": "transport_location_shop",
+      "sentence": "Quyển sách này giá bao nhiêu tiền?",
+      "expectedTokens": [
+        "sach_vo",
+        "bao_nhieu_tien"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "question",
+      "actualTokens": [
+        "sach_vo",
+        "bao_nhieu_tien"
+      ],
+      "actualNmm": "question",
+      "resolvedPoses": [
+        {
+          "token": "sach_vo",
+          "resolvedPose": "sach_vo"
+        },
+        {
+          "token": "bao_nhieu_tien",
+          "resolvedPose": "bao_nhieu_tien"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 89,
+      "category": "transport_location_shop",
+      "sentence": "Tài xế xe buýt dừng lại ở trạm xe buýt",
+      "expectedTokens": [
+        "tai_xe",
+        "tram_xe_buyt",
+        "dung_lai"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "tai_xe",
+        "tram_xe_buyt",
+        "dung_lai",
+        "tram_xe_buyt"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "tai_xe",
+          "resolvedPose": "tai_xe"
+        },
+        {
+          "token": "tram_xe_buyt",
+          "resolvedPose": "tram_xe_buyt"
+        },
+        {
+          "token": "dung_lai",
+          "resolvedPose": "dung_lai"
+        },
+        {
+          "token": "tram_xe_buyt",
+          "resolvedPose": "tram_xe_buyt"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 90,
+      "category": "transport_location_shop",
+      "sentence": "Tôi muốn mua thuốc ở đối diện chợ",
+      "expectedTokens": [
+        "toi",
+        "muon",
+        "uong_thuoc",
+        "doi_dien",
+        "cho_mua_ban"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "toi",
+        "muon",
+        "uong_thuoc",
+        "doi_dien",
+        "cho_mua_ban"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "muon",
+          "resolvedPose": "muon"
+        },
+        {
+          "token": "uong_thuoc",
+          "resolvedPose": "uong_thuoc"
+        },
+        {
+          "token": "doi_dien",
+          "resolvedPose": "doi_dien"
+        },
+        {
+          "token": "cho_mua_ban",
+          "resolvedPose": "cho_mua_ban"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 91,
+      "category": "complex_names_nodiacritic",
+      "sentence": "Xin chào, tôi tên là Nam, rất vui làm quen",
+      "expectedTokens": [
+        "chao_ban",
+        "toi",
+        "ten_gi",
+        "letter_n",
+        "letter_a",
+        "letter_m",
+        "lam_quen"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "chao_ban",
+        "toi",
+        "ten_gi",
+        "letter_n",
+        "letter_a",
+        "letter_m",
+        "lam_quen"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "chao_ban",
+          "resolvedPose": "chao_ban"
+        },
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "ten_gi",
+          "resolvedPose": "ten_gi"
+        },
+        {
+          "token": "letter_n",
+          "resolvedPose": "letter_n"
+        },
+        {
+          "token": "letter_a",
+          "resolvedPose": "letter_a"
+        },
+        {
+          "token": "letter_m",
+          "resolvedPose": "letter_m"
+        },
+        {
+          "token": "lam_quen",
+          "resolvedPose": "lam_quen"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 92,
+      "category": "complex_names_nodiacritic",
+      "sentence": "Chào bạn Linh, hôm nay bạn khỏe không?",
+      "expectedTokens": [
+        "chao_ban",
+        "letter_l",
+        "letter_i",
+        "letter_n",
+        "letter_h",
+        "hom_nay",
+        "khoe_khong"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "question",
+      "actualTokens": [
+        "chao_ban",
+        "letter_l",
+        "letter_i",
+        "letter_n",
+        "letter_h",
+        "hom_nay",
+        "khoe_khong"
+      ],
+      "actualNmm": "question",
+      "resolvedPoses": [
+        {
+          "token": "chao_ban",
+          "resolvedPose": "chao_ban"
+        },
+        {
+          "token": "letter_l",
+          "resolvedPose": "letter_l"
+        },
+        {
+          "token": "letter_i",
+          "resolvedPose": "letter_i"
+        },
+        {
+          "token": "letter_n",
+          "resolvedPose": "letter_n"
+        },
+        {
+          "token": "letter_h",
+          "resolvedPose": "letter_h"
+        },
+        {
+          "token": "hom_nay",
+          "resolvedPose": "hom_nay"
+        },
+        {
+          "token": "khoe_khong",
+          "resolvedPose": "khoe_khong"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 93,
+      "category": "complex_names_nodiacritic",
+      "sentence": "Bạn Đức và bạn Ánh đi học ở trường học",
+      "expectedTokens": [
+        "ban",
+        "letter_d",
+        "letter_u",
+        "letter_c",
+        "letter_a",
+        "letter_n",
+        "letter_h",
+        "hoc_tap",
+        "truong_hoc"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "ban",
+        "letter_d",
+        "letter_u",
+        "letter_c",
+        "ban",
+        "letter_a",
+        "letter_n",
+        "letter_h",
+        "hoc_tap",
+        "truong_hoc"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "ban",
+          "resolvedPose": "ban"
+        },
+        {
+          "token": "letter_d",
+          "resolvedPose": "letter_d"
+        },
+        {
+          "token": "letter_u",
+          "resolvedPose": "letter_u"
+        },
+        {
+          "token": "letter_c",
+          "resolvedPose": "letter_c"
+        },
+        {
+          "token": "ban",
+          "resolvedPose": "ban"
+        },
+        {
+          "token": "letter_a",
+          "resolvedPose": "letter_a"
+        },
+        {
+          "token": "letter_n",
+          "resolvedPose": "letter_n"
+        },
+        {
+          "token": "letter_h",
+          "resolvedPose": "letter_h"
+        },
+        {
+          "token": "hoc_tap",
+          "resolvedPose": "hoc_tap"
+        },
+        {
+          "token": "truong_hoc",
+          "resolvedPose": "truong_hoc"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 94,
+      "category": "complex_names_nodiacritic",
+      "sentence": "Toi doi bung muon an com va uong nuoc",
+      "expectedTokens": [
+        "toi",
+        "doi_bung",
+        "uong_nuoc"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "toi",
+        "doi_bung",
+        "muon",
+        "doi_bung",
+        "uong_nuoc"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "doi_bung",
+          "resolvedPose": "doi_bung"
+        },
+        {
+          "token": "muon",
+          "resolvedPose": "muon"
+        },
+        {
+          "token": "doi_bung",
+          "resolvedPose": "doi_bung"
+        },
+        {
+          "token": "uong_nuoc",
+          "resolvedPose": "can_nuoc"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 95,
+      "category": "complex_names_nodiacritic",
+      "sentence": "Hom nay troi mua to, toi khong di hoc",
+      "expectedTokens": [
+        "hom_nay",
+        "troi_mua",
+        "toi",
+        "khong_dong_y",
+        "hoc_tap"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "negation",
+      "actualTokens": [
+        "hom_nay",
+        "troi_mua",
+        "toi",
+        "khong_dong_y",
+        "hoc_tap"
+      ],
+      "actualNmm": "negation",
+      "resolvedPoses": [
+        {
+          "token": "hom_nay",
+          "resolvedPose": "hom_nay"
+        },
+        {
+          "token": "troi_mua",
+          "resolvedPose": "troi_mua"
+        },
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        },
+        {
+          "token": "khong_dong_y",
+          "resolvedPose": "khong_dong_y"
+        },
+        {
+          "token": "hoc_tap",
+          "resolvedPose": "hoc_tap"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 96,
+      "category": "complex_names_nodiacritic",
+      "sentence": "Xin chao ban, ban co khoe khong?",
+      "expectedTokens": [
+        "chao_ban",
+        "khoe_khong"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "question",
+      "actualTokens": [
+        "chao_ban",
+        "khoe_khong"
+      ],
+      "actualNmm": "question",
+      "resolvedPoses": [
+        {
+          "token": "chao_ban",
+          "resolvedPose": "chao_ban"
+        },
+        {
+          "token": "khoe_khong",
+          "resolvedPose": "khoe_khong"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 97,
+      "category": "complex_names_nodiacritic",
+      "sentence": "Cam on bac si da giup do gia dinh toi",
+      "expectedTokens": [
+        "cam_on",
+        "bac_si",
+        "giup_do",
+        "gia_dinh",
+        "toi"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "affirmation",
+      "actualTokens": [
+        "cam_on",
+        "bac_si",
+        "giup_do",
+        "gia_dinh",
+        "toi"
+      ],
+      "actualNmm": "affirmation",
+      "resolvedPoses": [
+        {
+          "token": "cam_on",
+          "resolvedPose": "cam_on"
+        },
+        {
+          "token": "bac_si",
+          "resolvedPose": "bac_si"
+        },
+        {
+          "token": "giup_do",
+          "resolvedPose": "giup_do"
+        },
+        {
+          "token": "gia_dinh",
+          "resolvedPose": "gia_dinh"
+        },
+        {
+          "token": "toi",
+          "resolvedPose": "toi"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 98,
+      "category": "complex_names_nodiacritic",
+      "sentence": "Ngay mai bo me va anh trai di benh vien kham benh",
+      "expectedTokens": [
+        "ngay_mai",
+        "bo_oi",
+        "me_oi",
+        "anh_trai",
+        "di_benh_vien",
+        "kham_benh"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "ngay_mai",
+        "bo_oi",
+        "me_oi",
+        "anh_trai",
+        "di_benh_vien",
+        "kham_benh"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "ngay_mai",
+          "resolvedPose": "ngay_mai"
+        },
+        {
+          "token": "bo_oi",
+          "resolvedPose": "bo_oi"
+        },
+        {
+          "token": "me_oi",
+          "resolvedPose": "me_oi"
+        },
+        {
+          "token": "anh_trai",
+          "resolvedPose": "anh_trai"
+        },
+        {
+          "token": "di_benh_vien",
+          "resolvedPose": "di_benh_vien"
+        },
+        {
+          "token": "kham_benh",
+          "resolvedPose": "kham_benh"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 99,
+      "category": "complex_names_nodiacritic",
+      "sentence": "Nha ve sinh o dau va sach vo bao nhieu tien?",
+      "expectedTokens": [
+        "ve_sinh",
+        "o_dau",
+        "sach_vo",
+        "bao_nhieu_tien"
+      ],
+      "forbiddenTokens": [],
+      "expectedNmm": "question",
+      "actualTokens": [
+        "ve_sinh",
+        "o_dau",
+        "sach_vo",
+        "bao_nhieu_tien"
+      ],
+      "actualNmm": "question",
+      "resolvedPoses": [
+        {
+          "token": "ve_sinh",
+          "resolvedPose": "ve_sinh"
+        },
+        {
+          "token": "o_dau",
+          "resolvedPose": "o_dau"
+        },
+        {
+          "token": "sach_vo",
+          "resolvedPose": "sach_vo"
+        },
+        {
+          "token": "bao_nhieu_tien",
+          "resolvedPose": "bao_nhieu_tien"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    },
+    {
+      "id": 100,
+      "category": "complex_names_nodiacritic",
+      "sentence": "Hôm nay trời lạnh nhưng Minh vẫn đi xe đạp đến lớp học làm bài tập với thầy cô giáo",
+      "expectedTokens": [
+        "hom_nay",
+        "troi_lanh",
+        "letter_m",
+        "letter_i",
+        "letter_n",
+        "letter_h",
+        "xe_dap",
+        "lop_hoc",
+        "bai_tap",
+        [
+          "thay_co",
+          "giao_vien"
+        ]
+      ],
+      "forbiddenTokens": [
+        "toi"
+      ],
+      "expectedNmm": "neutral",
+      "actualTokens": [
+        "hom_nay",
+        "troi_lanh",
+        "letter_m",
+        "letter_i",
+        "letter_n",
+        "letter_h",
+        "xe_dap",
+        "letter_d",
+        "letter_e",
+        "letter_n",
+        "lop_hoc",
+        "bai_tap",
+        "thay_co"
+      ],
+      "actualNmm": "neutral",
+      "resolvedPoses": [
+        {
+          "token": "hom_nay",
+          "resolvedPose": "hom_nay"
+        },
+        {
+          "token": "troi_lanh",
+          "resolvedPose": "troi_lanh"
+        },
+        {
+          "token": "letter_m",
+          "resolvedPose": "letter_m"
+        },
+        {
+          "token": "letter_i",
+          "resolvedPose": "letter_i"
+        },
+        {
+          "token": "letter_n",
+          "resolvedPose": "letter_n"
+        },
+        {
+          "token": "letter_h",
+          "resolvedPose": "letter_h"
+        },
+        {
+          "token": "xe_dap",
+          "resolvedPose": "xe_dap"
+        },
+        {
+          "token": "letter_d",
+          "resolvedPose": "letter_d"
+        },
+        {
+          "token": "letter_e",
+          "resolvedPose": "letter_e"
+        },
+        {
+          "token": "letter_n",
+          "resolvedPose": "letter_n"
+        },
+        {
+          "token": "lop_hoc",
+          "resolvedPose": "lop_hoc"
+        },
+        {
+          "token": "bai_tap",
+          "resolvedPose": "bai_tap"
+        },
+        {
+          "token": "thay_co",
+          "resolvedPose": "thay_co"
+        }
+      ],
+      "semanticPass": true,
+      "nmmPass": true,
+      "posePass": true,
+      "passed": true,
+      "missingExpected": [],
+      "foundForbidden": [],
+      "unresolvableTokens": []
+    }
+  ]
+}

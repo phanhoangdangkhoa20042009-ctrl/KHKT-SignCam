@@ -1,0 +1,231 @@
+{
+  "pageSlug": "blind",
+  "pagePath": "/app/dan-duong-khiem-thi",
+  "pageLabel": "blind",
+  "viewportId": "1280x800",
+  "width": 1280,
+  "height": 800,
+  "isMobile": false,
+  "overflow": {
+    "hasOverflow": false,
+    "viewportWidth": 1280,
+    "scrollWidth": 1280,
+    "innerWidth": 1280,
+    "zoomedOut": false,
+    "overflowPx": 0,
+    "bodyScrollWidth": 1280,
+    "offenders": []
+  },
+  "overlap": {
+    "count": 0,
+    "items": [],
+    "bottomClearanceCount": 0,
+    "overlayIntendedElements": []
+  },
+  "occluded": {
+    "count": 0,
+    "items": []
+  },
+  "smallTouch": {
+    "applicable": false,
+    "count": 0,
+    "items": [],
+    "blindPrimaryUnder56": [],
+    "tightSpacingCount": 0,
+    "tightSpacingSamples": []
+  },
+  "smallFont": {
+    "count": 32,
+    "items": [
+      {
+        "selector": "#sidebarNav > div.nav-group-header:nth-of-type(1)",
+        "fontSizePx": 10.4,
+        "text": "DỊCH & AVATAR"
+      },
+      {
+        "selector": "#sidebarNav > div.nav-group-header:nth-of-type(2)",
+        "fontSizePx": 10.4,
+        "text": "HỌC & LUYỆN"
+      },
+      {
+        "selector": "#sidebarNav > div.nav-group-header:nth-of-type(3)",
+        "fontSizePx": 10.4,
+        "text": "TRỢ NĂNG"
+      },
+      {
+        "selector": "#sidebarNav > div.nav-group-header:nth-of-type(4)",
+        "fontSizePx": 10.4,
+        "text": "HỆ THỐNG"
+      },
+      {
+        "selector": "div.blind-tech-disclaimer:nth-of-type(2)",
+        "fontSizePx": 10.88,
+        "text": "Model: EfficientDet Lite0 (score ≥ 0.40) • Vi"
+      },
+      {
+        "selector": "span#blindNearestObjectLabel",
+        "fontSizePx": 11.2,
+        "text": "Gần nhất: --"
+      },
+      {
+        "selector": "span",
+        "fontSizePx": 11.2,
+        "text": "Opt-in · Mặc định tắt"
+      },
+      {
+        "selector": "button#btnNextBlindLesson2",
+        "fontSizePx": 11.2,
+        "text": "Bài tiếp theo"
+      },
+      {
+        "selector": "span.nav-subtext:nth-of-type(2)",
+        "fontSizePx": 11.52,
+        "text": "Ký Hiệu ↔ Giọng Nói"
+      },
+      {
+        "selector": "div.blind-sub-caption:nth-of-type(1)",
+        "fontSizePx": 11.52,
+        "text": "Quét 180° mặt đường phía trước, cảnh báo bậc "
+      },
+      {
+        "selector": "#blindVisionStatusBadge > span:nth-of-type(2)",
+        "fontSizePx": 11.52,
+        "text": "AI Tracking: Đang Nhận Diện Đồ Vật & Người"
+      },
+      {
+        "selector": "#blindDetectedCountBadge > span:nth-of-type(2)",
+        "fontSizePx": 11.52,
+        "text": "Đang theo dõi:"
+      },
+      {
+        "selector": "strong#blindTrackedCountText",
+        "fontSizePx": 11.52,
+        "text": "Mô phỏng — 0 đồ vật thật"
+      },
+      {
+        "selector": "div#safetyLevelBadge",
+        "fontSizePx": 11.52,
+        "text": "MÔ PHỎNG — CHƯA CÓ DỮ LIỆU THẬT"
+      },
+      {
+        "selector": "div:nth-of-type(2)",
+        "fontSizePx": 11.52,
+        "text": "Bật camera và cấp quyền để nhận diện thật. Kh"
+      },
+      {
+        "selector": "button.phrase-chip-btn.finder-quick-chip:nth-of-type(1)",
+        "fontSizePx": 11.52,
+        "text": "🍾 Chai nước"
+      },
+      {
+        "selector": "button.phrase-chip-btn.finder-quick-chip:nth-of-type(2)",
+        "fontSizePx": 11.52,
+        "text": "📱 Điện thoại"
+      },
+      {
+        "selector": "button.phrase-chip-btn.finder-quick-chip:nth-of-type(3)",
+        "fontSizePx": 11.52,
+        "text": "☕ Cái ly"
+      },
+      {
+        "selector": "button.phrase-chip-btn.finder-quick-chip:nth-of-type(4)",
+        "fontSizePx": 11.52,
+        "text": "🔑 Chìa khóa"
+      },
+      {
+        "selector": "button.phrase-chip-btn.finder-quick-chip:nth-of-type(5)",
+        "fontSizePx": 11.52,
+        "text": "🪑 Ghế ngồi"
+      },
+      {
+        "selector": "button.phrase-chip-btn.finder-quick-chip:nth-of-type(6)",
+        "fontSizePx": 11.52,
+        "text": "🚪 Cánh cửa"
+      },
+      {
+        "selector": "span#blindFocusModeBadge",
+        "fontSizePx": 11.68,
+        "text": "🧭 Dẫn đường bình thường"
+      },
+      {
+        "selector": "span#blindPowerSaveBadge",
+        "fontSizePx": 11.68,
+        "text": "⚡ Quét chủ động"
+      },
+      {
+        "selector": "#blindActiveDetectorsList > span.blind-detector-chip.is-enabled[role=\"listitem\"]:nth-of-type(1)",
+        "fontSizePx": 11.68,
+        "text": "● Vật cản: BẬT"
+      },
+      {
+        "selector": "#blindActiveDetectorsList > span.blind-detector-chip.is-enabled[role=\"listitem\"]:nth-of-type(2)",
+        "fontSizePx": 11.68,
+        "text": "● Qua đường: BẬT"
+      },
+      {
+        "selector": "#blindActiveDetectorsList > span.blind-detector-chip.is-enabled[role=\"listitem\"]:nth-of-type(3)",
+        "fontSizePx": 11.68,
+        "text": "● Biển báo: BẬT"
+      },
+      {
+        "selector": "#blindActiveDetectorsList > span.blind-detector-chip.is-enabled[role=\"listitem\"]:nth-of-type(4)",
+        "fontSizePx": 11.68,
+        "text": "● Chống lao tới: BẬT"
+      },
+      {
+        "selector": "#blindActiveDetectorsList > span.blind-detector-chip.is-disabled[role=\"listitem\"]:nth-of-type(5)",
+        "fontSizePx": 11.68,
+        "text": "○ Tìm đồ: TẮT"
+      },
+      {
+        "selector": "span#blindVoiceSyncBadge",
+        "fontSizePx": 11.68,
+        "text": "🔊 1 giọng Tiếng Việt đồng nhất"
+      },
+      {
+        "selector": "button#btnBlindViewCamera",
+        "fontSizePx": 11.84,
+        "text": "Camera Tracking"
+      },
+      {
+        "selector": "button#btnBlindViewRadar",
+        "fontSizePx": 11.84,
+        "text": "Radar 180°"
+      },
+      {
+        "selector": "button#btnBlindViewSplit",
+        "fontSizePx": 11.84,
+        "text": "Xem Kép"
+      }
+    ],
+    "bodyFontSizePx": 16,
+    "bodyBelow14": false,
+    "subtitlesBelow18": []
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\desktop-1280x800-current\\blind.png",
+  "desktopDiff": {
+    "baselinePath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\baselines\\desktop-1280x800\\blind.png",
+    "currentPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\desktop-1280x800-current\\blind.png",
+    "baselineFound": true,
+    "dimensionMismatch": false,
+    "width": 1280,
+    "height": 800,
+    "totalPixels": 1024000,
+    "diffPixels": 34,
+    "diffPixelRatio": 0.00003,
+    "rawDiffPixels": 34,
+    "rawDiffPixelRatio": 0.00003,
+    "maskedRegions": [
+      {
+        "label": "#appToast",
+        "x": 416,
+        "y": 68,
+        "width": 452,
+        "height": 62
+      }
+    ],
+    "channelThreshold": 16
+  }
+}

@@ -1,0 +1,254 @@
+{
+  "pageSlug": "observer",
+  "pagePath": "/app/quan-sat-doi-dien",
+  "pageLabel": "observer",
+  "viewportId": "360x640",
+  "width": 360,
+  "height": 640,
+  "isMobile": true,
+  "overflow": {
+    "hasOverflow": false,
+    "scrollWidth": 360,
+    "innerWidth": 360,
+    "overflowPx": 0,
+    "bodyScrollWidth": 360,
+    "offenders": []
+  },
+  "overlap": {
+    "count": 2,
+    "items": [
+      {
+        "selectorA": "button.signcam-media-perm-btn-secondary:nth-of-type(2)",
+        "selectorB": "button#btnToggleAudio",
+        "areaPx2": 716,
+        "rectA": {
+          "x": 115,
+          "y": 306,
+          "w": 129,
+          "h": 44
+        },
+        "rectB": {
+          "x": 126,
+          "y": 332,
+          "w": 40,
+          "h": 40
+        },
+        "posA": "static",
+        "posB": "static"
+      },
+      {
+        "selectorA": "button.signcam-media-perm-btn-secondary:nth-of-type(2)",
+        "selectorB": "input#quickSpeakerVolSlider",
+        "areaPx2": 64,
+        "rectA": {
+          "x": 115,
+          "y": 306,
+          "w": 129,
+          "h": 44
+        },
+        "rectB": {
+          "x": 172,
+          "y": 349,
+          "w": 72,
+          "h": 6
+        },
+        "posA": "static",
+        "posB": "static"
+      }
+    ],
+    "overlayIntendedElements": []
+  },
+  "occluded": {
+    "count": 1,
+    "items": [
+      {
+        "target": "button.signcam-media-perm-btn-secondary:nth-of-type(2)",
+        "targetRect": {
+          "x": 115,
+          "y": 306,
+          "w": 129,
+          "h": 44
+        },
+        "covering": "div#cameraControlDock",
+        "coveringZIndex": "15",
+        "coveringPosition": "relative",
+        "point": {
+          "x": 180,
+          "y": 328
+        }
+      }
+    ]
+  },
+  "smallTouch": {
+    "applicable": true,
+    "count": 9,
+    "items": [
+      {
+        "selector": "input#quickSpeakerVolSlider",
+        "width": 72,
+        "height": 6,
+        "text": "Độ lớn âm lượng loa"
+      },
+      {
+        "selector": "button#btnMobileMenuToggle",
+        "width": 34,
+        "height": 34,
+        "text": "menu"
+      },
+      {
+        "selector": "button#btnOpenSettings",
+        "width": 36,
+        "height": 36,
+        "text": "settings"
+      },
+      {
+        "selector": "button#btnSpeakCurrent",
+        "width": 36,
+        "height": 36,
+        "text": "volume_up"
+      },
+      {
+        "selector": "button#btnFlipCamera",
+        "width": 40,
+        "height": 40,
+        "text": "flip_camera_ios"
+      },
+      {
+        "selector": "button#btnToggleAudio",
+        "width": 40,
+        "height": 40,
+        "text": "volume_up"
+      },
+      {
+        "selector": "button#btnQuickAudioUnlock",
+        "width": 40,
+        "height": 40,
+        "text": "volume_up Kích hoạt Loa"
+      },
+      {
+        "selector": "button#btnToggleTranslating",
+        "width": 40,
+        "height": 40,
+        "text": "pause"
+      },
+      {
+        "selector": "button#btnToggleLeftHanded",
+        "width": 40,
+        "height": 40,
+        "text": "pan_tool"
+      }
+    ],
+    "blindPrimaryUnder56": [],
+    "tightSpacingCount": 6,
+    "tightSpacingSamples": [
+      {
+        "selectorA": "button.signcam-media-perm-btn-secondary:nth-of-type(2)",
+        "selectorB": "button#btnFlipCamera",
+        "gapPx": 6.5,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "button#btnToggleAudio",
+        "selectorB": "input#quickSpeakerVolSlider",
+        "gapPx": 6,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "#mobileBottomNav > button.mobile-nav-btn[data-mode=\"pov-speak\"]:nth-of-type(1)",
+        "selectorB": "#mobileBottomNav > button.mobile-nav-btn[data-mode=\"pov-avatar\"]:nth-of-type(2)",
+        "gapPx": 0,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "#mobileBottomNav > button.mobile-nav-btn[data-mode=\"pov-avatar\"]:nth-of-type(2)",
+        "selectorB": "#mobileBottomNav > button.mobile-nav-btn.active[data-mode=\"observer\"]:nth-of-type(3)",
+        "gapPx": 0,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "#mobileBottomNav > button.mobile-nav-btn.active[data-mode=\"observer\"]:nth-of-type(3)",
+        "selectorB": "#mobileBottomNav > button.mobile-nav-btn[data-mode=\"speech-tutor\"]:nth-of-type(4)",
+        "gapPx": 0,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "#mobileBottomNav > button.mobile-nav-btn[data-mode=\"speech-tutor\"]:nth-of-type(4)",
+        "selectorB": "button#btnMobileMenuMore",
+        "gapPx": 0,
+        "axis": "horizontal"
+      }
+    ]
+  },
+  "smallFont": {
+    "count": 10,
+    "items": [
+      {
+        "selector": "span.mobile-nav-label",
+        "fontSizePx": 9.28,
+        "text": "Dịch POV"
+      },
+      {
+        "selector": "#btnMobileMenuMore > span.mobile-nav-label",
+        "fontSizePx": 9.28,
+        "text": "Thêm"
+      },
+      {
+        "selector": "span.mobile-nav-badge-hot:nth-of-type(2)",
+        "fontSizePx": 10.4,
+        "text": "🔥"
+      },
+      {
+        "selector": "span#cameraSourceLabel",
+        "fontSizePx": 10.88,
+        "text": "Quan Sát Đối Diện"
+      },
+      {
+        "selector": "span#activeHandLabel",
+        "fontSizePx": 10.88,
+        "text": "Tay phải · Chủ đạo"
+      },
+      {
+        "selector": "span#sentenceUrgencyBadge",
+        "fontSizePx": 10.88,
+        "text": "TỰ NHIÊN"
+      },
+      {
+        "selector": "span#quickSpeakerVolBadge",
+        "fontSizePx": 11,
+        "text": "85%"
+      },
+      {
+        "selector": "span#fpsMeter",
+        "fontSizePx": 11.52,
+        "text": "16 FPS"
+      },
+      {
+        "selector": "span#transStatusTag",
+        "fontSizePx": 11.52,
+        "text": "ĐANG DỊCH TRỰC TIẾP"
+      },
+      {
+        "selector": "span:nth-of-type(1)",
+        "fontSizePx": 11.52,
+        "text": "Hội thoại tự nhiên (AI NLP)"
+      }
+    ],
+    "bodyFontSizePx": 16,
+    "bodyBelow14": false,
+    "subtitlesBelow18": [
+      {
+        "selector": "main#workspaceTranslate",
+        "fontSizePx": 16,
+        "text": "Quan Sát Đối Diện pan_tool Tay phải · Chủ đạo Khôn"
+      },
+      {
+        "selector": "div#sentenceFullText",
+        "fontSizePx": 13.6,
+        "text": "\"Xin chào bạn, rất vui được gặp bạn hôm nay!\""
+      }
+    ]
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\phase0-mobile\\360x640\\observer.png"
+}

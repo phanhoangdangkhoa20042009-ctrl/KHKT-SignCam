@@ -54,4 +54,29 @@ describe('AppRouter (Task 2: Router rieng)', () => {
     expect(onNavigate).toHaveBeenLastCalledWith(UserModes.HEARING, expect.objectContaining({ source: 'popstate' }));
     router.destroy(); expect(listeners.popstate).toBeUndefined();
   });
+  it('navigate chi dung history.pushState, TUYET DOI khong gan win.location.pathname (khong reload trang)', () => {
+    let directLocationWrite = false;
+    let currentPathname = '/app/dich-pov';
+    const win = {
+      location: {
+        get pathname() { return currentPathname; },
+        set pathname(_val) { directLocationWrite = true; }
+      },
+      history: {
+        pushState: vi.fn((_s, _t, url) => { currentPathname = url; }),
+        replaceState: vi.fn((_s, _t, url) => { currentPathname = url; })
+      },
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn()
+    };
+    const onNavigate = vi.fn();
+    const router = new AppRouter({ win, onNavigate });
+    router.start();
+    const nextPath = router.navigate(UserModes.SETTINGS);
+    expect(nextPath).toBe('/app/cai-dat');
+    expect(win.history.pushState).toHaveBeenCalledWith({}, '', '/app/cai-dat');
+    expect(directLocationWrite).toBe(false);
+    expect(onNavigate).toHaveBeenLastCalledWith(UserModes.SETTINGS, expect.objectContaining({ path: '/app/cai-dat', source: 'navigate' }));
+    router.destroy();
+  });
 });

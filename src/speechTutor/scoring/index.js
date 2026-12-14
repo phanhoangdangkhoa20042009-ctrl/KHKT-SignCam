@@ -1,0 +1,10 @@
+export {
+  MultiFactorSpeechScorer,
+  DEFAULT_ALPHA,
+  DEFAULT_HOLD_DURATION_MS,
+  DEFAULT_PASS_THRESHOLD,
+  DEFAULT_PITCH_TOLERANCE_HZ,
+  WEIGHTS_WITH_CAMERA,
+  WEIGHTS_AUDIO_ONLY,
+  clampScore
+} from './smoothedScorer.js';

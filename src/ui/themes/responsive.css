@@ -8,11 +8,23 @@
    - Trạm luyện phát âm Dual-Mirror song song 1:1 trực quan
    ========================================================================== */
 
+/* 0. SHELL LAYOUT & Z-INDEX TOKENS */
+:root {
+  --bottom-nav-h: 64px;
+  --topbar-h: 56px;
+  --z-topbar: 80;
+  --z-bottom-nav: 1000;
+  --z-backdrop: 1050;
+  --z-drawer: 1100;
+  --z-modal: 2000;
+  --z-toast: 2500;
+}
+
 /* 1. THIẾT LẬP TOÀN CỤC & SAFARI/CHROME TOUCH SAFEGUARDS */
 html, body {
   width: 100%;
   max-width: 100vw;
-  overflow-x: hidden !important;
+  overflow-x: hidden;
   -webkit-text-size-adjust: 100%;
   touch-action: manipulation;
 }
@@ -27,21 +39,491 @@ img, video, canvas {
   display: block;
 }
 
-/* Các thành phần Mobile mặc định ẩn trên Desktop (> 768px) */
-.btn-mobile-menu-toggle {
+/* Các thành phần Mobile mặc định ẩn trên Desktop (>= 769px / >= 1025px) */
+.btn-mobile-menu-toggle,
+.btn-sidebar-close-mobile,
+.mobile-sidebar-backdrop,
+.mobile-bottom-nav,
+.mobile-subtabs-bar,
+.sidebar-mobile-status,
+.mobile-translate-mode-switch,
+.mobile-tutor-tabs,
+.mobile-speech-tabs {
   display: none;
 }
-.btn-sidebar-close-mobile {
+
+/* Tier-3 mobile collapsible wrapper: hoàn toàn vô hình trên Desktop (>= 769px) */
+.mobile-collapse-group {
+  display: block;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+.mobile-collapse-group > .mobile-collapse-summary {
   display: none;
 }
-.mobile-sidebar-backdrop {
-  display: none;
+
+/* Semantic Desktop-Exact Classes (thay thế inline style gây vỡ mobile mà giữ 0% diff Desktop) */
+.dock-audio-toggle-btn {
+  box-shadow: none;
+  background: transparent;
+  width: 36px;
+  height: 36px;
 }
-.mobile-bottom-nav {
-  display: none;
+.dock-quick-audio-unlock {
+  width: auto;
+  padding: 0 12px;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
 }
-.mobile-subtabs-bar {
-  display: none;
+.hero-canvas-stage {
+  position: relative;
+  width: 100%;
+  min-height: 500px;
+  height: clamp(480px, 56vh, 560px);
+  background: radial-gradient(circle at 50% 45%, rgba(139, 92, 246, 0.12), #070B14 85%);
+  border-radius: 20px;
+  border: 1px solid var(--border-glass);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.hero-speed-pills {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  gap: 0.4rem;
+  z-index: 10;
+}
+.blind-sos-btn {
+  padding: 0.38rem 0.85rem;
+  font-size: 0.78rem;
+}
+.blind-display-stage {
+  width: 100%;
+  min-height: 340px;
+}
+.blind-camera-stage,
+.blind-radar-stage-box {
+  height: 340px;
+}
+.blind-primary-actions-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.75rem;
+}
+.blind-voice-transcript {
+  font-size: 0.8rem;
+}
+.blind-gemini-transcript {
+  font-size: 0.78rem;
+}
+.blind-input-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+.vol-preset-group {
+  display: flex;
+  gap: 6px;
+  flex: 1;
+}
+.vol-preset-btn {
+  flex: 1;
+  padding: 6px;
+  font-size: 12px;
+}
+.speaker-test-btn {
+  padding: 8px 16px;
+  font-size: 13px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+}
+.rot-preset-group {
+  display: flex;
+  gap: 6px;
+  flex: 1;
+  flex-wrap: wrap;
+}
+.rot-preset-btn {
+  flex: 1;
+  min-width: 100px;
+  padding: 6px;
+  font-size: 12px;
+}
+.rot-preset-btn.rot-preset-primary {
+  flex: 1.3;
+  min-width: 140px;
+}
+#btnRotPreset1.rot-preset-btn {
+  min-width: 110px;
+}
+.tft-flip-btn {
+  padding: 7px 14px;
+  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* ==========================================================================
+   TABLET & MOBILE SHARED TOUCH TARGETS & SINGLE-ROW TOPBAR (<= 1024px)
+   ========================================================================== */
+@media (max-width: 1024px) {
+  body {
+    font-size: max(14px, 0.95rem);
+  }
+
+  body .app-topbar {
+    min-height: 52px;
+    flex-wrap: nowrap;
+    gap: 8px;
+  }
+
+  #btnMobileMenuToggle,
+  #btnOpenSettings,
+  #btnCloseSidebarMobile {
+    min-width: 44px;
+    min-height: 44px;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+  }
+
+  .app-sidebar .nav-group-header {
+    font-size: 0.75rem !important;
+  }
+
+  /* --- Shared Touch Targets (>= 44x44px) & Spacing (>= 8px) across ALL 8 Modes --- */
+  #btnSpeakCurrent,
+  #btnFlipCamera,
+  #btnToggleAudio,
+  #btnToggleTranslating,
+  #btnToggleLeftHanded,
+  #btnClearHistory,
+  .mobile-subtab-btn,
+  .hero-speed-btn,
+  #btnHeroPrevStep,
+  #btnHeroPlayPause,
+  #btnHeroNextStep,
+  #btnHeroReplay,
+  #btnTranslateToAvatar,
+  #btnMicAvatarTranslate,
+  #heroCategoryTabs > button,
+  #heroVocabGrid > button,
+  a#linkDirectYoutube,
+  a#linkExternalCourse,
+  #btnTutorPrevStep,
+  #btnTutorNextStep,
+  #btnTutorPlayPause,
+  #btnTutorReplay,
+  #btnTutorMirrorToggle,
+  #btnEditLessonLink,
+  #btnTutorCompletePractice,
+  #btnQuizSkip,
+  #btnQuizRestart,
+  .curriculum-chip-btn,
+  .tutor-topic-pill,
+  .tutor-speed-btn,
+  #curriculumSearchInput,
+  a#speechLinkDirectYoutube,
+  a#speechLinkExternalCourse,
+  #btnMouthViewFront,
+  #btnMouthViewSide35,
+  #btnSpeechWatchSlow,
+  #btnEditSpeechLessonLink,
+  #btnSpeechJumpToSign,
+  #btnSpeechNextRecommended,
+  #btnPlayPhonemeAudio,
+  #btnSpeechPlaySlow,
+  #selectSpeechPacerPreset,
+  #btnSpeechPacerToggle,
+  #btnToggleSpeechPractice,
+  #btnBlindViewCamera,
+  #btnBlindViewRadar,
+  #btnBlindViewSplit,
+  #btnBlindDayMode,
+  #btnBlindNightMode,
+  #btnBlindSaveEsp32Ip,
+  #btnBlindSaveGeminiApiKey,
+  #btnTriggerHapticPulse,
+  #btnToggleHighContrast,
+  #btnNextBlindLesson2,
+  #btnStopFindObject,
+  .finder-quick-chip,
+  #inputBlindLiveTarget,
+  #inputBlindEsp32Ip,
+  #inputBlindGeminiApiKey,
+  #inputTargetObject,
+  #btnFlipScreen180,
+  #btnVolPreset0,
+  #btnVolPreset30,
+  #btnVolPreset70,
+  #btnVolPreset100,
+  #btnRotPreset0,
+  #btnRotPreset1,
+  #btnRotPreset2,
+  #btnRotPreset3,
+  #btnTestSpeakerVol,
+  #selectVoiceSettings,
+  #workspaceSettings .phrase-chip-btn,
+  #workspaceSettings .btn-font-scale,
+  #workspaceSettings .setting-font-btn,
+  #workspaceSettings .hero-ctrl-btn,
+  #workspaceSettings .btn-primary-action,
+  #workspaceSettings #btnInstallPwa,
+  #workspaceSettings #btnBluetoothScan,
+  #mobileControllerContainer input,
+  #mobileControllerContainer button {
+    min-width: 44px;
+    min-height: 44px;
+    box-sizing: border-box;
+  }
+
+  #btnToggleAudio.dock-audio-toggle-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  #btnQuickAudioUnlock.dock-quick-audio-unlock {
+    width: auto !important;
+    min-width: 44px;
+    min-height: 44px;
+    height: auto;
+    padding: 0 12px;
+    white-space: nowrap;
+  }
+
+  /* Range sliders & checkboxes >= 44px hit height on touch screens */
+  #quickSpeakerVolSlider,
+  #hearingGainSlider,
+  #speechRateSettingsSlider,
+  #speakerVolumeSettingsSlider {
+    min-height: 44px;
+    min-width: 72px;
+    padding: 10px 0;
+    box-sizing: border-box;
+  }
+
+  #toggleTtsOnlineFallback.signcam-tts-fallback-checkbox {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+    padding: 10px;
+    box-sizing: border-box;
+    margin-top: 0;
+  }
+
+  a#linkDirectYoutube,
+  a#linkExternalCourse,
+  a#speechLinkDirectYoutube,
+  a#speechLinkExternalCourse,
+  a.settings-guide-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    min-width: 44px;
+    padding: 6px 12px;
+  }
+
+  /* Enforce >= 8px gaps across all interactive groups on <= 1024px */
+  body.theme-doodle-skeuomorphic .dock-volume-group,
+  body .dock-volume-group,
+  .camera-floating-toolbar,
+  .chips-row,
+  .hero-speed-pills,
+  #heroCategoryTabs,
+  .hero-vocab-grid,
+  .hero-controls-bar > div:first-child,
+  .hero-nlp-input-row,
+  .studio-header-actions,
+  #curriculumTopicTabs,
+  .curriculum-chips-scroll,
+  .tutor-transport-group,
+  .avatar-controls-strip,
+  .tutor-speed-pills,
+  .tutor-speed-mirror-bar,
+  .video-card-links,
+  .quiz-actions-row,
+  .speech-hero-audio-actions,
+  .speech-mouth-toolbar,
+  .speech-pacer-controls,
+  body.theme-doodle-skeuomorphic #workspaceBlind .view-switch-group,
+  body #workspaceBlind .view-switch-group,
+  .vol-preset-group,
+  .rot-preset-group,
+  .settings-font-deck,
+  .settings-theme-deck,
+  .settings-lang-deck,
+  .settings-buttons-bank {
+    gap: 10px !important;
+  }
+
+  /* Avatar Hero speed pills move cleanly out of canvas flow on <= 1024px */
+  .hero-canvas-wrapper.hero-canvas-stage {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    height: auto;
+    min-height: 0;
+    padding-bottom: 10px;
+  }
+
+  .hero-canvas-wrapper.hero-canvas-stage #heroAvatarCanvas {
+    height: clamp(320px, 48dvh, 440px);
+  }
+
+  .hero-speed-pills {
+    position: static;
+    top: auto;
+    right: auto;
+    margin-top: 8px;
+    padding: 0 8px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+
+  /* --- BLIND MODE AAA PRIMARY TOUCH TARGETS (>= 56px, gap >= 10px) --- */
+  #btnSpeakEnvironment,
+  #btnBlindThreeZoneScan,
+  #btnBlindGeminiLive,
+  #btnBlindEnvVoice,
+  #btnBlindSosAlarm,
+  #btnStartFindObject,
+  #btnBlindLiveTargetSubmit,
+  #btnSpeakLesson2,
+  #btnBlindEnvStreet,
+  #btnBlindEnvHome,
+  #btnBlindEnvPublic,
+  #btnBlindEnvQuiet {
+    min-height: 56px !important;
+    min-width: 56px !important;
+    padding: 0.75rem 1rem !important;
+    font-size: 0.95rem !important;
+    font-weight: 800;
+  }
+
+  body #workspaceBlind #btnBlindSosAlarm {
+    background: #991B1B !important;
+    color: #FFFFFF !important;
+    border: 2px solid #7F1D1D !important;
+    box-shadow: 0 4px 0 #450A0A !important;
+    width: 100%;
+    justify-content: center;
+  }
+
+  #workspaceBlind .blind-radar-stage > div.blind-primary-actions-grid,
+  .blind-primary-actions-grid {
+    grid-template-columns: 1fr !important;
+    gap: 10px;
+  }
+
+  #workspaceBlind .blind-env-group,
+  #workspaceBlind .blind-controls-wrap,
+  #workspaceBlind .blind-input-row,
+  #workspaceBlind .finder-voice-container > div {
+    gap: 10px !important;
+  }
+
+  #workspaceBlind .blind-input-row {
+    flex-wrap: wrap;
+  }
+
+  #workspaceBlind .blind-input-row input {
+    min-width: 0;
+    flex: 1 1 180px;
+  }
+
+  /* --- LIVE SUBTITLES >= 18px (1.125rem) ON <= 1024px --- */
+  #detectedText {
+    font-size: max(1.35rem, 1.125rem);
+  }
+
+  #sentenceFullText,
+  #heroPhraseHintText,
+  #blindVoiceTranscript,
+  #blindGeminiLiveTranscript {
+    font-size: 1.125rem !important;
+    line-height: 1.45;
+  }
+
+  /* --- ZERO VISIBLE TEXT < 12px (0.75rem) ACROSS ALL 8 MODES ON <= 1024px --- */
+  .topbar-right .chip-stat,
+  #fpsMeter,
+  .hud-badge,
+  #cameraSourceLabel,
+  #activeHandLabel,
+  #sentenceUrgencyBadge,
+  #quickSpeakerVolBadge,
+  #transStatusTag,
+  .sentence-box-header,
+  .sentence-box-header span,
+  .strip-label,
+  .mobile-subtab-btn,
+  #tutorPoseBadge,
+  #tutorWebcamStatus,
+  .tutor-step-badge,
+  .doodle-stat-pill,
+  .micro-step-desc,
+  .score-tray-label,
+  .doodle-link-pill,
+  .studio-card-sub,
+  .doodle-mini-pill,
+  .doodle-mini-pill strong,
+  #quizProgressRatio,
+  .candy-badge,
+  .speech-mirror-oval span,
+  .speech-pacer-kicker,
+  .speech-sub-caption,
+  .speech-anatomy-head,
+  .legend-target,
+  .legend-live,
+  .speech-cue-head,
+  .dsp-gain-needle,
+  .dsp-chip-active,
+  .dsp-tech-spec,
+  .dsp-tape-label,
+  .dsp-slider-scale,
+  .dsp-slider-scale span,
+  .card-tape-header,
+  .tts-scale-legend,
+  .tts-scale-legend span,
+  label.tts-label,
+  #mobileControllerContainer .mc-label,
+  #workspaceBlind .blind-sub-caption,
+  #workspaceBlind .blind-tech-disclaimer,
+  #workspaceBlind .hud-badge,
+  #workspaceBlind .hud-badge span,
+  #workspaceBlind .hud-badge strong,
+  #blindNearestObjectLabel,
+  #workspaceBlind .blind-status-pill,
+  #workspaceBlind .blind-detector-chip,
+  #workspaceBlind .mode-tab-btn,
+  #workspaceBlind .finder-quick-chip,
+  #btnNextBlindLesson2,
+  #workspaceBlind code,
+  #workspaceBlind .warning-cards-container div,
+  #workspaceBlind .gemini-live-finder-card span,
+  #workspaceBlind .gemini-live-finder-card div,
+  #workspaceBlind .finder-voice-container span {
+    font-size: max(0.75rem, 12px) !important;
+  }
+
+  #workspaceBlind #blindVoiceTranscript,
+  #workspaceBlind #blindGeminiLiveTranscript {
+    font-size: 1.125rem !important;
+  }
 }
 
 /* ==========================================================================
@@ -57,6 +539,7 @@ img, video, canvas {
   .sidebar-nav-item {
     font-size: 0.8rem;
     padding: 0.55rem 0.65rem;
+    min-height: 44px;
   }
 
   #workspaceTranslate {
@@ -76,45 +559,47 @@ img, video, canvas {
    ========================================================================== */
 @media (max-width: 768px) {
   /* 1. PHÂN TẦNG Z-INDEX TRIỆT TIÊU 100% LỖI ĐÈ, CHE KHUẤT */
-  .modal-overlay {
-    z-index: 2000 !important;
-    position: fixed !important;
-    inset: 0 !important;
-    background: rgba(15, 23, 42, 0.75) !important;
-    backdrop-filter: blur(8px) !important;
-    -webkit-backdrop-filter: blur(8px) !important;
+  body .modal-overlay {
+    z-index: var(--z-modal);
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
   }
-  .modal-overlay.active {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
+  body .modal-overlay.active {
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
-  .modal-card {
-    width: 92vw !important;
-    max-width: 440px !important;
-    max-height: 82vh !important;
-    padding: 1.25rem 1rem 2.5rem 1rem !important; /* Đệm chân rộng, không bao giờ bị cắt nút */
-    border-radius: 20px !important;
-    overflow-y: auto !important;
-    -webkit-overflow-scrolling: touch !important;
-    border: 3px solid #263D5B !important;
-    box-shadow: 0 8px 0 #263D5B, 0 20px 40px rgba(0, 0, 0, 0.35) !important;
+  body .modal-card {
+    width: 92vw;
+    max-width: 440px;
+    max-height: 82vh;
+    max-height: 82dvh;
+    padding: 1.25rem 1rem 2.5rem 1rem; /* Đệm chân rộng, không bao giờ bị cắt nút */
+    border-radius: 20px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
   /* Toast hệ thống: Luôn nổi cao nhất trên Bottom Nav */
-  .app-toast {
-    position: fixed !important;
-    bottom: calc(75px + env(safe-area-inset-bottom, 12px)) !important;
-    left: 50% !important;
-    transform: translateX(-50%) !important;
-    z-index: 2500 !important;
-    width: calc(100vw - 24px) !important;
-    max-width: calc(100vw - 24px) !important;
-    border-radius: 18px !important;
-    white-space: normal !important;
-    text-overflow: clip !important;
-    overflow: visible !important;
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35) !important;
+  body .app-toast {
+    position: fixed;
+    top: auto;
+    bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 12px);
+    left: 50%;
+    transform: translateX(-50%) translateY(16px);
+    z-index: var(--z-toast);
+    width: calc(100vw - 24px);
+    max-width: calc(100vw - 24px);
+    border-radius: 18px;
+    white-space: normal;
+    text-overflow: clip;
+    overflow: visible;
+  }
+  body .app-toast.show {
+    transform: translateX(-50%) translateY(0);
   }
 
   /* Ẩn các ốc vít trang trí đè lên nhãn trên mobile */
@@ -125,43 +610,47 @@ img, video, canvas {
   }
 
   /* 2. KHUNG SƯỜN & MOBILE DRAWER */
-  .app-shell {
-    display: block !important;
-    width: 100vw !important;
-    min-height: 100vh !important;
-    position: relative !important;
-    overflow-x: hidden !important;
+  body .app-shell {
+    display: block;
+    width: 100%;
+    max-width: 100vw;
+    min-height: 100vh;
+    min-height: 100dvh;
+    position: relative;
+    overflow-x: hidden;
   }
 
-  .app-sidebar {
-    position: fixed !important;
-    top: 0 !important;
-    left: 0 !important;
-    bottom: 0 !important;
-    width: 84vw !important;
-    max-width: 320px !important;
-    height: 100vh !important;
-    height: 100dvh !important;
-    z-index: 1100 !important;
-    transform: translateX(-105%) !important;
-    transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1) !important;
-    box-shadow: 8px 0 28px rgba(38, 61, 91, 0.25) !important;
-    padding: 1.15rem 1rem !important;
-    background: #FAF7F0 !important;
-    border-right: 3px solid #263D5B !important;
-    overflow-y: auto !important;
-    -webkit-overflow-scrolling: touch !important;
+  body .app-sidebar#appSidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    width: 84vw;
+    max-width: 320px;
+    height: 100vh;
+    height: 100dvh;
+    z-index: var(--z-drawer);
+    transform: translateX(-105%);
+    transition: transform 0.28s cubic-bezier(0.32, 0.72, 0, 1);
+    box-shadow: 8px 0 28px rgba(38, 61, 91, 0.25);
+    padding: 1.15rem 1rem;
+    background: #FAF7F0;
+    border-right: 3px solid #263D5B;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
-  .app-sidebar.mobile-open {
-    transform: translateX(0) !important;
+  body .app-sidebar#appSidebar.mobile-open {
+    transform: translateX(0);
   }
 
-  .btn-sidebar-close-mobile {
-    display: flex !important;
+  #btnCloseSidebarMobile.btn-sidebar-close-mobile {
+    display: flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
     margin-left: auto;
     border-radius: 10px;
     background: #FFFFFF;
@@ -171,51 +660,78 @@ img, video, canvas {
     cursor: pointer;
   }
 
-  .mobile-sidebar-backdrop {
-    display: block !important;
-    position: fixed !important;
-    inset: 0 !important;
-    background: rgba(15, 23, 42, 0.6) !important;
-    backdrop-filter: blur(4px) !important;
-    -webkit-backdrop-filter: blur(4px) !important;
-    z-index: 1050 !important;
-    opacity: 0 !important;
-    pointer-events: none !important;
-    transition: opacity 0.25s ease !important;
+  /* Mobile status & home-link strip inside drawer */
+  .sidebar-mobile-status {
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+    padding: 0.65rem 0.75rem;
+    border-radius: 12px;
+    background: rgba(38, 61, 91, 0.06);
+    border: 1.5px solid rgba(38, 61, 91, 0.2);
+    font-size: 0.78rem;
+    line-height: 1.35;
   }
-  .mobile-sidebar-backdrop.active {
-    opacity: 1 !important;
-    pointer-events: auto !important;
-  }
-
-  .main-viewport {
-    width: 100% !important;
-    min-width: 0 !important;
-    height: auto !important;
-    min-height: 100vh !important;
-    overflow-x: hidden !important;
-    overflow-y: visible !important;
-    padding-bottom: calc(75px + env(safe-area-inset-bottom, 12px)) !important;
+  .sidebar-mobile-status a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-height: 44px;
+    padding: 0.35rem 0.65rem;
+    border-radius: 10px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    text-decoration: none;
   }
 
-  /* 3. TOPBAR HEADER GỌN GÀNG */
-  .app-topbar {
-    padding: 0.6rem 0.85rem !important;
-    gap: 0.4rem !important;
-    position: sticky !important;
-    top: 0 !important;
-    z-index: 80 !important;
-    border-bottom: 2.5px solid #263D5B !important;
-    background: #FFFFFF !important;
+  body .mobile-sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 0;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    z-index: var(--z-backdrop);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.25s ease;
+  }
+  body .mobile-sidebar-backdrop.active {
+    opacity: 1;
+    pointer-events: auto;
   }
 
-  .btn-mobile-menu-toggle {
-    display: flex !important;
+  body .main-viewport {
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 100vh;
+    min-height: 100dvh;
+    overflow-x: hidden;
+    overflow-y: visible;
+    padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 16px);
+  }
+
+  /* 3. TOPBAR HEADER GỌN GÀNG 1 HÀNG */
+  body.theme-doodle-skeuomorphic .app-topbar,
+  body .app-topbar {
+    padding: 0.45rem 0.75rem !important;
+    min-height: 52px;
+    flex-wrap: nowrap;
+    gap: 8px;
+    position: sticky;
+    top: 0;
+    z-index: var(--z-topbar);
+  }
+
+  #btnMobileMenuToggle.btn-mobile-menu-toggle {
+    display: flex;
     align-items: center;
     justify-content: center;
-    width: 38px;
-    height: 38px;
-    min-width: 38px;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
     border-radius: 10px;
     background: #FFFFFF;
     border: 2px solid #263D5B;
@@ -224,563 +740,1100 @@ img, video, canvas {
     cursor: pointer;
   }
 
-  .topbar-left {
-    display: flex !important;
-    align-items: center !important;
-    gap: 0.6rem !important;
-    min-width: 0 !important;
-    flex: 1 !important;
+  body .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-width: 0;
+    flex: 1;
   }
 
-  .page-title {
-    font-size: 1.05rem !important;
-    line-height: 1.2 !important;
-    white-space: nowrap !important;
-    overflow: hidden !important;
-    text-overflow: ellipsis !important;
+  body .app-topbar .page-title {
+    font-size: 1rem !important;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  .topbar-titles {
-    min-width: 0 !important;
-    overflow: hidden !important;
+  body .topbar-titles {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
   }
-  .page-subtitle {
-    display: none !important;
+  body .page-subtitle {
+    display: none;
   }
 
-  .topbar-right {
-    gap: 0.35rem !important;
-    flex-shrink: 0 !important;
+  body .topbar-right {
+    gap: 0.5rem;
+    flex-shrink: 0;
   }
-  .topbar-right .chip-stat:nth-child(2) {
-    display: none !important; /* Ẩn chip pin để giữ thoáng */
-  }
-  .topbar-right a[href="./index.html"] span:last-child {
-    display: none !important;
-  }
-  .topbar-right a[href="./index.html"] {
-    padding: 0.35rem 0.55rem !important;
+  body .topbar-right .chip-stat,
+  body .topbar-right a[href="/"],
+  body .topbar-right a[href="./index.html"] {
+    display: none;
   }
 
   /* 4. TACTILE MOBILE BOTTOM NAV */
-  .mobile-bottom-nav {
+  #mobileBottomNav.mobile-bottom-nav {
+    display: flex;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
+    padding: 0.25rem 8px env(safe-area-inset-bottom, 0px) 8px;
+    gap: 8px;
+    background: #FAF7F0;
+    border-top: 2.5px solid #263D5B;
+    box-shadow: 0 -4px 16px rgba(38, 61, 91, 0.12);
+    z-index: var(--z-bottom-nav);
+    justify-content: space-between;
+    align-items: center;
+    transition: transform 0.22s ease, opacity 0.2s ease;
+  }
+
+  #mobileBottomNav .mobile-nav-btn {
+    flex: 1 1 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.15rem;
+    min-height: 48px;
+    min-width: 44px;
+    max-width: 84px;
+    background: transparent;
+    border: none;
+    padding: 0.25rem 0.15rem;
+    cursor: pointer;
+    color: #526581;
+    font-family: var(--font-family);
+    border-radius: 12px;
+    position: relative;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  #mobileBottomNav .mobile-nav-icon-wrap {
+    width: 34px;
+    height: 28px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 10px;
+    transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+  }
+
+  #mobileBottomNav .mobile-nav-icon {
+    font-size: 22px;
+  }
+  #mobileBottomNav .mobile-nav-label {
+    font-size: 0.75rem;
+    font-weight: 800;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  #mobileBottomNav .mobile-nav-badge-hot {
+    position: absolute;
+    top: -4px;
+    right: -4px;
+    font-size: 0.75rem;
+    line-height: 1;
+  }
+
+  #mobileBottomNav .mobile-nav-btn.active {
+    color: #0369A1;
+  }
+  #mobileBottomNav .mobile-nav-btn.active .mobile-nav-icon-wrap {
+    background: #E0F2FE;
+    border: 2px solid #0369A1;
+    box-shadow: 0 3px 0 #075985;
+    transform: translateY(-2px);
+    color: #0C4A6E;
+  }
+
+  /* 4B. VIRTUAL KEYBOARD SAFE MODE (.kb-open) & iOS AUTO-ZOOM PREVENTION */
+  body.kb-open #mobileBottomNav {
+    transform: translateY(110%);
+    pointer-events: none;
+    opacity: 0;
+  }
+
+  body.kb-open .main-viewport {
+    padding-bottom: 16px;
+  }
+
+  body.kb-open .modal-card {
+    max-height: calc(var(--vvh, 100dvh) - 1.5rem);
+    overflow-y: auto;
+  }
+
+  input[type="text"],
+  input[type="search"],
+  input[type="url"],
+  input[type="password"],
+  select,
+  textarea {
+    font-size: max(16px, 1rem) !important;
+  }
+
+  /* 4C. TIER-3 MOBILE COLLAPSIBLE ACCORDION (<details.mobile-collapse-group>) */
+  .mobile-collapse-group {
+    border: 2px solid #263D5B;
+    border-radius: 14px;
+    background: #FAF7F0;
+    padding: 0.25rem 0.65rem;
+    margin-top: 0.45rem;
+  }
+  .mobile-collapse-group[open] {
+    padding-bottom: 0.65rem;
+  }
+  .mobile-collapse-group > .mobile-collapse-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 44px;
+    padding: 0.45rem 0.25rem;
+    font-size: 0.85rem;
+    font-weight: 800;
+    color: #263D5B;
+    cursor: pointer;
+    list-style: none;
+    user-select: none;
+  }
+  .mobile-collapse-group > .mobile-collapse-summary::-webkit-details-marker {
+    display: none;
+  }
+  .mobile-collapse-group > .mobile-collapse-summary::after {
+    content: '▸';
+    font-size: 1rem;
+    font-weight: 900;
+    transition: transform 0.18s ease;
+    flex-shrink: 0;
+  }
+  .mobile-collapse-group[open] > .mobile-collapse-summary::after {
+    transform: rotate(90deg);
+  }
+
+  /* 5. WORKSPACE 1: DỊCH THỦ NGỮ (POV / OBSERVER) — KHÔNG GHI ĐÈ display:none KHI ĐANG Ở TAB KHÁC */
+  #workspaceTranslate:not([style*="display: none"]):not([style*="display:none"]) {
     display: flex !important;
-    position: fixed !important;
-    bottom: 0 !important;
-    left: 0 !important;
-    right: 0 !important;
-    height: calc(64px + env(safe-area-inset-bottom, 0px)) !important;
-    padding: 0.35rem 0.5rem calc(0.35rem + env(safe-area-inset-bottom, 0px)) 0.5rem !important;
-    background: #FAF7F0 !important;
-    border-top: 2.5px solid #263D5B !important;
-    box-shadow: 0 -4px 16px rgba(38, 61, 91, 0.12) !important;
-    z-index: 1000 !important;
-    justify-content: space-around !important;
-    align-items: center !important;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding: 0.65rem;
+    width: 100%;
   }
 
-  .mobile-nav-btn {
-    flex: 1 !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 0.15rem !important;
-    background: transparent !important;
-    border: none !important;
-    padding: 0.25rem 0.15rem !important;
-    cursor: pointer !important;
-    color: #526581 !important;
-    font-family: var(--font-family) !important;
-    border-radius: 12px !important;
-    max-width: 72px !important;
-    position: relative !important;
-    -webkit-tap-highlight-color: transparent !important;
+  /* Mobile-only 2-pill switcher: [POV | Đối Diện] */
+  .mobile-translate-mode-switch {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    margin-bottom: 0.5rem;
+    padding: 4px;
+    background: #EFE7D8;
+    border: 2px solid #263D5B;
+    border-radius: 14px;
+  }
+  .mobile-translate-mode-btn {
+    flex: 1 1 0;
+    min-height: 44px;
+    min-width: 44px;
+    border-radius: 10px;
+    border: 1.5px solid transparent;
+    background: transparent;
+    color: #334155;
+    font-size: 0.85rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mobile-translate-mode-btn.active {
+    background: #FFFFFF;
+    color: #0C4A6E;
+    border-color: #263D5B;
+    box-shadow: 0 2px 0 #263D5B;
   }
 
-  .mobile-nav-icon-wrap {
-    width: 34px !important;
-    height: 32px !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    border-radius: 10px !important;
-    transition: all 0.18s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
-    position: relative !important;
+  body.theme-doodle-skeuomorphic .camera-stage,
+  body .camera-stage {
+    width: 100%;
+    border-radius: 18px;
+    padding: 0.65rem;
+    border: 2.5px solid #263D5B;
+    box-shadow: 0 4px 0 #263D5B, 0 8px 18px rgba(38, 61, 91, 0.1);
   }
 
-  .mobile-nav-icon {
-    font-size: 22px !important;
-  }
-  .mobile-nav-label {
-    font-size: 0.64rem !important;
-    font-weight: 800 !important;
-    line-height: 1 !important;
-  }
-  .mobile-nav-badge-hot {
-    position: absolute !important;
-    top: -4px !important;
-    right: -4px !important;
-    font-size: 0.65rem !important;
+  body .camera-hud-top {
+    position: static;
+    margin-bottom: 0.45rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
   }
 
-  .mobile-nav-btn.active {
-    color: #FA3C00 !important;
-  }
-  .mobile-nav-btn.active .mobile-nav-icon-wrap {
-    background: #FEF3C7 !important;
-    border: 2px solid #263D5B !important;
-    box-shadow: 0 3px 0 #263D5B !important;
-    transform: translateY(-2px) !important;
-    color: #263D5B !important;
+  body .hud-badge {
+    padding: 0.25rem 0.55rem;
   }
 
-  /* 5. WORKSPACE 1: DỊCH THỦ NGỮ (POV / OBSERVER) — BỐ CỤC THỐNG NHẤT KHÔNG CUỘN */
-  #workspaceTranslate {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 0.65rem !important;
-    padding: 0.65rem !important;
+  /* Khung Video: 16:9 bình thường, tự giãn an toàn khi hiện thẻ xin quyền camera */
+  body.theme-doodle-skeuomorphic .video-render-container,
+  body .video-render-container {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    height: auto;
+    min-height: 200px;
+    max-height: 240px;
+    border-radius: 12px;
+    border: 2px solid #263D5B;
+    position: relative;
+    background: #020408;
+    overflow: hidden;
+  }
+
+  body .video-render-container:has(.signcam-media-perm-overlay[style*="display: flex"]),
+  body .student-camera-wrapper:has(.signcam-media-perm-overlay[style*="display: flex"]),
+  body .speech-mirror-video-box:has(.signcam-media-perm-overlay[style*="display: flex"]),
+  body #blindCameraStageContainer:has(.signcam-media-perm-overlay[style*="display: flex"]) {
+    aspect-ratio: auto;
+    min-height: 260px;
+    height: auto;
+    max-height: none;
+  }
+
+  /* Nút điều khiển Camera: Flow độc lập ngay dưới khung video, không bao giờ đè permission card */
+  body.theme-doodle-skeuomorphic .camera-floating-toolbar,
+  body .camera-floating-toolbar {
+    position: static;
+    margin: 0.65rem auto 0.35rem !important;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px !important;
     width: 100% !important;
+    max-width: 100%;
+    background: #FFFFFF;
+    border: 2px solid #263D5B;
+    border-radius: 16px !important;
+    padding: 0.5rem 0.6rem !important;
+    box-shadow: 0 4px 0 #263D5B, 0 6px 14px rgba(38, 61, 91, 0.12);
   }
 
-  .camera-stage {
-    width: 100% !important;
-    border-radius: 18px !important;
-    padding: 0.65rem !important;
-    border: 2.5px solid #263D5B !important;
-    box-shadow: 0 4px 0 #263D5B, 0 8px 18px rgba(38, 61, 91, 0.1) !important;
-  }
-
-  .camera-hud-top {
-    position: static !important;
-    margin-bottom: 0.4rem !important;
-    display: flex !important;
-    justify-content: space-between !important;
-    align-items: center !important;
-  }
-
-  .hud-badge {
-    padding: 0.2rem 0.5rem !important;
-    font-size: 0.68rem !important;
-  }
-
-  /* Khung Video: 16:9 chiều cao tối ưu ~200px, giữ ngón tay trong vùng quan sát */
-  .video-render-container {
-    width: 100% !important;
-    aspect-ratio: 16 / 9 !important;
-    height: auto !important;
-    max-height: 220px !important;
+  body.theme-doodle-skeuomorphic .btn-floating-action,
+  body .btn-floating-action {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
     border-radius: 12px !important;
-    border: 2px solid #263D5B !important;
-    position: relative !important;
-    background: #020408 !important;
+    border: 2px solid #263D5B;
+    box-shadow: 0 3px 0 #263D5B;
+    background: #FFFFFF;
+  }
+  body .btn-floating-action:active {
+    transform: translateY(2px);
+    box-shadow: 0 1px 0 #263D5B;
   }
 
-  /* Nút điều khiển Camera: Tách ra thành dock độc lập dưới video, KHÔNG CHE TAY */
-  .camera-floating-toolbar {
-    position: relative !important;
-    margin: 0.55rem auto 0.35rem !important;
-    display: flex !important;
-    justify-content: center !important;
-    align-items: center !important;
-    gap: 0.85rem !important;
-    width: fit-content !important;
-    max-width: 95% !important;
-    background: #FFFFFF !important;
-    border: 2px solid #263D5B !important;
-    border-radius: 9999px !important;
-    padding: 0.35rem 0.85rem !important;
-    box-shadow: 0 4px 0 #263D5B, 0 6px 14px rgba(38, 61, 91, 0.12) !important;
+  /* Dải thông số AI Telemetry: Lưới 2x2 gọn gàng */
+  body.theme-doodle-skeuomorphic .camera-telemetry-strip,
+  body .camera-telemetry-strip {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    overflow: visible;
+    gap: 0.45rem;
+    padding: 0.5rem 0.6rem;
+    margin-top: 0.35rem !important;
+    border-radius: 12px;
+    background: #F4EEDF;
+    border: 1.5px solid #263D5B;
   }
-
-  .btn-floating-action {
-    width: 42px !important;
-    height: 42px !important;
-    min-width: 42px !important;
-    min-height: 42px !important;
-    border-radius: 12px !important;
-    border: 2px solid #263D5B !important;
-    box-shadow: 0 3px 0 #263D5B !important;
-    background: #FFFFFF !important;
+  body .strip-item {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 0.3rem;
+    background: rgba(255, 255, 255, 0.72);
+    border-radius: 8px;
   }
-  .btn-floating-action:active {
-    transform: translateY(2px) !important;
-    box-shadow: 0 1px 0 #263D5B !important;
+  body .strip-label {
+    line-height: 1.25;
+    white-space: normal;
+    overflow: visible;
+    text-overflow: clip;
+    word-break: break-word;
   }
-
-  /* Dải thông số AI Telemetry: Thu gọn 1 hàng thanh thoát */
-  .camera-telemetry-strip {
-    display: flex !important;
-    flex-wrap: nowrap !important;
-    overflow-x: auto !important;
-    gap: 0.4rem !important;
-    padding: 0.4rem 0.6rem !important;
-    margin-top: 0.45rem !important;
-    border-radius: 10px !important;
-    background: #F4EEDF !important;
-    border: 1.5px solid #263D5B !important;
-    scrollbar-width: none !important;
+  body .strip-val {
+    font-size: 0.82rem;
+    font-weight: 800;
+    white-space: normal;
+    overflow: visible;
+    word-break: break-word;
   }
-  .camera-telemetry-strip::-webkit-scrollbar { display: none; }
-  .strip-item {
-    flex: 1 0 auto !important;
-    display: flex !important;
-    flex-direction: column !important;
-    align-items: center !important;
-    text-align: center !important;
-  }
-  .strip-label { font-size: 0.6rem !important; white-space: nowrap !important; }
-  .strip-val { font-size: 0.78rem !important; font-weight: 800 !important; white-space: nowrap !important; }
 
   /* Bảng Dịch Thuật & Phản Hồi */
-  .translation-panel {
-    width: 100% !important;
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 0.65rem !important;
+  body .translation-panel {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
   }
 
   /* Thẻ Phụ Đề Thông Minh (Live Subtitle Banner) nằm ngay dưới camera */
-  .translation-card {
-    padding: 0.75rem 0.85rem !important;
-    border-radius: 16px !important;
-    border: 2.5px solid #263D5B !important;
-    box-shadow: 0 4px 0 #263D5B, 0 8px 18px rgba(38, 61, 91, 0.1) !important;
-    background: #FFFFFF !important;
+  body .translation-card {
+    padding: 0.75rem 0.85rem;
+    border-radius: 16px;
+    border: 2.5px solid #263D5B;
+    box-shadow: 0 4px 0 #263D5B, 0 8px 18px rgba(38, 61, 91, 0.1);
+    background: #FFFFFF;
   }
 
-  .trans-card-header {
-    margin-bottom: 0.25rem !important;
+  body .trans-card-header {
+    margin-bottom: 0.25rem;
   }
-  .trans-main-text {
-    font-size: 1.55rem !important;
-    font-weight: 900 !important;
-    line-height: 1.2 !important;
-    padding: 0.15rem 0 !important;
-    color: #263D5B !important;
+  body .trans-main-text {
+    font-size: 1.5rem;
+    font-weight: 900;
+    line-height: 1.25;
+    padding: 0.15rem 0;
+    color: #263D5B;
   }
-  .trans-sub-text {
-    font-size: 0.75rem !important;
-    margin-bottom: 0.25rem !important;
+  body .trans-sub-text {
+    font-size: 0.78rem;
+    margin-bottom: 0.25rem;
   }
 
-  .sentence-box {
-    margin-top: 0.4rem !important;
-    padding: 0.45rem 0.7rem !important;
-    border-radius: 12px !important;
+  body .sentence-box {
+    margin-top: 0.45rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 12px;
   }
-  #sentenceFullText {
-    font-size: 0.85rem !important;
-    line-height: 1.35 !important;
-  }
-  .predict-section {
-    display: none !important; /* Ẩn bớt trên mobile để tiết kiệm diện tích */
-  }
-  .trans-metrics-row {
-    display: none !important;
+  body .predict-section,
+  body .trans-metrics-row {
+    display: none;
   }
 
   /* THANH MOBILE SUBTABS: 1 Chạm chuyển nhanh không cần lướt lên xuống */
-  .mobile-subtabs-bar {
-    display: flex !important;
-    gap: 0.35rem !important;
-    margin: 0.2rem 0 !important;
-    background: #EFE7D8 !important;
-    padding: 0.3rem !important;
-    border-radius: 14px !important;
-    border: 2px solid #263D5B !important;
-    box-shadow: inset 0 2px 4px rgba(38,61,91,0.12) !important;
+  #mobileTranslateSubtabs.mobile-subtabs-bar {
+    display: flex;
+    gap: 8px;
+    margin: 0.2rem 0;
+    background: #EFE7D8;
+    padding: 0.35rem;
+    border-radius: 14px;
+    border: 2px solid #263D5B;
+    box-shadow: inset 0 2px 4px rgba(38, 61, 91, 0.12);
   }
 
-  .mobile-subtab-btn {
-    flex: 1 !important;
-    display: flex !important;
-    align-items: center !important;
-    justify-content: center !important;
-    gap: 0.3rem !important;
-    padding: 0.5rem 0.25rem !important;
-    border-radius: 10px !important;
-    font-size: 0.72rem !important;
-    font-weight: 800 !important;
-    color: #526581 !important;
-    border: none !important;
-    background: transparent !important;
-    cursor: pointer !important;
-    transition: all 0.15s ease !important;
+  body .mobile-subtab-btn {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.3rem;
+    padding: 0.5rem 0.35rem;
+    border-radius: 10px;
+    font-weight: 800;
+    color: #334155;
+    border: 1.5px solid transparent;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.15s ease;
   }
-  .mobile-subtab-btn span.material-symbols-outlined {
-    font-size: 16px !important;
+  body .mobile-subtab-btn span.material-symbols-outlined {
+    font-size: 16px;
   }
-
-  .mobile-subtab-btn.active {
-    background: #FFFFFF !important;
-    color: #263D5B !important;
-    border: 1.5px solid #263D5B !important;
-    box-shadow: 0 2px 0 #263D5B !important;
+  body .mobile-subtab-btn.active {
+    background: #FFFFFF;
+    color: #263D5B;
+    border: 1.5px solid #263D5B;
+    box-shadow: 0 2px 0 #263D5B;
   }
 
   /* Trạng thái hiển thị theo Subtabs trên Mobile */
-  /* Mặc định: Tab Cụm từ nhanh active */
   #workspaceTranslate:not(.subtab-chat-active):not(.subtab-kinetic-active) #cardQuickChipsSection {
-    display: block !important;
+    display: block;
   }
   #workspaceTranslate:not(.subtab-chat-active):not(.subtab-kinetic-active) #cardDialogueLog .dialogue-list,
   #workspaceTranslate:not(.subtab-chat-active):not(.subtab-kinetic-active) #cardDialogueLog .dialogue-header,
   #workspaceTranslate:not(.subtab-chat-active):not(.subtab-kinetic-active) #cardKineticWaveform,
   #workspaceTranslate:not(.subtab-chat-active):not(.subtab-kinetic-active) #avatarPanel {
-    display: none !important;
+    display: none;
   }
 
-  /* Khi bật Tab Chat */
   #workspaceTranslate.subtab-chat-active #cardDialogueLog {
-    display: block !important;
+    display: block;
   }
   #workspaceTranslate.subtab-chat-active #cardDialogueLog .dialogue-list,
   #workspaceTranslate.subtab-chat-active #cardDialogueLog .dialogue-header {
-    display: flex !important;
+    display: flex;
   }
   #workspaceTranslate.subtab-chat-active #cardQuickChipsSection,
   #workspaceTranslate.subtab-chat-active #cardKineticWaveform,
   #workspaceTranslate.subtab-chat-active #avatarPanel {
-    display: none !important;
+    display: none;
   }
 
-  /* Khi bật Tab Kinetic Waveform */
   #workspaceTranslate.subtab-kinetic-active #cardKineticWaveform {
-    display: block !important;
+    display: block;
   }
   #workspaceTranslate.subtab-kinetic-active #cardDialogueLog,
   #workspaceTranslate.subtab-kinetic-active #avatarPanel {
-    display: none !important;
+    display: none;
   }
 
   /* Các cụm từ 1-chạm */
-  .quick-chips-section {
-    padding: 0.65rem 0.75rem !important;
-    background: #FFFFFF !important;
-    border-radius: 16px !important;
-    border: 2px solid #263D5B !important;
-    box-shadow: 0 3px 0 #263D5B !important;
+  body .quick-chips-section {
+    padding: 0.65rem 0.75rem;
+    background: #FFFFFF;
+    border-radius: 16px;
+    border: 2px solid #263D5B;
+    box-shadow: 0 3px 0 #263D5B;
   }
-  .chips-row {
-    display: flex !important;
-    overflow-x: auto !important;
-    flex-wrap: nowrap !important;
-    gap: 0.4rem !important;
-    padding-bottom: 0.25rem !important;
-    scrollbar-width: none !important;
+  body .chips-row {
+    display: flex;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding-bottom: 0.25rem;
+    scrollbar-width: none;
   }
   .chips-row::-webkit-scrollbar { display: none; }
-  .phrase-chip-btn {
-    flex: 0 0 auto !important;
-    white-space: nowrap !important;
-    font-size: 0.76rem !important;
-    padding: 0.45rem 0.85rem !important;
-    min-height: 38px !important;
+  body .phrase-chip-btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+    font-size: 0.78rem;
+    padding: 0.5rem 0.85rem;
+    min-height: 44px;
   }
 
-  .dialogue-card {
-    padding: 0.75rem !important;
-    border-radius: 16px !important;
-    border: 2px solid #263D5B !important;
-    box-shadow: 0 3px 0 #263D5B !important;
+  body .dialogue-card {
+    padding: 0.75rem;
+    border-radius: 16px;
+    border: 2px solid #263D5B;
+    box-shadow: 0 3px 0 #263D5B;
   }
-  .dialogue-list {
-    max-height: 180px !important;
-    overflow-y: auto !important;
-    -webkit-overflow-scrolling: touch !important;
+  body .dialogue-list {
+    max-height: 180px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
 
-  /* 6. WORKSPACE: SPEECH TUTOR (DUAL MIRROR TRỰC QUAN KHÔNG CUỘN) */
+  /* 6. WORKSPACE: LEARN & SPEECH TUTOR (<= 768px — 1 CỘT GỌN GÀNG, 0 TRÀN NGANG) */
   #workspaceSpeechTutor {
-    padding: 0.65rem !important;
-    width: 100% !important;
-    gap: 0.65rem !important;
+    padding: 0.65rem;
+    width: 100%;
+    gap: 0.75rem;
   }
 
-  /* 5 Candy category cards trượt ngang gọn gàng */
-  .candy-grid {
-    display: flex !important;
-    overflow-x: auto !important;
-    flex-wrap: nowrap !important;
-    gap: 0.5rem !important;
-    padding-bottom: 0.35rem !important;
-    scrollbar-width: none !important;
-    margin-bottom: 0.65rem !important;
-  }
-  .candy-grid::-webkit-scrollbar { display: none; }
-
-  .candy-card {
-    flex: 0 0 135px !important;
-    padding: 0.65rem 0.5rem !important;
-    border-radius: 14px !important;
-  }
-  .candy-card-icon {
-    font-size: 22px !important;
-    margin-bottom: 0.15rem !important;
-  }
-  .candy-card-title {
-    font-size: 0.75rem !important;
-    line-height: 1.2 !important;
-  }
-  .candy-card-sub {
-    display: none !important;
-  }
-  .candy-badge {
-    font-size: 0.55rem !important;
-    padding: 0.05rem 0.35rem !important;
+  #workspaceTutor {
+    padding: 0.65rem;
+    width: 100%;
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
   }
 
-  .curriculum-selector-card {
-    padding: 0.65rem 0.85rem !important;
-    margin-bottom: 0.65rem !important;
+  body .studio-header-bar,
+  body .tutor-selector-strip,
+  body .doodle-studio-card,
+  body .tutor-avatar-card {
+    padding: 0.8rem;
+    border-radius: 16px;
   }
 
-  /* DUAL VISUAL COMPARISON: 2 GƯƠNG SONG SONG 1:1 VỪA KHÍT 1 MÀN HÌNH */
-  .speech-dual-station-grid {
-    display: grid !important;
-    grid-template-columns: 1fr 1fr !important;
-    gap: 0.5rem !important;
+  body .studio-header-actions {
+    width: 100%;
   }
 
-  .speech-card-model,
-  .speech-card-mirror {
-    padding: 0.65rem 0.5rem !important;
-    border-radius: 16px !important;
-    border: 2px solid #263D5B !important;
-    gap: 0.4rem !important;
+  body .studio-header-actions > button {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-height: 44px;
   }
 
-  .speech-card-model h3,
-  .speech-card-mirror h3 {
-    font-size: 0.78rem !important;
-    line-height: 1.2 !important;
-  }
-  #speechActiveSampleWord {
-    font-size: 0.65rem !important;
+  body .doodle-stat-pill {
+    padding: 0.3rem 0.65rem;
   }
 
-  .viseme-mouth-container {
-    height: 130px !important;
-    border-radius: 10px !important;
+  body .tutor-search-row {
+    width: 100%;
+  }
+
+  body .tutor-search-input {
+    width: 100%;
+    flex: 1 1 100%;
+    min-height: 44px;
+  }
+
+  body .tutor-speed-mirror-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  body .tutor-speed-pills {
+    justify-content: space-between;
+  }
+
+  body .tutor-speed-pills .speed-btn {
+    flex: 1 1 auto;
+    min-height: 44px;
+  }
+
+  body .tutor-mirror-btn {
+    width: 100%;
+    justify-content: center;
+    min-height: 44px;
+  }
+
+  body .speech-studio-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  body .speech-target-hero-bar {
+    padding: 0.75rem;
+    gap: 0.65rem;
+  }
+
+  body .speech-hero-phoneme-badge {
+    min-width: 58px;
+    min-height: 54px;
+    font-size: 1.65rem;
+  }
+
+  body .speech-hero-audio-actions {
+    width: 100%;
+  }
+
+  body .speech-cta-listen,
+  body .speech-cta-slow {
+    flex: 1 1 auto;
+    justify-content: center;
+    min-height: 48px;
+  }
+
+  /* 8 Candy category cards trượt ngang gọn gàng trên mobile */
+  body .candy-grid,
+  body .speech-cat-tabs-strip {
+    display: flex;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    gap: 8px;
+    padding-bottom: 0.35rem;
+    scrollbar-width: none;
+    margin-bottom: 0;
+  }
+  .candy-grid::-webkit-scrollbar,
+  .speech-cat-tabs-strip::-webkit-scrollbar { display: none; }
+
+  body .candy-card {
+    flex: 0 0 142px;
+    padding: 0.65rem 0.55rem;
+    border-radius: 14px;
+    min-height: 70px;
+  }
+  body .candy-card-icon {
+    font-size: 20px;
+    margin-bottom: 0.15rem;
+  }
+  body .candy-card-title {
+    font-size: 0.78rem;
+    line-height: 1.25;
+  }
+  body .candy-card-sub {
+    display: none;
+  }
+  body .candy-badge {
+    padding: 0.1rem 0.4rem;
+  }
+
+  body .curriculum-selector-card {
+    padding: 0.65rem 0.8rem;
+    margin-bottom: 0;
+  }
+
+  body .speech-chips-subbar {
+    padding: 0;
+  }
+
+  body .speech-dual-station-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 0.65rem;
+  }
+
+  body .speech-card-model,
+  body .speech-card-mirror {
+    padding: 0.65rem;
+    border-radius: 14px;
+    gap: 0.5rem;
+  }
+
+  body .viseme-mouth-container {
+    height: 165px;
+    border-radius: 10px;
   }
   #speechVisemeSvg {
-    width: 150px !important;
-    height: 110px !important;
+    width: 190px;
+    height: 145px;
   }
 
-  .speech-mirror-video-box {
-    height: 130px !important;
-    border-radius: 10px !important;
+  body .speech-mirror-video-box {
+    height: 170px;
+    border-radius: 10px;
   }
 
-  /* 3 Thẻ giải phẫu phát âm: Thu gọn */
-  .speech-anatomy-cards-grid {
-    display: flex !important;
-    flex-direction: column !important;
-    gap: 0.35rem !important;
-  }
-  .speech-anatomy-cards-grid > div {
-    padding: 0.45rem 0.65rem !important;
-  }
-  .speech-anatomy-cards-grid > div > div:first-child {
-    font-size: 0.7rem !important;
-  }
-  .speech-anatomy-cards-grid > div > div:last-child {
-    font-size: 0.75rem !important;
-    line-height: 1.3 !important;
-    margin-top: 0.15rem !important;
+  body .speech-anatomy-cards-grid,
+  body .speech-cues-grid,
+  body .studio-micro-steps-grid {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
   }
 
-  /* Khung Sóng Âm Kép: Chiều cao vừa vặn */
-  .dual-waveform-deck {
-    padding: 0.75rem !important;
-    border-radius: 16px !important;
+  body .speech-pacer-panel {
+    flex-direction: column;
+    align-items: stretch;
   }
+
+  body .speech-pacer-controls {
+    width: 100%;
+  }
+
+  body .speech-pacer-select,
+  body .speech-pacer-btn {
+    flex: 1 1 auto;
+    min-height: 44px;
+  }
+
+  body .speech-big-mic-cta {
+    min-height: 54px;
+    font-size: 0.95rem;
+  }
+
+  body .waveform-canvas-box,
   #speechWaveformCanvas {
-    width: 100% !important;
-    height: 80px !important;
+    height: 96px;
+    width: 100%;
   }
 
-  /* 7. WORKSPACE: ROBOT AVATAR HERO */
+  /* 7. WORKSPACE: ROBOT AVATAR HERO & TUTOR */
   #workspaceAvatarHero {
-    padding: 0.65rem !important;
-    width: 100% !important;
+    padding: 0.65rem;
+    width: 100%;
   }
 
-  .avatar-hero-card {
-    padding: 0.75rem !important;
-    border-radius: 18px !important;
-    border: 2.5px solid #263D5B !important;
+  body .avatar-hero-card {
+    padding: 0.75rem;
+    border-radius: 18px;
+    border: 2.5px solid #263D5B;
   }
 
-  #heroAvatarCanvas {
-    width: 100% !important;
-    height: auto !important;
-    max-height: 220px !important;
+  .hero-canvas-wrapper.hero-canvas-stage {
+    min-height: 300px;
+    height: auto;
   }
 
-  .hero-controls-bar {
-    flex-direction: column !important;
-    align-items: stretch !important;
-    gap: 0.5rem !important;
-    padding: 0.65rem !important;
+  .hero-canvas-wrapper.hero-canvas-stage #heroAvatarCanvas {
+    width: 100%;
+    min-height: 300px;
+    height: clamp(300px, 48dvh, 420px);
+    max-height: 420px;
   }
 
-  .hero-speed-btns {
+  #workspaceTutor .avatar-canvas-wrapper {
+    min-height: 260px;
+    height: clamp(260px, 40dvh, 320px);
+  }
+
+  #tutorAvatarCanvas {
+    width: 100%;
+    height: 100%;
+  }
+
+  body .hero-nlp-box > div:last-child {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  #inputAvatarSpeechTranslate {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+  }
+
+  #btnTranslateToAvatar,
+  #btnMicAvatarTranslate {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  body .hero-controls-bar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 8px;
+    padding: 0.65rem;
+  }
+
+  #heroVocabGrid.hero-vocab-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    overflow-x: visible;
+    padding-bottom: 0.25rem;
+  }
+
+  /* 8. WORKSPACE: BLIND (TALKBACK-FIRST ORDERING + COMPACT MEDIA + ZERO OVERFLOW) */
+  #workspaceBlind:not([style*="display: none"]):not([style*="display:none"]) {
     display: flex !important;
-    gap: 0.25rem !important;
-    justify-content: center !important;
+    flex-direction: column;
+    padding: 0.65rem;
+    gap: 0.75rem;
+    width: 100%;
   }
 
-  .hero-vocab-grid {
-    display: flex !important;
-    overflow-x: visible !important;
-    flex-wrap: wrap !important;
-    gap: 0.35rem !important;
-    padding-bottom: 0.25rem !important;
-    scrollbar-width: none !important;
+  #workspaceBlind .blind-radar-stage {
+    order: 1;
+    padding: 0.85rem !important;
+    gap: 0.75rem !important;
   }
-  .hero-vocab-grid::-webkit-scrollbar { display: none; }
 
-  /* 8. WORKSPACE: BLIND & HEARING */
-  #workspaceBlind {
-    padding: 0.65rem !important;
-    grid-template-columns: 1fr !important;
+  #workspaceBlind .blind-info-column {
+    order: 2;
+    gap: 0.75rem !important;
   }
+
+  /* Visual reordering inside .blind-radar-stage: Primary Actions + Env/SOS first, Camera/Radar below */
+  #workspaceBlind .blind-primary-actions-grid {
+    order: 1;
+  }
+  #workspaceBlind .blind-stage-topbar {
+    order: 2;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.65rem !important;
+  }
+  #workspaceBlind .blind-controls-wrap {
+    order: 1;
+    flex-direction: column;
+    align-items: stretch;
+  }
+  #workspaceBlind .blind-env-group {
+    order: 1;
+    margin-bottom: 0 !important;
+  }
+  #workspaceBlind .blind-env-group > button {
+    flex: 1 1 calc(50% - 10px);
+    justify-content: center;
+  }
+  #workspaceBlind #btnBlindSosAlarm {
+    order: 2;
+  }
+  #workspaceBlind .view-switch-group {
+    order: 3;
+    flex-wrap: wrap;
+    justify-content: stretch;
+  }
+  #workspaceBlind .view-switch-group > button {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+  #workspaceBlind #btnBlindDayMode,
+  #workspaceBlind #btnBlindNightMode {
+    order: 4;
+    width: 100%;
+    justify-content: center;
+  }
+  #workspaceBlind .blind-modules-collapse {
+    order: 5;
+  }
+  #workspaceBlind .blind-title-block {
+    order: 6;
+  }
+  #workspaceBlind #blindDisplayWrapper {
+    order: 3;
+    min-height: 200px;
+  }
+
+  #workspaceBlind .blind-camera-stage,
+  #workspaceBlind .blind-radar-stage-box {
+    height: clamp(200px, 34dvh, 280px);
+  }
+
   #blindRadarCanvas {
-    width: 100% !important;
-    height: auto !important;
-    max-height: 240px !important;
+    width: 100%;
+    height: 100%;
+    max-height: 280px;
   }
 
+  #workspaceBlind .warning-cards-container,
+  #workspaceBlind .gemini-live-finder-card,
+  #workspaceBlind .finder-voice-container,
+  #workspaceBlind .audio-sign-tutor-card {
+    padding: 0.9rem !important;
+  }
+
+  #workspaceBlind .blind-input-row button {
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  /* 9. WORKSPACE: HEARING (DSP) */
   #workspaceHearing {
-    padding: 0.65rem !important;
+    padding: 0.65rem;
+    width: 100%;
+  }
+
+  body .dsp-console-chassis {
+    padding: 1rem 0.85rem;
+  }
+
+  body .dsp-tape-label {
+    position: static;
+    transform: none;
+    margin: 0 auto 0.75rem;
+    width: fit-content;
+    max-width: 100%;
+    text-align: center;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  body .dsp-modules-grid {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  /* 10. WORKSPACE: SETTINGS */
+  #workspaceSettings {
+    padding: 0.65rem;
+    gap: 0.85rem;
+    width: 100%;
+  }
+
+  body .settings-section-card {
+    padding: 1rem 0.85rem;
+  }
+
+  body .card-tape-header {
+    position: static;
+    transform: none;
+    display: inline-flex;
+    margin-bottom: 0.65rem;
+    width: fit-content;
+    max-width: 100%;
+  }
+
+  body .settings-tts-grid,
+  body .settings-theme-deck,
+  body .settings-lang-deck {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+
+  body .settings-font-deck {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  body .settings-camera-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.75rem;
+  }
+
+  body .settings-buttons-bank {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  body .settings-buttons-bank > button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  #mobileControllerContainer .mc-res-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  #mobileControllerContainer .mc-actions-grid {
+    grid-template-columns: 1fr;
+    gap: 8px;
   }
 }
 
 /* ==========================================================================
-   MÀN HÌNH SIÊU NHỎ (<= 380px)
+   COMPACT PHONE (<= 480px)
+   ========================================================================== */
+@media (max-width: 480px) {
+  body.theme-doodle-skeuomorphic .app-topbar,
+  body .app-topbar {
+    padding: 0.4rem 0.6rem !important;
+  }
+
+  #mobileBottomNav.mobile-bottom-nav {
+    padding: 0.25rem 8px env(safe-area-inset-bottom, 0px) 8px;
+    gap: 8px;
+  }
+
+  .rot-preset-btn,
+  .rot-preset-btn.rot-preset-primary,
+  #btnRotPreset1.rot-preset-btn {
+    flex: 1 1 100%;
+    width: 100%;
+    min-width: 0;
+  }
+
+  #btnFlipScreen180.tft-flip-btn {
+    width: 100%;
+    justify-content: center;
+  }
+}
+
+/* ==========================================================================
+   DUAL-PANE MOBILE TABS (<= 420px): "Mẫu" <-> "Thực hành" on learn & speech-tutor
+   ========================================================================== */
+@media (max-width: 420px) {
+  #mobileTutorModeTabs.mobile-tutor-tabs,
+  #mobileSpeechModeTabs.mobile-speech-tabs {
+    display: flex;
+    gap: 8px;
+    width: 100%;
+    margin: 0.25rem 0;
+    background: #EFE7D8;
+    padding: 0.35rem;
+    border-radius: 14px;
+    border: 2px solid #263D5B;
+    box-shadow: inset 0 2px 4px rgba(38, 61, 91, 0.12);
+  }
+
+  #workspaceTutor:not(.tutor-tab-practice) .tutor-right-column {
+    display: none;
+  }
+  #workspaceTutor.tutor-tab-practice .tutor-left-column {
+    display: none;
+  }
+
+  #workspaceSpeechTutor:not(.speech-tab-practice) .speech-studio-right,
+  #workspaceSpeechTutor:not(.speech-tab-practice) .speech-card-mirror {
+    display: none;
+  }
+  #workspaceSpeechTutor.speech-tab-practice .speech-card-model,
+  #workspaceSpeechTutor.speech-tab-practice .speech-anatomy-collapse,
+  #workspaceSpeechTutor.speech-tab-practice .speech-waveform-collapse,
+  #workspaceSpeechTutor.speech-tab-practice .speech-video-collapse {
+    display: none;
+  }
+}
+
+/* ==========================================================================
+   MÀN HÌNH SIÊU NHỎ (<= 380px — 360x640)
+   Keep 44x44 touch targets and >= 12px (0.75rem) bottom nav labels
    ========================================================================== */
 @media (max-width: 380px) {
-  .page-title {
-    font-size: 0.92rem !important;
+  body .app-topbar .page-title {
+    font-size: 0.94rem !important;
   }
-  .btn-mobile-menu-toggle {
-    width: 34px;
-    height: 34px;
-    min-width: 34px;
+  #mobileBottomNav .mobile-nav-btn {
+    padding: 0.25rem 0.05rem;
   }
-  .mobile-nav-label {
-    font-size: 0.58rem !important;
+  #mobileBottomNav .mobile-nav-icon {
+    font-size: 20px;
   }
-  .mobile-nav-icon {
-    font-size: 20px !important;
+  #mobileBottomNav .mobile-nav-label {
+    font-size: 0.75rem;
   }
   .trans-main-text {
     font-size: 1.35rem !important;
   }
   .speech-dual-station-grid {
     grid-template-columns: 1fr !important; /* Màn hình quá hẹp thì xếp 1 cột */
+  }
+}
+
+/* ==========================================================================
+   LANDSCAPE MOBILE (e.g. 667x375 — compact chrome, toast clear of center)
+   ========================================================================== */
+@media (max-width: 1024px) and (orientation: landscape) and (max-height: 500px) {
+  :root {
+    --topbar-h: 44px;
+    --bottom-nav-h: 52px;
+  }
+
+  body.theme-doodle-skeuomorphic .app-topbar,
+  body .app-topbar {
+    min-height: 44px;
+    padding: 0.25rem 0.65rem !important;
+  }
+
+  body .main-viewport {
+    padding-bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 12px);
+  }
+
+  #mobileBottomNav.mobile-bottom-nav {
+    height: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px));
+    padding: 0.15rem 0.5rem env(safe-area-inset-bottom, 0px) 0.5rem;
+  }
+
+  #mobileBottomNav .mobile-nav-btn {
+    flex-direction: row;
+    gap: 0.3rem;
+    min-height: 44px;
+    max-width: 140px;
+    padding: 0.2rem 0.45rem;
+  }
+
+  #mobileBottomNav .mobile-nav-icon-wrap {
+    width: 26px;
+    height: 26px;
+  }
+
+  #mobileBottomNav .mobile-nav-icon {
+    font-size: 18px;
+  }
+
+  body .app-toast {
+    top: auto;
+    bottom: calc(var(--bottom-nav-h) + env(safe-area-inset-bottom, 0px) + 6px);
+    max-width: min(420px, calc(100vw - 24px));
+    padding: 0.4rem 0.85rem;
+    font-size: 0.78rem;
+  }
+
+  body .modal-card {
+    max-height: calc(100dvh - 1.25rem);
+    padding: 0.85rem 1rem 1.25rem;
+  }
+
+  .hero-canvas-wrapper.hero-canvas-stage {
+    min-height: 190px;
+  }
+
+  .hero-canvas-wrapper.hero-canvas-stage #heroAvatarCanvas {
+    min-height: 190px;
+    height: 50dvh;
+    max-height: 220px;
+  }
+
+  body .video-render-container {
+    max-height: 52dvh;
+  }
+
+  #workspaceBlind .blind-camera-stage,
+  #workspaceBlind .blind-radar-stage-box {
+    height: 46dvh;
+    min-height: 170px;
   }
 }

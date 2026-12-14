@@ -3,7 +3,7 @@
  */
 
 import { setLanguage, getLanguage } from '../../core/i18n/index.js';
-import { MODE_CONFIGS } from '../../core/config/modes.js';
+import { MODE_CONFIGS } from '../../config/modes.js';
 import { MobileControllerUI } from '../mobileControllerUI.js';
 
 /**
@@ -19,16 +19,365 @@ export class SettingsController {
   constructor(app) {
     this.app = app;
     this.dom = app.dom;
+    this._deferredInstallPrompt = null;
+    if (typeof window !== 'undefined') {
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        this._deferredInstallPrompt = e;
+      });
+    }
+  }
+
+  _ensureHighContrastMediaStyles() {
+    if (typeof document === 'undefined' || document.getElementById('signcam-media-audio-styles')) return;
+    const style = document.createElement('style');
+    style.id = 'signcam-media-audio-styles';
+    style.textContent = `
+      .signcam-media-perm-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 30;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1rem;
+        background: rgba(15, 23, 42, 0.88);
+        -webkit-backdrop-filter: blur(6px);
+        backdrop-filter: blur(6px);
+        border-radius: inherit;
+      }
+      .signcam-media-perm-card {
+        width: min(100%, 420px);
+        background: #FFFFFF;
+        color: #0F172A;
+        border: 2px solid #0F172A;
+        border-radius: 14px;
+        padding: 1.15rem 1.25rem;
+        text-align: center;
+        box-shadow: 4px 4px 0 #0F172A;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 0.6rem;
+      }
+      .signcam-media-perm-title {
+        font-size: 1rem;
+        font-weight: 800;
+        color: #0F172A;
+        line-height: 1.35;
+      }
+      .signcam-media-perm-desc {
+        font-size: 0.84rem;
+        color: #1E293B;
+        line-height: 1.48;
+        margin: 0;
+      }
+      .signcam-media-perm-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        justify-content: center;
+        margin-top: 0.25rem;
+        width: 100%;
+      }
+      .signcam-media-perm-btn-primary {
+        background: #1D4ED8;
+        color: #FFFFFF;
+        border: 2px solid #0F172A;
+        border-radius: 10px;
+        padding: 0.65rem 1.15rem;
+        min-height: 44px;
+        font-size: 0.9rem;
+        font-weight: 800;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+      }
+      .signcam-media-perm-btn-primary:hover,
+      .signcam-media-perm-btn-primary:focus-visible {
+        background: #1E40AF;
+        outline: 3px solid #93C5FD;
+        outline-offset: 2px;
+      }
+      .signcam-media-perm-btn-secondary {
+        background: #F1F5F9;
+        color: #0F172A;
+        border: 2px solid #334155;
+        border-radius: 10px;
+        padding: 0.55rem 0.95rem;
+        min-height: 44px;
+        font-size: 0.84rem;
+        font-weight: 700;
+        cursor: pointer;
+      }
+      .signcam-tts-status-banner {
+        margin-top: 0.65rem;
+        padding: 0.65rem 0.85rem;
+        border-radius: 10px;
+        font-size: 0.83rem;
+        font-weight: 700;
+        line-height: 1.45;
+        background: #E2E8F0;
+        color: #0F172A;
+        border: 1.5px solid #334155;
+      }
+      .signcam-tts-status-banner.is-ok {
+        background: #DCFCE7;
+        color: #14532D;
+        border-color: #15803D;
+      }
+      .signcam-tts-status-banner.is-warn {
+        background: #FEF3C7;
+        color: #78350F;
+        border-color: #B45309;
+      }
+      .signcam-tts-test-feedback {
+        margin-top: 0.65rem;
+        padding: 0.55rem 0.8rem;
+        border-radius: 8px;
+        font-size: 0.83rem;
+        font-weight: 700;
+        background: #EFF6FF;
+        color: #1E3A8A;
+        border: 1.5px solid #1D4ED8;
+      }
+      .signcam-tts-fallback-card {
+        background: #FFFFFF;
+        color: #0F172A;
+        border: 1.5px solid #334155;
+      }
+      .signcam-tts-fallback-label {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        cursor: pointer;
+        color: #0F172A;
+        font-size: 0.88rem;
+        line-height: 1.45;
+      }
+      .signcam-tts-fallback-checkbox {
+        width: 20px;
+        height: 20px;
+        min-width: 20px;
+        margin-top: 2px;
+        accent-color: #1D4ED8;
+        cursor: pointer;
+      }
+      .signcam-tts-fallback-desc {
+        display: block;
+        margin-top: 0.25rem;
+        font-size: 0.78rem;
+        font-weight: 500;
+        color: #334155;
+      }
+      body.theme-dark .signcam-media-perm-card,
+      body.theme-chalkboard .signcam-media-perm-card {
+        background: #0F172A;
+        color: #F8FAFC;
+        border-color: #38BDF8;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+      }
+      body.theme-dark .signcam-media-perm-title,
+      body.theme-chalkboard .signcam-media-perm-title {
+        color: #F8FAFC;
+      }
+      body.theme-dark .signcam-media-perm-desc,
+      body.theme-chalkboard .signcam-media-perm-desc {
+        color: #E2E8F0;
+      }
+      body.theme-dark .signcam-media-perm-btn-primary,
+      body.theme-chalkboard .signcam-media-perm-btn-primary {
+        background: #38BDF8;
+        color: #0F172A;
+        border-color: #BAE6FD;
+      }
+      body.theme-dark .signcam-media-perm-btn-primary:hover,
+      body.theme-chalkboard .signcam-media-perm-btn-primary:hover {
+        background: #7DD3FC;
+      }
+      body.theme-dark .signcam-media-perm-btn-secondary,
+      body.theme-chalkboard .signcam-media-perm-btn-secondary {
+        background: #1E293B;
+        color: #F8FAFC;
+        border-color: #94A3B8;
+      }
+      body.theme-dark .signcam-tts-status-banner,
+      body.theme-chalkboard .signcam-tts-status-banner {
+        background: #1E293B;
+        color: #F8FAFC;
+        border-color: #64748B;
+      }
+      body.theme-dark .signcam-tts-status-banner.is-ok,
+      body.theme-chalkboard .signcam-tts-status-banner.is-ok {
+        background: #052E16;
+        color: #DCFCE7;
+        border-color: #22C55E;
+      }
+      body.theme-dark .signcam-tts-status-banner.is-warn,
+      body.theme-chalkboard .signcam-tts-status-banner.is-warn {
+        background: #451A03;
+        color: #FEF3C7;
+        border-color: #F59E0B;
+      }
+      body.theme-dark .signcam-tts-test-feedback,
+      body.theme-chalkboard .signcam-tts-test-feedback {
+        background: #1E3A8A;
+        color: #F8FAFC;
+        border-color: #60A5FA;
+      }
+      body.theme-dark .signcam-tts-fallback-card,
+      body.theme-chalkboard .signcam-tts-fallback-card {
+        background: #1E293B;
+        color: #F8FAFC;
+        border-color: #64748B;
+      }
+      body.theme-dark .signcam-tts-fallback-label,
+      body.theme-chalkboard .signcam-tts-fallback-label {
+        color: #F8FAFC;
+      }
+      body.theme-dark .signcam-tts-fallback-desc,
+      body.theme-chalkboard .signcam-tts-fallback-desc {
+        color: #CBD5E1;
+      }
+      @media (max-width: 1024px) {
+        .signcam-tts-fallback-checkbox {
+          width: 44px;
+          height: 44px;
+          min-width: 44px;
+          min-height: 44px;
+          padding: 10px;
+          box-sizing: border-box;
+          margin-top: 0;
+        }
+      }
+      @media (max-width: 768px) {
+        .signcam-media-perm-overlay {
+          padding: 0.5rem;
+          align-items: center;
+          overflow-y: auto;
+          z-index: 20;
+        }
+        .signcam-media-perm-card {
+          padding: 0.65rem 0.75rem;
+          gap: 0.4rem;
+          max-height: 100%;
+          overflow-y: auto;
+        }
+        .signcam-media-perm-title {
+          font-size: 0.88rem;
+          line-height: 1.25;
+        }
+        .signcam-media-perm-desc {
+          font-size: 0.78rem;
+          line-height: 1.35;
+        }
+        .signcam-media-perm-actions {
+          gap: 8px;
+          margin-top: 0.15rem;
+        }
+        .signcam-media-perm-btn-primary,
+        .signcam-media-perm-btn-secondary {
+          min-height: 44px;
+          min-width: 44px;
+          padding: 0.45rem 0.85rem;
+          font-size: 0.8rem;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  updateVoiceStatusUi() {
+    if (!this.app.tts || typeof document === 'undefined') return;
+    const status = typeof this.app.tts.getVoiceStatus === 'function'
+      ? this.app.tts.getVoiceStatus()
+      : { hasVietnameseVoice: false, voiceName: null, totalVoices: 0, isUnlocked: false, onlineFallbackEnabled: false };
+
+    const banner = document.getElementById('ttsVoiceStatusBanner');
+    if (banner) {
+      banner.classList.remove('is-ok', 'is-warn');
+      if (status.hasVietnameseVoice) {
+        banner.classList.add('is-ok');
+        banner.textContent = `✅ Giọng Tiếng Việt sẵn sàng: ${status.voiceName} (Âm lượng ${Math.round((this.app.tts.volume || 0) * 100)}%)`;
+      } else if (status.onlineFallbackEnabled) {
+        banner.classList.add('is-ok');
+        banner.textContent = '🌐 Đang bật Giọng Tiếng Việt dự phòng (Online — chỉ gửi chữ ngắn). Bấm "🔊 Test Loa" để nghe thử.';
+      } else {
+        banner.classList.add('is-warn');
+        banner.textContent = '⚠️ Trình duyệt chưa có giọng đọc Tiếng Việt (vi-VN). Hãy dùng Microsoft Edge (giọng HoaiMy Natural), cài gói Tiếng Việt trên Windows, hoặc bật tùy chọn dự phòng Online bên dưới.';
+      }
+    }
+
+    const quickUnlockBtn = document.getElementById('btnQuickAudioUnlock');
+    const quickUnlockLabel = document.getElementById('quickAudioUnlockLabel');
+    if (quickUnlockBtn) {
+      const needsAttention = Boolean(this.app.tts.isMuted || !status.isUnlocked || (this.app.tts.volume <= 0));
+      quickUnlockBtn.style.display = needsAttention ? 'inline-flex' : 'none';
+      if (quickUnlockLabel) {
+        if (this.app.tts.isMuted || this.app.tts.volume <= 0) {
+          quickUnlockLabel.textContent = 'Bật Loa';
+        } else if (!status.isUnlocked) {
+          quickUnlockLabel.textContent = 'Kích hoạt Loa';
+        }
+      }
+    }
+  }
+
+  _renderVoiceSelectOptions(selectEl, orderedVoices, activeUri) {
+    if (!selectEl || typeof document === 'undefined') return;
+    while (selectEl.firstChild) {
+      selectEl.removeChild(selectEl.firstChild);
+    }
+    if (!orderedVoices || orderedVoices.length === 0) {
+      const fallbackOpt = document.createElement('option');
+      fallbackOpt.value = '';
+      fallbackOpt.textContent = 'Mặc định hệ thống (vi-VN)';
+      selectEl.appendChild(fallbackOpt);
+      return;
+    }
+    for (const v of orderedVoices) {
+      const opt = document.createElement('option');
+      opt.value = v.voiceURI || v.name || '';
+      opt.textContent = `${v.name || 'Unknown'} (${v.lang || 'vi-VN'})`;
+      selectEl.appendChild(opt);
+    }
+    if (activeUri) {
+      selectEl.value = activeUri;
+    }
   }
 
   initWorkspace() {
+    this._ensureHighContrastMediaStyles();
+
+    const syncVoiceSelects = () => {
+      if (!this.app.tts) return;
+      const viVoices = typeof this.app.tts.getVietnameseVoices === 'function'
+        ? this.app.tts.getVietnameseVoices()
+        : [];
+      const allVoices = this.app.tts.availableVoices || [];
+      const ordered = viVoices.length > 0
+        ? [...viVoices, ...allVoices.filter(v => !viVoices.includes(v))]
+        : allVoices;
+
+      const activeUri = this.app.tts.lockedVoiceURI || this.app.tts.currentVoice?.voiceURI || '';
+      this._renderVoiceSelectOptions(this.dom.selectVoiceSettings, ordered, activeUri);
+      this._renderVoiceSelectOptions(this.dom.selectVoice, ordered, activeUri);
+      this.updateVoiceStatusUi();
+    };
+
+    if (this.app.tts) {
+      syncVoiceSelects();
+      if (typeof this.app.tts.onVoicesChange === 'function') {
+        this.app.tts.onVoicesChange(() => syncVoiceSelects());
+      }
+    }
+
     if (this.dom.selectVoiceSettings && this.app.tts) {
-      const voices = this.app.tts.availableVoices;
-      this.dom.selectVoiceSettings.innerHTML = voices.map(v => 
-        `<option value="${v.voiceURI}">${v.name} (${v.lang})</option>`
-      ).join('');
       this.dom.selectVoiceSettings.addEventListener('change', () => {
         this.app.tts.setVoice(this.dom.selectVoiceSettings.value);
+        this.updateVoiceStatusUi();
         this.app.tts.speak('Xin chào, đây là giọng đọc thử nghiệm.', getLanguage(), true);
       });
     }
@@ -43,9 +392,9 @@ export class SettingsController {
       });
     }
 
-    // Điều chỉnh độ lớn loa ESP32 (MAX98357A)
+    // Điều chỉnh độ lớn loa (đồng bộ thanh trượt trong Cài đặt + thanh nhanh)
     const updateSpeakerVolumeUi = (pct) => {
-      const volNum = Math.round(pct);
+      const volNum = Math.max(0, Math.min(100, Math.round(pct)));
       if (this.dom.speakerVolumeSettingsSlider) this.dom.speakerVolumeSettingsSlider.value = volNum;
       if (this.dom.speakerVolumeSettingsVal) this.dom.speakerVolumeSettingsVal.textContent = `${volNum}%`;
       if (this.dom.quickSpeakerVolSlider) this.dom.quickSpeakerVolSlider.value = volNum;
@@ -55,10 +404,12 @@ export class SettingsController {
         else if (volNum < 50) this.dom.speakerVolIcon.textContent = 'volume_down';
         else this.dom.speakerVolIcon.textContent = 'volume_up';
       }
+      this.updateVoiceStatusUi();
     };
+    this._updateSpeakerVolumeUi = updateSpeakerVolumeUi;
 
     if (this.app.tts) {
-      const currentPct = Math.round((this.app.tts.volume !== undefined ? this.app.tts.volume : 1.0) * 100);
+      const currentPct = Math.round((this.app.tts.volume !== undefined ? this.app.tts.volume : 0.85) * 100);
       updateSpeakerVolumeUi(currentPct);
     }
 
@@ -90,11 +441,73 @@ export class SettingsController {
     if (this.dom.btnVolPreset70) this.dom.btnVolPreset70.addEventListener('click', () => setVol(70));
     if (this.dom.btnVolPreset100) this.dom.btnVolPreset100.addEventListener('click', () => setVol(100));
 
+    const runSpeakerTest = () => {
+      if (!this.app.tts) return;
+      this.app.tts.isMuted = false;
+      if (this.dom.audioIcon) {
+        this.dom.audioIcon.textContent = 'volume_up';
+        this.dom.audioIcon.style.opacity = '1';
+      }
+      if ((this.app.tts.volume || 0) < 0.85) {
+        this.app.tts.setVolume(0.85);
+        updateSpeakerVolumeUi(85);
+      }
+      // Gọi speak() ĐỒNG BỘ ngay trong user click để không bị Chrome Autoplay chặn
+      this.app.tts.speak('Xin chào, loa SignCam đang hoạt động tốt!', 'vi', true);
+
+      const status = typeof this.app.tts.getVoiceStatus === 'function'
+        ? this.app.tts.getVoiceStatus()
+        : { hasVietnameseVoice: false, voiceName: null, onlineFallbackEnabled: false };
+
+      let feedbackMsg = '';
+      if (status.hasVietnameseVoice && status.voiceName) {
+        feedbackMsg = `🔊 Đang phát bằng giọng: ${status.voiceName} (${Math.round(this.app.tts.volume * 100)}%)`;
+      } else if (status.onlineFallbackEnabled) {
+        feedbackMsg = `🌐 Đang phát bằng giọng Tiếng Việt dự phòng Online (${Math.round(this.app.tts.volume * 100)}%)`;
+      } else {
+        feedbackMsg = '⚠️ Không tìm thấy giọng vi-VN trên trình duyệt — đã phát âm báo kiểm tra loa. Gợi ý: dùng Edge (HoaiMy Natural) hoặc bật giọng dự phòng Online bên dưới.';
+      }
+
+      const fbEl = typeof document !== 'undefined' ? document.getElementById('ttsTestFeedback') : null;
+      if (fbEl) {
+        fbEl.style.display = 'block';
+        fbEl.textContent = feedbackMsg;
+      }
+      this.updateVoiceStatusUi();
+      if (this.app.showToast) this.app.showToast(feedbackMsg, 4500);
+    };
+    this.runSpeakerTest = runSpeakerTest;
+
     if (this.dom.btnTestSpeakerVol && this.app.tts) {
-      this.dom.btnTestSpeakerVol.addEventListener('click', () => {
-        const pct = Math.round((this.app.tts.volume || 1.0) * 100);
-        this.app.tts.speak(`Kiểm tra âm lượng loa ESP32, mức ${pct} phần trăm.`, 'vi', true);
-        if (this.app.showToast) this.app.showToast(`🔊 Đang thử loa ESP32 ở mức ${pct}%...`);
+      this.dom.btnTestSpeakerVol.addEventListener('click', runSpeakerTest);
+    }
+
+    const btnQuickAudioUnlock = typeof document !== 'undefined' ? document.getElementById('btnQuickAudioUnlock') : null;
+    if (btnQuickAudioUnlock && this.app.tts) {
+      btnQuickAudioUnlock.addEventListener('click', () => {
+        runSpeakerTest();
+      });
+    }
+
+    const toggleOnlineFallback = typeof document !== 'undefined' ? document.getElementById('toggleTtsOnlineFallback') : null;
+    if (toggleOnlineFallback && this.app.tts) {
+      toggleOnlineFallback.checked = typeof this.app.tts.isOnlineFallbackEnabled === 'function'
+        ? this.app.tts.isOnlineFallbackEnabled()
+        : false;
+      toggleOnlineFallback.addEventListener('change', (e) => {
+        const enabled = Boolean(e.target.checked);
+        if (typeof this.app.tts.setOnlineFallbackEnabled === 'function') {
+          this.app.tts.setOnlineFallbackEnabled(enabled);
+        }
+        this.updateVoiceStatusUi();
+        if (this.app.showToast) {
+          this.app.showToast(
+            enabled
+              ? '🌐 Đã bật Giọng Tiếng Việt dự phòng (Online — chỉ gửi chữ ngắn).'
+              : '🔒 Đã tắt giọng Online — chỉ dùng giọng đọc cục bộ trên thiết bị.',
+            3500
+          );
+        }
       });
     }
 
@@ -205,6 +618,36 @@ export class SettingsController {
         this.app.showToast(`Đang kết nối ESP32 WebSocket: ${url}`);
       });
     }
+    const btnInstallPwa = this.dom.btnInstallPwa || (typeof document !== 'undefined' ? document.getElementById('btnInstallPwa') : null);
+    if (btnInstallPwa) {
+      btnInstallPwa.addEventListener('click', async () => {
+        if (this._deferredInstallPrompt) {
+          try {
+            this._deferredInstallPrompt.prompt();
+            const choice = await this._deferredInstallPrompt.userChoice;
+            if (choice && choice.outcome === 'accepted') {
+              this.app.showToast('✅ Đang cài đặt SignCam AI lên màn hình chính (PWA)...', 4000);
+            } else {
+              this.app.showToast('Bạn có thể cài đặt lại bất cứ lúc nào từ mục Cài đặt.', 3500);
+            }
+          } catch (err) {
+            console.warn('[SettingsController] PWA prompt error:', err);
+          } finally {
+            this._deferredInstallPrompt = null;
+          }
+          return;
+        }
+        const isStandalone = typeof window !== 'undefined' && (
+          (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+          window.navigator.standalone === true
+        );
+        if (isStandalone) {
+          this.app.showToast('✅ Ứng dụng SignCam AI đã được cài đặt ở chế độ PWA!', 4000);
+        } else {
+          this.app.showToast('📲 Android Chrome: bấm ⋮ → "Cài đặt ứng dụng". iPhone Safari: bấm Chia sẻ ⬆️ → "Thêm vào MH chính".', 6000);
+        }
+      });
+    }
     if (this.dom.btnInstallApk) {
       // Expose link de E2E/QA kiem tra duoc (khong phai click de doc gia tri)
       this.dom.btnInstallApk.setAttribute('data-apk-url', APK_DOWNLOAD_URL);
@@ -299,7 +742,7 @@ export class SettingsController {
     this.app.showToast(`Đã đổi cỡ chữ sang: ${sizeLabels[size]}`);
   }
 
-  setTheme(theme) {
+  setTheme(theme, { silent = false } = {}) {
     const isDark = (theme === 'dark');
     const isBright = (theme === 'bright');
     const isDoodle = (!theme || theme === 'doodle' || (!isDark && !isBright));
@@ -324,7 +767,9 @@ export class SettingsController {
       this.dom.btnSettingThemeDark.classList.toggle('primary', isDark);
     }
     const themeName = isDark ? 'Bảng Đen & Kim Loại (Chalkboard Lab)' : (isBright ? 'Tươi Sáng 3D' : 'Skeuomorphic Doodle Studio');
-    this.app.showToast(`Đã chuyển sang giao diện ${themeName}`);
+    if (!silent) {
+      this.app.showToast(`Đã chuyển sang giao diện ${themeName}`);
+    }
   }
 
   setLanguage(lang = 'vi') {
@@ -378,10 +823,10 @@ export class SettingsController {
     });
 
     const mobileBottomDict = {
-      'pov-speak': { vi: 'Dịch POV', en: 'POV Sign' },
+      'pov-speak': { vi: 'Dịch', en: 'Translate' },
       'pov-avatar': { vi: 'Robot VSL', en: 'Robot VSL' },
-      'observer': { vi: 'Đối Diện', en: 'Observer' },
-      'speech-tutor': { vi: 'Luyện Âm', en: 'Speech' }
+      'learn': { vi: 'Luyện Tập', en: 'Practice' },
+      'blind': { vi: 'Khiếm Thị', en: 'Blind' }
     };
     if (this.dom.mobileNavBtns) {
       this.dom.mobileNavBtns.forEach(btn => {
@@ -428,20 +873,23 @@ export class SettingsController {
     document.documentElement.classList.add(`font-${savedFontSize}`);
 
     const savedTheme = localStorage.getItem('signcam_theme') || 'doodle';
-    this.setTheme(savedTheme);
+    this.setTheme(savedTheme, { silent: true });
 
     this.app.isLeftHanded = localStorage.getItem('signcam_left_handed') === 'true';
     this.app._updateLeftHandedUi();
   }
 
   populateVoiceSelect() {
-    if (!this.dom.selectVoice || !this.app.tts) return;
-    const voices = this.app.tts.availableVoices;
-    this.dom.selectVoice.innerHTML = voices.map(v => 
-      `<option value="${v.voiceURI}">${v.name} (${v.lang})</option>`
-    ).join('');
-    if (this.dom.selectVoiceSettings) {
-      this.dom.selectVoiceSettings.innerHTML = this.dom.selectVoice.innerHTML;
-    }
+    if (!this.app.tts) return;
+    const viVoices = typeof this.app.tts.getVietnameseVoices === 'function'
+      ? this.app.tts.getVietnameseVoices()
+      : [];
+    const allVoices = this.app.tts.availableVoices || [];
+    const ordered = viVoices.length > 0
+      ? [...viVoices, ...allVoices.filter(v => !viVoices.includes(v))]
+      : allVoices;
+    const activeUri = this.app.tts.lockedVoiceURI || this.app.tts.currentVoice?.voiceURI || '';
+    this._renderVoiceSelectOptions(this.dom.selectVoice, ordered, activeUri);
+    this._renderVoiceSelectOptions(this.dom.selectVoiceSettings, ordered, activeUri);
   }
 }

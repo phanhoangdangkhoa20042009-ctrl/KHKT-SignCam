@@ -72,6 +72,21 @@ src/
 - `signcam-development.md` — Main SDD + Harness (DISCUSS→PLAN→SPEC→TICKETS→TDD→EXECUTE→REVIEW→VERIFY→SHIP)
 - `signcam-ml-pipeline.md` — ML pipeline (Data→Train→Eval→Export→Deploy→Monitor→Retrain)
 - `signcam-3d-robot.md` — 3D pipeline (URDF→Blender→GLB→Three.js/SceneView/Unity)
+- `fix-bug.md` — Scope-locked single bug fix
+- `review-project.md` — Read-only evidence-backed review
+- `verify-and-release.md` — Pre-release build/test/deploy verification
+
+### Quick Keyword Routing (Newbie Prompts → Skill/Workflow/MCP)
+- UI/màn hình mới (`xấu quá`, `mockup`, `CSS`) → `ecc-frontend-patterns` + `frontend-design` + `StitchMCP`
+- Robot 3D (`avatar 3D`, `lệch tay`, `Three.js`) → `threeui-design` + `signcam-3d-robot.md`
+- Lag/chậm (`giật`, `tụt FPS`, `memory`) → `ecc-agent-performance-optimizer` + `chrome-devtools-mcp`
+- VSL ML (`nhận sai`, `train lại`, `ONNX`) → `ecc-mle-workflow` + `signcam-ml-pipeline.md`
+- Phần cứng (`trắng màn`, `loa rè`, `cam ngược`, `COM8`) → `docs/HARDWARE_SIGNCAM.md` + `fix-bug.md`
+- Bấm thử web (`kiểm tra web`, `E2E`) → `ecc-e2e-testing` + `webapp-testing` + `chrome-devtools-mcp`
+- Deploy (`đưa lên mạng`, `release`, `APK`) → `ecc-verification-loop` + `verify-and-release.md` + `firebase-mcp-server`
+- Office/Tài liệu (`slide`, `Word`, `PDF`, `Excel`) → `pptx` / `docx` / `pdf` / `xlsx`
+- Tự kiểm tra lại (`kiểm tra`, `kiểm tra lại`, `check lại`) → `prompt-upgrader` (Self-Verification) + `ecc-verification-loop`
+- Token/Prompt (`dài quá`, `nâng cấp prompt`) → `token-saver` + `ecc-strategic-compact` + `prompt-upgrader`
 
 ## 8. SKILLS — Progressive Disclosure
 - **Global Core** (5): superpowers, serena, context7, context-mode, claude-mem

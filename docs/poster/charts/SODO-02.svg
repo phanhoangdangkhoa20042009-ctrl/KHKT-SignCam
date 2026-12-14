@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 610" width="1120" height="610" role="img" aria-labelledby="svg-title svg-desc">
+  <title id="svg-title">So sánh hai góc nhìn POV và Quan sát đối diện</title>
+  <desc id="svg-desc">Sơ đồ so sánh cơ chế tách đặc trưng giữa góc nhìn thứ nhất từ vành mũ và góc nhìn quan sát đối diện.</desc>
+  <defs>
+    <style>
+      text { font-family: 'Be Vietnam Pro', sans-serif; }
+
+      .title { font-size: 23px; font-weight: 800; }
+      .subtitle { font-size: 20px; font-weight: 500; }
+      .sec-title { font-size: 20px; font-weight: 700; }
+      .card-title { font-size: 20px; font-weight: 700; }
+      .body { font-size: 20px; font-weight: 400; }
+      .muted { font-size: 20px; font-weight: 500; }
+      .badge { font-size: 20px; font-weight: 700; }
+    </style>
+    <marker id="arrow-primary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#0E7490" />
+    </marker>
+    <marker id="arrow-accent" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#C2410C" />
+    </marker>
+    <marker id="arrow-pass" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#15803D" />
+    </marker>
+    <marker id="arrow-ink" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 8.5 5 L 0 8.5 z" fill="#1F3A5F" />
+    </marker>
+  </defs>
+  <rect x="0" y="0" width="1120" height="610" rx="12" fill="#FAF7F0" />
+
+    <!-- Header -->
+    <text x="24" y="38" class="title" fill="#1F3A5F">SO SÁNH HAI GÓC NHÌN: POV ĐEO MŨ &amp; QUAN SÁT ĐỐI DIỆN</text>
+    <text x="24" y="68" class="subtitle" fill="#475569">Tự động tách luồng theo vị trí camera, hội tụ về cùng chuẩn vector 162 chiều</text>
+
+    <!-- LEFT CARD: POV -->
+    <rect x="24" y="88" width="514" height="456" rx="12" fill="#FFFFFF" stroke="#0E7490" stroke-width="1.8" />
+    <rect x="24" y="88" width="514" height="46" rx="12" fill="#ECFEFF" />
+    <rect x="24" y="120" width="514" height="14" fill="#ECFEFF" />
+    <text x="42" y="118" class="sec-title" fill="#0E7490">1. GÓC NHÌN THỨ NHẤT (POV)</text>
+    <rect x="390" y="96" width="134" height="30" rx="15" fill="#0E7490" />
+    <text x="457" y="118" text-anchor="middle" class="badge" fill="#FFFFFF">MŨ OV2640</text>
+
+    <!-- POV Illustration Box -->
+    <rect x="42" y="146" width="478" height="156" rx="8" fill="#FAF7F0" stroke="#CBD5E1" stroke-width="1" />
+    <!-- Cap visor + camera -->
+    <path d="M 68 176 C 82 158, 120 158, 134 176 L 158 186 L 64 184 Z" fill="#1F3A5F" />
+    <rect x="142" y="180" width="16" height="12" rx="2" fill="#0E7490" />
+    <circle cx="150" cy="186" r="3" fill="#FFFFFF" />
+    <text x="112" y="212" text-anchor="middle" class="muted" fill="#475569">Mũ OV2640</text>
+    <!-- FOV cone looking down -->
+    <polygon points="158,186 254,160 254,248" fill="#0E7490" opacity="0.12" />
+    <line x1="158" y1="186" x2="254" y2="160" stroke="#0E7490" stroke-width="1.5" stroke-dasharray="4 3" />
+    <line x1="158" y1="186" x2="254" y2="248" stroke="#0E7490" stroke-width="1.5" stroke-dasharray="4 3" />
+
+    <!-- Wearer hands (accepted) inside FOV -->
+    <g transform="translate(232,202)">
+      <circle cx="0" cy="16" r="5" fill="#15803D" />
+      <line x1="0" y1="16" x2="-12" y2="0" stroke="#15803D" stroke-width="2.4" />
+      <line x1="0" y1="16" x2="-4" y2="-6" stroke="#15803D" stroke-width="2.4" />
+      <line x1="0" y1="16" x2="5" y2="-6" stroke="#15803D" stroke-width="2.4" />
+      <line x1="0" y1="16" x2="13" y2="0" stroke="#15803D" stroke-width="2.4" />
+      <line x1="0" y1="16" x2="-24" y2="32" stroke="#0E7490" stroke-width="2.2" stroke-dasharray="3 3" />
+      <circle cx="-24" cy="32" r="4" fill="#0E7490" />
+    </g>
+    <text x="168" y="286" text-anchor="middle" class="badge" fill="#15803D">Tay đeo + cẳng tay ảo</text>
+
+    <!-- Opponent hand filter box -->
+    <rect x="284" y="156" width="224" height="62" rx="8" fill="#FEF2F2" stroke="#B91C1C" stroke-width="1.3" stroke-dasharray="4 2" />
+    <text x="396" y="182" text-anchor="middle" class="badge" fill="#B91C1C">Loại tay đối diện</text>
+    <text x="396" y="206" text-anchor="middle" class="muted" fill="#475569">từ mép trên khung</text>
+
+    <!-- Mirror left-hand box -->
+    <rect x="284" y="228" width="224" height="62" rx="8" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.3" />
+    <text x="396" y="254" text-anchor="middle" class="badge" fill="#C2410C">Đảo gương tay trái</text>
+    <text x="396" y="278" text-anchor="middle" class="muted" fill="#475569">tự động đối xứng</text>
+
+    <!-- POV Bullet Points (20px, cleanly wrapped) -->
+    <circle cx="52" cy="330" r="5" fill="#0E7490" />
+    <text x="68" y="336" text-anchor="start" class="body" fill="#1F3A5F"><tspan x="68" dy="0">Camera vành mũ nhìn xuống thu</tspan><tspan x="68" dy="24">trọn 21 khớp hai bàn tay.</tspan></text>
+
+    <circle cx="52" cy="388" r="5" fill="#B91C1C" />
+    <text x="68" y="394" text-anchor="start" class="body" fill="#1F3A5F"><tspan x="68" dy="0">Loại bỏ bàn tay người đối diện</tspan><tspan x="68" dy="24">thò vào từ mép trên khung hình.</tspan></text>
+
+    <circle cx="52" cy="446" r="5" fill="#0E7490" />
+    <text x="68" y="452" text-anchor="start" class="body" fill="#1F3A5F"><tspan x="68" dy="0">Ngoại suy khuỷu &amp; vai ảo từ trục</tspan><tspan x="68" dy="24">cổ tay khi không thấy thân trên.</tspan></text>
+
+    <circle cx="52" cy="504" r="5" fill="#C2410C" />
+    <text x="68" y="510" text-anchor="start" class="body" fill="#1F3A5F"><tspan x="68" dy="0">Tự động đảo gương cho người</tspan><tspan x="68" dy="24">thuận tay trái, không cần tập lại.</tspan></text>
+
+    <!-- Center Divider VS -->
+    <circle cx="560" cy="316" r="19" fill="#1F3A5F" />
+    <text x="560" y="323" text-anchor="middle" class="badge" fill="#FFFFFF">VS</text>
+
+    <!-- RIGHT CARD: OBSERVER -->
+    <rect x="582" y="88" width="514" height="456" rx="12" fill="#FFFFFF" stroke="#C2410C" stroke-width="1.8" />
+    <rect x="582" y="88" width="514" height="46" rx="12" fill="#FFF7ED" />
+    <rect x="582" y="120" width="514" height="14" fill="#FFF7ED" />
+    <text x="600" y="118" class="sec-title" fill="#C2410C">2. QUAN SÁT ĐỐI DIỆN</text>
+    <rect x="946" y="96" width="136" height="30" rx="15" fill="#C2410C" />
+    <text x="1014" y="118" text-anchor="middle" class="badge" fill="#FFFFFF">CAM TRƯỚC</text>
+
+    <!-- Observer Illustration Box -->
+    <rect x="600" y="146" width="478" height="156" rx="8" fill="#FAF7F0" stroke="#CBD5E1" stroke-width="1" />
+    <rect x="618" y="198" width="22" height="26" rx="4" fill="#1F3A5F" />
+    <circle cx="629" cy="211" r="6" fill="#C2410C" />
+    <text x="652" y="286" text-anchor="middle" class="muted" fill="#475569">Cam trước</text>
+    <!-- FOV cone horizontal -->
+    <polygon points="640,211 732,162 732,256" fill="#C2410C" opacity="0.11" />
+    <line x1="640" y1="211" x2="732" y2="162" stroke="#C2410C" stroke-width="1.5" stroke-dasharray="4 3" />
+    <line x1="640" y1="211" x2="732" y2="256" stroke="#C2410C" stroke-width="1.5" stroke-dasharray="4 3" />
+
+    <!-- Upper-body skeleton -->
+    <g transform="translate(778,224)">
+      <circle cx="0" cy="-38" r="13" fill="#FFFFFF" stroke="#C2410C" stroke-width="2" />
+      <circle cx="-4" cy="-40" r="1.8" fill="#1F3A5F" />
+      <circle cx="4" cy="-40" r="1.8" fill="#1F3A5F" />
+      <path d="M -4 -33 Q 0 -30 4 -33" fill="none" stroke="#1F3A5F" stroke-width="1.5" />
+      <line x1="0" y1="-25" x2="0" y2="26" stroke="#1F3A5F" stroke-width="2.6" />
+      <line x1="-28" y1="-12" x2="28" y2="-12" stroke="#0E7490" stroke-width="2.8" />
+      <circle cx="-28" cy="-12" r="4" fill="#0E7490" />
+      <circle cx="28" cy="-12" r="4" fill="#0E7490" />
+      <line x1="-28" y1="-12" x2="-42" y2="12" stroke="#0E7490" stroke-width="2.4" />
+      <line x1="28" y1="-12" x2="42" y2="12" stroke="#0E7490" stroke-width="2.4" />
+      <circle cx="-42" cy="12" r="4" fill="#0E7490" />
+      <circle cx="42" cy="12" r="4" fill="#0E7490" />
+      <line x1="-42" y1="12" x2="-30" y2="-2" stroke="#15803D" stroke-width="2.4" />
+      <line x1="42" y1="12" x2="30" y2="-2" stroke="#15803D" stroke-width="2.4" />
+      <circle cx="-30" cy="-2" r="4.5" fill="#15803D" />
+      <circle cx="30" cy="-2" r="4.5" fill="#15803D" />
+    </g>
+
+    <!-- Observer callout tags -->
+    <rect x="838" y="156" width="228" height="38" rx="8" fill="#ECFEFF" stroke="#0E7490" stroke-width="1.2" />
+    <text x="952" y="182" text-anchor="middle" class="badge" fill="#0E7490">Vai &amp; khuỷu thực tế</text>
+
+    <rect x="838" y="204" width="228" height="38" rx="8" fill="#F0FDF4" stroke="#15803D" stroke-width="1.2" />
+    <text x="952" y="230" text-anchor="middle" class="badge" fill="#15803D">21 khớp hai bàn tay</text>
+
+    <rect x="838" y="252" width="228" height="38" rx="8" fill="#FFF7ED" stroke="#C2410C" stroke-width="1.2" />
+    <text x="952" y="278" text-anchor="middle" class="badge" fill="#C2410C">Biểu cảm khuôn mặt</text>
+
+    <!-- Observer Bullet Points -->
+    <circle cx="602" cy="330" r="5" fill="#C2410C" />
+    <text x="618" y="336" text-anchor="start" class="body" fill="#1F3A5F"><tspan x="618" dy="0">Camera hướng thẳng thu trọn</tspan><tspan x="618" dy="24">phần thân trên người đối diện.</tspan></text>
+
+    <circle cx="602" cy="388" r="5" fill="#0E7490" />
+    <text x="618" y="394" text-anchor="start" class="body" fill="#1F3A5F"><tspan x="618" dy="0">Đo góc vai, khuỷu, cổ tay thực tế</tspan><tspan x="618" dy="24">kết hợp 21 khớp hai bàn tay.</tspan></text>
+
+    <circle cx="602" cy="446" r="5" fill="#C2410C" />
+    <text x="618" y="452" text-anchor="start" class="body" fill="#1F3A5F"><tspan x="618" dy="0">Bắt biểu cảm mặt (nhướng mày,</tspan><tspan x="618" dy="24">gật/lắc) bổ trợ ngữ pháp VSL.</tspan></text>
+
+    <circle cx="602" cy="504" r="5" fill="#15803D" />
+    <text x="618" y="510" text-anchor="start" class="body" fill="#1F3A5F"><tspan x="618" dy="0">Tự động đảo chiều gương theo</tspan><tspan x="618" dy="24">góc nhìn người quan sát đối diện.</tspan></text>
+
+    <!-- Bottom Unified Pipeline Bar -->
+    <rect x="24" y="558" width="1072" height="38" rx="8" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2" />
+    <text x="560" y="584" text-anchor="middle" class="card-title" fill="#1F3A5F">HỘI TỤ CHUNG: Chuẩn hóa vector 162 chiều, đối sánh mẫu &amp; ghép câu tiếng Việt</text>
+  
+</svg>

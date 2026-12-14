@@ -9,12 +9,64 @@
 
 import { HandShapeClusters } from '../recognition/clusters/handShapeCluster.js';
 import { resampleSequence } from '../recognition/resampler.js';
+import { extractPovFrameVector } from '../recognition/features/povFeatures.js';
 
 export const TIME_STEPS = 35;
 export const FEATURE_DIM = 162;
 
+function _buildHandLandmarks(wx, wy, tips, mirrorX = false) {
+  const palmScale = 0.09;
+  const pts = new Array(21);
+  pts[0] = { x: wx, y: wy, z: 0 };
+
+  const sign = mirrorX ? -1 : 1;
+  // 5 ngón: [baseDx, baseDy, dirX, dirY] theo hệ tọa độ MediaPipe chuẩn
+  const specs = [
+    [-0.28, -0.22, -0.50, -0.86], // Thumb (1..4)
+    [-0.25, -0.92, -0.10, -0.99], // Index (5..8)
+    [0.00,  -1.00,  0.00, -1.00], // Middle (9..12)
+    [0.24,  -0.94,  0.08, -0.99], // Ring (13..16)
+    [0.46,  -0.84,  0.18, -0.98], // Pinky (17..20)
+  ];
+
+  for (let f = 0; f < 5; f++) {
+    const [bx, by, dx, dy] = specs[f];
+    const tipRatio = tips[f] || 1.2;
+    const mcpDist = Math.hypot(bx, by);
+    const mcpX = wx + sign * bx * palmScale;
+    const mcpY = wy + by * palmScale;
+    const isCurled = tipRatio < 1.05;
+
+    for (let k = 0; k < 4; k++) {
+      const idx = 1 + f * 4 + k;
+      if (k === 0) {
+        pts[idx] = { x: mcpX, y: mcpY, z: 0 };
+      } else if (isCurled) {
+        const frac = k / 3;
+        const targetDist = (mcpDist * (1 - frac) + tipRatio * frac) * palmScale;
+        const angle = Math.atan2(by, sign * bx);
+        pts[idx] = {
+          x: wx + Math.cos(angle) * targetDist * (1 - 0.15 * frac),
+          y: wy + Math.sin(angle) * targetDist * (1 - 0.15 * frac),
+          z: -0.02 * frac
+        };
+      } else {
+        const frac = k / 3;
+        const reach = Math.max(0.15, tipRatio - mcpDist) * palmScale;
+        pts[idx] = {
+          x: mcpX + sign * dx * reach * frac,
+          y: mcpY + dy * reach * frac,
+          z: 0
+        };
+      }
+    }
+  }
+  return pts;
+}
+
 /**
- * Tạo vector 162 chiều tổng hợp cho một trạng thái cử chỉ
+ * Tạo vector 162 chiều tổng hợp cho một trạng thái cử chỉ bằng chính extractPovFrameVector
+ * trên bộ xương bàn tay 21 điểm chuẩn MediaPipe (đồng nhất 100% với camera thật).
  */
 export function createSyntheticFrame({
   isRight = true,
@@ -23,76 +75,27 @@ export function createSyntheticFrame({
   customTips = null,
   wristX = 0.5,
   wristY = 0.6,
-  wristZ = 0,
   armMotionX = 0,
   armMotionY = 0,
-  progress = 0
 }) {
-  const frame = new Float32Array(FEATURE_DIM).fill(0);
-
-  // 1. Arm features (Indices 0..9 for Left, 10..19 for Right)
-  if (isRight) {
-    frame[10] = 1.0; // Presence
-    frame[11] = wristX;
-    frame[12] = wristY;
-    frame[13] = armMotionX;
-    frame[14] = armMotionY;
-    frame[17] = 0.45; // Arm length
-    frame[18] = 0.5;  // Arm angle
-  }
-  if (isLeft) {
-    frame[0] = 1.0; // Presence
-    frame[1] = 1 - wristX;
-    frame[2] = wristY;
-    frame[3] = -armMotionX;
-    frame[4] = armMotionY;
-    frame[7] = 0.45;
-    frame[8] = 0.5;
+  let tips = [1.3, 1.6, 1.7, 1.5, 1.4]; // OPEN_PALM default
+  if (customTips && customTips.length === 5) {
+    tips = customTips;
+  } else if (handShape === 'FIST') {
+    tips = [1.1, 0.85, 0.85, 0.85, 0.85];
+  } else if (handShape === 'INDEX_POINT') {
+    tips = [0.9, 1.65, 0.85, 0.85, 0.85];
+  } else if (handShape === 'PINCH_TOUCH') {
+    tips = [0.95, 1.0, 1.1, 1.1, 1.1];
+  } else if (handShape === 'V_SHAPE') {
+    tips = [0.9, 1.6, 1.65, 0.85, 0.85];
+  } else if (handShape === 'SPECIAL_GESTURE') {
+    tips = [1.4, 0.85, 0.85, 0.85, 1.5];
   }
 
-  // 2. Hand features (Offset 20..88 for Left, 89..157 for Right)
-  const tipOffset = isRight ? 89 + 63 : 20 + 63;
-  const presenceIdx = isRight ? 157 : 88;
-  const handOffset = isRight ? 89 : 20;
-
-  if (isRight || isLeft) {
-    frame[presenceIdx] = 1.0;
-
-    let tips = [1.3, 1.6, 1.7, 1.5, 1.4]; // OPEN_PALM default
-    if (customTips && customTips.length === 5) {
-      tips = customTips;
-    } else if (handShape === 'FIST') {
-      tips = [1.1, 0.85, 0.85, 0.85, 0.85];
-    } else if (handShape === 'INDEX_POINT') {
-      tips = [0.9, 1.65, 0.85, 0.85, 0.85];
-    } else if (handShape === 'PINCH_TOUCH') {
-      tips = [0.95, 1.0, 1.1, 1.1, 1.1];
-    } else if (handShape === 'V_SHAPE') {
-      tips = [0.9, 1.6, 1.65, 0.85, 0.85];
-    } else if (handShape === 'SPECIAL_GESTURE') {
-      tips = [1.4, 0.85, 0.85, 0.85, 1.5];
-    }
-
-    frame[tipOffset] = tips[0];
-    frame[tipOffset + 1] = tips[1];
-    frame[tipOffset + 2] = tips[2];
-    frame[tipOffset + 3] = tips[3];
-    frame[tipOffset + 4] = tips[4];
-
-    // Điền khớp xương tương đối phù hợp độ mở ngón tay
-    for (let j = 0; j < 21; j++) {
-      const finger = j === 0 ? 0 : Math.min(4, Math.floor((j - 1) / 4));
-      const ext = tips[finger] - 1.0;
-      frame[handOffset + j * 3 + 1] = -0.08 * (j % 4) * (1.0 + ext);
-    }
-  }
-
-  // 3. Inter-hand features (158..161)
-  if (isRight && isLeft) {
-    frame[158] = 0.3; // Delta X
-    frame[159] = 0.0; // Delta Y
-    frame[161] = 0.35; // Distance
-  }
+  const rightHand = isRight ? _buildHandLandmarks(wristX, wristY, tips, false) : null;
+  const leftHand = isLeft ? _buildHandLandmarks(1 - wristX, wristY, tips, true) : null;
+  const frame = extractPovFrameVector(leftHand, rightHand, { isWebcamMode: true });
 
   return Array.from(frame);
 }

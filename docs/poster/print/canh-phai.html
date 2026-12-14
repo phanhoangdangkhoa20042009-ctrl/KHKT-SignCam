@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SignCam Hat — Cánh Phải Poster Khoa Học</title>
+  <link rel="stylesheet" href="./poster.css" />
+  <style>
+    @page {
+      size: 45cm 150cm;
+      margin: 0;
+    }
+
+    .right-column {
+      justify-content: flex-start;
+      gap: 1.55cm;
+    }
+
+    .sec7-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.65cm;
+      padding: 1.05cm 1.2cm;
+      flex: 1.15 0 auto;
+    }
+
+    .sec7-card .section-header {
+      margin-bottom: 0.05cm;
+      padding-bottom: 0.42cm;
+    }
+
+    .right-kpi-grid {
+      gap: 0.8cm;
+    }
+
+    .right-kpi-grid .kpi-card {
+      padding: 0.75cm 0.85cm;
+      background: #FAF7F0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .right-kpi-grid .kpi-value {
+      font-size: 90pt;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    .right-kpi-grid .kpi-label {
+      font-size: 24.5pt;
+      line-height: 1.32;
+      margin-top: 0.28cm;
+      font-weight: 600;
+    }
+
+    .chart-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.42cm;
+    }
+
+    .chart-frame {
+      padding: 0;
+      border: none;
+      background: transparent;
+    }
+
+    .chart-frame svg {
+      width: auto;
+      max-width: 100%;
+      height: 18.1cm;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .right-conclusion-banner {
+      padding: 0.48cm 0.82cm;
+      font-size: 24.5pt;
+      line-height: 1.34;
+      border-radius: 0 8px 8px 0;
+    }
+
+    .right-conclusion-banner.warn-accent {
+      background: #FFF7ED;
+      border-left-color: #C2410C;
+    }
+
+    .screenshots-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.45cm;
+    }
+
+    .screenshots-block .subhead {
+      margin: 0;
+    }
+
+    .screenshot-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.65cm 0.8cm;
+    }
+
+    .screenshot-frame {
+      padding: 0.38cm 0.4cm 0.48cm 0.4cm;
+      background: #FAF7F0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .screenshot-frame img {
+      width: 100%;
+      height: 10.65cm;
+      object-fit: contain;
+      display: block;
+      border-radius: 6px;
+      background: transparent;
+      border: none;
+    }
+
+    .screenshot-frame .figure-caption {
+      margin-top: 0.3cm;
+      font-size: 18.5pt;
+      line-height: 1.32;
+      color: #1F3A5F;
+      text-align: left;
+    }
+
+    .sec8-card {
+      padding: 1.15cm 1.25cm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.6cm;
+      flex: 1 0 auto;
+    }
+
+    .sec8-card .section-header {
+      margin-bottom: 0.05cm;
+      padding-bottom: 0.42cm;
+    }
+
+    .sec8-parts {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.55cm;
+      flex: 1 0 auto;
+    }
+
+    .sec8-part {
+      background: #FAF7F0;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 8px;
+      padding: 0.56cm 0.92cm;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      flex: 1 0 auto;
+    }
+
+    .sec8-part.part-conclusion {
+      border-left: 6px solid #15803D;
+      background: #F0FDF4;
+    }
+
+    .sec8-part.part-limits {
+      border-left: 6px solid #C2410C;
+      background: #FFF7ED;
+    }
+
+    .sec8-part.part-future {
+      border-left: 6px solid #0E7490;
+      background: #ECFEFF;
+    }
+
+    .sec8-part .subhead {
+      font-size: 27.5pt;
+      margin: 0 0 0.24cm 0;
+    }
+
+    .sec8-part.part-conclusion .subhead {
+      color: #15803D;
+    }
+
+    .sec8-part.part-limits .subhead {
+      color: #C2410C;
+    }
+
+    .sec8-part.part-future .subhead {
+      color: #0E7490;
+    }
+
+    .sec8-part .bullet-list li {
+      font-size: 25pt;
+      line-height: 1.36;
+    }
+
+    .sec8-part .bullet-list li + li {
+      margin-top: 0.24cm;
+    }
+
+    .sec8-part.part-conclusion .bullet-list li::marker {
+      color: #15803D;
+    }
+
+    .sec8-part.part-limits .bullet-list li::marker {
+      color: #C2410C;
+    }
+
+    .refs-card {
+      padding: 1.25cm 1.4cm;
+      background: #FFFFFF;
+      border: 1.5px solid #CBD5E1;
+      border-top: 5px solid #0E7490;
+      border-radius: 8px;
+    }
+
+    .refs-heading {
+      margin: 0 0 0.65cm 0;
+      font-size: 31pt;
+      font-weight: 800;
+      color: #1F3A5F;
+      letter-spacing: 0.01em;
+      border-bottom: 2px solid #CBD5E1;
+      padding-bottom: 0.38cm;
+    }
+
+    .refs-list {
+      margin: 0;
+      padding-left: 1.1cm;
+      display: flex;
+      flex-direction: column;
+      gap: 0.42cm;
+    }
+
+    .refs-list li {
+      font-size: 18.5pt;
+      line-height: 1.4;
+      color: #1F3A5F;
+      font-weight: 400;
+    }
+
+    .refs-list li strong {
+      color: #0E7490;
+    }
+  </style>
+</head>
+<body>
+  <main class="sheet-wing" aria-label="Cánh phải poster SignCam Hat">
+    <div class="main-column right-column">
+      <!-- MỤC 7: KẾT QUẢ THỰC NGHIỆM & KIỂM CHỨNG -->
+      <section class="card sec7-card" aria-labelledby="sec-7-title">
+        <div class="section-header">
+          <span class="section-num">7</span>
+          <h2 id="sec-7-title" class="section-title">KẾT QUẢ THỰC NGHIỆM &amp; KIỂM CHỨNG</h2>
+        </div>
+
+        <!-- 3 Big KPI Cards -->
+        <div class="grid-3 right-kpi-grid" role="list" aria-label="Các chỉ số kiểm chứng chính">
+          <article class="kpi-card" role="listitem">
+            <p class="kpi-value">379</p>
+            <p class="kpi-label">ký hiệu VSL · 3.032 keyframes · 0 vi phạm ROM</p>
+          </article>
+          <article class="kpi-card" role="listitem">
+            <p class="kpi-value pass">100%</p>
+            <p class="kpi-label">153/153 pose đạt · 56 FPS (trình duyệt headless)</p>
+          </article>
+          <article class="kpi-card" role="listitem">
+            <p class="kpi-value">1.039</p>
+            <p class="kpi-label">1.039/1.039 Vitest · 103 pytest (3 bỏ qua) · 0 lỗi TypeScript</p>
+          </article>
+        </div>
+
+        <!-- BIEUDO-01 + 1-sentence Conclusion Banner -->
+        <div class="chart-block">
+          <figure class="figure-frame chart-frame">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 520" role="img" aria-labelledby="bieudo01-title bieudo01-desc">
+              <title id="bieudo01-title">Biểu đồ 01: Chỉ số kiểm chứng hệ thống và độ phủ dữ liệu đã đo</title>
+              <desc id="bieudo01-desc">Biểu đồ thanh ngang trình bày các chỉ số kiểm định giải phẫu Robot 3D, giáo trình video VSL cốt lõi, bộ kiểm thử Vitest, độ phủ vật thể hỗ trợ khiếm thị và quy mô thư viện Robot 3D.</desc>
+              <style>
+                text { font-family: 'Be Vietnam Pro', sans-serif; }
+              </style>
+              <rect x="0" y="0" width="920" height="520" rx="8" fill="#FFFFFF" />
+              <rect x="0.75" y="0.75" width="918.5" height="518.5" rx="8" fill="none" stroke="#CBD5E1" stroke-width="1.5" />
+              <rect x="20" y="16" width="140" height="32" rx="6" fill="#0E7490" />
+              <text x="90" y="38.5" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF" letter-spacing="0.4">BIỂU ĐỒ 01</text>
+              <text x="172" y="39.5" font-size="23" font-weight="800" fill="#1F3A5F">Chỉ Số Kiểm Chứng Hệ Thống &amp; Độ Phủ Dữ Liệu</text>
+              <text x="20" y="72" font-size="18" font-weight="500" fill="#475569">Số liệu kiểm định đã đo trực tiếp trên hệ thống</text>
+              <g transform="translate(534, 56)">
+                <rect x="0" y="1" width="14" height="14" rx="3" fill="#15803D" />
+                <text x="20" y="15" font-size="18" font-weight="600" fill="#1F3A5F">Đạt 100%</text>
+                <rect x="120" y="1" width="14" height="14" rx="3" fill="#0E7490" />
+                <text x="140" y="15" font-size="18" font-weight="600" fill="#1F3A5F">Kiểm thử</text>
+                <rect x="236" y="1" width="14" height="14" rx="3" fill="#C2410C" />
+                <text x="256" y="15" font-size="18" font-weight="600" fill="#1F3A5F">Độ phủ</text>
+              </g>
+              <line x1="20" y1="86" x2="900" y2="86" stroke="#CBD5E1" stroke-width="1" />
+              <text x="20" y="106" font-size="18" font-weight="700" fill="#475569">HẠNG MỤC KIỂM ĐỊNH</text>
+              <text x="526" y="106" text-anchor="middle" font-size="18" font-weight="700" fill="#475569">TỶ LỆ (%)</text>
+              <text x="780" y="106" text-anchor="middle" font-size="18" font-weight="700" fill="#475569">KẾT QUẢ ĐÃ ĐO</text>
+              <g>
+                <line x1="406.0" y1="114" x2="406.0" y2="352" stroke="#1F3A5F" stroke-width="1.5" />
+                <text x="406.0" y="375" text-anchor="middle" font-size="18" font-weight="600" fill="#475569">0%</text>
+                <line x1="466.0" y1="114" x2="466.0" y2="352" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4" />
+                <text x="466.0" y="375" text-anchor="middle" font-size="18" font-weight="600" fill="#475569">25%</text>
+                <line x1="526.0" y1="114" x2="526.0" y2="352" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4" />
+                <text x="526.0" y="375" text-anchor="middle" font-size="18" font-weight="600" fill="#475569">50%</text>
+                <line x1="586.0" y1="114" x2="586.0" y2="352" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4" />
+                <text x="586.0" y="375" text-anchor="middle" font-size="18" font-weight="600" fill="#475569">75%</text>
+                <line x1="646.0" y1="114" x2="646.0" y2="352" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4" />
+                <text x="646.0" y="375" text-anchor="middle" font-size="18" font-weight="600" fill="#475569">100%</text>
+              </g>
+              <g>
+                <g>
+                  <text x="20" y="136" font-size="18.5" font-weight="700" fill="#1F3A5F">Kiểm định giải phẫu Robot 3D (Gate 4)</text>
+                  <text x="20" y="160" font-size="18" font-weight="400" fill="#475569">612 mẫu kiểm tra · 0 lỗi khớp &amp; trục</text>
+                  <rect x="406" y="126" width="240" height="28" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+                  <rect x="406" y="126" width="240.0" height="28" rx="6" fill="#15803D" />
+                  <rect x="660" y="123" width="240" height="34" rx="6" fill="#DCFCE7" stroke="#15803D" stroke-width="1" />
+                  <text x="670" y="146" font-size="18" font-weight="800" fill="#15803D">100%</text>
+                  <text x="890" y="146" text-anchor="end" font-size="18" font-weight="600" fill="#1F3A5F">153/153 pose đạt</text>
+                </g>
+                <g>
+                  <text x="20" y="196" font-size="18.5" font-weight="700" fill="#1F3A5F">Giáo trình video VSL cốt lõi</text>
+                  <text x="20" y="220" font-size="18" font-weight="400" fill="#475569">24 bài học ngôn ngữ ký hiệu</text>
+                  <rect x="406" y="186" width="240" height="28" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+                  <rect x="406" y="186" width="240.0" height="28" rx="6" fill="#15803D" />
+                  <rect x="660" y="183" width="240" height="34" rx="6" fill="#DCFCE7" stroke="#15803D" stroke-width="1" />
+                  <text x="670" y="206" font-size="18" font-weight="800" fill="#15803D">100%</text>
+                  <text x="890" y="206" text-anchor="end" font-size="18" font-weight="600" fill="#1F3A5F">24/24 bài học đạt</text>
+                </g>
+                <g>
+                  <text x="20" y="256" font-size="18.5" font-weight="700" fill="#1F3A5F">Bộ kiểm thử tự động (Vitest)</text>
+                  <text x="20" y="280" font-size="18" font-weight="400" fill="#475569">Kiểm thử đơn vị &amp; tích hợp</text>
+                  <rect x="406" y="246" width="240" height="28" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+                  <rect x="406" y="246" width="240.0" height="28" rx="6" fill="#0E7490" />
+                  <rect x="660" y="243" width="240" height="34" rx="6" fill="#E0F2FE" stroke="#0E7490" stroke-width="1" />
+                  <text x="670" y="266" font-size="18" font-weight="800" fill="#0E7490">100%</text>
+                  <text x="890" y="266" text-anchor="end" font-size="18" font-weight="600" fill="#1F3A5F">1.039/1.039 đạt</text>
+                </g>
+                <g>
+                  <text x="20" y="316" font-size="18.5" font-weight="700" fill="#1F3A5F">Độ phủ vật thể hỗ trợ khiếm thị</text>
+                  <text x="20" y="340" font-size="18" font-weight="400" fill="#475569">EfficientDet-Lite0 · vật thể sinh hoạt</text>
+                  <rect x="406" y="306" width="240" height="28" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
+                  <rect x="406" y="306" width="132.0" height="28" rx="6" fill="#C2410C" />
+                  <rect x="660" y="303" width="240" height="34" rx="6" fill="#FFEDD5" stroke="#C2410C" stroke-width="1" />
+                  <text x="670" y="326" font-size="18" font-weight="800" fill="#C2410C">55%</text>
+                  <text x="890" y="326" text-anchor="end" font-size="18" font-weight="600" fill="#1F3A5F">11/20 nhóm đạt</text>
+                </g>
+              </g>
+              <g>
+                <rect x="20" y="390" width="880" height="114" rx="8" fill="#FAF7F0" stroke="#CBD5E1" stroke-width="1.5" />
+                <rect x="20" y="390" width="6" height="114" rx="3" fill="#0E7490" />
+                <text x="38" y="418" font-size="18" font-weight="700" fill="#1F3A5F">Quy mô thư viện chuyển động Robot 3D &amp; Hiệu năng kết xuất (đã đo)</text>
+                <text x="112.0" y="459" text-anchor="middle" font-size="24" font-weight="800" fill="#0E7490">379</text>
+                <text x="112.0" y="485" text-anchor="middle" font-size="18" font-weight="500" fill="#475569">ký hiệu VSL</text>
+                <line x1="190.0" y1="434" x2="190.0" y2="490" stroke="#CBD5E1" stroke-width="1" />
+                <text x="268.0" y="459" text-anchor="middle" font-size="24" font-weight="800" fill="#1F3A5F">3.032</text>
+                <text x="268.0" y="485" text-anchor="middle" font-size="18" font-weight="500" fill="#475569">khung khóa</text>
+                <line x1="346.0" y1="434" x2="346.0" y2="490" stroke="#CBD5E1" stroke-width="1" />
+                <text x="424.0" y="459" text-anchor="middle" font-size="24" font-weight="800" fill="#1F3A5F">14.712</text>
+                <text x="424.0" y="485" text-anchor="middle" font-size="18" font-weight="500" fill="#475569">quaternion</text>
+                <line x1="502.0" y1="434" x2="502.0" y2="490" stroke="#CBD5E1" stroke-width="1" />
+                <text x="584.0" y="459" text-anchor="middle" font-size="24" font-weight="800" fill="#15803D">0</text>
+                <text x="584.0" y="485" text-anchor="middle" font-size="18" font-weight="500" fill="#475569">vi phạm ROM</text>
+                <line x1="666.0" y1="434" x2="666.0" y2="490" stroke="#CBD5E1" stroke-width="1" />
+                <text x="778.0" y="459" text-anchor="middle" font-size="24" font-weight="800" fill="#C2410C">56 FPS</text>
+                <text x="778.0" y="485" text-anchor="middle" font-size="18" font-weight="500" fill="#475569">trình duyệt headless</text>
+              </g>
+            </svg>
+          </figure>
+          <p class="conclusion-banner right-conclusion-banner">
+            Hệ thống đạt 100% an toàn giải phẫu (153/153 tư thế), 24/24 bài học cốt lõi và 1.039/1.039 kiểm thử.
+          </p>
+        </div>
+
+        <!-- BIEUDO-02 + 1-sentence Conclusion Banner -->
+        <div class="chart-block">
+          <figure class="figure-frame chart-frame">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 540" role="img" aria-labelledby="bieudo02-title bieudo02-desc">
+              <title id="bieudo02-title">Biểu đồ 02: Độ trễ xử lý từng giai đoạn trên PC và ngân sách 60 FPS</title>
+              <desc id="bieudo02-desc">Biểu đồ độ trễ trung bình (mean) và phân vị 95 (p95) tính bằng mili-giây cho 7 giai đoạn xử lý đo cục bộ trên PC so với ngưỡng khung hình 60 FPS là 16.67 ms.</desc>
+              <style>
+                text { font-family: 'Be Vietnam Pro', sans-serif; }
+              </style>
+              <rect x="0" y="0" width="920" height="540" rx="8" fill="#FFFFFF" />
+              <rect x="0.75" y="0.75" width="918.5" height="538.5" rx="8" fill="none" stroke="#CBD5E1" stroke-width="1.5" />
+              <rect x="16" y="10" width="140" height="28" rx="6" fill="#0E7490" />
+              <text x="86" y="30.5" text-anchor="middle" font-size="18" font-weight="700" fill="#FFFFFF">BIỂU ĐỒ 02</text>
+              <text x="168" y="31" font-size="21" font-weight="800" fill="#1F3A5F">Độ Trễ Xử Lý PC &amp; Ngân Sách 60 FPS</text>
+              <g transform="translate(612, 16)">
+                <rect x="0" y="2" width="12" height="12" rx="2" fill="#0E7490" />
+                <text x="18" y="14" font-size="18" font-weight="700" fill="#1F3A5F">Mean</text>
+                <rect x="78" y="2" width="12" height="12" rx="2" fill="#C2410C" />
+                <text x="96" y="14" font-size="18" font-weight="700" fill="#1F3A5F">p95</text>
+                <line x1="142" y1="8" x2="164" y2="8" stroke="#C2410C" stroke-width="2.5" stroke-dasharray="4 3" />
+                <text x="170" y="14" font-size="18" font-weight="700" fill="#C2410C">16.67 ms</text>
+              </g>
+              <rect x="16" y="44" width="888" height="30" rx="6" fill="#FAF7F0" stroke="#C2410C" stroke-width="1.4" />
+              <rect x="16" y="44" width="6" height="30" rx="3" fill="#C2410C" />
+              <text x="30" y="65" font-size="18" font-weight="800" fill="#C2410C">Đo cục bộ trên PC — không phải điện thoại thực địa</text>
+              <text x="894" y="65" text-anchor="end" font-size="18" font-weight="600" fill="#1F3A5F">MediaPipe tách riêng (WebGL/GPU)</text>
+              <line x1="16" y1="80" x2="904" y2="80" stroke="#CBD5E1" stroke-width="1" />
+              <text x="18" y="99" font-size="18" font-weight="700" fill="#475569">GIAI ĐOẠN XỬ LÝ (ms)</text>
+              <text x="629" y="99" text-anchor="middle" font-size="18" font-weight="700" fill="#475569">0–4 ms // 16.67</text>
+              <text x="816" y="99" text-anchor="end" font-size="18" font-weight="700" fill="#0E7490">MEAN</text>
+              <text x="902" y="99" text-anchor="end" font-size="18" font-weight="700" fill="#C2410C">p95</text>
+              <g>
+                <rect x="14" y="136" width="892" height="32" fill="#F8FAFC" />
+                <rect x="14" y="200" width="892" height="32" fill="#F8FAFC" />
+                <rect x="14" y="264" width="892" height="32" fill="#F8FAFC" />
+                <rect x="14" y="329" width="892" height="31" rx="4" fill="#F0FDFA" stroke="#0E7490" stroke-width="1" />
+                <line x1="14" y1="327" x2="906" y2="327" stroke="#0E7490" stroke-width="1.2" />
+              </g>
+              <g>
+                <line x1="542.0" y1="104" x2="542.0" y2="364" stroke="#1F3A5F" stroke-width="1.5" />
+                <text x="542.0" y="384" text-anchor="middle" font-size="18" font-weight="600" fill="#475569">0</text>
+                <line x1="577.0" y1="104" x2="577.0" y2="364" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3" />
+                <text x="577.0" y="384" text-anchor="middle" font-size="18" font-weight="600" fill="#475569">1</text>
+                <line x1="612.0" y1="104" x2="612.0" y2="364" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3" />
+                <text x="612.0" y="384" text-anchor="middle" font-size="18" font-weight="600" fill="#475569">2</text>
+                <line x1="647.0" y1="104" x2="647.0" y2="364" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3" />
+                <text x="647.0" y="384" text-anchor="middle" font-size="18" font-weight="600" fill="#475569">3</text>
+                <line x1="682.0" y1="104" x2="682.0" y2="364" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="3 3" />
+                <text x="682.0" y="384" text-anchor="middle" font-size="18" font-weight="600" fill="#475569">4</text>
+                <line x1="542" y1="364" x2="688" y2="364" stroke="#1F3A5F" stroke-width="1.2" />
+                <line x1="700" y1="364" x2="730" y2="364" stroke="#1F3A5F" stroke-width="1.2" />
+                <line x1="689" y1="369" x2="693" y2="359" stroke="#1F3A5F" stroke-width="1.5" />
+                <line x1="695" y1="369" x2="699" y2="359" stroke="#1F3A5F" stroke-width="1.5" />
+                <line x1="716" y1="100" x2="716" y2="364" stroke="#C2410C" stroke-width="2" stroke-dasharray="5 4" />
+                <text x="716" y="384" text-anchor="start" font-size="18" font-weight="800" fill="#C2410C">16.67 ms</text>
+              </g>
+              <g>
+                <g>
+                  <text x="18" y="126" font-size="18" font-weight="500" fill="#1F3A5F">Làm mượt tọa độ 21 khớp bàn tay</text>
+                  <rect x="542" y="110" width="3.0" height="8" rx="2" fill="#0E7490" />
+                  <rect x="542" y="122" width="3.0" height="6" rx="2" fill="#C2410C" fill-opacity="0.88" />
+                  <polygon points="545.0,121 549.0,125 545.0,129 541.0,125" fill="#C2410C" />
+                  <text x="816" y="126" text-anchor="end" font-size="18" font-weight="700" fill="#0E7490">0.0081</text>
+                  <text x="902" y="126" text-anchor="end" font-size="18" font-weight="700" fill="#C2410C">0.0176</text>
+                </g>
+                <g>
+                  <text x="18" y="158" font-size="18" font-weight="500" fill="#1F3A5F">Trích xuất đặc trưng góc nhìn thứ nhất (162 chiều)</text>
+                  <rect x="542" y="142" width="3.0" height="8" rx="2" fill="#0E7490" />
+                  <rect x="542" y="154" width="3.0" height="6" rx="2" fill="#C2410C" fill-opacity="0.88" />
+                  <polygon points="545.0,153 549.0,157 545.0,161 541.0,157" fill="#C2410C" />
+                  <text x="816" y="158" text-anchor="end" font-size="18" font-weight="700" fill="#0E7490">0.0053</text>
+                  <text x="902" y="158" text-anchor="end" font-size="18" font-weight="700" fill="#C2410C">0.0039</text>
+                </g>
+                <g>
+                  <text x="18" y="190" font-size="18" font-weight="500" fill="#1F3A5F">Trích xuất đặc trưng quan sát đối diện (162 chiều)</text>
+                  <rect x="542" y="174" width="3.0" height="8" rx="2" fill="#0E7490" />
+                  <rect x="542" y="186" width="3.0" height="6" rx="2" fill="#C2410C" fill-opacity="0.88" />
+                  <polygon points="545.0,185 549.0,189 545.0,193 541.0,189" fill="#C2410C" />
+                  <text x="816" y="190" text-anchor="end" font-size="18" font-weight="700" fill="#0E7490">0.0017</text>
+                  <text x="902" y="190" text-anchor="end" font-size="18" font-weight="700" fill="#C2410C">0.0042</text>
+                </g>
+                <g>
+                  <text x="18" y="222" font-size="18" font-weight="500" fill="#1F3A5F">Nhận diện tĩnh, phân đoạn động học &amp; chuẩn hóa 35 bước</text>
+                  <rect x="542" y="206" width="3.0" height="8" rx="2" fill="#0E7490" />
+                  <rect x="542" y="218" width="3.0" height="6" rx="2" fill="#C2410C" fill-opacity="0.88" />
+                  <polygon points="545.0,217 549.0,221 545.0,225 541.0,221" fill="#C2410C" />
+                  <text x="816" y="222" text-anchor="end" font-size="18" font-weight="700" fill="#0E7490">0.0363</text>
+                  <text x="902" y="222" text-anchor="end" font-size="18" font-weight="700" fill="#C2410C">0.0732</text>
+                </g>
+                <g>
+                  <text x="18" y="254" font-size="18" font-weight="500" fill="#1F3A5F">Phân loại chuỗi cử chỉ DTW phân cấp (Sakoe-Chiba)</text>
+                  <rect x="542" y="238" width="59.9" height="8" rx="2" fill="#0E7490" />
+                  <rect x="542" y="250" width="118.7" height="6" rx="2" fill="#C2410C" fill-opacity="0.88" />
+                  <polygon points="660.7,249 664.7,253 660.7,257 656.7,253" fill="#C2410C" />
+                  <text x="816" y="254" text-anchor="end" font-size="18" font-weight="700" fill="#0E7490">1.7124</text>
+                  <text x="902" y="254" text-anchor="end" font-size="18" font-weight="700" fill="#C2410C">3.3926</text>
+                </g>
+                <g>
+                  <text x="18" y="286" font-size="18" font-weight="500" fill="#1F3A5F">Ghép câu tiếng Việt tự nhiên từ chuỗi từ khóa</text>
+                  <rect x="542" y="270" width="3.0" height="8" rx="2" fill="#0E7490" />
+                  <rect x="542" y="282" width="3.0" height="6" rx="2" fill="#C2410C" fill-opacity="0.88" />
+                  <polygon points="545.0,281 549.0,285 545.0,289 541.0,285" fill="#C2410C" />
+                  <text x="816" y="286" text-anchor="end" font-size="18" font-weight="700" fill="#0E7490">0.0126</text>
+                  <text x="902" y="286" text-anchor="end" font-size="18" font-weight="700" fill="#C2410C">0.0253</text>
+                </g>
+                <g>
+                  <text x="18" y="318" font-size="18" font-weight="500" fill="#1F3A5F">Nội suy quỹ đạo &amp; ràng buộc sinh cơ học cánh tay 3D</text>
+                  <rect x="542" y="302" width="3.0" height="8" rx="2" fill="#0E7490" />
+                  <rect x="542" y="314" width="4.3" height="6" rx="2" fill="#C2410C" fill-opacity="0.88" />
+                  <polygon points="546.3,313 550.3,317 546.3,321 542.3,317" fill="#C2410C" />
+                  <text x="816" y="318" text-anchor="end" font-size="18" font-weight="700" fill="#0E7490">0.0628</text>
+                  <text x="902" y="318" text-anchor="end" font-size="18" font-weight="700" fill="#C2410C">0.1221</text>
+                </g>
+                <g>
+                  <text x="18" y="350" font-size="18" font-weight="800" fill="#1F3A5F">Tổng đầu-cuối (7 giai đoạn)</text>
+                  <rect x="542" y="334" width="64.4" height="8" rx="2" fill="#0E7490" />
+                  <rect x="542" y="346" width="127.4" height="6" rx="2" fill="#C2410C" fill-opacity="0.88" />
+                  <polygon points="669.4,345 673.4,349 669.4,353 665.4,349" fill="#C2410C" />
+                  <text x="816" y="350" text-anchor="end" font-size="18" font-weight="800" fill="#0E7490">1.84</text>
+                  <text x="902" y="350" text-anchor="end" font-size="18" font-weight="800" fill="#C2410C">3.64</text>
+                </g>
+              </g>
+              <g>
+                <rect x="16" y="398" width="888" height="128" rx="8" fill="#FAF7F0" stroke="#CBD5E1" stroke-width="1.5" />
+                <rect x="16" y="398" width="6" height="128" rx="3" fill="#15803D" />
+                <text x="34" y="423" font-size="18" font-weight="700" fill="#1F3A5F">Ngân sách 60 FPS (tỷ lệ thực 0–16.67 ms)</text>
+                <rect x="34" y="432" width="446" height="26" rx="5" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2" />
+                <rect x="34" y="432" width="97.4" height="26" rx="4" fill="#FFEDD5" stroke="#C2410C" stroke-width="1.2" />
+                <rect x="34" y="432" width="49.2" height="26" rx="4" fill="#0E7490" />
+                <line x1="480" y1="428" x2="480" y2="462" stroke="#C2410C" stroke-width="2" stroke-dasharray="4 3" />
+                <text x="143.4" y="451.5" font-size="18" font-weight="700" fill="#15803D">Còn dư 13.03 ms (78.2%)</text>
+                <text x="34" y="483" font-size="18" font-weight="600" fill="#1F3A5F">Mean 1.84 ms (11.0%) · p95 3.64 ms (21.8%)</text>
+                <text x="34" y="510" font-size="18" font-weight="400" fill="#475569">Ryzen 5 7535HS · 93 lớp / 465 mẫu (162 x 35)</text>
+                <rect x="498" y="410" width="122" height="104" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+                <text x="559" y="441" text-anchor="middle" font-size="22" font-weight="800" fill="#0E7490">1.84 ms</text>
+                <text x="559" y="470" text-anchor="middle" font-size="18" font-weight="600" fill="#475569">Tổng Mean</text>
+                <text x="559" y="497" text-anchor="middle" font-size="18" font-weight="600" fill="#0E7490">11.0%</text>
+                <rect x="628" y="410" width="122" height="104" rx="6" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1" />
+                <text x="689" y="441" text-anchor="middle" font-size="22" font-weight="800" fill="#C2410C">3.64 ms</text>
+                <text x="689" y="470" text-anchor="middle" font-size="18" font-weight="600" fill="#475569">Tổng p95</text>
+                <text x="689" y="497" text-anchor="middle" font-size="18" font-weight="600" fill="#C2410C">21.8%</text>
+                <rect x="758" y="410" width="134" height="104" rx="6" fill="#F0FDF4" stroke="#15803D" stroke-width="1.5" />
+                <text x="825" y="440" text-anchor="middle" font-size="19" font-weight="800" fill="#15803D">ĐẠT 60 FPS</text>
+                <text x="825" y="469" text-anchor="middle" font-size="18" font-weight="700" fill="#15803D">&lt; 16.67 ms</text>
+                <text x="825" y="497" text-anchor="middle" font-size="18" font-weight="600" fill="#1F3A5F">Trên PC</text>
+              </g>
+            </svg>
+          </figure>
+          <p class="conclusion-banner right-conclusion-banner warn-accent">
+            Tổng thời gian 7 chặng trên PC đạt 1,84 ms (p95: 3,64 ms), chiếm 11,04% ngân sách 16,67 ms (đo cục bộ trên PC — không phải điện thoại thực địa).
+          </p>
+        </div>
+
+        <!-- 2x2 HiDPI Screenshots Grid -->
+        <div class="screenshots-block">
+          <h3 class="subhead">Ảnh chụp màn hình giao diện thực tế (HiDPI)</h3>
+          <div class="screenshot-grid">
+            <figure class="figure-frame screenshot-frame">
+              <img src="../screenshots/ANH-03.png" alt="Giao diện dịch ký hiệu góc nhìn thứ nhất kèm khung xương và phụ đề lớn" />
+              <figcaption class="figure-caption">
+                <strong>Hình ANH-03:</strong> Dịch góc nhìn thứ nhất kèm khung xương và phụ đề lớn.
+              </figcaption>
+            </figure>
+            <figure class="figure-frame screenshot-frame">
+              <img src="../screenshots/ANH-04.png" alt="Robot 3D biểu diễn chuỗi ký hiệu tiếng Việt mượt mà" />
+              <figcaption class="figure-caption">
+                <strong>Hình ANH-04:</strong> Robot 3D biểu diễn chuỗi ký hiệu tiếng Việt mượt mà.
+              </figcaption>
+            </figure>
+            <figure class="figure-frame screenshot-frame">
+              <img src="../screenshots/ANH-05.png" alt="Giao diện trợ năng khiếm thị với radar 180 độ và cảnh báo khoảng cách" />
+              <figcaption class="figure-caption">
+                <strong>Hình ANH-05:</strong> Trợ năng khiếm thị với radar 180° và cảnh báo khoảng cách.
+              </figcaption>
+            </figure>
+            <figure class="figure-frame screenshot-frame">
+              <img src="../screenshots/ANH-06.png" alt="Giao diện học ký hiệu VSL gồm 24 bài học cốt lõi" />
+              <figcaption class="figure-caption">
+                <strong>Hình ANH-06:</strong> Giao diện học ký hiệu VSL gồm 24 bài học cốt lõi.
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- MỤC 8: KẾT LUẬN, HẠN CHẾ & HƯỚNG PHÁT TRIỂN -->
+      <section class="card sec8-card" aria-labelledby="sec-8-title">
+        <div class="section-header">
+          <span class="section-num">8</span>
+          <h2 id="sec-8-title" class="section-title">KẾT LUẬN, HẠN CHẾ &amp; HƯỚNG PHÁT TRIỂN</h2>
+        </div>
+
+        <div class="sec8-parts">
+          <article class="sec8-part part-conclusion">
+            <h3 class="subhead">Kết luận</h3>
+            <ul class="bullet-list">
+              <li>Hoàn thiện <strong>8 chế độ</strong> cùng mũ <strong>ESP32-S3</strong> chạy ổn định <strong>4/4 ngoại vi</strong>.</li>
+              <li>Thư viện <strong>379 ký hiệu Robot 3D</strong> đạt <strong>153/153 pose</strong>, tốc độ <strong>56 FPS</strong> (trình duyệt headless).</li>
+              <li>Đạt <strong>1.039/1.039 Vitest</strong>, <strong>103 pytest (3 bỏ qua)</strong>, <strong>0 lỗi TypeScript</strong>, xử lý hoàn toàn cục bộ.</li>
+            </ul>
+          </article>
+
+          <article class="sec8-part part-limits">
+            <h3 class="subhead">Hạn chế</h3>
+            <ul class="bullet-list">
+              <li>Một số ký hiệu cần giữ nhịp dừng ngắn cuối động tác để nhận đúng.</li>
+              <li>Số lượng người ký độc lập mỗi từ vựng chưa đồng đều, cần mở rộng.</li>
+              <li>Nhận diện ngoại tuyến phủ <strong>11/20 nhóm đồ vật</strong>; 9 nhóm nhỏ chưa có.</li>
+              <li>Cần thử nghiệm thực địa dài ngày trên nhiều điện thoại và người dùng thật.</li>
+            </ul>
+          </article>
+
+          <article class="sec8-part part-future">
+            <h3 class="subhead">Hướng phát triển</h3>
+            <ul class="bullet-list">
+              <li>Mở rộng dữ liệu ký hiệu theo ba phương ngữ Bắc, Trung, Nam.</li>
+              <li>Thu gọn bo mạch, tối ưu trọng lượng và pin để đội mũ nhẹ hơn.</li>
+              <li>Bổ sung cơ chế tự ghi và học từ vựng mới ngay trên thiết bị.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- DẢI ĐÁY AN TOÀN 0–30 CM: CHỈ ĐẶT TÀI LIỆU THAM KHẢO -->
+    <footer class="bottom-safe-zone" aria-label="Tài liệu tham khảo">
+      <div class="refs-card">
+        <h2 class="refs-heading">TÀI LIỆU THAM KHẢO</h2>
+        <ol class="refs-list">
+          <li><strong>Đề tài Speak Your Mind (SYM)</strong> — ĐH Bách Khoa TP.HCM (HCMUT): Tham chiếu thiết kế mũ công thái học và góc nhìn thứ nhất.</li>
+          <li><strong>Luận văn VSL dùng MediaPipe, 35 khung hình</strong> — ĐH Bách Khoa: Tham chiếu tọa độ kép (không sao chép mã nguồn hay mô hình).</li>
+          <li><strong>Dự án Look &amp; Tell (Apache License 2.0):</strong> Tham khảo luồng dịch ngôn ngữ ký hiệu hai chiều.</li>
+          <li><strong>Từ điển VSL</strong> — Viện VNIES &amp; Trung tâm CED: Chuẩn hóa ngữ nghĩa từ vựng tiếng Việt.</li>
+          <li><strong>Nền tảng mở:</strong> Google MediaPipe Tasks Vision (Apache-2.0), W3C Web Audio/Speech API và Nordic UART Service (BLE).</li>
+        </ol>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

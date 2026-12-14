@@ -1,0 +1,352 @@
+[
+  {
+    "id": "S01",
+    "text": "Xin chào bạn, bạn có khỏe không?",
+    "category": "greetings_politeness",
+    "expectedProperNouns": [],
+    "notes": "Simple greeting + health question with comma and question mark"
+  },
+  {
+    "id": "S02",
+    "text": "Cảm ơn bạn rất nhiều, hẹn gặp lại ngày mai!",
+    "category": "greetings_politeness",
+    "expectedProperNouns": [],
+    "notes": "Polite thanks + farewell + future time expression"
+  },
+  {
+    "id": "S03",
+    "text": "Xin lỗi bạn, tôi đến muộn một chút.",
+    "category": "greetings_politeness",
+    "expectedProperNouns": [],
+    "notes": "Apology with everyday everyday verb/adjective ('đến muộn')"
+  },
+  {
+    "id": "S04",
+    "text": "Rất vui được làm quen với bạn.",
+    "category": "greetings_politeness",
+    "expectedProperNouns": [],
+    "notes": "Polite introduction phrase"
+  },
+  {
+    "id": "S05",
+    "text": "Tạm biệt bạn nhé, chúc bạn ngủ ngon.",
+    "category": "greetings_politeness",
+    "expectedProperNouns": [],
+    "notes": "Farewell + goodnight wish"
+  },
+  {
+    "id": "S06",
+    "text": "Hôm nay tôi rất đói bụng, tôi muốn ăn cơm.",
+    "category": "daily_life_food",
+    "expectedProperNouns": [],
+    "notes": "Time-first + hunger + eating desire"
+  },
+  {
+    "id": "S07",
+    "text": "Buổi sáng tôi thường ăn bánh mì và uống cà phê.",
+    "category": "daily_life_food",
+    "expectedProperNouns": [],
+    "notes": "Morning routine with common foods (bánh mì exists in motion library!)"
+  },
+  {
+    "id": "S08",
+    "text": "Tôi khát nước quá, cho tôi một ly nước lọc.",
+    "category": "daily_life_food",
+    "expectedProperNouns": [],
+    "notes": "Thirst + polite request for water"
+  },
+  {
+    "id": "S09",
+    "text": "Tối nay mẹ nấu cơm ngon lắm.",
+    "category": "daily_life_food",
+    "expectedProperNouns": [],
+    "notes": "Evening time expression + cooking + taste compliment"
+  },
+  {
+    "id": "S10",
+    "text": "Tôi cần đi tắm rửa rồi nghỉ ngơi sớm.",
+    "category": "daily_life_food",
+    "expectedProperNouns": [],
+    "notes": "Daily hygiene + resting routine"
+  },
+  {
+    "id": "S11",
+    "text": "Gia đình tôi có bốn người: bố, mẹ, anh trai và tôi.",
+    "category": "family_relationships",
+    "expectedProperNouns": [],
+    "notes": "Family introduction with number and colon list"
+  },
+  {
+    "id": "S12",
+    "text": "Cuối tuần này tôi về quê thăm ông bà nội.",
+    "category": "family_relationships",
+    "expectedProperNouns": [],
+    "notes": "Weekend family visit (ông nội exists in motion library!)"
+  },
+  {
+    "id": "S13",
+    "text": "Chị gái tôi đang làm giáo viên tiểu học.",
+    "category": "family_relationships",
+    "expectedProperNouns": [],
+    "notes": "Sibling + occupation description"
+  },
+  {
+    "id": "S14",
+    "text": "Em út của tôi rất thích chơi với con mèo.",
+    "category": "family_relationships",
+    "expectedProperNouns": [],
+    "notes": "Youngest sibling + pet + preference"
+  },
+  {
+    "id": "S15",
+    "text": "Tôi rất yêu thương gia đình và bạn bè của mình.",
+    "category": "family_relationships",
+    "expectedProperNouns": [],
+    "notes": "Affection toward family and friends"
+  },
+  {
+    "id": "S16",
+    "text": "Hôm nay tôi đi học ở trường và làm bài tập nhóm.",
+    "category": "school_work",
+    "expectedProperNouns": [],
+    "notes": "School day + group homework"
+  },
+  {
+    "id": "S17",
+    "text": "Ngày mai lớp học có kỳ thi môn toán và ngữ văn.",
+    "category": "school_work",
+    "expectedProperNouns": [],
+    "notes": "Future exam with subjects (ngữ văn exists in motion library!)"
+  },
+  {
+    "id": "S18",
+    "text": "Tôi quên mang bút viết và sách vở đến thư viện.",
+    "category": "school_work",
+    "expectedProperNouns": [],
+    "notes": "School supplies + library"
+  },
+  {
+    "id": "S19",
+    "text": "Anh tôi làm kỹ sư phần mềm, còn bố tôi làm công nhân.",
+    "category": "school_work",
+    "expectedProperNouns": [],
+    "notes": "Two-clause family occupations"
+  },
+  {
+    "id": "S20",
+    "text": "Thầy cô giáo giảng bài rất dễ hiểu.",
+    "category": "school_work",
+    "expectedProperNouns": [],
+    "notes": "Teacher lecturing + comprehension"
+  },
+  {
+    "id": "S21",
+    "text": "Hôm nay tôi bị đau đầu và mệt mỏi quá.",
+    "category": "medical_emergency",
+    "expectedProperNouns": [],
+    "notes": "Headache and fatigue symptoms"
+  },
+  {
+    "id": "S22",
+    "text": "Tôi bị đau bụng từ sáng, cần đi bệnh viện khám bệnh.",
+    "category": "medical_emergency",
+    "expectedProperNouns": [],
+    "notes": "Stomachache + going to hospital for checkup"
+  },
+  {
+    "id": "S23",
+    "text": "Bác sĩ dặn tôi uống thuốc đúng giờ và nghỉ ngơi nhiều.",
+    "category": "medical_emergency",
+    "expectedProperNouns": [],
+    "notes": "Doctor instructions + medication + rest"
+  },
+  {
+    "id": "S24",
+    "text": "Làm ơn cứu tôi với, ở đây có người bị ngã!",
+    "category": "medical_emergency",
+    "expectedProperNouns": [],
+    "notes": "Urgent SOS emergency call"
+  },
+  {
+    "id": "S25",
+    "text": "Hiệu thuốc gần nhất ở chỗ nào vậy?",
+    "category": "medical_emergency",
+    "expectedProperNouns": [],
+    "notes": "Pharmacy location question (hiệu thuốc exists in motion library!)"
+  },
+  {
+    "id": "S26",
+    "text": "Một ly cà phê sữa đá giá bao nhiêu tiền?",
+    "category": "shopping_travel",
+    "expectedProperNouns": [],
+    "notes": "Price inquiry at cafe (1_ly_ca_phe_gia_bao_nhieu_tien exists in motion library!)"
+  },
+  {
+    "id": "S27",
+    "text": "Chiều nay mẹ đi chợ mua cá, thịt và hoa tươi.",
+    "category": "shopping_travel",
+    "expectedProperNouns": [],
+    "notes": "Afternoon market shopping list"
+  },
+  {
+    "id": "S28",
+    "text": "Trạm xe buýt đối diện siêu thị ở bên trái hay bên phải?",
+    "category": "shopping_travel",
+    "expectedProperNouns": [],
+    "notes": "Direction question (bên trái / đối diện exist in motion library!)"
+  },
+  {
+    "id": "S29",
+    "text": "Tôi thường đi làm bằng xe máy, thỉnh thoảng đi xe đạp.",
+    "category": "shopping_travel",
+    "expectedProperNouns": [],
+    "notes": "Commuting transport habits"
+  },
+  {
+    "id": "S30",
+    "text": "Chờ một chút nhé, tôi cần mua vé tàu hỏa về quê.",
+    "category": "shopping_travel",
+    "expectedProperNouns": [],
+    "notes": "Wait request + buying train ticket"
+  },
+  {
+    "id": "S31",
+    "text": "Hôm nay trời nóng quá, nhưng ngày mai trời sẽ mưa to.",
+    "category": "weather_emotions",
+    "expectedProperNouns": [],
+    "notes": "Contrast weather forecast across two days"
+  },
+  {
+    "id": "S32",
+    "text": "Mùa đông năm nay trời lạnh hơn năm ngoái nhiều.",
+    "category": "weather_emotions",
+    "expectedProperNouns": [],
+    "notes": "Winter comparison (mùa đông and năm ngoái exist in motion library!)"
+  },
+  {
+    "id": "S33",
+    "text": "Sau cơn mưa to có cầu vồng rất đẹp trên bầu trời.",
+    "category": "weather_emotions",
+    "expectedProperNouns": [],
+    "notes": "Weather + nature scene (đẹp and bầu trời exist in motion library!)"
+  },
+  {
+    "id": "S34",
+    "text": "Hôm nay tôi rất vui vẻ và hạnh phúc.",
+    "category": "weather_emotions",
+    "expectedProperNouns": [],
+    "notes": "Positive emotion statement"
+  },
+  {
+    "id": "S35",
+    "text": "Đừng buồn nữa, hãy bình tĩnh và cố lên nhé!",
+    "category": "weather_emotions",
+    "expectedProperNouns": [],
+    "notes": "Encouragement + negative imperative"
+  },
+  {
+    "id": "S36",
+    "text": "Bạn tên là gì? Bạn bao nhiêu tuổi?",
+    "category": "questions_negations",
+    "expectedProperNouns": [],
+    "notes": "Two consecutive personal questions (bạn bao nhiêu tuổi exists in motion library!)"
+  },
+  {
+    "id": "S37",
+    "text": "Tôi không biết đường đi bệnh viện.",
+    "category": "questions_negations",
+    "expectedProperNouns": [],
+    "notes": "Negation + navigation to hospital"
+  },
+  {
+    "id": "S38",
+    "text": "Bạn đã ăn cơm rồi chưa? Bạn có hiểu không?",
+    "category": "questions_negations",
+    "expectedProperNouns": [],
+    "notes": "Two yes/no questions (bạn ăn cơm rồi chưa exists in motion library!)"
+  },
+  {
+    "id": "S39",
+    "text": "Tôi không đồng ý với ý kiến đó, vì nó chưa hợp lý.",
+    "category": "questions_negations",
+    "expectedProperNouns": [],
+    "notes": "Disagreement + causal clause with negation"
+  },
+  {
+    "id": "S40",
+    "text": "Nhà vệ sinh ở đâu? Tôi chưa tìm thấy.",
+    "category": "questions_negations",
+    "expectedProperNouns": [],
+    "notes": "Location question + negation follow-up"
+  },
+  {
+    "id": "S41",
+    "text": "Xin chào. Hôm nay trời nắng đẹp, tôi muốn đi chơi với bạn bè.",
+    "category": "compound_multisentence",
+    "expectedProperNouns": [],
+    "notes": "Multi-sentence with period + capitalized 'Hôm' after sentence boundary"
+  },
+  {
+    "id": "S42",
+    "text": "Vì trời mưa to và có gió bão nên tôi không đi học.",
+    "category": "compound_multisentence",
+    "expectedProperNouns": [],
+    "notes": "Causal compound sentence ('vì ... nên ...') with negation"
+  },
+  {
+    "id": "S43",
+    "text": "Tôi thích ăn phở, nhưng em tôi lại thích ăn bún bò.",
+    "category": "compound_multisentence",
+    "expectedProperNouns": [],
+    "notes": "Adversative compound sentence ('nhưng') with everyday Vietnamese foods"
+  },
+  {
+    "id": "S44",
+    "text": "Xin lỗi! Tôi là người khiếm thính, bạn có thể nói chậm lại không?",
+    "category": "compound_multisentence",
+    "expectedProperNouns": [],
+    "notes": "Multi-sentence deaf accessibility request with exclamation + question"
+  },
+  {
+    "id": "S45",
+    "text": "Ngày mai tôi rảnh. Chúng ta hẹn gặp lại ở quán cà phê nhé!",
+    "category": "compound_multisentence",
+    "expectedProperNouns": [],
+    "notes": "Multi-sentence scheduling with period + exclamation"
+  },
+  {
+    "id": "S46",
+    "text": "Tên tôi là Minh, rất vui được làm quen với bạn.",
+    "category": "proper_nouns",
+    "expectedProperNouns": ["Minh"],
+    "notes": "Self-introduction — ONLY 'Minh' should fingerspell"
+  },
+  {
+    "id": "S47",
+    "text": "Tôi sống ở Hà Nội cùng gia đình.",
+    "category": "proper_nouns",
+    "expectedProperNouns": ["Hà Nội"],
+    "notes": "City residence — ONLY 'Hà Nội' should fingerspell"
+  },
+  {
+    "id": "S48",
+    "text": "Bạn Lan và bạn Đức ngày mai đi bệnh viện khám bệnh.",
+    "category": "proper_nouns",
+    "expectedProperNouns": ["Lan", "Đức"],
+    "notes": "Two Vietnamese personal names (with diacritics) — ONLY 'Lan' and 'Đức' should fingerspell"
+  },
+  {
+    "id": "S49",
+    "text": "Cô Hương là giáo viên dạy ngôn ngữ ký hiệu ở Đà Nẵng.",
+    "category": "proper_nouns",
+    "expectedProperNouns": ["Hương", "Đà Nẵng"],
+    "notes": "Person name + city name — ONLY 'Hương' and 'Đà Nẵng' should fingerspell"
+  },
+  {
+    "id": "S50",
+    "text": "Hè này Tuấn sẽ đi máy bay vào Sài Gòn thăm ông bà.",
+    "category": "proper_nouns",
+    "expectedProperNouns": ["Tuấn", "Sài Gòn"],
+    "notes": "Person name + city name — ONLY 'Tuấn' and 'Sài Gòn' should fingerspell"
+  }
+]

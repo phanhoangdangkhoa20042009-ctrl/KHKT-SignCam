@@ -1,0 +1,46 @@
+{
+  "pageSlug": "settings",
+  "pagePath": "/app/cai-dat",
+  "pageLabel": "settings",
+  "viewportId": "375x667",
+  "width": 375,
+  "height": 667,
+  "isMobile": true,
+  "overflow": {
+    "hasOverflow": false,
+    "viewportWidth": 375,
+    "scrollWidth": 375,
+    "innerWidth": 375,
+    "zoomedOut": false,
+    "overflowPx": 0,
+    "bodyScrollWidth": 375,
+    "offenders": []
+  },
+  "overlap": {
+    "count": 0,
+    "items": [],
+    "bottomClearanceCount": 0,
+    "overlayIntendedElements": []
+  },
+  "occluded": {
+    "count": 0,
+    "items": []
+  },
+  "smallTouch": {
+    "applicable": true,
+    "count": 0,
+    "items": [],
+    "blindPrimaryUnder56": [],
+    "tightSpacingCount": 0,
+    "tightSpacingSamples": []
+  },
+  "smallFont": {
+    "count": 0,
+    "items": [],
+    "bodyFontSizePx": 15.2,
+    "bodyBelow14": false,
+    "subtitlesBelow18": []
+  },
+  "consoleErrors": [],
+  "pageErrors": []
+}

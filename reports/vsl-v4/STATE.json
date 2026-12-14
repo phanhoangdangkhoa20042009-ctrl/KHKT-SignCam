@@ -1,0 +1,98 @@
+{
+  "updated_at": "2026-12-14T14:24:00+07:00",
+  "overall_status": "COMPLETE_WITH_HARDWARE_CHECKLIST",
+  "phases": {
+    "mobile_ux_p1_p4": {
+      "status": "DONE",
+      "metrics": {
+        "responsive_spec": "66/66 PASS",
+        "a11y_spec": "9/9 PASS",
+        "routes_spec": "10/10 PASS",
+        "mode_switching_spec": "1/1 PASS",
+        "e6_toast_360_spec": "3/3 PASS",
+        "important_total": 1208,
+        "important_delta": -420,
+        "index_html_important": 0,
+        "desktop_max_diff_pct": 0.35
+      }
+    },
+    "v4_phase0": { "status": "DONE", "report": "reports/vsl-v4/phase0.md" },
+    "v4_phase1": {
+      "status": "DONE",
+      "report": "reports/vsl-v4/phase1.md",
+      "metrics": {
+        "dir_b_unintended_letter_pct": "75.42% -> 0.00%",
+        "dir_b_sentences_unintended": "41/50 -> 0/50",
+        "dir_b_motion_lib_reachability": "78/379 -> 377/379",
+        "dir_a_obs_n69_top1": "0.00% -> 49.28%",
+        "dir_a_obs_n69_top5": "1.45% -> 59.42%",
+        "dir_a_pov45_n69_top1": "0.00% -> 47.83%",
+        "dir_a_pov45_n69_top5": "0.00% -> 60.87%",
+        "gate3_pov_blocked_pct": "45.98% -> 4.77%"
+      }
+    },
+    "v4_phase2": {
+      "status": "DONE",
+      "report": "reports/vsl-v4/phase2.md",
+      "metrics": { "beam_wer": "73.7% -> 0.0%", "beam_sent_acc": "0.0% -> 100.0%" }
+    },
+    "v4_phase3": {
+      "status": "DONE",
+      "report": "reports/vsl-v4/phase3.md",
+      "metrics": {
+        "youtube_verified_oembed": 168,
+        "youtube_blocked_bot": 0,
+        "downloaded_mp4_local_uncommitted": 11,
+        "signnet_obs_test_top1": "38.46% -> 43.59%",
+        "signnet_pov45_test_top1": "0.00% -> 41.03%",
+        "signnet_pov45_valtest_top1": "0.00% -> 55.07%",
+        "clean_templates_mb": 2.252
+      }
+    },
+    "v4_phase4": {
+      "status": "DONE",
+      "report": "reports/vsl-v4/phase4.md",
+      "metrics": {
+        "sim_e8_emitted": "0/12 -> 12/12",
+        "sim_stop_tail_p50_ms": "198.12 -> 115.36",
+        "live_esp32": "CHUA DO TREN THIET BI"
+      }
+    },
+    "v4_phase5": {
+      "status": "PARTIAL",
+      "report": "reports/vsl-v4/phase5.md",
+      "metrics": {
+        "fw_version": "2026-12-14-VSL-V4-TFTBOT",
+        "backup": "firmware/backups/main_pre_tftbot_20261214.cpp",
+        "pio_default_exit": 0,
+        "pio_hspi_exit": 0,
+        "ram_pct": 20.8,
+        "flash_pct": 16.9,
+        "flash_com8": "BLOCKED (no COM port connected)"
+      }
+    },
+    "v4_phase6": {
+      "status": "PARTIAL",
+      "report": "reports/vsl-v4/phase6.md",
+      "metrics": {
+        "apk_path": "android/app/build/outputs/apk/debug/app-debug.apk",
+        "apk_mb": 111.19,
+        "version": "2.9.1 (code 2)",
+        "lint_errors": 0,
+        "lint_warnings": 18,
+        "models_count": 21,
+        "models_mb": 72.55,
+        "sha256_3way_match": true,
+        "adb_real_device": "BLOCKED (CHUA TEST TREN MAY ANDROID THAT)"
+      }
+    }
+  },
+  "final_tests": {
+    "vitest": "131/131 files, 1104/1104 tests PASS",
+    "typecheck": "0 errors",
+    "pytest": "186 passed, 3 skipped, 0 failed",
+    "build": "PASS (6.17s)",
+    "playwright_e2e": "89/89 PASS + post-v4 360x640 9/9 PASS"
+  },
+  "final_report": "reports/vsl-v4/FINAL.md"
+}

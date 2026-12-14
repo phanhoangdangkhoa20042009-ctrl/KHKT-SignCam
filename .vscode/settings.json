@@ -7,5 +7,6 @@
       "default": true
     }
   ],
-  "workbench.preferredDarkColorTheme": "Abyss"
+  "workbench.preferredDarkColorTheme": "Monokai Dimmed",
+  "workbench.colorTheme": "Solarized Dark"
 }

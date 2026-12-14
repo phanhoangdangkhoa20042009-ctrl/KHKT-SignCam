@@ -1,0 +1,103 @@
+{
+  "pageSlug": "landing",
+  "pagePath": "/",
+  "pageLabel": "Landing (/)",
+  "viewportId": "412x915",
+  "width": 412,
+  "height": 915,
+  "isMobile": true,
+  "overflow": {
+    "hasOverflow": false,
+    "scrollWidth": 434,
+    "innerWidth": 434,
+    "overflowPx": 0,
+    "bodyScrollWidth": 433,
+    "offenders": []
+  },
+  "overlap": {
+    "count": 0,
+    "items": [],
+    "overlayIntendedElements": []
+  },
+  "occluded": {
+    "count": 0,
+    "items": []
+  },
+  "smallTouch": {
+    "applicable": true,
+    "count": 3,
+    "items": [
+      {
+        "selector": "button.mobile-chip.active[role=\"tab\"]:nth-of-type(1)",
+        "width": 117.5,
+        "height": 36.4,
+        "text": "grid_view Tất Cả (5)"
+      },
+      {
+        "selector": "button.mobile-chip[role=\"tab\"]:nth-of-type(2)",
+        "width": 140.8,
+        "height": 36.4,
+        "text": "sign_language 01. Dịch VSL"
+      },
+      {
+        "selector": "button.mobile-chip[role=\"tab\"]:nth-of-type(3)",
+        "width": 158,
+        "height": 36.4,
+        "text": "radar 02. Radar NoIR"
+      }
+    ],
+    "blindPrimaryUnder56": [],
+    "tightSpacingCount": 0,
+    "tightSpacingSamples": []
+  },
+  "smallFont": {
+    "count": 8,
+    "items": [
+      {
+        "selector": "#dockJumpBtn > span:nth-of-type(2)",
+        "fontSizePx": 9.28,
+        "text": "Đột Phá"
+      },
+      {
+        "selector": "#dockA11yBtn > span:nth-of-type(2)",
+        "fontSizePx": 9.28,
+        "text": "Trợ Năng"
+      },
+      {
+        "selector": "div.meter-tag:nth-of-type(1)",
+        "fontSizePx": 10.24,
+        "text": "Tốc Độ Suy Luận"
+      },
+      {
+        "selector": "div:nth-of-type(2)",
+        "fontSizePx": 11.2,
+        "text": "DỰ ÁN KHOA HỌC KỸ THUẬT (KHKT)"
+      },
+      {
+        "selector": "div.badge-stamp:nth-of-type(1)",
+        "fontSizePx": 11.2,
+        "text": "ĐỀ TÀI NGHIÊN CỨU KHOA HỌC KỸ THUẬT (KHKT) DÀ"
+      },
+      {
+        "selector": "div.badge-stamp",
+        "fontSizePx": 11.2,
+        "text": "SẴN SÀNG ĐÁNH GIÁ TRỰC TIẾP"
+      },
+      {
+        "selector": "div.meter-sub:nth-of-type(3)",
+        "fontSizePx": 11.52,
+        "text": "Xử lý 60 FPS trên GPU WebGL máy người dùng, k"
+      },
+      {
+        "selector": "#hwImgWrap > div.hw-img-hint",
+        "fontSizePx": 11.52,
+        "text": "Chạm phóng to"
+      }
+    ],
+    "bodyFontSizePx": 16,
+    "bodyBelow14": false,
+    "subtitlesBelow18": []
+  },
+  "consoleErrors": [],
+  "pageErrors": []
+}

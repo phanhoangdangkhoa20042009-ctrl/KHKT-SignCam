@@ -1,0 +1,271 @@
+{
+  "pageSlug": "speech-tutor",
+  "pagePath": "/app/luyen-phat-am",
+  "pageLabel": "speech-tutor",
+  "viewportId": "1280x800",
+  "width": 1280,
+  "height": 800,
+  "isMobile": false,
+  "overflow": {
+    "hasOverflow": false,
+    "viewportWidth": 1280,
+    "scrollWidth": 1280,
+    "innerWidth": 1280,
+    "zoomedOut": false,
+    "overflowPx": 0,
+    "bodyScrollWidth": 1280,
+    "offenders": []
+  },
+  "overlap": {
+    "count": 0,
+    "items": [],
+    "bottomClearanceCount": 0,
+    "overlayIntendedElements": []
+  },
+  "occluded": {
+    "count": 0,
+    "items": []
+  },
+  "smallTouch": {
+    "applicable": false,
+    "count": 0,
+    "items": [],
+    "blindPrimaryUnder56": [],
+    "tightSpacingCount": 0,
+    "tightSpacingSamples": []
+  },
+  "smallFont": {
+    "count": 40,
+    "items": [
+      {
+        "selector": "#speechCatAlphabet > span.candy-badge:nth-of-type(1)",
+        "fontSizePx": 9.92,
+        "text": "CƠ BẢN"
+      },
+      {
+        "selector": "#speechCatTones > span.candy-badge:nth-of-type(1)",
+        "fontSizePx": 9.92,
+        "text": "THANH ĐIỆU"
+      },
+      {
+        "selector": "#speechCatWords > span.candy-badge:nth-of-type(1)",
+        "fontSizePx": 9.92,
+        "text": "TỪ ĐƠN"
+      },
+      {
+        "selector": "#speechCatSentences > span.candy-badge:nth-of-type(1)",
+        "fontSizePx": 9.92,
+        "text": "GIAO TIẾP"
+      },
+      {
+        "selector": "#speechCatKids > span.candy-badge:nth-of-type(1)",
+        "fontSizePx": 9.92,
+        "text": "THIẾU NHI 👶"
+      },
+      {
+        "selector": "#speechCatBreath > span.candy-badge:nth-of-type(1)",
+        "fontSizePx": 9.92,
+        "text": "HƠI THỞ 🌬️"
+      },
+      {
+        "selector": "#speechCatPairs > span.candy-badge:nth-of-type(1)",
+        "fontSizePx": 9.92,
+        "text": "CHUYÊN SÂU 🎯"
+      },
+      {
+        "selector": "#speechCatDailySurvival > span.candy-badge:nth-of-type(1)",
+        "fontSizePx": 9.92,
+        "text": "ĐỜI SỐNG 💬"
+      },
+      {
+        "selector": "#sidebarNav > div.nav-group-header:nth-of-type(1)",
+        "fontSizePx": 10.4,
+        "text": "DỊCH & AVATAR"
+      },
+      {
+        "selector": "#sidebarNav > div.nav-group-header:nth-of-type(2)",
+        "fontSizePx": 10.4,
+        "text": "HỌC & LUYỆN"
+      },
+      {
+        "selector": "#sidebarNav > div.nav-group-header:nth-of-type(3)",
+        "fontSizePx": 10.4,
+        "text": "TRỢ NĂNG"
+      },
+      {
+        "selector": "#sidebarNav > div.nav-group-header:nth-of-type(4)",
+        "fontSizePx": 10.4,
+        "text": "HỆ THỐNG"
+      },
+      {
+        "selector": "span",
+        "fontSizePx": 10.56,
+        "text": "Vùng đặt môi"
+      },
+      {
+        "selector": "#speechCatAlphabet > div.candy-card-sub:nth-of-type(2)",
+        "fontSizePx": 11.2,
+        "text": "A, Ă, Â, E, Ê, I, O, Ô, Ơ..."
+      },
+      {
+        "selector": "#speechCatTones > div.candy-card-sub:nth-of-type(2)",
+        "fontSizePx": 11.2,
+        "text": "Ngang, Huyền, Sắc, Hỏi, Ngã, Nặng"
+      },
+      {
+        "selector": "#speechCatWords > div.candy-card-sub:nth-of-type(2)",
+        "fontSizePx": 11.2,
+        "text": "Mẹ, Ba, Cơm, Nước, Đi, Học..."
+      },
+      {
+        "selector": "#speechCatSentences > div.candy-card-sub:nth-of-type(2)",
+        "fontSizePx": 11.2,
+        "text": "Xin chào, Cảm ơn, Tôi muốn..."
+      },
+      {
+        "selector": "#speechCatKids > div.candy-card-sub:nth-of-type(2)",
+        "fontSizePx": 11.2,
+        "text": "Con vật, chữ cái, chào hỏi nhí"
+      },
+      {
+        "selector": "#speechCatBreath > div.candy-card-sub:nth-of-type(2)",
+        "fontSizePx": 11.2,
+        "text": "6 bài nền tảng kiểm soát hơi"
+      },
+      {
+        "selector": "#speechCatPairs > div.candy-card-sub:nth-of-type(2)",
+        "fontSizePx": 11.2,
+        "text": "8 bài phân biệt âm vị"
+      },
+      {
+        "selector": "#speechCatDailySurvival > div.candy-card-sub:nth-of-type(2)",
+        "fontSizePx": 11.2,
+        "text": "8 tình huống thiết thực"
+      },
+      {
+        "selector": "div.speech-pacer-kicker:nth-of-type(1)",
+        "fontSizePx": 11.2,
+        "text": "Nhịp Thở & Luồng Hơi Trực Quan"
+      },
+      {
+        "selector": "span.nav-subtext:nth-of-type(2)",
+        "fontSizePx": 11.52,
+        "text": "Ký Hiệu ↔ Giọng Nói"
+      },
+      {
+        "selector": "span.hud-badge:nth-of-type(2)",
+        "fontSizePx": 11.52,
+        "text": "Gương Sống 60FPS"
+      },
+      {
+        "selector": "div.speech-sub-caption:nth-of-type(3)",
+        "fontSizePx": 11.52,
+        "text": "Giữ miệng trong khung bầu dục để so khớp"
+      },
+      {
+        "selector": "span#speechMicStatusBadge",
+        "fontSizePx": 11.52,
+        "text": "Sẵn Sàng"
+      },
+      {
+        "selector": "div.score-tray-label:nth-of-type(1)",
+        "fontSizePx": 11.52,
+        "text": "Độ Chuẩn Xác Âm Vị"
+      },
+      {
+        "selector": "span.doodle-stat-pill.stat-pill-xp.compact",
+        "fontSizePx": 11.52,
+        "text": "Nhẹ nhàng · Không áp lực"
+      },
+      {
+        "selector": "div.micro-step-desc:nth-of-type(2)",
+        "fontSizePx": 11.52,
+        "text": "Khởi động hơi: Hít nhẹ bằng mũi xuống bụng 2 "
+      },
+      {
+        "selector": "div.speech-anatomy-head:nth-of-type(1)",
+        "fontSizePx": 11.68,
+        "text": "1. Khẩu hình miệng"
+      },
+      {
+        "selector": "span.legend-target:nth-of-type(1)",
+        "fontSizePx": 11.68,
+        "text": "● Đường xanh lục: Sóng âm mẫu chuẩn"
+      },
+      {
+        "selector": "span.legend-live:nth-of-type(2)",
+        "fontSizePx": 11.68,
+        "text": "● Đường xanh lam: Giọng nói trực tiếp của bạn"
+      },
+      {
+        "selector": "a#speechLinkDirectYoutube",
+        "fontSizePx": 11.68,
+        "text": "Mở YouTube"
+      },
+      {
+        "selector": "a#speechLinkExternalCourse",
+        "fontSizePx": 11.68,
+        "text": "Tài liệu"
+      },
+      {
+        "selector": "button#btnEditSpeechLessonLink",
+        "fontSizePx": 11.84,
+        "text": "Gắn Link Video / Khóa Học"
+      },
+      {
+        "selector": "span.doodle-mini-pill:nth-of-type(2)",
+        "fontSizePx": 11.84,
+        "text": "🎵 Cao độ mục tiêu:"
+      },
+      {
+        "selector": "strong#speechTargetPitchHz",
+        "fontSizePx": 11.84,
+        "text": "185 Hz"
+      },
+      {
+        "selector": "span#waveformMatchStatus",
+        "fontSizePx": 11.84,
+        "text": "Dải sóng mục tiêu"
+      },
+      {
+        "selector": "div.studio-card-sub",
+        "fontSizePx": 11.84,
+        "text": "Phân tích cao độ (Pitch), luồng hơi & độ chuẩ"
+      },
+      {
+        "selector": "div.speech-cue-head:nth-of-type(1)",
+        "fontSizePx": 11.84,
+        "text": "🌬️ Hơi thở"
+      }
+    ],
+    "bodyFontSizePx": 16,
+    "bodyBelow14": false,
+    "subtitlesBelow18": []
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\desktop-1280x800-current\\speech-tutor.png",
+  "desktopDiff": {
+    "baselinePath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\baselines\\desktop-1280x800\\speech-tutor.png",
+    "currentPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\desktop-1280x800-current\\speech-tutor.png",
+    "baselineFound": true,
+    "dimensionMismatch": false,
+    "width": 1280,
+    "height": 800,
+    "totalPixels": 1024000,
+    "diffPixels": 2778,
+    "diffPixelRatio": 0.00271,
+    "rawDiffPixels": 2778,
+    "rawDiffPixelRatio": 0.00271,
+    "maskedRegions": [
+      {
+        "label": "#appToast",
+        "x": 416,
+        "y": 68,
+        "width": 452,
+        "height": 62
+      }
+    ],
+    "channelThreshold": 16
+  }
+}

@@ -10,6 +10,61 @@ import {
   DEFAULT_QUALITY_THRESHOLDS
 } from './qualityGates.js';
 
+export interface SampleTop5Input {
+  trueLabel: number | string;
+  top5Correct?: boolean;
+  scores?: number[] | Float32Array;
+  topKLabels?: Array<number | string>;
+}
+
+export interface Gate1Top5Options {
+  samples?: SampleTop5Input[];
+  perClassTop5Correct?: number[];
+  k?: number;
+}
+
+function isSampleInTopK(
+  sample: SampleTop5Input,
+  trueIdx: number,
+  labels: string[],
+  k: number
+): boolean {
+  if (typeof sample.top5Correct === 'boolean') {
+    return sample.top5Correct;
+  }
+
+  const numClasses = labels.length;
+  const effectiveK = Math.max(1, Math.min(k, numClasses));
+
+  if (sample.scores && sample.scores.length === numClasses) {
+    const ranked = Array.from({ length: numClasses }, (_, idx) => {
+      const raw = sample.scores![idx];
+      return { idx, score: Number.isFinite(raw) ? raw : -Infinity };
+    });
+    ranked.sort((a, b) => (b.score !== a.score ? b.score - a.score : a.idx - b.idx));
+    for (let r = 0; r < effectiveK; r++) {
+      if (ranked[r].idx === trueIdx) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  if (Array.isArray(sample.topKLabels)) {
+    const trueLabelStr = labels[trueIdx];
+    const limit = Math.min(k, sample.topKLabels.length);
+    for (let r = 0; r < limit; r++) {
+      const candidate = sample.topKLabels[r];
+      if (candidate === trueIdx || candidate === trueLabelStr) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  return false;
+}
+
 export class QualityGate1 {
   private thresholds: QT;
   
@@ -48,13 +103,89 @@ export class QualityGate1 {
       signerMetadata
     };
   }
+
+  private _aggregateTop5(
+    confusionMatrix: number[][],
+    labels: string[],
+    top5Options?: Gate1Top5Options
+  ): { perClassTop5: number[]; overallTop5: number } {
+    const numClasses = labels.length;
+    const labelToIdx = new Map<string, number>();
+    for (let i = 0; i < numClasses; i++) {
+      labelToIdx.set(labels[i], i);
+    }
+
+    if (top5Options?.samples && top5Options.samples.length > 0) {
+      const k = Math.max(1, top5Options.k ?? 5);
+      const classCorrect = new Array<number>(numClasses).fill(0);
+      const classTotal = new Array<number>(numClasses).fill(0);
+      let totalCorrect = 0;
+      let totalCount = 0;
+
+      for (const sample of top5Options.samples) {
+        const trueIdx = typeof sample.trueLabel === 'number'
+          ? sample.trueLabel
+          : (labelToIdx.get(sample.trueLabel) ?? -1);
+        if (trueIdx < 0 || trueIdx >= numClasses) {
+          continue;
+        }
+        const hit = isSampleInTopK(sample, trueIdx, labels, k);
+        classTotal[trueIdx]++;
+        totalCount++;
+        if (hit) {
+          classCorrect[trueIdx]++;
+          totalCorrect++;
+        }
+      }
+
+      const perClassTop5 = Array.from({ length: numClasses }, (_, i) => {
+        if (classTotal[i] > 0) {
+          return classCorrect[i] / classTotal[i];
+        }
+        const support = confusionMatrix[i].reduce((sum, val) => sum + val, 0);
+        return support > 0 ? confusionMatrix[i][i] / support : 0;
+      });
+      const overallTop5 = totalCount > 0 ? totalCorrect / totalCount : 0;
+      return { perClassTop5, overallTop5 };
+    }
+
+    if (top5Options?.perClassTop5Correct && top5Options.perClassTop5Correct.length === numClasses) {
+      let totalCorrect = 0;
+      let totalSamples = 0;
+      const perClassTop5 = Array.from({ length: numClasses }, (_, i) => {
+        const support = confusionMatrix[i].reduce((sum, val) => sum + val, 0);
+        totalSamples += support;
+        const clamped = Math.max(0, Math.min(support, top5Options.perClassTop5Correct![i] || 0));
+        totalCorrect += clamped;
+        return support > 0 ? clamped / support : 0;
+      });
+      const overallTop5 = totalSamples > 0 ? totalCorrect / totalSamples : 0;
+      return { perClassTop5, overallTop5 };
+    }
+
+    // Without per-sample probability scores or explicit top-5 flags, a Top-1 confusion matrix
+    // does not contain rank-2..5 information; use exact conservative lower bound (top1).
+    let totalTop1Correct = 0;
+    let totalSamples = 0;
+    const perClassTop5 = Array.from({ length: numClasses }, (_, i) => {
+      const tp = confusionMatrix[i][i];
+      const support = confusionMatrix[i].reduce((sum, val) => sum + val, 0);
+      totalTop1Correct += tp;
+      totalSamples += support;
+      return support > 0 ? tp / support : 0;
+    });
+    const overallTop5 = totalSamples > 0 ? totalTop1Correct / totalSamples : 0;
+    return { perClassTop5, overallTop5 };
+  }
   
   computePerClassMetrics(
     confusionMatrix: number[][],
-    labels: string[]
+    labels: string[],
+    top5Options?: Gate1Top5Options
   ): PerClassMetrics[] {
     const numClasses = labels.length;
     const metrics: PerClassMetrics[] = [];
+    const { perClassTop5 } = this._aggregateTop5(confusionMatrix, labels, top5Options);
     
     for (let i = 0; i < numClasses; i++) {
       const tp = confusionMatrix[i][i];
@@ -66,11 +197,7 @@ export class QualityGate1 {
       const recall = tp + fn > 0 ? tp / (tp + fn) : 0;
       const f1 = precision + recall > 0 ? 2 * precision * recall / (precision + recall) : 0;
       const top1 = support > 0 ? tp / support : 0;
-      
-      const rowScores = confusionMatrix[i].map((val, idx) => ({label: labels[idx], score: val}));
-      rowScores.sort((a, b) => b.score - a.score);
-      const top5Correct = rowScores.slice(0, 5).reduce((sum, item) => sum + (item.label === labels[i] ? item.score : 0), 0);
-      const top5 = support > 0 ? top5Correct / support : 0;
+      const top5 = perClassTop5[i];
       
       const confusionWith = new Map<string, number>();
       for (let j = 0; j < numClasses; j++) {
@@ -87,23 +214,21 @@ export class QualityGate1 {
   evaluate(
     split: SignerIndependentSplit,
     confusionMatrix: number[][],
-    labels: string[]
+    labels: string[],
+    top5Options?: Gate1Top5Options
   ): QualityGate1Result {
-    const perClassMetrics = this.computePerClassMetrics(confusionMatrix, labels);
-    const balancedAccuracy = perClassMetrics.reduce((sum, m) => sum + m.recall, 0) / labels.length;
-    const macroF1 = perClassMetrics.reduce((sum, m) => sum + m.f1, 0) / labels.length;
+    const perClassMetrics = this.computePerClassMetrics(confusionMatrix, labels, top5Options);
+    const balancedAccuracy = labels.length > 0
+      ? perClassMetrics.reduce((sum, m) => sum + m.recall, 0) / labels.length
+      : 0;
+    const macroF1 = labels.length > 0
+      ? perClassMetrics.reduce((sum, m) => sum + m.f1, 0) / labels.length
+      : 0;
     
     const totalCorrect = confusionMatrix.reduce((sum, row, i) => sum + row[i], 0);
     const totalSamples = confusionMatrix.reduce((sum, row) => sum + row.reduce((s, v) => s + v, 0), 0);
     const top1Accuracy = totalSamples > 0 ? totalCorrect / totalSamples : 0;
-    
-    let top5Correct = 0;
-    for (let i = 0; i < labels.length; i++) {
-      const rowScores = confusionMatrix[i].map((val, idx) => ({label: labels[idx], score: val}));
-      rowScores.sort((a, b) => b.score - a.score);
-      top5Correct += rowScores.slice(0, 5).reduce((sum, item) => sum + (item.label === labels[i] ? item.score : 0), 0);
-    }
-    const top5Accuracy = totalSamples > 0 ? top5Correct / totalSamples : 0;
+    const { overallTop5: top5Accuracy } = this._aggregateTop5(confusionMatrix, labels, top5Options);
     
     const warnings: string[] = [];
     // Split phai thuc su "signer-independent": khong signer nao xuat hien o ca 2 tap
@@ -137,6 +262,7 @@ export class QualityGate1 {
     }
     
     for (const m of perClassMetrics) {
+      if (m.support <= 0) continue;
       for (const [confusedLabel, count] of m.confusionWith) {
         const rate = count / m.support;
         if (rate > this.thresholds.maxConfusionPairRate) {

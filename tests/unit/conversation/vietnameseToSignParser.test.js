@@ -162,4 +162,39 @@ describe('VSL-to-Text Grammar FST Parser (Ý tưởng 16)', () => {
     expect(res.tokens).toContain('khiem_thinh');
     expect(res.tokens).toContain('binh_tinh');
   });
+
+  it('không bỏ sót từ đơn hoặc từ lạ sau khi khớp cụm từ (VD: Tôi đói bụng muốn ăn)', () => {
+    const res = parseVietnameseToSignGloss('Tôi đói bụng muốn ăn');
+    expect(res.tokens).toEqual(['toi', 'doi_bung', 'muon', 'an']);
+    expect(res.isSequence).toBe(true);
+
+    const resUnknown = parseVietnameseToSignGloss('Tôi muốn ăn bún');
+    expect(resUnknown.tokens).toEqual(['toi', 'muon', 'an', 'letter_b', 'letter_u', 'letter_n']);
+  });
+
+  it('gắn nmmTag chính xác cho câu hỏi, câu phủ định và câu khẳng định', () => {
+    const q = parseVietnameseToSignGloss('Bạn khỏe không?');
+    expect(q.nmmTag).toBe('question');
+
+    const neg = parseVietnameseToSignGloss('Tôi không ăn');
+    expect(neg.tokens).toEqual(['toi', 'khong_dong_y', 'an']);
+    expect(neg.nmmTag).toBe('negation');
+
+    const aff = parseVietnameseToSignGloss('Tôi đồng ý cảm ơn');
+    expect(aff.nmmTag).toBe('affirmation');
+  });
+
+  it('nhận diện đầy đủ từ vựng mở rộng từ corpus 33 video VSL và gắn NMM chuẩn', () => {
+    const res = parseVietnameseToSignGloss('Mùa đông ở đối diện tôi thèm ăn và muốn làm quen giao tiếp');
+    expect(res.tokens).toContain('mua_dong');
+    expect(res.tokens).toContain('doi_dien');
+    expect(res.tokens).toContain('them');
+    expect(res.tokens).toContain('lam_quen');
+    expect(res.tokens).toContain('giao_tiep');
+
+    const q = parseVietnameseToSignGloss('Bạn hiểu không và thích không');
+    expect(q.tokens).toContain('hieu_khong');
+    expect(q.tokens).toContain('thich_khong');
+    expect(q.nmmTag).toBe('question');
+  });
 });

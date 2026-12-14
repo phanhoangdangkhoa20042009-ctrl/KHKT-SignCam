@@ -1,0 +1,128 @@
+{
+  "pageSlug": "hearing",
+  "pagePath": "/app/tro-thinh",
+  "pageLabel": "hearing",
+  "viewportId": "1280x800",
+  "width": 1280,
+  "height": 800,
+  "isMobile": false,
+  "overflow": {
+    "hasOverflow": false,
+    "scrollWidth": 1280,
+    "innerWidth": 1280,
+    "overflowPx": 0,
+    "bodyScrollWidth": 1280,
+    "offenders": []
+  },
+  "overlap": {
+    "count": 0,
+    "items": [],
+    "overlayIntendedElements": []
+  },
+  "occluded": {
+    "count": 0,
+    "items": []
+  },
+  "smallTouch": {
+    "applicable": false,
+    "count": 0,
+    "items": [],
+    "blindPrimaryUnder56": [],
+    "tightSpacingCount": 0,
+    "tightSpacingSamples": []
+  },
+  "smallFont": {
+    "count": 13,
+    "items": [
+      {
+        "selector": "#sidebarNav > div.nav-group-header:nth-of-type(1)",
+        "fontSizePx": 10.4,
+        "text": "DỊCH & AVATAR"
+      },
+      {
+        "selector": "#sidebarNav > div.nav-group-header:nth-of-type(2)",
+        "fontSizePx": 10.4,
+        "text": "HỌC & LUYỆN"
+      },
+      {
+        "selector": "#sidebarNav > div.nav-group-header:nth-of-type(3)",
+        "fontSizePx": 10.4,
+        "text": "TRỢ NĂNG"
+      },
+      {
+        "selector": "#sidebarNav > div.nav-group-header:nth-of-type(4)",
+        "fontSizePx": 10.4,
+        "text": "HỆ THỐNG"
+      },
+      {
+        "selector": "span.dsp-gain-needle:nth-of-type(1)",
+        "fontSizePx": 10.4,
+        "text": "LEVEL"
+      },
+      {
+        "selector": "span.dsp-chip-active",
+        "fontSizePx": 10.4,
+        "text": "✓ HOẠT ĐỘNG"
+      },
+      {
+        "selector": "div.dsp-tech-spec:nth-of-type(2)",
+        "fontSizePx": 11.2,
+        "text": "Ngưỡng ngắt: -42dBFS · Đáp ứng: 15ms"
+      },
+      {
+        "selector": "span.nav-subtext:nth-of-type(2)",
+        "fontSizePx": 11.52,
+        "text": "Ký Hiệu ↔ Giọng Nói"
+      },
+      {
+        "selector": "div.washi-tape.washi-tape-orange.dsp-tape-label:nth-of-type(1)",
+        "fontSizePx": 11.52,
+        "text": "PHÒNG THÍ NGHIỆM ÂM HỌC ANALOG DSP"
+      },
+      {
+        "selector": "span:nth-of-type(2)",
+        "fontSizePx": 11.52,
+        "text": "DSP SẴN SÀNG"
+      },
+      {
+        "selector": "span:nth-of-type(1)",
+        "fontSizePx": 11.52,
+        "text": "1.0x (Êm dịu)"
+      },
+      {
+        "selector": "span:nth-of-type(3)",
+        "fontSizePx": 11.52,
+        "text": "3.0x (Tăng cường)"
+      },
+      {
+        "selector": "span:nth-of-type(4)",
+        "fontSizePx": 11.52,
+        "text": "4.0x (Tối đa)"
+      }
+    ],
+    "bodyFontSizePx": 16,
+    "bodyBelow14": false,
+    "subtitlesBelow18": [
+      {
+        "selector": "div.brand-subtitle:nth-of-type(2)",
+        "fontSizePx": 14.72,
+        "text": "Trợ Lý Ký Hiệu AI"
+      },
+      {
+        "selector": "div#pageSubtitle",
+        "fontSizePx": 17.6,
+        "text": "Người nghe kém kết nối tai nghe Bluetooth: Lọc tiế"
+      },
+      {
+        "selector": "div.dsp-console-subtitle",
+        "fontSizePx": 13.6,
+        "text": "Lọc tạp âm môi trường và khuếch đại dải tần giọng "
+      }
+    ]
+  },
+  "consoleErrors": [
+    "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ],
+  "pageErrors": [],
+  "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\baselines\\desktop-1280x800\\hearing.png"
+}

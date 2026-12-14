@@ -1,5 +1,13 @@
+import fs from 'fs';
+import path from 'path';
 import { describe, it, expect } from 'vitest';
-import { VslCurriculumMaster, VSL_THEMES, VSL_MASTER_DICTIONARY } from '@/data/curriculum/vslCurriculumMaster.js';
+import {
+  VslCurriculumMaster,
+  VSL_THEMES,
+  VSL_MASTER_DICTIONARY,
+  CURATED_VSL_CORE_VIDEOS
+} from '@/data/curriculum/vslCurriculumMaster.js';
+import { DEFAULT_CURRICULUM } from '@/data/signCurriculum.js';
 
 describe('VSL Master Curriculum - Giáo trình Ngôn ngữ ký hiệu thực hành (PGS.TS Trần Thị Thiệp)', () => {
   it('cung cấp đầy đủ 10 chủ đề chuẩn theo giáo trình thực hành', () => {
@@ -34,5 +42,56 @@ describe('VSL Master Curriculum - Giáo trình Ngôn ngữ ký hiệu thực hà
     expect(stats.totalThemes).toBe(10);
     expect(stats.totalVocabulary).toBeGreaterThanOrEqual(40);
     expect(stats.standardSource).toContain('Trần Thị Thiệp');
+    expect(stats.corpusTopics).toBe(15);
+    expect(stats.corpusLessons).toBeGreaterThanOrEqual(100);
+    expect(stats.corpusVideos).toBe(33);
+  });
+
+  it('tích hợp đầy đủ 15 chủ đề chuẩn hóa từ 33 video VSL và hỗ trợ tìm kiếm không dấu', () => {
+    const corpusTopics = VslCurriculumMaster.getCorpusTopics();
+    expect(corpusTopics).toHaveLength(15);
+    expect(corpusTopics.every(t => t.lessonCount > 0)).toBe(true);
+
+    const sunMatches = VslCurriculumMaster.search('mat troi');
+    expect(sunMatches.some(item => item.glossVi === 'Mặt trời')).toBe(true);
+
+    const theme8WithCorpus = VslCurriculumMaster.getLessonsByTheme('theme_8_animals_plants', { includeCorpus: true });
+    expect(theme8WithCorpus.length).toBeGreaterThanOrEqual(15);
+  });
+
+  it('dong bo day du 7 bai core truoc day thieu video tu curated_lesson_videos.json, 0 ID chet 5m3lX_T6Bbg', () => {
+    const manifest = JSON.parse(
+      fs.readFileSync(path.resolve(process.cwd(), 'data/processed/curated_lesson_videos.json'), 'utf8')
+    );
+    const syncedIds = [
+      'lesson_giup_do',
+      'lesson_xin_loi',
+      'lesson_giup_toi',
+      'lesson_cuu_toi',
+      'lesson_can_bac_si',
+      'lesson_uong_thuoc',
+      'lesson_hen_gap_lai'
+    ];
+
+    for (const id of syncedIds) {
+      const meta = CURATED_VSL_CORE_VIDEOS[id];
+      const expected = manifest.vslCoreLessons[id];
+      expect(meta, `${id} missing from CURATED_VSL_CORE_VIDEOS`).toBeDefined();
+      expect(expected, `${id} missing from curated_lesson_videos.json`).toBeDefined();
+      expect(meta.youtubeId).toBe(expected.youtubeId);
+      expect(meta.youtubeId).not.toBe('5m3lX_T6Bbg');
+      expect(meta.videoStatus).toBe('KHOP_NOI_DUNG');
+      expect(meta.youtubeUrl).toContain(expected.youtubeId);
+      expect(meta.youtubeUrl).not.toContain('5m3lX_T6Bbg');
+    }
+
+    const unified = VslCurriculumMaster.getUnifiedCurriculum(DEFAULT_CURRICULUM);
+    const coreUnified = unified.filter(l => l.topicId === 'core');
+    expect(coreUnified).toHaveLength(24);
+    expect(coreUnified.every(l => l.videoStatus === 'KHOP_NOI_DUNG' && Boolean(l.youtubeUrl))).toBe(true);
+
+    // Fix #33/#43: Bai 1 Xin chao dung video chao hoi/gioi thieu ban than YSPRe4TeTxw (khong dung thumbnail "Xin loi / Sorry")
+    expect(CURATED_VSL_CORE_VIDEOS.lesson_chao.youtubeId).toBe('YSPRe4TeTxw');
+    expect(CURATED_VSL_CORE_VIDEOS.lesson_chao.videoStatus).toBe('KHOP_NOI_DUNG');
   });
 });

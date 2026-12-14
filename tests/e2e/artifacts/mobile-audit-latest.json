@@ -1,0 +1,3972 @@
+{
+  "generatedAt": "2026-12-14T07:20:31.967Z",
+  "reportOnly": false,
+  "totalCells": 63,
+  "summary": {
+    "overflowCells": 0,
+    "zoomedOutCells": 0,
+    "overlapTotal": 0,
+    "bottomClearanceTotal": 0,
+    "occludedTotal": 0,
+    "smallTouchTotal": 0,
+    "blindSmallPrimaryTotal": 0,
+    "smallFontMobileTotal": 0,
+    "subtitlesBelow18Total": 0,
+    "maxDesktopDiffRatio": 0.00346,
+    "desktopDiffExceeding1Pct": 0,
+    "consoleErrorTotal": 8,
+    "pageErrorTotal": 0
+  },
+  "cells": [
+    {
+      "pageSlug": "landing",
+      "pagePath": "/",
+      "pageLabel": "Landing (/)",
+      "viewportId": "360x640",
+      "width": 360,
+      "height": 640,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 360,
+        "scrollWidth": 360,
+        "innerWidth": 360,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 360,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 1,
+        "tightSpacingSamples": [
+          {
+            "selectorA": "a.nav-brand",
+            "selectorB": "button#mobileMenuBtn",
+            "gapPx": 0,
+            "axis": "horizontal"
+          }
+        ]
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 16,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\mobile-latest\\360x640\\landing.png"
+    },
+    {
+      "pageSlug": "landing",
+      "pagePath": "/",
+      "pageLabel": "Landing (/)",
+      "viewportId": "375x667",
+      "width": 375,
+      "height": 667,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 375,
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 375,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 1,
+        "tightSpacingSamples": [
+          {
+            "selectorA": "a.nav-brand",
+            "selectorB": "button#mobileMenuBtn",
+            "gapPx": 7,
+            "axis": "horizontal"
+          }
+        ]
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 16,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "pageSlug": "landing",
+      "pagePath": "/",
+      "pageLabel": "Landing (/)",
+      "viewportId": "390x844",
+      "width": 390,
+      "height": 844,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 390,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 16,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "pageSlug": "landing",
+      "pagePath": "/",
+      "pageLabel": "Landing (/)",
+      "viewportId": "412x915",
+      "width": 412,
+      "height": 915,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 412,
+        "scrollWidth": 412,
+        "innerWidth": 412,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 412,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 16,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "pageSlug": "landing",
+      "pagePath": "/",
+      "pageLabel": "Landing (/)",
+      "viewportId": "667x375",
+      "width": 667,
+      "height": 375,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 667,
+        "scrollWidth": 667,
+        "innerWidth": 667,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 667,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 16,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\mobile-latest\\667x375\\landing.png"
+    },
+    {
+      "pageSlug": "landing",
+      "pagePath": "/",
+      "pageLabel": "Landing (/)",
+      "viewportId": "768x1024",
+      "width": 768,
+      "height": 1024,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 768,
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 768,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 16,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "pageSlug": "landing",
+      "pagePath": "/",
+      "pageLabel": "Landing (/)",
+      "viewportId": "1280x800",
+      "width": 1280,
+      "height": 800,
+      "isMobile": false,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 1280,
+        "scrollWidth": 1280,
+        "innerWidth": 1280,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 1280,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": false,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 3,
+        "items": [
+          {
+            "selector": "div.nav-brand-sub:nth-of-type(2)",
+            "fontSizePx": 11.2,
+            "text": "DỰ ÁN KHOA HỌC KỸ THUẬT (KHKT)"
+          },
+          {
+            "selector": "div.meter-tag:nth-of-type(1)",
+            "fontSizePx": 11.52,
+            "text": "Tốc Độ Suy Luận"
+          },
+          {
+            "selector": "#hwImgWrap > div.hw-img-hint",
+            "fontSizePx": 11.52,
+            "text": "Chạm phóng to"
+          }
+        ],
+        "bodyFontSizePx": 16,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\desktop-1280x800-current\\landing.png",
+      "desktopDiff": {
+        "baselinePath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\baselines\\desktop-1280x800\\landing.png",
+        "currentPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\desktop-1280x800-current\\landing.png",
+        "baselineFound": true,
+        "dimensionMismatch": false,
+        "width": 1280,
+        "height": 800,
+        "totalPixels": 1024000,
+        "diffPixels": 0,
+        "diffPixelRatio": 0,
+        "rawDiffPixels": 0,
+        "rawDiffPixelRatio": 0,
+        "maskedRegions": [],
+        "channelThreshold": 16
+      }
+    },
+    {
+      "pageSlug": "pov-speak",
+      "pagePath": "/app/dich-pov",
+      "pageLabel": "pov-speak",
+      "viewportId": "360x640",
+      "width": 360,
+      "height": 640,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 360,
+        "scrollWidth": 360,
+        "innerWidth": 360,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 360,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\mobile-latest\\360x640\\pov-speak.png"
+    },
+    {
+      "pageSlug": "pov-speak",
+      "pagePath": "/app/dich-pov",
+      "pageLabel": "pov-speak",
+      "viewportId": "375x667",
+      "width": 375,
+      "height": 667,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 375,
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 375,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "pageSlug": "pov-speak",
+      "pagePath": "/app/dich-pov",
+      "pageLabel": "pov-speak",
+      "viewportId": "390x844",
+      "width": 390,
+      "height": 844,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 390,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "pageSlug": "pov-speak",
+      "pagePath": "/app/dich-pov",
+      "pageLabel": "pov-speak",
+      "viewportId": "412x915",
+      "width": 412,
+      "height": 915,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 412,
+        "scrollWidth": 412,
+        "innerWidth": 412,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 412,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "pageSlug": "pov-speak",
+      "pagePath": "/app/dich-pov",
+      "pageLabel": "pov-speak",
+      "viewportId": "667x375",
+      "width": 667,
+      "height": 375,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 667,
+        "scrollWidth": 667,
+        "innerWidth": 667,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 667,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\mobile-latest\\667x375\\pov-speak.png"
+    },
+    {
+      "pageSlug": "pov-speak",
+      "pagePath": "/app/dich-pov",
+      "pageLabel": "pov-speak",
+      "viewportId": "768x1024",
+      "width": 768,
+      "height": 1024,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 768,
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 768,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "pageSlug": "pov-speak",
+      "pagePath": "/app/dich-pov",
+      "pageLabel": "pov-speak",
+      "viewportId": "1280x800",
+      "width": 1280,
+      "height": 800,
+      "isMobile": false,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 1280,
+        "scrollWidth": 1280,
+        "innerWidth": 1280,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 1280,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": false,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 11,
+        "items": [
+          {
+            "selector": "#sidebarNav > div.nav-group-header:nth-of-type(1)",
+            "fontSizePx": 10.4,
+            "text": "DỊCH & AVATAR"
+          },
+          {
+            "selector": "#sidebarNav > div.nav-group-header:nth-of-type(2)",
+            "fontSizePx": 10.4,
+            "text": "HỌC & LUYỆN"
+          },
+          {
+            "selector": "#sidebarNav > div.nav-group-header:nth-of-type(3)",
+            "fontSizePx": 10.4,
+            "text": "TRỢ NĂNG"
+          },
+          {
+            "selector": "#sidebarNav > div.nav-group-header:nth-of-type(4)",
+            "fontSizePx": 10.4,
+            "text": "HỆ THỐNG"
+          },
+          {
+            "selector": "span#sentenceUrgencyBadge",
+            "fontSizePx": 10.88,
+            "text": "TỰ NHIÊN"
+          },
+          {
+            "selector": "span#quickSpeakerVolBadge",
+            "fontSizePx": 11,
+            "text": "85%"
+          },
+          {
+            "selector": "span.nav-subtext:nth-of-type(2)",
+            "fontSizePx": 11.52,
+            "text": "Ký Hiệu ↔ Giọng Nói"
+          },
+          {
+            "selector": "span#cameraSourceLabel",
+            "fontSizePx": 11.52,
+            "text": "POV · Phát Loa"
+          },
+          {
+            "selector": "span#activeHandLabel",
+            "fontSizePx": 11.52,
+            "text": "Tay phải · Chủ đạo"
+          },
+          {
+            "selector": "span#transStatusTag",
+            "fontSizePx": 11.52,
+            "text": "ĐANG DỊCH TRỰC TIẾP"
+          },
+          {
+            "selector": "span:nth-of-type(1)",
+            "fontSizePx": 11.52,
+            "text": "Hội thoại tự nhiên (AI NLP)"
+          }
+        ],
+        "bodyFontSizePx": 16,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\desktop-1280x800-current\\pov-speak.png",
+      "desktopDiff": {
+        "baselinePath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\baselines\\desktop-1280x800\\pov-speak.png",
+        "currentPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\desktop-1280x800-current\\pov-speak.png",
+        "baselineFound": true,
+        "dimensionMismatch": false,
+        "width": 1280,
+        "height": 800,
+        "totalPixels": 1024000,
+        "diffPixels": 95,
+        "diffPixelRatio": 0.00009,
+        "rawDiffPixels": 95,
+        "rawDiffPixelRatio": 0.00009,
+        "maskedRegions": [
+          {
+            "label": "#appToast",
+            "x": 416,
+            "y": 68,
+            "width": 452,
+            "height": 62
+          }
+        ],
+        "channelThreshold": 16
+      }
+    },
+    {
+      "pageSlug": "pov-avatar",
+      "pagePath": "/app/robot-avatar",
+      "pageLabel": "pov-avatar",
+      "viewportId": "360x640",
+      "width": 360,
+      "height": 640,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 360,
+        "scrollWidth": 360,
+        "innerWidth": 360,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 360,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\mobile-latest\\360x640\\pov-avatar.png"
+    },
+    {
+      "pageSlug": "pov-avatar",
+      "pagePath": "/app/robot-avatar",
+      "pageLabel": "pov-avatar",
+      "viewportId": "375x667",
+      "width": 375,
+      "height": 667,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 375,
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 375,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "pageSlug": "pov-avatar",
+      "pagePath": "/app/robot-avatar",
+      "pageLabel": "pov-avatar",
+      "viewportId": "390x844",
+      "width": 390,
+      "height": 844,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 390,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "pageSlug": "pov-avatar",
+      "pagePath": "/app/robot-avatar",
+      "pageLabel": "pov-avatar",
+      "viewportId": "412x915",
+      "width": 412,
+      "height": 915,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 412,
+        "scrollWidth": 412,
+        "innerWidth": 412,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 412,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "pageSlug": "pov-avatar",
+      "pagePath": "/app/robot-avatar",
+      "pageLabel": "pov-avatar",
+      "viewportId": "667x375",
+      "width": 667,
+      "height": 375,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 667,
+        "scrollWidth": 667,
+        "innerWidth": 667,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 667,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\mobile-latest\\667x375\\pov-avatar.png"
+    },
+    {
+      "pageSlug": "pov-avatar",
+      "pagePath": "/app/robot-avatar",
+      "pageLabel": "pov-avatar",
+      "viewportId": "768x1024",
+      "width": 768,
+      "height": 1024,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 768,
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 768,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "pageSlug": "pov-avatar",
+      "pagePath": "/app/robot-avatar",
+      "pageLabel": "pov-avatar",
+      "viewportId": "1280x800",
+      "width": 1280,
+      "height": 800,
+      "isMobile": false,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 1280,
+        "scrollWidth": 1280,
+        "innerWidth": 1280,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 1280,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": false,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 5,
+        "items": [
+          {
+            "selector": "#sidebarNav > div.nav-group-header:nth-of-type(1)",
+            "fontSizePx": 10.4,
+            "text": "DỊCH & AVATAR"
+          },
+          {
+            "selector": "#sidebarNav > div.nav-group-header:nth-of-type(2)",
+            "fontSizePx": 10.4,
+            "text": "HỌC & LUYỆN"
+          },
+          {
+            "selector": "#sidebarNav > div.nav-group-header:nth-of-type(3)",
+            "fontSizePx": 10.4,
+            "text": "TRỢ NĂNG"
+          },
+          {
+            "selector": "#sidebarNav > div.nav-group-header:nth-of-type(4)",
+            "fontSizePx": 10.4,
+            "text": "HỆ THỐNG"
+          },
+          {
+            "selector": "span.nav-subtext:nth-of-type(2)",
+            "fontSizePx": 11.52,
+            "text": "Ký Hiệu ↔ Giọng Nói"
+          }
+        ],
+        "bodyFontSizePx": 16,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\desktop-1280x800-current\\pov-avatar.png",
+      "desktopDiff": {
+        "baselinePath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\baselines\\desktop-1280x800\\pov-avatar.png",
+        "currentPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\desktop-1280x800-current\\pov-avatar.png",
+        "baselineFound": true,
+        "dimensionMismatch": false,
+        "width": 1280,
+        "height": 800,
+        "totalPixels": 1024000,
+        "diffPixels": 44,
+        "diffPixelRatio": 0.00004,
+        "rawDiffPixels": 5834,
+        "rawDiffPixelRatio": 0.0057,
+        "maskedRegions": [
+          {
+            "label": "#heroAvatarCanvas",
+            "x": 298,
+            "y": 214,
+            "width": 934,
+            "height": 496
+          },
+          {
+            "label": "#appToast",
+            "x": 416,
+            "y": 68,
+            "width": 452,
+            "height": 62
+          }
+        ],
+        "channelThreshold": 16
+      }
+    },
+    {
+      "pageSlug": "observer",
+      "pagePath": "/app/quan-sat-doi-dien",
+      "pageLabel": "observer",
+      "viewportId": "360x640",
+      "width": 360,
+      "height": 640,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 360,
+        "scrollWidth": 360,
+        "innerWidth": 360,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 360,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\mobile-latest\\360x640\\observer.png"
+    },
+    {
+      "pageSlug": "observer",
+      "pagePath": "/app/quan-sat-doi-dien",
+      "pageLabel": "observer",
+      "viewportId": "375x667",
+      "width": 375,
+      "height": 667,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 375,
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 375,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "pageSlug": "observer",
+      "pagePath": "/app/quan-sat-doi-dien",
+      "pageLabel": "observer",
+      "viewportId": "390x844",
+      "width": 390,
+      "height": 844,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 390,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "pageSlug": "observer",
+      "pagePath": "/app/quan-sat-doi-dien",
+      "pageLabel": "observer",
+      "viewportId": "412x915",
+      "width": 412,
+      "height": 915,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 412,
+        "scrollWidth": 412,
+        "innerWidth": 412,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 412,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "pageSlug": "observer",
+      "pagePath": "/app/quan-sat-doi-dien",
+      "pageLabel": "observer",
+      "viewportId": "667x375",
+      "width": 667,
+      "height": 375,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 667,
+        "scrollWidth": 667,
+        "innerWidth": 667,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 667,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\mobile-latest\\667x375\\observer.png"
+    },
+    {
+      "pageSlug": "observer",
+      "pagePath": "/app/quan-sat-doi-dien",
+      "pageLabel": "observer",
+      "viewportId": "768x1024",
+      "width": 768,
+      "height": 1024,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 768,
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 768,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "pageSlug": "observer",
+      "pagePath": "/app/quan-sat-doi-dien",
+      "pageLabel": "observer",
+      "viewportId": "1280x800",
+      "width": 1280,
+      "height": 800,
+      "isMobile": false,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 1280,
+        "scrollWidth": 1280,
+        "innerWidth": 1280,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 1280,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": false,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 11,
+        "items": [
+          {
+            "selector": "#sidebarNav > div.nav-group-header:nth-of-type(1)",
+            "fontSizePx": 10.4,
+            "text": "DỊCH & AVATAR"
+          },
+          {
+            "selector": "#sidebarNav > div.nav-group-header:nth-of-type(2)",
+            "fontSizePx": 10.4,
+            "text": "HỌC & LUYỆN"
+          },
+          {
+            "selector": "#sidebarNav > div.nav-group-header:nth-of-type(3)",
+            "fontSizePx": 10.4,
+            "text": "TRỢ NĂNG"
+          },
+          {
+            "selector": "#sidebarNav > div.nav-group-header:nth-of-type(4)",
+            "fontSizePx": 10.4,
+            "text": "HỆ THỐNG"
+          },
+          {
+            "selector": "span#sentenceUrgencyBadge",
+            "fontSizePx": 10.88,
+            "text": "TỰ NHIÊN"
+          },
+          {
+            "selector": "span#quickSpeakerVolBadge",
+            "fontSizePx": 11,
+            "text": "85%"
+          },
+          {
+            "selector": "span.nav-subtext:nth-of-type(2)",
+            "fontSizePx": 11.52,
+            "text": "Ký Hiệu ↔ Giọng Nói"
+          },
+          {
+            "selector": "span#cameraSourceLabel",
+            "fontSizePx": 11.52,
+            "text": "Quan Sát Đối Diện"
+          },
+          {
+            "selector": "span#activeHandLabel",
+            "fontSizePx": 11.52,
+            "text": "Tay phải · Chủ đạo"
+          },
+          {
+            "selector": "span#transStatusTag",
+            "fontSizePx": 11.52,
+            "text": "ĐANG DỊCH TRỰC TIẾP"
+          },
+          {
+            "selector": "span:nth-of-type(1)",
+            "fontSizePx": 11.52,
+            "text": "Hội thoại tự nhiên (AI NLP)"
+          }
+        ],
+        "bodyFontSizePx": 16,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\desktop-1280x800-current\\observer.png",
+      "desktopDiff": {
+        "baselinePath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\baselines\\desktop-1280x800\\observer.png",
+        "currentPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\desktop-1280x800-current\\observer.png",
+        "baselineFound": true,
+        "dimensionMismatch": false,
+        "width": 1280,
+        "height": 800,
+        "totalPixels": 1024000,
+        "diffPixels": 3175,
+        "diffPixelRatio": 0.0031,
+        "rawDiffPixels": 3175,
+        "rawDiffPixelRatio": 0.0031,
+        "maskedRegions": [
+          {
+            "label": "#appToast",
+            "x": 416,
+            "y": 68,
+            "width": 452,
+            "height": 62
+          }
+        ],
+        "channelThreshold": 16
+      }
+    },
+    {
+      "pageSlug": "learn",
+      "pagePath": "/app/hoc-ky-hieu",
+      "pageLabel": "learn",
+      "viewportId": "360x640",
+      "width": 360,
+      "height": 640,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 360,
+        "scrollWidth": 360,
+        "innerWidth": 360,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 360,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\mobile-latest\\360x640\\learn.png"
+    },
+    {
+      "pageSlug": "learn",
+      "pagePath": "/app/hoc-ky-hieu",
+      "pageLabel": "learn",
+      "viewportId": "375x667",
+      "width": 375,
+      "height": 667,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 375,
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 375,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [
+        "Permissions policy violation: compute-pressure is not allowed in this document."
+      ],
+      "pageErrors": []
+    },
+    {
+      "pageSlug": "learn",
+      "pagePath": "/app/hoc-ky-hieu",
+      "pageLabel": "learn",
+      "viewportId": "390x844",
+      "width": 390,
+      "height": 844,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 390,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "pageSlug": "learn",
+      "pagePath": "/app/hoc-ky-hieu",
+      "pageLabel": "learn",
+      "viewportId": "412x915",
+      "width": 412,
+      "height": 915,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 412,
+        "scrollWidth": 412,
+        "innerWidth": 412,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 412,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "pageSlug": "learn",
+      "pagePath": "/app/hoc-ky-hieu",
+      "pageLabel": "learn",
+      "viewportId": "667x375",
+      "width": 667,
+      "height": 375,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 667,
+        "scrollWidth": 667,
+        "innerWidth": 667,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 667,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\mobile-latest\\667x375\\learn.png"
+    },
+    {
+      "pageSlug": "learn",
+      "pagePath": "/app/hoc-ky-hieu",
+      "pageLabel": "learn",
+      "viewportId": "768x1024",
+      "width": 768,
+      "height": 1024,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 768,
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 768,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "pageSlug": "learn",
+      "pagePath": "/app/hoc-ky-hieu",
+      "pageLabel": "learn",
+      "viewportId": "1280x800",
+      "width": 1280,
+      "height": 800,
+      "isMobile": false,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 1280,
+        "scrollWidth": 1280,
+        "innerWidth": 1280,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 1280,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": false,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 26,
+        "items": [
+          {
+            "selector": "#sidebarNav > div.nav-group-header:nth-of-type(1)",
+            "fontSizePx": 10.4,
+            "text": "DỊCH & AVATAR"
+          },
+          {
+            "selector": "#sidebarNav > div.nav-group-header:nth-of-type(2)",
+            "fontSizePx": 10.4,
+            "text": "HỌC & LUYỆN"
+          },
+          {
+            "selector": "#sidebarNav > div.nav-group-header:nth-of-type(3)",
+            "fontSizePx": 10.4,
+            "text": "TRỢ NĂNG"
+          },
+          {
+            "selector": "#sidebarNav > div.nav-group-header:nth-of-type(4)",
+            "fontSizePx": 10.4,
+            "text": "HỆ THỐNG"
+          },
+          {
+            "selector": "span#tutorPoseBadge",
+            "fontSizePx": 10.88,
+            "text": "Xin chào · Cơ bản"
+          },
+          {
+            "selector": "span.tutor-step-badge:nth-of-type(1)",
+            "fontSizePx": 11.2,
+            "text": "Bước 1"
+          },
+          {
+            "selector": "span.nav-subtext:nth-of-type(2)",
+            "fontSizePx": 11.52,
+            "text": "Ký Hiệu ↔ Giọng Nói"
+          },
+          {
+            "selector": "div.micro-step-desc:nth-of-type(2)",
+            "fontSizePx": 11.52,
+            "text": "Xem Robot Avatar thực hiện chậm 0.5x để ghi n"
+          },
+          {
+            "selector": "span#tutorWebcamStatus",
+            "fontSizePx": 11.52,
+            "text": "Đang Chấm Điểm"
+          },
+          {
+            "selector": "div.score-tray-label:nth-of-type(1)",
+            "fontSizePx": 11.52,
+            "text": "Điểm Khớp Cử Chỉ Của Bạn"
+          },
+          {
+            "selector": "a#linkDirectYoutube",
+            "fontSizePx": 11.68,
+            "text": "Mở YouTube"
+          },
+          {
+            "selector": "a#linkExternalCourse",
+            "fontSizePx": 11.68,
+            "text": "Khóa học"
+          },
+          {
+            "selector": "button#btnEditLessonLink",
+            "fontSizePx": 11.84,
+            "text": "Gắn Link Video / Khóa Học"
+          },
+          {
+            "selector": "#curriculumTopicTabs > button.phrase-chip-btn.tutor-topic-pill.active[role=\"tab\"]:nth-of-type(1)",
+            "fontSizePx": 11.84,
+            "text": "Tất cả (163)"
+          },
+          {
+            "selector": "#curriculumTopicTabs > button.phrase-chip-btn.tutor-topic-pill[role=\"tab\"]:nth-of-type(2)",
+            "fontSizePx": 11.84,
+            "text": "Cơ bản chuẩn (24)"
+          },
+          {
+            "selector": "#curriculumTopicTabs > button.phrase-chip-btn.tutor-topic-pill[role=\"tab\"]:nth-of-type(3)",
+            "fontSizePx": 11.84,
+            "text": "Ăn uống & Món ăn Việt (17)"
+          },
+          {
+            "selector": "#curriculumTopicTabs > button.phrase-chip-btn.tutor-topic-pill[role=\"tab\"]:nth-of-type(4)",
+            "fontSizePx": 11.84,
+            "text": "Ăn vặt (6)"
+          },
+          {
+            "selector": "#curriculumTopicTabs > button.phrase-chip-btn.tutor-topic-pill[role=\"tab\"]:nth-of-type(5)",
+            "fontSizePx": 11.84,
+            "text": "Gia vị nấu ăn (6)"
+          },
+          {
+            "selector": "#curriculumTopicTabs > button.phrase-chip-btn.tutor-topic-pill[role=\"tab\"]:nth-of-type(6)",
+            "fontSizePx": 11.84,
+            "text": "Câu hỏi thường gặp (14)"
+          },
+          {
+            "selector": "#curriculumTopicTabs > button.phrase-chip-btn.tutor-topic-pill[role=\"tab\"]:nth-of-type(7)",
+            "fontSizePx": 11.84,
+            "text": "Gia đình - Họ hàng (12)"
+          },
+          {
+            "selector": "div.studio-card-sub:nth-of-type(2)",
+            "fontSizePx": 11.84,
+            "text": "Thực hiện ký hiệu trước webcam để AI chấm điể"
+          },
+          {
+            "selector": "span.doodle-mini-pill:nth-of-type(1)",
+            "fontSizePx": 11.84,
+            "text": "Điểm:"
+          },
+          {
+            "selector": "strong#quizScoreVal",
+            "fontSizePx": 11.84,
+            "text": "0"
+          },
+          {
+            "selector": "span.doodle-mini-pill:nth-of-type(2)",
+            "fontSizePx": 11.84,
+            "text": "Chuỗi:"
+          },
+          {
+            "selector": "strong#quizStreakVal",
+            "fontSizePx": 11.84,
+            "text": "0 🔥"
+          },
+          {
+            "selector": "span#quizProgressRatio",
+            "fontSizePx": 11.84,
+            "text": "Câu 1/5"
+          }
+        ],
+        "bodyFontSizePx": 16,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\desktop-1280x800-current\\learn.png",
+      "desktopDiff": {
+        "baselinePath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\baselines\\desktop-1280x800\\learn.png",
+        "currentPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\desktop-1280x800-current\\learn.png",
+        "baselineFound": true,
+        "dimensionMismatch": false,
+        "width": 1280,
+        "height": 800,
+        "totalPixels": 1024000,
+        "diffPixels": 3547,
+        "diffPixelRatio": 0.00346,
+        "rawDiffPixels": 3547,
+        "rawDiffPixelRatio": 0.00346,
+        "maskedRegions": [
+          {
+            "label": "#appToast",
+            "x": 416,
+            "y": 68,
+            "width": 452,
+            "height": 62
+          }
+        ],
+        "channelThreshold": 16
+      }
+    },
+    {
+      "pageSlug": "speech-tutor",
+      "pagePath": "/app/luyen-phat-am",
+      "pageLabel": "speech-tutor",
+      "viewportId": "360x640",
+      "width": 360,
+      "height": 640,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 360,
+        "scrollWidth": 360,
+        "innerWidth": 360,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 360,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\mobile-latest\\360x640\\speech-tutor.png"
+    },
+    {
+      "pageSlug": "speech-tutor",
+      "pagePath": "/app/luyen-phat-am",
+      "pageLabel": "speech-tutor",
+      "viewportId": "375x667",
+      "width": 375,
+      "height": 667,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 375,
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 375,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "pageSlug": "speech-tutor",
+      "pagePath": "/app/luyen-phat-am",
+      "pageLabel": "speech-tutor",
+      "viewportId": "390x844",
+      "width": 390,
+      "height": 844,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 390,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "pageSlug": "speech-tutor",
+      "pagePath": "/app/luyen-phat-am",
+      "pageLabel": "speech-tutor",
+      "viewportId": "412x915",
+      "width": 412,
+      "height": 915,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 412,
+        "scrollWidth": 412,
+        "innerWidth": 412,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 412,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "pageSlug": "speech-tutor",
+      "pagePath": "/app/luyen-phat-am",
+      "pageLabel": "speech-tutor",
+      "viewportId": "667x375",
+      "width": 667,
+      "height": 375,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 667,
+        "scrollWidth": 667,
+        "innerWidth": 667,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 667,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\mobile-latest\\667x375\\speech-tutor.png"
+    },
+    {
+      "pageSlug": "speech-tutor",
+      "pagePath": "/app/luyen-phat-am",
+      "pageLabel": "speech-tutor",
+      "viewportId": "768x1024",
+      "width": 768,
+      "height": 1024,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 768,
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 768,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "pageSlug": "speech-tutor",
+      "pagePath": "/app/luyen-phat-am",
+      "pageLabel": "speech-tutor",
+      "viewportId": "1280x800",
+      "width": 1280,
+      "height": 800,
+      "isMobile": false,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 1280,
+        "scrollWidth": 1280,
+        "innerWidth": 1280,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 1280,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": false,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 40,
+        "items": [
+          {
+            "selector": "#speechCatAlphabet > span.candy-badge:nth-of-type(1)",
+            "fontSizePx": 9.92,
+            "text": "CƠ BẢN"
+          },
+          {
+            "selector": "#speechCatTones > span.candy-badge:nth-of-type(1)",
+            "fontSizePx": 9.92,
+            "text": "THANH ĐIỆU"
+          },
+          {
+            "selector": "#speechCatWords > span.candy-badge:nth-of-type(1)",
+            "fontSizePx": 9.92,
+            "text": "TỪ ĐƠN"
+          },
+          {
+            "selector": "#speechCatSentences > span.candy-badge:nth-of-type(1)",
+            "fontSizePx": 9.92,
+            "text": "GIAO TIẾP"
+          },
+          {
+            "selector": "#speechCatKids > span.candy-badge:nth-of-type(1)",
+            "fontSizePx": 9.92,
+            "text": "THIẾU NHI 👶"
+          },
+          {
+            "selector": "#speechCatBreath > span.candy-badge:nth-of-type(1)",
+            "fontSizePx": 9.92,
+            "text": "HƠI THỞ 🌬️"
+          },
+          {
+            "selector": "#speechCatPairs > span.candy-badge:nth-of-type(1)",
+            "fontSizePx": 9.92,
+            "text": "CHUYÊN SÂU 🎯"
+          },
+          {
+            "selector": "#speechCatDailySurvival > span.candy-badge:nth-of-type(1)",
+            "fontSizePx": 9.92,
+            "text": "ĐỜI SỐNG 💬"
+          },
+          {
+            "selector": "#sidebarNav > div.nav-group-header:nth-of-type(1)",
+            "fontSizePx": 10.4,
+            "text": "DỊCH & AVATAR"
+          },
+          {
+            "selector": "#sidebarNav > div.nav-group-header:nth-of-type(2)",
+            "fontSizePx": 10.4,
+            "text": "HỌC & LUYỆN"
+          },
+          {
+            "selector": "#sidebarNav > div.nav-group-header:nth-of-type(3)",
+            "fontSizePx": 10.4,
+            "text": "TRỢ NĂNG"
+          },
+          {
+            "selector": "#sidebarNav > div.nav-group-header:nth-of-type(4)",
+            "fontSizePx": 10.4,
+            "text": "HỆ THỐNG"
+          },
+          {
+            "selector": "span",
+            "fontSizePx": 10.56,
+            "text": "Vùng đặt môi"
+          },
+          {
+            "selector": "#speechCatAlphabet > div.candy-card-sub:nth-of-type(2)",
+            "fontSizePx": 11.2,
+            "text": "A, Ă, Â, E, Ê, I, O, Ô, Ơ..."
+          },
+          {
+            "selector": "#speechCatTones > div.candy-card-sub:nth-of-type(2)",
+            "fontSizePx": 11.2,
+            "text": "Ngang, Huyền, Sắc, Hỏi, Ngã, Nặng"
+          },
+          {
+            "selector": "#speechCatWords > div.candy-card-sub:nth-of-type(2)",
+            "fontSizePx": 11.2,
+            "text": "Mẹ, Ba, Cơm, Nước, Đi, Học..."
+          },
+          {
+            "selector": "#speechCatSentences > div.candy-card-sub:nth-of-type(2)",
+            "fontSizePx": 11.2,
+            "text": "Xin chào, Cảm ơn, Tôi muốn..."
+          },
+          {
+            "selector": "#speechCatKids > div.candy-card-sub:nth-of-type(2)",
+            "fontSizePx": 11.2,
+            "text": "Con vật, chữ cái, chào hỏi nhí"
+          },
+          {
+            "selector": "#speechCatBreath > div.candy-card-sub:nth-of-type(2)",
+            "fontSizePx": 11.2,
+            "text": "6 bài nền tảng kiểm soát hơi"
+          },
+          {
+            "selector": "#speechCatPairs > div.candy-card-sub:nth-of-type(2)",
+            "fontSizePx": 11.2,
+            "text": "8 bài phân biệt âm vị"
+          },
+          {
+            "selector": "#speechCatDailySurvival > div.candy-card-sub:nth-of-type(2)",
+            "fontSizePx": 11.2,
+            "text": "8 tình huống thiết thực"
+          },
+          {
+            "selector": "div.speech-pacer-kicker:nth-of-type(1)",
+            "fontSizePx": 11.2,
+            "text": "Nhịp Thở & Luồng Hơi Trực Quan"
+          },
+          {
+            "selector": "span.nav-subtext:nth-of-type(2)",
+            "fontSizePx": 11.52,
+            "text": "Ký Hiệu ↔ Giọng Nói"
+          },
+          {
+            "selector": "span.hud-badge:nth-of-type(2)",
+            "fontSizePx": 11.52,
+            "text": "Gương Sống 60FPS"
+          },
+          {
+            "selector": "div.speech-sub-caption:nth-of-type(3)",
+            "fontSizePx": 11.52,
+            "text": "Giữ miệng trong khung bầu dục để so khớp"
+          },
+          {
+            "selector": "span#speechMicStatusBadge",
+            "fontSizePx": 11.52,
+            "text": "Sẵn Sàng"
+          },
+          {
+            "selector": "div.score-tray-label:nth-of-type(1)",
+            "fontSizePx": 11.52,
+            "text": "Độ Chuẩn Xác Âm Vị"
+          },
+          {
+            "selector": "span.doodle-stat-pill.stat-pill-xp.compact",
+            "fontSizePx": 11.52,
+            "text": "Nhẹ nhàng · Không áp lực"
+          },
+          {
+            "selector": "div.micro-step-desc:nth-of-type(2)",
+            "fontSizePx": 11.52,
+            "text": "Khởi động hơi: Hít nhẹ bằng mũi xuống bụng 2 "
+          },
+          {
+            "selector": "div.speech-anatomy-head:nth-of-type(1)",
+            "fontSizePx": 11.68,
+            "text": "1. Khẩu hình miệng"
+          },
+          {
+            "selector": "span.legend-target:nth-of-type(1)",
+            "fontSizePx": 11.68,
+            "text": "● Đường xanh lục: Sóng âm mẫu chuẩn"
+          },
+          {
+            "selector": "span.legend-live:nth-of-type(2)",
+            "fontSizePx": 11.68,
+            "text": "● Đường xanh lam: Giọng nói trực tiếp của bạn"
+          },
+          {
+            "selector": "a#speechLinkDirectYoutube",
+            "fontSizePx": 11.68,
+            "text": "Mở YouTube"
+          },
+          {
+            "selector": "a#speechLinkExternalCourse",
+            "fontSizePx": 11.68,
+            "text": "Tài liệu"
+          },
+          {
+            "selector": "button#btnEditSpeechLessonLink",
+            "fontSizePx": 11.84,
+            "text": "Gắn Link Video / Khóa Học"
+          },
+          {
+            "selector": "span.doodle-mini-pill:nth-of-type(2)",
+            "fontSizePx": 11.84,
+            "text": "🎵 Cao độ mục tiêu:"
+          },
+          {
+            "selector": "strong#speechTargetPitchHz",
+            "fontSizePx": 11.84,
+            "text": "185 Hz"
+          },
+          {
+            "selector": "span#waveformMatchStatus",
+            "fontSizePx": 11.84,
+            "text": "Dải sóng mục tiêu"
+          },
+          {
+            "selector": "div.studio-card-sub",
+            "fontSizePx": 11.84,
+            "text": "Phân tích cao độ (Pitch), luồng hơi & độ chuẩ"
+          },
+          {
+            "selector": "div.speech-cue-head:nth-of-type(1)",
+            "fontSizePx": 11.84,
+            "text": "🌬️ Hơi thở"
+          }
+        ],
+        "bodyFontSizePx": 16,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\desktop-1280x800-current\\speech-tutor.png",
+      "desktopDiff": {
+        "baselinePath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\baselines\\desktop-1280x800\\speech-tutor.png",
+        "currentPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\desktop-1280x800-current\\speech-tutor.png",
+        "baselineFound": true,
+        "dimensionMismatch": false,
+        "width": 1280,
+        "height": 800,
+        "totalPixels": 1024000,
+        "diffPixels": 2778,
+        "diffPixelRatio": 0.00271,
+        "rawDiffPixels": 2778,
+        "rawDiffPixelRatio": 0.00271,
+        "maskedRegions": [
+          {
+            "label": "#appToast",
+            "x": 416,
+            "y": 68,
+            "width": 452,
+            "height": 62
+          }
+        ],
+        "channelThreshold": 16
+      }
+    },
+    {
+      "pageSlug": "blind",
+      "pagePath": "/app/dan-duong-khiem-thi",
+      "pageLabel": "blind",
+      "viewportId": "360x640",
+      "width": 360,
+      "height": 640,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 360,
+        "scrollWidth": 360,
+        "innerWidth": 360,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 360,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\mobile-latest\\360x640\\blind.png"
+    },
+    {
+      "pageSlug": "blind",
+      "pagePath": "/app/dan-duong-khiem-thi",
+      "pageLabel": "blind",
+      "viewportId": "375x667",
+      "width": 375,
+      "height": 667,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 375,
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 375,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "pageSlug": "blind",
+      "pagePath": "/app/dan-duong-khiem-thi",
+      "pageLabel": "blind",
+      "viewportId": "390x844",
+      "width": 390,
+      "height": 844,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 390,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "pageSlug": "blind",
+      "pagePath": "/app/dan-duong-khiem-thi",
+      "pageLabel": "blind",
+      "viewportId": "412x915",
+      "width": 412,
+      "height": 915,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 412,
+        "scrollWidth": 412,
+        "innerWidth": 412,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 412,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "pageSlug": "blind",
+      "pagePath": "/app/dan-duong-khiem-thi",
+      "pageLabel": "blind",
+      "viewportId": "667x375",
+      "width": 667,
+      "height": 375,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 667,
+        "scrollWidth": 667,
+        "innerWidth": 667,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 667,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\mobile-latest\\667x375\\blind.png"
+    },
+    {
+      "pageSlug": "blind",
+      "pagePath": "/app/dan-duong-khiem-thi",
+      "pageLabel": "blind",
+      "viewportId": "768x1024",
+      "width": 768,
+      "height": 1024,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 768,
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 768,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "pageSlug": "blind",
+      "pagePath": "/app/dan-duong-khiem-thi",
+      "pageLabel": "blind",
+      "viewportId": "1280x800",
+      "width": 1280,
+      "height": 800,
+      "isMobile": false,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 1280,
+        "scrollWidth": 1280,
+        "innerWidth": 1280,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 1280,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": false,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 32,
+        "items": [
+          {
+            "selector": "#sidebarNav > div.nav-group-header:nth-of-type(1)",
+            "fontSizePx": 10.4,
+            "text": "DỊCH & AVATAR"
+          },
+          {
+            "selector": "#sidebarNav > div.nav-group-header:nth-of-type(2)",
+            "fontSizePx": 10.4,
+            "text": "HỌC & LUYỆN"
+          },
+          {
+            "selector": "#sidebarNav > div.nav-group-header:nth-of-type(3)",
+            "fontSizePx": 10.4,
+            "text": "TRỢ NĂNG"
+          },
+          {
+            "selector": "#sidebarNav > div.nav-group-header:nth-of-type(4)",
+            "fontSizePx": 10.4,
+            "text": "HỆ THỐNG"
+          },
+          {
+            "selector": "div.blind-tech-disclaimer:nth-of-type(2)",
+            "fontSizePx": 10.88,
+            "text": "Model: EfficientDet Lite0 (score ≥ 0.40) • Vi"
+          },
+          {
+            "selector": "span#blindNearestObjectLabel",
+            "fontSizePx": 11.2,
+            "text": "Gần nhất: --"
+          },
+          {
+            "selector": "span",
+            "fontSizePx": 11.2,
+            "text": "Opt-in · Mặc định tắt"
+          },
+          {
+            "selector": "button#btnNextBlindLesson2",
+            "fontSizePx": 11.2,
+            "text": "Bài tiếp theo"
+          },
+          {
+            "selector": "span.nav-subtext:nth-of-type(2)",
+            "fontSizePx": 11.52,
+            "text": "Ký Hiệu ↔ Giọng Nói"
+          },
+          {
+            "selector": "div.blind-sub-caption:nth-of-type(1)",
+            "fontSizePx": 11.52,
+            "text": "Quét 180° mặt đường phía trước, cảnh báo bậc "
+          },
+          {
+            "selector": "#blindVisionStatusBadge > span:nth-of-type(2)",
+            "fontSizePx": 11.52,
+            "text": "AI Tracking: Đang Nhận Diện Đồ Vật & Người"
+          },
+          {
+            "selector": "#blindDetectedCountBadge > span:nth-of-type(2)",
+            "fontSizePx": 11.52,
+            "text": "Đang theo dõi:"
+          },
+          {
+            "selector": "strong#blindTrackedCountText",
+            "fontSizePx": 11.52,
+            "text": "Mô phỏng — 0 đồ vật thật"
+          },
+          {
+            "selector": "div#safetyLevelBadge",
+            "fontSizePx": 11.52,
+            "text": "MÔ PHỎNG — CHƯA CÓ DỮ LIỆU THẬT"
+          },
+          {
+            "selector": "div:nth-of-type(2)",
+            "fontSizePx": 11.52,
+            "text": "Bật camera và cấp quyền để nhận diện thật. Kh"
+          },
+          {
+            "selector": "button.phrase-chip-btn.finder-quick-chip:nth-of-type(1)",
+            "fontSizePx": 11.52,
+            "text": "🍾 Chai nước"
+          },
+          {
+            "selector": "button.phrase-chip-btn.finder-quick-chip:nth-of-type(2)",
+            "fontSizePx": 11.52,
+            "text": "📱 Điện thoại"
+          },
+          {
+            "selector": "button.phrase-chip-btn.finder-quick-chip:nth-of-type(3)",
+            "fontSizePx": 11.52,
+            "text": "☕ Cái ly"
+          },
+          {
+            "selector": "button.phrase-chip-btn.finder-quick-chip:nth-of-type(4)",
+            "fontSizePx": 11.52,
+            "text": "🔑 Chìa khóa"
+          },
+          {
+            "selector": "button.phrase-chip-btn.finder-quick-chip:nth-of-type(5)",
+            "fontSizePx": 11.52,
+            "text": "🪑 Ghế ngồi"
+          },
+          {
+            "selector": "button.phrase-chip-btn.finder-quick-chip:nth-of-type(6)",
+            "fontSizePx": 11.52,
+            "text": "🚪 Cánh cửa"
+          },
+          {
+            "selector": "span#blindFocusModeBadge",
+            "fontSizePx": 11.68,
+            "text": "🧭 Dẫn đường bình thường"
+          },
+          {
+            "selector": "span#blindPowerSaveBadge",
+            "fontSizePx": 11.68,
+            "text": "⚡ Quét chủ động"
+          },
+          {
+            "selector": "#blindActiveDetectorsList > span.blind-detector-chip.is-enabled[role=\"listitem\"]:nth-of-type(1)",
+            "fontSizePx": 11.68,
+            "text": "● Vật cản: BẬT"
+          },
+          {
+            "selector": "#blindActiveDetectorsList > span.blind-detector-chip.is-enabled[role=\"listitem\"]:nth-of-type(2)",
+            "fontSizePx": 11.68,
+            "text": "● Qua đường: BẬT"
+          },
+          {
+            "selector": "#blindActiveDetectorsList > span.blind-detector-chip.is-enabled[role=\"listitem\"]:nth-of-type(3)",
+            "fontSizePx": 11.68,
+            "text": "● Biển báo: BẬT"
+          },
+          {
+            "selector": "#blindActiveDetectorsList > span.blind-detector-chip.is-enabled[role=\"listitem\"]:nth-of-type(4)",
+            "fontSizePx": 11.68,
+            "text": "● Chống lao tới: BẬT"
+          },
+          {
+            "selector": "#blindActiveDetectorsList > span.blind-detector-chip.is-disabled[role=\"listitem\"]:nth-of-type(5)",
+            "fontSizePx": 11.68,
+            "text": "○ Tìm đồ: TẮT"
+          },
+          {
+            "selector": "span#blindVoiceSyncBadge",
+            "fontSizePx": 11.68,
+            "text": "🔊 1 giọng Tiếng Việt đồng nhất"
+          },
+          {
+            "selector": "button#btnBlindViewCamera",
+            "fontSizePx": 11.84,
+            "text": "Camera Tracking"
+          },
+          {
+            "selector": "button#btnBlindViewRadar",
+            "fontSizePx": 11.84,
+            "text": "Radar 180°"
+          },
+          {
+            "selector": "button#btnBlindViewSplit",
+            "fontSizePx": 11.84,
+            "text": "Xem Kép"
+          }
+        ],
+        "bodyFontSizePx": 16,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\desktop-1280x800-current\\blind.png",
+      "desktopDiff": {
+        "baselinePath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\baselines\\desktop-1280x800\\blind.png",
+        "currentPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\desktop-1280x800-current\\blind.png",
+        "baselineFound": true,
+        "dimensionMismatch": false,
+        "width": 1280,
+        "height": 800,
+        "totalPixels": 1024000,
+        "diffPixels": 34,
+        "diffPixelRatio": 0.00003,
+        "rawDiffPixels": 34,
+        "rawDiffPixelRatio": 0.00003,
+        "maskedRegions": [
+          {
+            "label": "#appToast",
+            "x": 416,
+            "y": 68,
+            "width": 452,
+            "height": 62
+          }
+        ],
+        "channelThreshold": 16
+      }
+    },
+    {
+      "pageSlug": "hearing",
+      "pagePath": "/app/tro-thinh",
+      "pageLabel": "hearing",
+      "viewportId": "360x640",
+      "width": 360,
+      "height": 640,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 360,
+        "scrollWidth": 360,
+        "innerWidth": 360,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 360,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+      ],
+      "pageErrors": [],
+      "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\mobile-latest\\360x640\\hearing.png"
+    },
+    {
+      "pageSlug": "hearing",
+      "pagePath": "/app/tro-thinh",
+      "pageLabel": "hearing",
+      "viewportId": "375x667",
+      "width": 375,
+      "height": 667,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 375,
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 375,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+      ],
+      "pageErrors": []
+    },
+    {
+      "pageSlug": "hearing",
+      "pagePath": "/app/tro-thinh",
+      "pageLabel": "hearing",
+      "viewportId": "390x844",
+      "width": 390,
+      "height": 844,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 390,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+      ],
+      "pageErrors": []
+    },
+    {
+      "pageSlug": "hearing",
+      "pagePath": "/app/tro-thinh",
+      "pageLabel": "hearing",
+      "viewportId": "412x915",
+      "width": 412,
+      "height": 915,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 412,
+        "scrollWidth": 412,
+        "innerWidth": 412,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 412,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+      ],
+      "pageErrors": []
+    },
+    {
+      "pageSlug": "hearing",
+      "pagePath": "/app/tro-thinh",
+      "pageLabel": "hearing",
+      "viewportId": "667x375",
+      "width": 667,
+      "height": 375,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 667,
+        "scrollWidth": 667,
+        "innerWidth": 667,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 667,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+      ],
+      "pageErrors": [],
+      "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\mobile-latest\\667x375\\hearing.png"
+    },
+    {
+      "pageSlug": "hearing",
+      "pagePath": "/app/tro-thinh",
+      "pageLabel": "hearing",
+      "viewportId": "768x1024",
+      "width": 768,
+      "height": 1024,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 768,
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 768,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+      ],
+      "pageErrors": []
+    },
+    {
+      "pageSlug": "hearing",
+      "pagePath": "/app/tro-thinh",
+      "pageLabel": "hearing",
+      "viewportId": "1280x800",
+      "width": 1280,
+      "height": 800,
+      "isMobile": false,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 1280,
+        "scrollWidth": 1280,
+        "innerWidth": 1280,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 1280,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": false,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 13,
+        "items": [
+          {
+            "selector": "#sidebarNav > div.nav-group-header:nth-of-type(1)",
+            "fontSizePx": 10.4,
+            "text": "DỊCH & AVATAR"
+          },
+          {
+            "selector": "#sidebarNav > div.nav-group-header:nth-of-type(2)",
+            "fontSizePx": 10.4,
+            "text": "HỌC & LUYỆN"
+          },
+          {
+            "selector": "#sidebarNav > div.nav-group-header:nth-of-type(3)",
+            "fontSizePx": 10.4,
+            "text": "TRỢ NĂNG"
+          },
+          {
+            "selector": "#sidebarNav > div.nav-group-header:nth-of-type(4)",
+            "fontSizePx": 10.4,
+            "text": "HỆ THỐNG"
+          },
+          {
+            "selector": "span.dsp-gain-needle:nth-of-type(1)",
+            "fontSizePx": 10.4,
+            "text": "LEVEL"
+          },
+          {
+            "selector": "span.dsp-chip-active",
+            "fontSizePx": 10.4,
+            "text": "✓ HOẠT ĐỘNG"
+          },
+          {
+            "selector": "div.dsp-tech-spec:nth-of-type(2)",
+            "fontSizePx": 11.2,
+            "text": "Ngưỡng ngắt: -42dBFS · Đáp ứng: 15ms"
+          },
+          {
+            "selector": "span.nav-subtext:nth-of-type(2)",
+            "fontSizePx": 11.52,
+            "text": "Ký Hiệu ↔ Giọng Nói"
+          },
+          {
+            "selector": "div.washi-tape.washi-tape-orange.dsp-tape-label:nth-of-type(1)",
+            "fontSizePx": 11.52,
+            "text": "PHÒNG THÍ NGHIỆM ÂM HỌC ANALOG DSP"
+          },
+          {
+            "selector": "span:nth-of-type(2)",
+            "fontSizePx": 11.52,
+            "text": "DSP SẴN SÀNG"
+          },
+          {
+            "selector": "span:nth-of-type(1)",
+            "fontSizePx": 11.52,
+            "text": "1.0x (Êm dịu)"
+          },
+          {
+            "selector": "span:nth-of-type(3)",
+            "fontSizePx": 11.52,
+            "text": "3.0x (Tăng cường)"
+          },
+          {
+            "selector": "span:nth-of-type(4)",
+            "fontSizePx": 11.52,
+            "text": "4.0x (Tối đa)"
+          }
+        ],
+        "bodyFontSizePx": 16,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [
+        "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+      ],
+      "pageErrors": [],
+      "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\desktop-1280x800-current\\hearing.png",
+      "desktopDiff": {
+        "baselinePath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\baselines\\desktop-1280x800\\hearing.png",
+        "currentPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\desktop-1280x800-current\\hearing.png",
+        "baselineFound": true,
+        "dimensionMismatch": false,
+        "width": 1280,
+        "height": 800,
+        "totalPixels": 1024000,
+        "diffPixels": 72,
+        "diffPixelRatio": 0.00007,
+        "rawDiffPixels": 23580,
+        "rawDiffPixelRatio": 0.02303,
+        "maskedRegions": [
+          {
+            "label": "#appToast",
+            "x": 416,
+            "y": 68,
+            "width": 452,
+            "height": 62
+          }
+        ],
+        "channelThreshold": 16
+      }
+    },
+    {
+      "pageSlug": "settings",
+      "pagePath": "/app/cai-dat",
+      "pageLabel": "settings",
+      "viewportId": "360x640",
+      "width": 360,
+      "height": 640,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 360,
+        "scrollWidth": 360,
+        "innerWidth": 360,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 360,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\mobile-latest\\360x640\\settings.png"
+    },
+    {
+      "pageSlug": "settings",
+      "pagePath": "/app/cai-dat",
+      "pageLabel": "settings",
+      "viewportId": "375x667",
+      "width": 375,
+      "height": 667,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 375,
+        "scrollWidth": 375,
+        "innerWidth": 375,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 375,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "pageSlug": "settings",
+      "pagePath": "/app/cai-dat",
+      "pageLabel": "settings",
+      "viewportId": "390x844",
+      "width": 390,
+      "height": 844,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 390,
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 390,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "pageSlug": "settings",
+      "pagePath": "/app/cai-dat",
+      "pageLabel": "settings",
+      "viewportId": "412x915",
+      "width": 412,
+      "height": 915,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 412,
+        "scrollWidth": 412,
+        "innerWidth": 412,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 412,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "pageSlug": "settings",
+      "pagePath": "/app/cai-dat",
+      "pageLabel": "settings",
+      "viewportId": "667x375",
+      "width": 667,
+      "height": 375,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 667,
+        "scrollWidth": 667,
+        "innerWidth": 667,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 667,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\mobile-latest\\667x375\\settings.png"
+    },
+    {
+      "pageSlug": "settings",
+      "pagePath": "/app/cai-dat",
+      "pageLabel": "settings",
+      "viewportId": "768x1024",
+      "width": 768,
+      "height": 1024,
+      "isMobile": true,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 768,
+        "scrollWidth": 768,
+        "innerWidth": 768,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 768,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": true,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 0,
+        "items": [],
+        "bodyFontSizePx": 15.2,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": []
+    },
+    {
+      "pageSlug": "settings",
+      "pagePath": "/app/cai-dat",
+      "pageLabel": "settings",
+      "viewportId": "1280x800",
+      "width": 1280,
+      "height": 800,
+      "isMobile": false,
+      "overflow": {
+        "hasOverflow": false,
+        "viewportWidth": 1280,
+        "scrollWidth": 1280,
+        "innerWidth": 1280,
+        "zoomedOut": false,
+        "overflowPx": 0,
+        "bodyScrollWidth": 1280,
+        "offenders": []
+      },
+      "overlap": {
+        "count": 0,
+        "items": [],
+        "bottomClearanceCount": 0,
+        "overlayIntendedElements": []
+      },
+      "occluded": {
+        "count": 0,
+        "items": []
+      },
+      "smallTouch": {
+        "applicable": false,
+        "count": 0,
+        "items": [],
+        "blindPrimaryUnder56": [],
+        "tightSpacingCount": 0,
+        "tightSpacingSamples": []
+      },
+      "smallFont": {
+        "count": 15,
+        "items": [
+          {
+            "selector": "#sidebarNav > div.nav-group-header:nth-of-type(1)",
+            "fontSizePx": 10.4,
+            "text": "DỊCH & AVATAR"
+          },
+          {
+            "selector": "#sidebarNav > div.nav-group-header:nth-of-type(2)",
+            "fontSizePx": 10.4,
+            "text": "HỌC & LUYỆN"
+          },
+          {
+            "selector": "#sidebarNav > div.nav-group-header:nth-of-type(3)",
+            "fontSizePx": 10.4,
+            "text": "TRỢ NĂNG"
+          },
+          {
+            "selector": "#sidebarNav > div.nav-group-header:nth-of-type(4)",
+            "fontSizePx": 10.4,
+            "text": "HỆ THỐNG"
+          },
+          {
+            "selector": "div.washi-tape.washi-tape-cyan.card-tape-header:nth-of-type(3)",
+            "fontSizePx": 10.88,
+            "text": "MÔ-ĐUN 01 · THỊ GIÁC & CỠ CHỮ"
+          },
+          {
+            "selector": "div.washi-tape.washi-tape-orange.card-tape-header:nth-of-type(3)",
+            "fontSizePx": 10.88,
+            "text": "MÔ-ĐUN 02 · GIAO DIỆN & PHONG CÁCH"
+          },
+          {
+            "selector": "span:nth-of-type(1)",
+            "fontSizePx": 10.88,
+            "text": "0.5x (Chậm)"
+          },
+          {
+            "selector": "span:nth-of-type(2)",
+            "fontSizePx": 10.88,
+            "text": "1.0x (Chuẩn)"
+          },
+          {
+            "selector": "span:nth-of-type(3)",
+            "fontSizePx": 10.88,
+            "text": "1.5x (Nhanh)"
+          },
+          {
+            "selector": "span:nth-of-type(4)",
+            "fontSizePx": 10.88,
+            "text": "100% (Cực đại)"
+          },
+          {
+            "selector": "div.washi-tape.washi-tape-purple.card-tape-header:nth-of-type(3)",
+            "fontSizePx": 10.88,
+            "text": "MÔ-ĐUN 07 · THÍCH ỨNG & DỮ LIỆU AI"
+          },
+          {
+            "selector": "#settingsConnectionGuideCard > div.washi-tape.washi-tape-cyan.card-tape-header:nth-of-type(3)",
+            "fontSizePx": 10.88,
+            "text": "MÔ-ĐUN 08 · CÀI ĐẶT PWA & KẾT NỐI ESP32-S3"
+          },
+          {
+            "selector": "span.nav-subtext:nth-of-type(2)",
+            "fontSizePx": 11.52,
+            "text": "Ký Hiệu ↔ Giọng Nói"
+          },
+          {
+            "selector": "label.tts-label",
+            "fontSizePx": 11.52,
+            "text": "CHỌN GIỌNG ĐỌC PHÁT ÂM TIẾNG VIỆT:"
+          },
+          {
+            "selector": "label.mc-label",
+            "fontSizePx": 11.84,
+            "text": "ĐỊA CHỈ ESP32 (IP)"
+          }
+        ],
+        "bodyFontSizePx": 16,
+        "bodyBelow14": false,
+        "subtitlesBelow18": []
+      },
+      "consoleErrors": [],
+      "pageErrors": [],
+      "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\desktop-1280x800-current\\settings.png",
+      "desktopDiff": {
+        "baselinePath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\baselines\\desktop-1280x800\\settings.png",
+        "currentPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\desktop-1280x800-current\\settings.png",
+        "baselineFound": true,
+        "dimensionMismatch": false,
+        "width": 1280,
+        "height": 800,
+        "totalPixels": 1024000,
+        "diffPixels": 39,
+        "diffPixelRatio": 0.00004,
+        "rawDiffPixels": 23381,
+        "rawDiffPixelRatio": 0.02283,
+        "maskedRegions": [
+          {
+            "label": "#appToast",
+            "x": 416,
+            "y": 68,
+            "width": 452,
+            "height": 62
+          }
+        ],
+        "channelThreshold": 16
+      }
+    }
+  ]
+}

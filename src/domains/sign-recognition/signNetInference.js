@@ -5,6 +5,18 @@
  * Hỗ trợ WebGL / WASM on-device 60 FPS với phiên bản lượng tử hóa INT8.
  */
 
+export const DEFAULT_CLEAN_MODEL_PATH = '/models/signnet_vsl_int8.onnx';
+export const DEFAULT_CLEAN_MANIFEST_PATH = '/models/signnet_vsl_manifest.json';
+
+export const VSL_36_LABELS = [
+  'ban_hang', 'banh_mi', 'buoi_trua', 'can_khong', 'cham_soc_suc_khoe', 'chao_moi_nguoi',
+  'con_ga', 'con_gau', 'con_heo', 'con_rua', 'con_su_tu', 'con_vit',
+  'dia_chi', 'dung_khong', 'ghen_ti', 'giup_do', 'hoi', 'huou_cao_co',
+  'khoi_benh', 'khong_cho', 'khong_nen', 'khong_nghe_loi', 'khong_quen', 'ki_ten',
+  'mua_dong', 'my_tom', 'nham', 'phai_khong', 'tam_biet', 'thich_thu',
+  'thoi_quen', 'thuong_yeu', 'toi_yeu_ban', 'tre_con_con_nit', 'tu_choi', 'vui_mung'
+];
+
 export const VSL_161_LABELS = [
   "dia_chi_bac", "dia_chi_nam", "dia_chi_trung", "tinh", "tiep_tan", "nhan_vien",
   "mien_dien_nuoc_mi_an_ma_bac", "mien_dien_nuoc_mi_an_ma_nam", "mien_dien_nuoc_mi_an_ma_trung",
@@ -50,16 +62,17 @@ export const VSL_161_LABELS = [
 /**
  * Hàm kích hoạt Softmax trên mảng Logits
  * @param {Float32Array|Array<number>} logits
+ * @param {Float32Array} [out] - Optional preallocated output buffer (zero-alloc)
  * @returns {Float32Array} probabilities
  */
-export function softmax(logits) {
+export function softmax(logits, out = null) {
   const n = logits.length;
   let maxVal = -Infinity;
   for (let i = 0; i < n; i++) {
     if (logits[i] > maxVal) maxVal = logits[i];
   }
 
-  const exp = new Float32Array(n);
+  const exp = (out && out.length === n) ? out : new Float32Array(n);
   let sum = 0.0;
   for (let i = 0; i < n; i++) {
     const val = Math.exp(logits[i] - maxVal);
@@ -67,36 +80,241 @@ export function softmax(logits) {
     sum += val;
   }
 
+  const invSum = sum > 0 ? 1 / sum : 0;
   for (let i = 0; i < n; i++) {
-    exp[i] /= sum;
+    exp[i] *= invSum;
   }
   return exp;
+}
+
+function isCleanVsl36ModelPath(modelPath) {
+  if (typeof modelPath !== 'string') {
+    return false;
+  }
+  const cleanPath = modelPath.split(/[?#]/)[0];
+  return /(?:^|\/)signnet_vsl(?:_int8|_fp32)?\.onnx$/i.test(cleanPath);
+}
+
+export function deriveManifestPath(modelPath) {
+  if (typeof modelPath !== 'string' || !modelPath.trim()) {
+    return null;
+  }
+  const cleanPath = modelPath.split(/[?#]/)[0];
+  if (!/\.onnx$/i.test(cleanPath)) {
+    return null;
+  }
+  if (isCleanVsl36ModelPath(cleanPath)) {
+    return cleanPath.replace(/signnet_vsl(?:_int8|_fp32)?\.onnx$/i, 'signnet_vsl_manifest.json');
+  }
+  return cleanPath.replace(/\.onnx$/i, '.manifest.json');
+}
+
+function isLegacyVsl161ModelPath(modelPath) {
+  if (typeof modelPath !== 'string') {
+    return false;
+  }
+  const cleanPath = modelPath.split(/[?#]/)[0];
+  return /(?:^|\/)signnet(?:_int8|_fp32)?\.onnx$/i.test(cleanPath);
 }
 
 export class SignNetInference {
   constructor(options = {}) {
     this.sequenceLength = options.sequenceLength || 35;
     this.featureDim = options.featureDim || 162;
-    this.numClasses = options.numClasses || 161;
-    this.labels = options.labels || VSL_161_LABELS;
 
     this.session = null;
     this.ort = options.ort || (typeof window !== 'undefined' ? window.ort : null);
+    this.manifestLoader = typeof options.manifestLoader === 'function' ? options.manifestLoader : null;
+    this._explicitManifestPath = options.manifestPath || null;
+    this.manifestPath = this._explicitManifestPath;
+    this.manifest = null;
+    this._explicitInputName = options.inputName || null;
+    this._explicitOutputName = options.outputName || null;
+    this.inputName = this._explicitInputName;
+    this.outputName = this._explicitOutputName;
+    this.featureLayout = options.featureLayout || 'observer_162';
+    this.supportedViews = [];
+    this.labelsVi = {};
+
+    // M4 fix: Default to clean leak-free MediaPipe model (/models/signnet_vsl_int8.onnx + signnet_vsl_manifest.json),
+    // NEVER the corrupted FaceMesh legacy /models/signnet_int8.onnx unless explicitly requested.
     const useSignNet2 = typeof localStorage !== 'undefined' && localStorage.getItem('signnet2_enabled') === 'true';
-    this.modelPath = options.modelPath || (useSignNet2 ? '/models/signnet2_int8.onnx' : '/models/signnet_int8.onnx');
+    this.modelPath = options.modelPath || (useSignNet2 ? '/models/signnet2_int8.onnx' : DEFAULT_CLEAN_MODEL_PATH);
+
+    this._hasExplicitLabels = false;
+    this._labelSource = 'unloaded_manifest';
+    this.labels = [];
+    this.numClasses = 0;
+
+    if (options.manifest && Array.isArray(options.manifest.labels) && options.manifest.labels.length > 0) {
+      this._hasExplicitLabels = true;
+      this.applyManifest(options.manifest);
+    } else if (Array.isArray(options.labels) && options.labels.length > 0) {
+      this.labels = options.labels.slice();
+      this.numClasses = options.numClasses || this.labels.length;
+      this._hasExplicitLabels = true;
+      this._labelSource = 'explicit';
+    } else if (isCleanVsl36ModelPath(this.modelPath) && (!options.numClasses || options.numClasses === VSL_36_LABELS.length)) {
+      this.labels = VSL_36_LABELS.slice();
+      this.numClasses = VSL_36_LABELS.length;
+      this._labelSource = 'default_vsl_36';
+      this.manifestPath = this._explicitManifestPath || DEFAULT_CLEAN_MANIFEST_PATH;
+      this.supportedViews = ['observer_162', 'pov_162_30_70deg'];
+    } else if (isLegacyVsl161ModelPath(this.modelPath) && (!options.numClasses || options.numClasses === VSL_161_LABELS.length)) {
+      this.labels = VSL_161_LABELS;
+      this.numClasses = VSL_161_LABELS.length;
+      this._labelSource = 'default_vsl_161';
+      this.featureLayout = options.featureLayout || 'observer';
+    } else {
+      this.numClasses = options.numClasses || 0;
+    }
+
+    // Preallocated scratch buffers (zero per-inference Float32Array allocation)
+    this._flatBuf = new Float32Array(this.sequenceLength * this.featureDim);
+    this._expBuf = new Float32Array(Math.max(1, this.numClasses || VSL_36_LABELS.length));
   }
 
   /**
-   * Khởi tạo và nạp phiên làm việc ONNX Runtime
+   * Áp dụng manifest JSON đi kèm mô hình ONNX (labels, inputName, outputName, featureLayout, dims)
    */
-  async loadModel(modelPath = this.modelPath, ortOverride = null) {
+  applyManifest(manifest) {
+    if (!manifest || typeof manifest !== 'object' || !Array.isArray(manifest.labels) || manifest.labels.length === 0) {
+      throw new TypeError('[SignNetInference] Manifest khong hop le: can mang labels khong rong.');
+    }
+
+    this.labels = manifest.labels.slice();
+    this.numClasses = Number.isInteger(manifest.numClasses) && manifest.numClasses > 0
+      ? manifest.numClasses
+      : this.labels.length;
+
+    const manifestSeqLen = manifest.sequenceLength ?? manifest.seqLen;
+    if (Number.isInteger(manifestSeqLen) && manifestSeqLen > 0) {
+      this.sequenceLength = manifestSeqLen;
+    }
+    if (Number.isInteger(manifest.featureDim) && manifest.featureDim > 0) {
+      this.featureDim = manifest.featureDim;
+    }
+    this.inputName = (typeof manifest.inputName === 'string' && manifest.inputName.trim())
+      ? manifest.inputName.trim()
+      : this._explicitInputName;
+    this.outputName = (typeof manifest.outputName === 'string' && manifest.outputName.trim())
+      ? manifest.outputName.trim()
+      : this._explicitOutputName;
+    if (typeof manifest.featureLayout === 'string' && manifest.featureLayout.trim()) {
+      this.featureLayout = manifest.featureLayout.trim();
+    }
+    this.supportedViews = Array.isArray(manifest.supportedViews)
+      ? manifest.supportedViews.slice()
+      : (this.featureLayout ? [this.featureLayout] : []);
+    this.labelsVi = (manifest.labelsVi && typeof manifest.labelsVi === 'object')
+      ? { ...manifest.labelsVi }
+      : {};
+
+    this.manifest = manifest;
+    this._labelSource = 'manifest';
+
+    const totalElements = this.sequenceLength * this.featureDim;
+    if (!this._flatBuf || this._flatBuf.length !== totalElements) {
+      this._flatBuf = new Float32Array(totalElements);
+    }
+    if (!this._expBuf || this._expBuf.length !== this.numClasses) {
+      this._expBuf = new Float32Array(Math.max(1, this.numClasses));
+    }
+    return true;
+  }
+
+  /**
+   * Nạp file manifest JSON đi kèm mô hình ONNX (ví dụ: signnet2_int8.manifest.json)
+   */
+  async loadManifest(manifestPath, loaderOverride = null) {
+    if (typeof manifestPath !== 'string' || !manifestPath.trim()) {
+      return false;
+    }
+
+    try {
+      let data = null;
+      const loader = loaderOverride || this.manifestLoader;
+      if (loader) {
+        data = await loader(manifestPath);
+      } else if (typeof fetch === 'function') {
+        const res = await fetch(manifestPath);
+        if (!res || !res.ok) {
+          return false;
+        }
+        const contentType = res.headers && typeof res.headers.get === 'function'
+          ? (res.headers.get('content-type') || '')
+          : '';
+        if (contentType && !contentType.toLowerCase().includes('json')) {
+          return false;
+        }
+        data = await res.json();
+      } else {
+        return false;
+      }
+
+      if (!data || !Array.isArray(data.labels) || data.labels.length === 0) {
+        return false;
+      }
+      this.applyManifest(data);
+      this.manifestPath = manifestPath;
+      return true;
+    } catch (_err) {
+      return false;
+    }
+  }
+
+  /**
+   * Khởi tạo và nạp phiên làm việc ONNX Runtime cùng manifest nhãn tương ứng
+   */
+  async loadModel(modelPath = this.modelPath, ortOverride = null, loadOptions = {}) {
     const ort = ortOverride || this.ort;
     if (!ort || !ort.InferenceSession) {
       console.warn('[SignNetInference] ONNX Runtime chua san sang khi loadModel: SignNet chua chay, chi DTW/static tiep tuc, KHONG dich bang Mock/Fallback.');
       return false;
     }
 
+    const opts = loadOptions && typeof loadOptions === 'object' ? loadOptions : {};
+
     try {
+      if (opts.manifest) {
+        this.applyManifest(opts.manifest);
+        this._hasExplicitLabels = true;
+      } else if (Array.isArray(opts.labels) && opts.labels.length > 0) {
+        this.labels = opts.labels.slice();
+        this.numClasses = opts.numClasses || this.labels.length;
+        this._labelSource = 'explicit';
+        this._hasExplicitLabels = true;
+        if (this._expBuf.length !== this.numClasses) {
+          this._expBuf = new Float32Array(this.numClasses);
+        }
+      } else if (!this._hasExplicitLabels) {
+        const resolvedManifestPath = opts.manifestPath || this._explicitManifestPath || deriveManifestPath(modelPath);
+        const manifestLoaded = await this.loadManifest(resolvedManifestPath, opts.manifestLoader);
+        if (!manifestLoaded) {
+          this.manifest = null;
+          this.manifestPath = this._explicitManifestPath;
+          this.inputName = this._explicitInputName;
+          this.outputName = this._explicitOutputName;
+          if (isCleanVsl36ModelPath(modelPath)) {
+            this.labels = VSL_36_LABELS.slice();
+            this.numClasses = VSL_36_LABELS.length;
+            this._labelSource = 'default_vsl_36';
+            this.supportedViews = ['observer_162', 'pov_162_30_70deg'];
+          } else if (isLegacyVsl161ModelPath(modelPath)) {
+            this.labels = VSL_161_LABELS;
+            this.numClasses = VSL_161_LABELS.length;
+            this._labelSource = 'default_vsl_161';
+            this.supportedViews = ['observer_162'];
+          } else {
+            this.labels = [];
+            this.numClasses = 0;
+            this._labelSource = 'unloaded_manifest';
+            this.supportedViews = [];
+            console.warn(`[SignNetInference] Khong tim thay manifest JSON cho model ${modelPath} — tu choi anh xa nham sang VSL_161_LABELS.`);
+          }
+        }
+      }
+
       this.session = await ort.InferenceSession.create(modelPath, {
         executionProviders: ['wasm', 'webgl', 'cpu'],
         graphOptimizationLevel: 'all',
@@ -120,27 +338,52 @@ export class SignNetInference {
     return 'unknown';
   }
 
+  getLabelVi(label) {
+    if (!label) return '';
+    return (this.labelsVi && this.labelsVi[label]) || label;
+  }
+
+  supportsPovView() {
+    if (Array.isArray(this.supportedViews) && this.supportedViews.some(v => /pov/i.test(String(v)))) {
+      return true;
+    }
+    if (this.manifest && Array.isArray(this.manifest.supportedViews)) {
+      return this.manifest.supportedViews.some(v => /pov/i.test(String(v)));
+    }
+    return false;
+  }
+
   /**
    * Dự đoán nhãn VSL từ chuỗi cử chỉ (T frames x 162 chiều)
    * @param {Array<Array<number>>|Float32Array} sequence
-   * @returns {Promise<{label: string, classIndex: number, confidence: number, margin: number, top3: Array<{label: string, prob: number}>}>}
+   * @param {{ topK?: number, k?: number }} [options]
+   * @returns {Promise<{label: string, classIndex: number, confidence: number, margin: number, top3: Array<{label: string, classIndex: number, prob: number}>, topK: Array<{label: string, classIndex: number, confidence: number, score: number, prob: number}>, topCandidates: Array<{label: string, classIndex: number, confidence: number, score: number, prob: number}>}>}
    */
-  async predict(sequence) {
+  async predict(sequence, options = {}) {
     if (!sequence || sequence.length !== this.sequenceLength) {
       throw new Error(`Kích thước chuỗi đầu vào không hợp lệ: Cần đúng ${this.sequenceLength} frames (hiện tại: ${sequence ? sequence.length : 0})`);
     }
 
-    // Định dạng phẳng 1 x 35 x 162
+    // Định dạng phẳng 1 x 35 x 162 (tái sử dụng buffer cấp phát sẵn)
     const totalElements = this.sequenceLength * this.featureDim;
-    const flatData = new Float32Array(totalElements);
+    if (!this._flatBuf || this._flatBuf.length !== totalElements) {
+      this._flatBuf = new Float32Array(totalElements);
+    }
+    const flatData = this._flatBuf;
+    const featDim = this.featureDim;
 
     for (let t = 0; t < this.sequenceLength; t++) {
       const frame = sequence[t];
-      if (!frame || frame.length !== this.featureDim) {
-        throw new Error(`Frame ${t} không đủ ${this.featureDim} chiều đặc trưng.`);
+      if (!frame || frame.length !== featDim) {
+        throw new Error(`Frame ${t} không đủ ${featDim} chiều đặc trưng.`);
       }
-      for (let d = 0; d < this.featureDim; d++) {
-        flatData[t * this.featureDim + d] = frame[d];
+      const offset = t * featDim;
+      if (frame instanceof Float32Array) {
+        flatData.set(frame, offset);
+      } else {
+        for (let d = 0; d < featDim; d++) {
+          flatData[offset + d] = frame[d];
+        }
       }
     }
 
@@ -148,40 +391,88 @@ export class SignNetInference {
 
     if (this.session && this.session.run) {
       const tensor = this.ort && this.ort.Tensor
-        ? new this.ort.Tensor('float32', flatData, [1, this.sequenceLength, this.featureDim])
-        : { data: flatData, dims: [1, this.sequenceLength, this.featureDim], type: 'float32' };
+        ? new this.ort.Tensor('float32', flatData, [1, this.sequenceLength, featDim])
+        : { data: flatData, dims: [1, this.sequenceLength, featDim], type: 'float32' };
 
-      const inputName = (this.session.inputNames && this.session.inputNames[0]) || 'landmarks';
+      const inputName = this.inputName || (this.session.inputNames && this.session.inputNames[0]) || 'landmarks';
       const feeds = { [inputName]: tensor };
       const output = await this.session.run(feeds);
-      const outTensor = output.fine_output || output.logits || Object.values(output)[0];
+      const outTensor = (this.outputName && output[this.outputName]) || output.fine_output || output.logits || Object.values(output)[0];
       logits = outTensor.data;
     } else {
       throw new Error('[SignNetInference] ONNX model chưa sẵn sàng — không dịch bằng Mock/Fallback. Hãy chờ loadModel() hoàn tất và kiểm tra trạng thái REAL trên UI.');
     }
 
-    const probs = softmax(logits);
+    if (!this.labels || this.labels.length === 0 || this.labels.length !== logits.length) {
+      throw new Error(
+        `[SignNetInference] Sai lệch bảng nhãn cho ${this.modelPath}: model xuất ${logits.length} lớp nhưng bảng nhãn hiện có ${this.labels ? this.labels.length : 0} nhãn. Cần nạp manifest JSON đi kèm hoặc truyền mảng labels khớp số lớp.`
+      );
+    }
 
-    // Tìm Top-1, Top-2, Top-3
-    const indexed = Array.from(probs).map((prob, idx) => ({ prob, idx }));
-    indexed.sort((a, b) => b.prob - a.prob);
+    if (!this._expBuf || this._expBuf.length !== logits.length) {
+      this._expBuf = new Float32Array(logits.length);
+    }
+    const probs = softmax(logits, this._expBuf);
 
-    const top1 = indexed[0];
-    const top2 = indexed[1] || { prob: 0, idx: -1 };
-    const top3 = indexed.slice(0, 3).map(item => ({
-      label: this.getLabel(item.idx),
-      classIndex: item.idx,
-      prob: Number(item.prob.toFixed(4)),
+    // Tìm Top-K (mặc định k = 5) trong O(N * k) một lượt duyệt không sort toàn mảng
+    const len = probs.length;
+    const requestedK = Number.isInteger(options?.topK)
+      ? options.topK
+      : (Number.isInteger(options?.k) ? options.k : 5);
+    const k = Math.max(1, Math.min(len, requestedK));
+    const topIndices = new Int32Array(k);
+    const topProbs = new Float64Array(k);
+    topIndices.fill(-1);
+    topProbs.fill(-Infinity);
+
+    for (let i = 0; i < len; i++) {
+      const p = probs[i];
+      if (p > topProbs[k - 1]) {
+        let pos = k - 1;
+        while (pos > 0 && p > topProbs[pos - 1]) {
+          topProbs[pos] = topProbs[pos - 1];
+          topIndices[pos] = topIndices[pos - 1];
+          pos--;
+        }
+        topProbs[pos] = p;
+        topIndices[pos] = i;
+      }
+    }
+
+    const topK = [];
+    for (let j = 0; j < k; j++) {
+      const idx = topIndices[j];
+      if (idx >= 0) {
+        const pRounded = Number(topProbs[j].toFixed(4));
+        topK.push({
+          label: this.getLabel(idx),
+          classIndex: idx,
+          confidence: pRounded,
+          score: pRounded,
+          prob: pRounded
+        });
+      }
+    }
+
+    const top3 = topK.slice(0, 3).map(({ label, classIndex, prob }) => ({
+      label,
+      classIndex,
+      prob
     }));
 
-    const margin = Number((top1.prob - top2.prob).toFixed(4));
+    const idx1 = topIndices[0];
+    const top1Prob = idx1 >= 0 ? topProbs[0] : 0;
+    const top2Prob = k > 1 && topIndices[1] >= 0 ? topProbs[1] : 0;
+    const margin = Number((top1Prob - top2Prob).toFixed(4));
 
     return {
-      label: this.getLabel(top1.idx),
-      classIndex: top1.idx,
-      confidence: Number(top1.prob.toFixed(4)),
+      label: this.getLabel(idx1),
+      classIndex: idx1,
+      confidence: Number(top1Prob.toFixed(4)),
       margin,
       top3,
+      topK,
+      topCandidates: topK
     };
   }
 }

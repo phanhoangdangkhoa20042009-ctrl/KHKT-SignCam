@@ -119,4 +119,16 @@ describe('FrameQualityChecker (Quality Gate 3)', () => {
     expect(flags.frameIdx).toBe(42);
     expect(flags.timestamp).toBe(12345);
   });
+
+  it('REGRESSION: tay vao lai khung hinh sau khoang trong > 400ms khong bi so sanh voi vi tri cu', () => {
+    const checker = new FrameQualityChecker();
+    checker.checkFrame(0, 1000, makeHand({ x: 0.15, y: 0.5 }), null, null, 640, 480);
+    // Tay roi khung hinh > 400ms
+    checker.checkFrame(1, 1200, null, null, null, 640, 480);
+    // Tay xuat hien lai o vi tri moi (0.75, 0.5) luc t = 1600ms
+    const flags = checker.checkFrame(2, 1600, makeHand({ x: 0.75, y: 0.5 }), null, null, 640, 480);
+    expect(flags.leftHand.detected).toBe(true);
+    expect(flags.leftHand.landmarkStability).toBe(1);
+    expect(flags.overallQuality).toBe(1);
+  });
 });

@@ -42,7 +42,6 @@ export class AppRouter {
       if (o.replace && typeof this.win.history.replaceState === 'function') { this.win.history.replaceState({}, '', path); }
       else if (typeof this.win.history.pushState === 'function') { this.win.history.pushState({}, '', path); }
     }
-    if (this.win && this.win.location) { try { this.win.location.pathname = path; } catch (e) {} }
     this.currentMode = mode; this.currentPath = path;
     this.onNavigate(mode, { path: path, previousMode: prev, source: 'navigate' });
     return path;

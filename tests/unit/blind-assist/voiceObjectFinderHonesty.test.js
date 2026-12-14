@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { VoiceObjectFinder } from '@/domains/blind-assist/voiceObjectFinder.js';
+import { VoiceObjectFinder } from '@/blind/voiceObjectFinder.js';
 
 function makeFinder() { const calls = []; return { finder: new VoiceObjectFinder({ speak: (t) => calls.push(t) }), calls }; }
 

@@ -1,7 +1,7 @@
 /**
  * Sign Library for Articulated Kinematic Robot Avatar
- * Cung cấp dữ liệu tư thế khung xương chi tiết từng ngón tay (Hand & Finger Articulation)
- * phục vụ việc mô phỏng chuẩn xác ngôn ngữ ký hiệu cho người câm điếc.
+ * Cung c?p d? li?u tu th? khung xuong chi ti?t t?ng ng�n tay (Hand & Finger Articulation)
+ * ph?c v? vi?c m� ph?ng chu?n x�c ng�n ng? k� hi?u cho ngu?i c�m di?c.
  */
 
 export const HandShapes = {
@@ -21,756 +21,338 @@ export const HandShapes = {
 
 export const SIGN_AVATAR_POSES = {
   'chao_ban': {
-    name: 'Xin chào',
-    description: 'Vẫy tay phải chào hỏi thân thiện',
+    name: 'Xin ch�o',
+    description: 'V?y tay ph?i ch�o h?i th�n thi?n',
     frames: [
-      {
-        lHand: { x: -0.32, y: 0.45, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.32, y: -0.22, shape: HandShapes.WAVE, angle: -0.25, palmFacing: 'camera' },
-        duration: 380,
-        hint: 'Nâng tay phải ngang vai, xòe 5 ngón'
-      },
-      {
-        lHand: { x: -0.32, y: 0.45, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.45, y: -0.28, shape: HandShapes.WAVE, angle: 0.28, palmFacing: 'camera' },
-        duration: 380,
-        hint: 'Vẫy nhẹ sang phải'
-      },
-      {
-        lHand: { x: -0.32, y: 0.45, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.32, y: -0.22, shape: HandShapes.WAVE, angle: -0.25, palmFacing: 'camera' },
-        duration: 380,
-        hint: 'Vẫy trở lại nhịp 2'
-      }
+      { lHand: { x: -0.32, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.32, y: -0.22, shape: HandShapes.WAVE, angle: -0.25, palmFacing: 'camera' }, duration: 380, hint: 'N�ng tay ph?i ngang vai, x�e 5 ng�n' },
+      { lHand: { x: -0.32, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.45, y: -0.28, shape: HandShapes.WAVE, angle: 0.28, palmFacing: 'camera' }, duration: 380, hint: 'V?y nh? sang ph?i' },
+      { lHand: { x: -0.32, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.32, y: -0.22, shape: HandShapes.WAVE, angle: -0.25, palmFacing: 'camera' }, duration: 380, hint: 'V?y tr? l?i nh?p 2' }
     ]
   },
-
   'cam_on': {
-    name: 'Cảm ơn',
-    description: 'Chạm nhẹ cằm rồi đưa tay mở ra phía trước',
+    name: 'C?m on',
+    description: 'Ch?m nh? c?m r?i dua tay m? ra ph�a tru?c',
     frames: [
-      {
-        lHand: { x: -0.25, y: 0.45, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.04, y: -0.42, shape: HandShapes.FLAT, angle: -0.15, palmFacing: 'inward' },
-        duration: 450,
-        hint: 'Đầu ngón tay chạm nhẹ cằm'
-      },
-      {
-        lHand: { x: -0.25, y: 0.45, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.16, y: -0.15, shape: HandShapes.PALM_UP, angle: 0.25, palmFacing: 'upward' },
-        duration: 400,
-        hint: 'Đưa thẳng tay ra trước'
-      },
-      {
-        lHand: { x: -0.25, y: 0.45, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.28, y: 0.05, shape: HandShapes.PALM_UP, angle: 0.45, palmFacing: 'upward' },
-        duration: 450,
-        hint: 'Mở lòng bàn tay ngửa thể hiện lòng biết ơn'
-      }
+      { lHand: { x: -0.25, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.04, y: -0.42, shape: HandShapes.FLAT, angle: -0.15, palmFacing: 'inward' }, duration: 450, hint: '�?u ng�n tay ch?m nh? c?m' },
+      { lHand: { x: -0.25, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.16, y: -0.15, shape: HandShapes.PALM_UP, angle: 0.25, palmFacing: 'upward' }, duration: 400, hint: '�ua th?ng tay ra tru?c' },
+      { lHand: { x: -0.25, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.28, y: 0.05, shape: HandShapes.PALM_UP, angle: 0.45, palmFacing: 'upward' }, duration: 450, hint: 'M? l�ng b�n tay ng?a th? hi?n l�ng bi?t on' }
     ]
   },
-
   'tam_biet': {
-    name: 'Tạm biệt',
-    description: 'Vẫy các khớp ngón tay chào tạm biệt',
+    name: 'T?m bi?t',
+    description: 'V?y c�c kh?p ng�n tay ch�o t?m bi?t',
     frames: [
-      {
-        lHand: { x: -0.32, y: 0.45, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.35, y: -0.25, shape: HandShapes.OPEN, angle: 0, palmFacing: 'camera' },
-        duration: 350,
-        hint: 'Giơ tay mở thẳng'
-      },
-      {
-        lHand: { x: -0.32, y: 0.45, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.35, y: -0.22, shape: HandShapes.FIST, angle: 0, palmFacing: 'camera' },
-        duration: 350,
-        hint: 'Gập các ngón tay lại'
-      },
-      {
-        lHand: { x: -0.32, y: 0.45, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.35, y: -0.25, shape: HandShapes.OPEN, angle: 0, palmFacing: 'camera' },
-        duration: 350,
-        hint: 'Xòe ngón tay trở lại'
-      }
+      { lHand: { x: -0.32, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.35, y: -0.25, shape: HandShapes.OPEN, angle: 0, palmFacing: 'camera' }, duration: 350, hint: 'Gio tay m? th?ng' },
+      { lHand: { x: -0.32, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.35, y: -0.22, shape: HandShapes.FIST, angle: 0, palmFacing: 'camera' }, duration: 350, hint: 'G?p c�c ng�n tay l?i' },
+      { lHand: { x: -0.32, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.35, y: -0.25, shape: HandShapes.OPEN, angle: 0, palmFacing: 'camera' }, duration: 350, hint: 'X�e ng�n tay tr? l?i' }
     ]
   },
-
   'dong_y': {
-    name: 'Đồng ý / Like',
-    description: 'Giơ ngón cái thẳng đứng tán thành',
+    name: '�?ng � / Like',
+    description: 'Gio ng�n c�i th?ng d?ng t�n th�nh',
     frames: [
-      {
-        lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.22, y: -0.05, shape: HandShapes.THUMB_UP, angle: 0, palmFacing: 'camera' },
-        duration: 400,
-        hint: 'Nắm 4 ngón, dựng ngón cái'
-      },
-      {
-        lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.25, y: -0.15, shape: HandShapes.THUMB_UP, angle: 0.1, palmFacing: 'camera' },
-        duration: 400,
-        hint: 'Nhấn nhẹ ngón cái về trước'
-      },
-      {
-        lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.22, y: -0.05, shape: HandShapes.THUMB_UP, angle: 0, palmFacing: 'camera' },
-        duration: 400,
-        hint: 'Giữ tư thế khẳng định'
-      }
+      { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.22, y: -0.05, shape: HandShapes.THUMB_UP, angle: 0, palmFacing: 'camera' }, duration: 400, hint: 'N?m 4 ng�n, d?ng ng�n c�i' },
+      { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.25, y: -0.15, shape: HandShapes.THUMB_UP, angle: 0.1, palmFacing: 'camera' }, duration: 400, hint: 'Nh?n nh? ng�n c�i v? tru?c' },
+      { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.22, y: -0.05, shape: HandShapes.THUMB_UP, angle: 0, palmFacing: 'camera' }, duration: 400, hint: 'Gi? tu th? kh?ng d?nh' }
     ]
   },
-
   'tuyet_voi': {
-    name: 'Tuyệt vời / OK',
-    description: 'Ngón cái chạm ngón trỏ thành vòng tròn, 3 ngón xòe',
+    name: 'Tuy?t v?i / OK',
+    description: 'Ng�n c�i ch?m ng�n tr? th�nh v�ng tr�n, 3 ng�n x�e',
     frames: [
-      {
-        lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.24, y: -0.18, shape: HandShapes.OK, angle: 0, palmFacing: 'camera' },
-        duration: 500,
-        hint: 'Ngón cái chạm ngón trỏ thành hình tròn'
-      },
-      {
-        lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.28, y: -0.22, shape: HandShapes.OK, angle: 0.08, palmFacing: 'camera' },
-        duration: 500,
-        hint: 'Nhấn nhẹ về trước biểu thị OK'
-      }
+      { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.24, y: -0.18, shape: HandShapes.OK, angle: 0, palmFacing: 'camera' }, duration: 500, hint: 'Ng�n c�i ch?m ng�n tr? th�nh h�nh tr�n' },
+      { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.28, y: -0.22, shape: HandShapes.OK, angle: 0.08, palmFacing: 'camera' }, duration: 500, hint: 'Nh?n nh? v? tru?c bi?u th? OK' }
     ]
   },
-
   'yeu_thuong': {
-    name: 'Tôi yêu bạn (I Love You)',
-    description: 'Xòe ngón cái, ngón trỏ và ngón út',
+    name: 'T�i y�u b?n (I Love You)',
+    description: 'X�e ng�n c�i, ng�n tr? v� ng�n �t',
     frames: [
-      {
-        lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.22, y: -0.20, shape: HandShapes.ILY, angle: -0.05, palmFacing: 'camera' },
-        duration: 550,
-        hint: 'Xòe ngón cái, trỏ, út; gập giữa và áp út'
-      },
-      {
-        lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.26, y: -0.24, shape: HandShapes.ILY, angle: 0.12, palmFacing: 'camera' },
-        duration: 550,
-        hint: 'Hơi lắc nhẹ biểu thị tình yêu thương'
-      }
+      { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.22, y: -0.20, shape: HandShapes.ILY, angle: -0.05, palmFacing: 'camera' }, duration: 550, hint: 'X�e ng�n c�i, tr?, �t; g?p gi?a v� �p �t' },
+      { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.26, y: -0.24, shape: HandShapes.ILY, angle: 0.12, palmFacing: 'camera' }, duration: 550, hint: 'Hoi l?c nh? bi?u th? t�nh y�u thuong' }
     ]
   },
-
   'can_nuoc': {
-    name: 'Muốn uống nước',
-    description: 'Bàn tay hình chữ C đưa lại gần miệng',
+    name: 'Mu?n u?ng nu?c',
+    description: 'B�n tay h�nh ch? C dua l?i g?n mi?ng',
     frames: [
-      {
-        lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.12, y: -0.32, shape: HandShapes.CUP, angle: -0.15, palmFacing: 'inward' },
-        duration: 400,
-        hint: 'Khum tay hình chữ C cầm cốc'
-      },
-      {
-        lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.05, y: -0.42, shape: HandShapes.CUP, angle: 0.25, palmFacing: 'inward' },
-        duration: 450,
-        hint: 'Nghiêng tay nhấp cốc vào miệng'
-      },
-      {
-        lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.12, y: -0.32, shape: HandShapes.CUP, angle: -0.15, palmFacing: 'inward' },
-        duration: 400,
-        hint: 'Hạ tay lặp lại nhịp 2'
-      }
+      { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.12, y: -0.32, shape: HandShapes.CUP, angle: -0.15, palmFacing: 'inward' }, duration: 400, hint: 'Khum tay h�nh ch? C c?m c?c' },
+      { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.05, y: -0.42, shape: HandShapes.CUP, angle: 0.25, palmFacing: 'inward' }, duration: 450, hint: 'Nghi�ng tay nh?p c?c v�o mi?ng' },
+      { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.12, y: -0.32, shape: HandShapes.CUP, angle: -0.15, palmFacing: 'inward' }, duration: 400, hint: 'H? tay l?p l?i nh?p 2' }
     ]
   },
-
   'giup_do': {
-    name: 'Cần giúp đỡ',
-    description: 'Tay phải nắm đặt lên tay trái ngửa rồi nâng lên',
+    name: 'C?n gi�p d?',
+    description: 'Tay ph?i n?m d?t l�n tay tr�i ng?a r?i n�ng l�n',
     frames: [
-      {
-        lHand: { x: -0.02, y: 0.08, shape: HandShapes.PALM_UP, angle: 0, palmFacing: 'upward' },
-        rHand: { x: 0.0, y: -0.02, shape: HandShapes.THUMB_UP, angle: 0, palmFacing: 'camera' },
-        duration: 480,
-        hint: 'Tay trái ngửa phẳng, tay phải nắm đặt lên'
-      },
-      {
-        lHand: { x: -0.02, y: -0.12, shape: HandShapes.PALM_UP, angle: 0, palmFacing: 'upward' },
-        rHand: { x: 0.0, y: -0.22, shape: HandShapes.THUMB_UP, angle: 0, palmFacing: 'camera' },
-        duration: 480,
-        hint: 'Cả hai tay cùng nâng nhẹ lên'
-      }
+      { lHand: { x: -0.02, y: 0.08, shape: HandShapes.PALM_UP, angle: 0, palmFacing: 'upward' }, rHand: { x: 0.0, y: -0.02, shape: HandShapes.THUMB_UP, angle: 0, palmFacing: 'camera' }, duration: 480, hint: 'Tay tr�i ng?a ph?ng, tay ph?i n?m d?t l�n' },
+      { lHand: { x: -0.02, y: -0.12, shape: HandShapes.PALM_UP, angle: 0, palmFacing: 'upward' }, rHand: { x: 0.0, y: -0.22, shape: HandShapes.THUMB_UP, angle: 0, palmFacing: 'camera' }, duration: 480, hint: 'C? hai tay c�ng n�ng nh? l�n' }
     ]
   },
-
   'cuu_toi': {
-    name: 'Cứu tôi với (SOS)',
-    description: 'Vung tay nắm khẩn cấp báo hiệu nguy hiểm',
+    name: 'C?u t�i v?i (SOS)',
+    description: 'Vung tay n?m kh?n c?p b�o hi?u nguy hi?m',
     frames: [
-      {
-        lHand: { x: -0.25, y: 0.4, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.25, y: -0.45, shape: HandShapes.OPEN, angle: 0.2, palmFacing: 'camera' },
-        duration: 320,
-        hint: 'Giơ cao tay xòe 5 ngón'
-      },
-      {
-        lHand: { x: -0.25, y: 0.4, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.22, y: -0.15, shape: HandShapes.FIST, angle: 0, palmFacing: 'camera' },
-        duration: 320,
-        hint: 'Nắm chặt tay hạ xuống ngực'
-      },
-      {
-        lHand: { x: -0.25, y: 0.4, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.25, y: -0.45, shape: HandShapes.OPEN, angle: 0.2, palmFacing: 'camera' },
-        duration: 320,
-        hint: 'Vung lên báo hiệu cấp cứu'
-      }
+      { lHand: { x: -0.25, y: 0.4, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.25, y: -0.45, shape: HandShapes.OPEN, angle: 0.2, palmFacing: 'camera' }, duration: 320, hint: 'Gio cao tay x�e 5 ng�n' },
+      { lHand: { x: -0.25, y: 0.4, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.22, y: -0.15, shape: HandShapes.FIST, angle: 0, palmFacing: 'camera' }, duration: 320, hint: 'N?m ch?t tay h? xu?ng ng?c' },
+      { lHand: { x: -0.25, y: 0.4, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.25, y: -0.45, shape: HandShapes.OPEN, angle: 0.2, palmFacing: 'camera' }, duration: 320, hint: 'Vung l�n b�o hi?u c?p c?u' }
     ]
   },
-
-  // 1. XÃ GIAO & LỄ TIẾT
   'xin_loi': {
-    name: 'Xin lỗi',
-    description: 'Bàn tay nắm xoa nhẹ trước ngực tỏ lòng hối tiếc',
+    name: 'Xin l?i',
+    description: 'B�n tay n?m xoa nh? tru?c ng?c t? l�ng h?i ti?c',
     frames: [
-      {
-        lHand: { x: -0.28, y: 0.4, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.05, y: -0.05, shape: HandShapes.FIST, angle: -0.1, palmFacing: 'inward' },
-        duration: 400,
-        hint: 'Nắm tay phải đặt trước ngực'
-      },
-      {
-        lHand: { x: -0.28, y: 0.4, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: -0.05, y: 0.02, shape: HandShapes.FIST, angle: 0.1, palmFacing: 'inward' },
-        duration: 400,
-        hint: 'Xoa nhẹ theo chiều kim đồng hồ'
-      },
-      {
-        lHand: { x: -0.28, y: 0.4, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.05, y: -0.05, shape: HandShapes.FIST, angle: -0.1, palmFacing: 'inward' },
-        duration: 400,
-        hint: 'Lặp lại vòng xoa tỏ sự chân thành'
-      }
+      { lHand: { x: -0.28, y: 0.4, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.05, y: -0.05, shape: HandShapes.FIST, angle: -0.1, palmFacing: 'inward' }, duration: 400, hint: 'N?m tay ph?i d?t tru?c ng?c' },
+      { lHand: { x: -0.28, y: 0.4, shape: HandShapes.REST, angle: 0 }, rHand: { x: -0.05, y: 0.02, shape: HandShapes.FIST, angle: 0.1, palmFacing: 'inward' }, duration: 400, hint: 'Xoa nh? theo chi?u kim d?ng h?' },
+      { lHand: { x: -0.28, y: 0.4, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.05, y: -0.05, shape: HandShapes.FIST, angle: -0.1, palmFacing: 'inward' }, duration: 400, hint: 'L?p l?i v�ng xoa t? s? ch�n th�nh' }
     ]
   },
-
   'khoe_khong': {
-    name: 'Bạn khỏe không?',
-    description: 'Chỉ tay về phía trước rồi ngửa hai bàn tay hỏi thăm',
+    name: 'B?n kh?e kh�ng?',
+    description: 'Ch? tay v? ph�a tru?c r?i ng?a hai b�n tay h?i tham',
     frames: [
-      {
-        lHand: { x: -0.25, y: 0.4, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.2, y: -0.1, shape: HandShapes.POINTING, angle: 0, palmFacing: 'camera' },
-        duration: 420,
-        hint: 'Chỉ tay về phía người đối diện ("Bạn")'
-      },
-      {
-        lHand: { x: -0.25, y: 0.0, shape: HandShapes.PALM_UP, angle: -0.2, palmFacing: 'upward' },
-        rHand: { x: 0.25, y: 0.0, shape: HandShapes.PALM_UP, angle: 0.2, palmFacing: 'upward' },
-        duration: 450,
-        hint: 'Ngửa hai bàn tay nâng nhẹ ("Khỏe không?")'
-      },
-      {
-        lHand: { x: -0.28, y: 0.05, shape: HandShapes.PALM_UP, angle: -0.1, palmFacing: 'upward' },
-        rHand: { x: 0.28, y: 0.05, shape: HandShapes.PALM_UP, angle: 0.1, palmFacing: 'upward' },
-        duration: 420,
-        hint: 'Giữ nét mặt thân thiện chờ câu trả lời'
-      }
+      { lHand: { x: -0.25, y: 0.4, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.2, y: -0.1, shape: HandShapes.POINTING, angle: 0, palmFacing: 'camera' }, duration: 420, hint: 'Ch? tay v? ph�a ngu?i d?i di?n ("B?n")' },
+      { lHand: { x: -0.25, y: 0.0, shape: HandShapes.PALM_UP, angle: -0.2, palmFacing: 'upward' }, rHand: { x: 0.25, y: 0.0, shape: HandShapes.PALM_UP, angle: 0.2, palmFacing: 'upward' }, duration: 450, hint: 'Ng?a hai b�n tay n�ng nh? ("Kh?e kh�ng?")' },
+      { lHand: { x: -0.28, y: 0.05, shape: HandShapes.PALM_UP, angle: -0.1, palmFacing: 'upward' }, rHand: { x: 0.28, y: 0.05, shape: HandShapes.PALM_UP, angle: 0.1, palmFacing: 'upward' }, duration: 420, hint: 'Gi? n�t m?t th�n thi?n ch? c�u tr? l?i' }
     ]
   },
-
   'ten_gi': {
-    name: 'Bạn tên gì?',
-    description: 'Hai ngón tay trỏ chạm gõ vào nhau hỏi tên',
+    name: 'B?n t�n g�?',
+    description: 'Hai ng�n tay tr? ch?m g� v�o nhau h?i t�n',
     frames: [
-      {
-        lHand: { x: -0.15, y: -0.1, shape: HandShapes.POINTING, angle: 0.3, palmFacing: 'camera' },
-        rHand: { x: 0.15, y: -0.1, shape: HandShapes.POINTING, angle: -0.3, palmFacing: 'camera' },
-        duration: 400,
-        hint: 'Đưa 2 ngón trỏ về trước mặt'
-      },
-      {
-        lHand: { x: -0.02, y: -0.12, shape: HandShapes.POINTING, angle: 0.1, palmFacing: 'camera' },
-        rHand: { x: 0.02, y: -0.12, shape: HandShapes.POINTING, angle: -0.1, palmFacing: 'camera' },
-        duration: 380,
-        hint: 'Chạm nhẹ 2 đầu ngón trỏ vào nhau'
-      },
-      {
-        lHand: { x: -0.15, y: -0.1, shape: HandShapes.POINTING, angle: 0.3, palmFacing: 'camera' },
-        rHand: { x: 0.15, y: -0.1, shape: HandShapes.POINTING, angle: -0.3, palmFacing: 'camera' },
-        duration: 400,
-        hint: 'Tách ra và gõ lại nhịp 2'
-      }
+      { lHand: { x: -0.15, y: -0.1, shape: HandShapes.POINTING, angle: 0.3, palmFacing: 'camera' }, rHand: { x: 0.15, y: -0.1, shape: HandShapes.POINTING, angle: -0.3, palmFacing: 'camera' }, duration: 400, hint: '�ua 2 ng�n tr? v? tru?c m?t' },
+      { lHand: { x: -0.02, y: -0.12, shape: HandShapes.POINTING, angle: 0.1, palmFacing: 'camera' }, rHand: { x: 0.02, y: -0.12, shape: HandShapes.POINTING, angle: -0.1, palmFacing: 'camera' }, duration: 380, hint: 'Ch?m nh? 2 d?u ng�n tr? v�o nhau' },
+      { lHand: { x: -0.15, y: -0.1, shape: HandShapes.POINTING, angle: 0.3, palmFacing: 'camera' }, rHand: { x: 0.15, y: -0.1, shape: HandShapes.POINTING, angle: -0.3, palmFacing: 'camera' }, duration: 400, hint: 'T�ch ra v� g� l?i nh?p 2' }
     ]
   },
-
   'rat_vui': {
-    name: 'Rất vui được gặp',
-    description: 'Hai tay mở ngửa hướng về nhau như đón mừng',
+    name: 'R?t vui du?c g?p',
+    description: 'Hai tay m? ng?a hu?ng v? nhau nhu d�n m?ng',
     frames: [
-      {
-        lHand: { x: -0.25, y: 0.1, shape: HandShapes.PALM_UP, angle: 0, palmFacing: 'upward' },
-        rHand: { x: 0.25, y: 0.1, shape: HandShapes.PALM_UP, angle: 0, palmFacing: 'upward' },
-        duration: 400,
-        hint: 'Hai tay ngửa tự nhiên ngang ngực'
-      },
-      {
-        lHand: { x: -0.15, y: -0.15, shape: HandShapes.OPEN, angle: 0.2, palmFacing: 'camera' },
-        rHand: { x: 0.15, y: -0.15, shape: HandShapes.OPEN, angle: -0.2, palmFacing: 'camera' },
-        duration: 450,
-        hint: 'Nâng lên và mở rộng đón chào nồng ấm'
-      }
+      { lHand: { x: -0.25, y: 0.1, shape: HandShapes.PALM_UP, angle: 0, palmFacing: 'upward' }, rHand: { x: 0.25, y: 0.1, shape: HandShapes.PALM_UP, angle: 0, palmFacing: 'upward' }, duration: 400, hint: 'Hai tay ng?a t? nhi�n ngang ng?c' },
+      { lHand: { x: -0.15, y: -0.15, shape: HandShapes.OPEN, angle: 0.2, palmFacing: 'camera' }, rHand: { x: 0.15, y: -0.15, shape: HandShapes.OPEN, angle: -0.2, palmFacing: 'camera' }, duration: 450, hint: 'N�ng l�n v� m? r?ng d�n ch�o n?ng ?m' }
     ]
   },
-
-  // 2. NHU CẦU SINH HOẠT HÀNG NGÀY
   'doi_bung': {
-    name: 'Đói bụng / Muốn ăn',
-    description: 'Bàn tay chụm đưa vào miệng hoặc xoa nhẹ vùng bụng',
+    name: '��i b?ng / Mu?n an',
+    description: 'B�n tay ch?m dua v�o mi?ng ho?c xoa nh? v�ng b?ng',
     frames: [
-      {
-        lHand: { x: -0.25, y: 0.4, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.18, y: -0.1, shape: HandShapes.CUP, angle: 0, palmFacing: 'inward' },
-        duration: 400,
-        hint: 'Chụm các đầu ngón tay phải'
-      },
-      {
-        lHand: { x: -0.25, y: 0.4, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.04, y: -0.38, shape: HandShapes.CUP, angle: -0.2, palmFacing: 'inward' },
-        duration: 420,
-        hint: 'Đưa đầu ngón tay chạm nhẹ khóe miệng'
-      },
-      {
-        lHand: { x: -0.25, y: 0.4, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.12, y: -0.2, shape: HandShapes.CUP, angle: 0, palmFacing: 'inward' },
-        duration: 380,
-        hint: 'Nhấp nháy nhịp ăn thức ăn'
-      }
+      { lHand: { x: -0.25, y: 0.4, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.18, y: -0.1, shape: HandShapes.CUP, angle: 0, palmFacing: 'inward' }, duration: 400, hint: 'Ch?m c�c d?u ng�n tay ph?i' },
+      { lHand: { x: -0.25, y: 0.4, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.04, y: -0.38, shape: HandShapes.CUP, angle: -0.2, palmFacing: 'inward' }, duration: 420, hint: '�ua d?u ng�n tay ch?m nh? kh�e mi?ng' },
+      { lHand: { x: -0.25, y: 0.4, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.12, y: -0.2, shape: HandShapes.CUP, angle: 0, palmFacing: 'inward' }, duration: 380, hint: 'Nh?p nh�y nh?p an th?c an' }
     ]
   },
-
   'uong_nuoc': {
-    name: 'Muốn uống nước',
-    description: 'Bàn tay hình chữ C đưa lại gần miệng',
+    name: 'Mu?n u?ng nu?c',
+    description: 'B�n tay h�nh ch? C dua l?i g?n mi?ng',
     frames: [
-      {
-        lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.12, y: -0.32, shape: HandShapes.CUP, angle: -0.15, palmFacing: 'inward' },
-        duration: 400,
-        hint: 'Khum tay hình chữ C cầm cốc'
-      },
-      {
-        lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.05, y: -0.42, shape: HandShapes.CUP, angle: 0.25, palmFacing: 'inward' },
-        duration: 450,
-        hint: 'Nghiêng tay nhấp cốc vào miệng'
-      }
+      { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.12, y: -0.32, shape: HandShapes.CUP, angle: -0.15, palmFacing: 'inward' }, duration: 400, hint: 'Khum tay h�nh ch? C c?m c?c' },
+      { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.05, y: -0.42, shape: HandShapes.CUP, angle: 0.25, palmFacing: 'inward' }, duration: 450, hint: 'Nghi�ng tay nh?p c?c v�o mi?ng' }
     ]
   },
-
   've_sinh': {
-    name: 'Đi vệ sinh (WC)',
-    description: 'Bàn tay lắc nhẹ biểu thị cần đi vệ sinh',
+    name: '�i v? sinh (WC)',
+    description: 'B�n tay l?c nh? bi?u th? c?n di v? sinh',
     frames: [
-      {
-        lHand: { x: -0.25, y: 0.4, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.25, y: -0.15, shape: HandShapes.PEACE, angle: -0.2, palmFacing: 'camera' },
-        duration: 350,
-        hint: 'Giơ tay làm ký hiệu W'
-      },
-      {
-        lHand: { x: -0.25, y: 0.4, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.28, y: -0.18, shape: HandShapes.PEACE, angle: 0.2, palmFacing: 'camera' },
-        duration: 350,
-        hint: 'Lắc nhẹ cổ tay qua lại'
-      },
-      {
-        lHand: { x: -0.25, y: 0.4, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.25, y: -0.15, shape: HandShapes.PEACE, angle: -0.2, palmFacing: 'camera' },
-        duration: 350,
-        hint: 'Lặp lại nhịp lắc WC'
-      }
+      { lHand: { x: -0.25, y: 0.4, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.25, y: -0.15, shape: HandShapes.PEACE, angle: -0.2, palmFacing: 'camera' }, duration: 350, hint: 'Gio tay l�m k� hi?u W' },
+      { lHand: { x: -0.25, y: 0.4, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.28, y: -0.18, shape: HandShapes.PEACE, angle: 0.2, palmFacing: 'camera' }, duration: 350, hint: 'L?c nh? c? tay qua l?i' },
+      { lHand: { x: -0.25, y: 0.4, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.25, y: -0.15, shape: HandShapes.PEACE, angle: -0.2, palmFacing: 'camera' }, duration: 350, hint: 'L?p l?i nh?p l?c WC' }
     ]
   },
-
   'nghi_ngoi': {
-    name: 'Muốn nghỉ ngơi / Đi ngủ',
-    description: 'Hai bàn tay chắp nghiêng áp sát một bên má',
+    name: 'Mu?n ngh? ngoi / �i ng?',
+    description: 'Hai b�n tay ch?p nghi�ng �p s�t m?t b�n m�',
     frames: [
-      {
-        lHand: { x: 0.12, y: -0.3, shape: HandShapes.FLAT, angle: 0.35, palmFacing: 'inward' },
-        rHand: { x: 0.18, y: -0.28, shape: HandShapes.FLAT, angle: 0.35, palmFacing: 'inward' },
-        duration: 500,
-        hint: 'Hai bàn tay khép phẳng đưa lên má phải'
-      },
-      {
-        lHand: { x: 0.16, y: -0.26, shape: HandShapes.FLAT, angle: 0.45, palmFacing: 'inward' },
-        rHand: { x: 0.22, y: -0.24, shape: HandShapes.FLAT, angle: 0.45, palmFacing: 'inward' },
-        duration: 550,
-        hint: 'Nghiêng đầu gối lên tay thể hiện ngủ'
-      }
+      { lHand: { x: 0.12, y: -0.3, shape: HandShapes.FLAT, angle: 0.35, palmFacing: 'inward' }, rHand: { x: 0.18, y: -0.28, shape: HandShapes.FLAT, angle: 0.35, palmFacing: 'inward' }, duration: 500, hint: 'Hai b�n tay kh�p ph?ng dua l�n m� ph?i' },
+      { lHand: { x: 0.16, y: -0.26, shape: HandShapes.FLAT, angle: 0.45, palmFacing: 'inward' }, rHand: { x: 0.22, y: -0.24, shape: HandShapes.FLAT, angle: 0.45, palmFacing: 'inward' }, duration: 550, hint: 'Nghi�ng d?u g?i l�n tay th? hi?n ng?' }
     ]
   },
-
   'troi_nong': {
-    name: 'Trời nóng quá',
-    description: 'Bàn tay mở quạt qua quạt lại trước mặt',
+    name: 'Tr?i n�ng qu�',
+    description: 'B�n tay m? qu?t qua qu?t l?i tru?c m?t',
     frames: [
-      {
-        lHand: { x: -0.25, y: 0.4, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.1, y: -0.28, shape: HandShapes.OPEN, angle: -0.2, palmFacing: 'inward' },
-        duration: 350,
-        hint: 'Bàn tay mở quạt gió vào mặt'
-      },
-      {
-        lHand: { x: -0.25, y: 0.4, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.26, y: -0.28, shape: HandShapes.OPEN, angle: 0.25, palmFacing: 'inward' },
-        duration: 350,
-        hint: 'Quạt ra ngoài xua tan cái nóng'
-      }
+      { lHand: { x: -0.25, y: 0.4, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.1, y: -0.28, shape: HandShapes.OPEN, angle: -0.2, palmFacing: 'inward' }, duration: 350, hint: 'B�n tay m? qu?t gi� v�o m?t' },
+      { lHand: { x: -0.25, y: 0.4, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.26, y: -0.28, shape: HandShapes.OPEN, angle: 0.25, palmFacing: 'inward' }, duration: 350, hint: 'Qu?t ra ngo�i xua tan c�i n�ng' }
     ]
   },
-
   'troi_lanh': {
-    name: 'Trời lạnh quá',
-    description: 'Hai tay bắt chéo ôm lấy vai và rung nhẹ',
+    name: 'Tr?i l?nh qu�',
+    description: 'Hai tay b?t ch�o �m l?y vai v� rung nh?',
     frames: [
-      {
-        lHand: { x: 0.18, y: -0.05, shape: HandShapes.FIST, angle: 0.4, palmFacing: 'inward' },
-        rHand: { x: -0.18, y: -0.05, shape: HandShapes.FIST, angle: -0.4, palmFacing: 'inward' },
-        duration: 400,
-        hint: 'Hai tay bắt chéo ôm lấy hai bả vai'
-      },
-      {
-        lHand: { x: 0.16, y: -0.08, shape: HandShapes.FIST, angle: 0.42, palmFacing: 'inward' },
-        rHand: { x: -0.16, y: -0.08, shape: HandShapes.FIST, angle: -0.42, palmFacing: 'inward' },
-        duration: 380,
-        hint: 'Co ro rung nhẹ thể hiện trời rét buốt'
-      }
+      { lHand: { x: 0.18, y: -0.05, shape: HandShapes.FIST, angle: 0.4, palmFacing: 'inward' }, rHand: { x: -0.18, y: -0.05, shape: HandShapes.FIST, angle: -0.4, palmFacing: 'inward' }, duration: 400, hint: 'Hai tay b?t ch�o �m l?y hai b? vai' },
+      { lHand: { x: 0.16, y: -0.08, shape: HandShapes.FIST, angle: 0.42, palmFacing: 'inward' }, rHand: { x: -0.16, y: -0.08, shape: HandShapes.FIST, angle: -0.42, palmFacing: 'inward' }, duration: 380, hint: 'Co ro rung nh? th? hi?n tr?i r�t bu?t' }
     ]
   },
-
-  // 3. Y TẾ & KHẨN CẤP
   'dau_met': {
-    name: 'Bị đau / Mệt mỏi',
-    description: 'Bàn tay phải chạm lên trán, một tay ôm ngực',
+    name: 'B? dau / M?t m?i',
+    description: 'B�n tay ph?i ch?m l�n tr�n, m?t tay �m ng?c',
     frames: [
-      {
-        lHand: { x: -0.1, y: 0.05, shape: HandShapes.FLAT, angle: 0, palmFacing: 'inward' },
-        rHand: { x: 0.08, y: -0.42, shape: HandShapes.FLAT, angle: -0.15, palmFacing: 'inward' },
-        duration: 450,
-        hint: 'Bàn tay phải chạm nhẹ lên trán'
-      },
-      {
-        lHand: { x: -0.1, y: 0.05, shape: HandShapes.FLAT, angle: 0, palmFacing: 'inward' },
-        rHand: { x: 0.04, y: -0.45, shape: HandShapes.FLAT, angle: -0.05, palmFacing: 'inward' },
-        duration: 500,
-        hint: 'Mặt biểu cảm mệt mỏi, cần được chăm sóc'
-      }
+      { lHand: { x: -0.1, y: 0.05, shape: HandShapes.FLAT, angle: 0, palmFacing: 'inward' }, rHand: { x: 0.08, y: -0.42, shape: HandShapes.FLAT, angle: -0.15, palmFacing: 'inward' }, duration: 450, hint: 'B�n tay ph?i ch?m nh? l�n tr�n' },
+      { lHand: { x: -0.1, y: 0.05, shape: HandShapes.FLAT, angle: 0, palmFacing: 'inward' }, rHand: { x: 0.04, y: -0.45, shape: HandShapes.FLAT, angle: -0.05, palmFacing: 'inward' }, duration: 500, hint: 'M?t bi?u c?m m?t m?i, c?n du?c cham s�c' }
     ]
   },
-
   'uong_thuoc': {
-    name: 'Cần uống thuốc',
-    description: 'Ngón cái và trỏ cầm viên thuốc đưa vào miệng ngửa đầu',
+    name: 'C?n u?ng thu?c',
+    description: 'Ng�n c�i v� tr? c?m vi�n thu?c dua v�o mi?ng ng?a d?u',
     frames: [
-      {
-        lHand: { x: -0.25, y: 0.4, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.18, y: -0.15, shape: HandShapes.OK, angle: 0, palmFacing: 'inward' },
-        duration: 400,
-        hint: 'Ngón cái & trỏ cầm viên thuốc'
-      },
-      {
-        lHand: { x: -0.25, y: 0.4, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.05, y: -0.38, shape: HandShapes.OK, angle: 0.2, palmFacing: 'inward' },
-        duration: 450,
-        hint: 'Đưa thuốc vào miệng uống'
-      }
+      { lHand: { x: -0.25, y: 0.4, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.18, y: -0.15, shape: HandShapes.OK, angle: 0, palmFacing: 'inward' }, duration: 400, hint: 'Ng�n c�i & tr? c?m vi�n thu?c' },
+      { lHand: { x: -0.25, y: 0.4, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.05, y: -0.38, shape: HandShapes.OK, angle: 0.2, palmFacing: 'inward' }, duration: 450, hint: '�ua thu?c v�o mi?ng u?ng' }
     ]
   },
-
   'di_benh_vien': {
-    name: 'Đi bệnh viện',
-    description: 'Ngón trỏ vẽ hình dấu thập y tế trên bắp tay',
+    name: '�i b?nh vi?n',
+    description: 'Ng�n tr? v? h�nh d?u th?p y t? tr�n b?p tay',
     frames: [
-      {
-        lHand: { x: -0.2, y: 0.05, shape: HandShapes.FLAT, angle: 0, palmFacing: 'inward' },
-        rHand: { x: -0.2, y: -0.15, shape: HandShapes.POINTING, angle: 0, palmFacing: 'camera' },
-        duration: 420,
-        hint: 'Ngón trỏ đặt lên bắp tay trái'
-      },
-      {
-        lHand: { x: -0.2, y: 0.05, shape: HandShapes.FLAT, angle: 0, palmFacing: 'inward' },
-        rHand: { x: -0.2, y: 0.0, shape: HandShapes.POINTING, angle: 0, palmFacing: 'camera' },
-        duration: 420,
-        hint: 'Kéo một vệt dọc và vệt ngang tạo chữ thập đỏ'
-      }
+      { lHand: { x: -0.2, y: 0.05, shape: HandShapes.FLAT, angle: 0, palmFacing: 'inward' }, rHand: { x: -0.2, y: -0.15, shape: HandShapes.POINTING, angle: 0, palmFacing: 'camera' }, duration: 420, hint: 'Ng�n tr? d?t l�n b?p tay tr�i' },
+      { lHand: { x: -0.2, y: 0.05, shape: HandShapes.FLAT, angle: 0, palmFacing: 'inward' }, rHand: { x: -0.2, y: 0.0, shape: HandShapes.POINTING, angle: 0, palmFacing: 'camera' }, duration: 420, hint: 'K�o m?t v?t d?c v� v?t ngang t?o ch? th?p d?' }
     ]
   },
-
-  // 4. CHỈ ĐƯỜNG & HỎI ĐÁP
   'o_dau': {
-    name: 'Ở đâu?',
-    description: 'Hai bàn tay ngửa mở sang hai bên, mặt tìm kiếm',
+    name: '? d�u?',
+    description: 'Hai b�n tay ng?a m? sang hai b�n, m?t t�m ki?m',
     frames: [
-      {
-        lHand: { x: -0.18, y: 0.0, shape: HandShapes.PALM_UP, angle: 0, palmFacing: 'upward' },
-        rHand: { x: 0.18, y: 0.0, shape: HandShapes.PALM_UP, angle: 0, palmFacing: 'upward' },
-        duration: 420,
-        hint: 'Hai bàn tay ngửa trước ngực'
-      },
-      {
-        lHand: { x: -0.32, y: 0.05, shape: HandShapes.PALM_UP, angle: -0.25, palmFacing: 'upward' },
-        rHand: { x: 0.32, y: 0.05, shape: HandShapes.PALM_UP, angle: 0.25, palmFacing: 'upward' },
-        duration: 450,
-        hint: 'Mở rộng sang hai bên hỏi vị trí'
-      }
+      { lHand: { x: -0.18, y: 0.0, shape: HandShapes.PALM_UP, angle: 0, palmFacing: 'upward' }, rHand: { x: 0.18, y: 0.0, shape: HandShapes.PALM_UP, angle: 0, palmFacing: 'upward' }, duration: 420, hint: 'Hai b�n tay ng?a tru?c ng?c' },
+      { lHand: { x: -0.32, y: 0.05, shape: HandShapes.PALM_UP, angle: -0.25, palmFacing: 'upward' }, rHand: { x: 0.32, y: 0.05, shape: HandShapes.PALM_UP, angle: 0.25, palmFacing: 'upward' }, duration: 450, hint: 'M? r?ng sang hai b�n h?i v? tr�' }
     ]
   },
-
   'bao_nhieu_tien': {
-    name: 'Bao nhiêu tiền?',
-    description: 'Ngón cái xoa lên đầu ngón trỏ đếm tiền',
+    name: 'Bao nhi�u ti?n?',
+    description: 'Ng�n c�i xoa l�n d?u ng�n tr? d?m ti?n',
     frames: [
-      {
-        lHand: { x: -0.25, y: 0.4, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.2, y: -0.1, shape: HandShapes.OK, angle: 0, palmFacing: 'camera' },
-        duration: 380,
-        hint: 'Ngón cái chạm đầu ngón trỏ'
-      },
-      {
-        lHand: { x: -0.25, y: 0.4, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.22, y: -0.12, shape: HandShapes.OK, angle: 0.15, palmFacing: 'camera' },
-        duration: 380,
-        hint: 'Xoa đầu ngón cái ra vào biểu thị đếm tiền'
-      }
+      { lHand: { x: -0.25, y: 0.4, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.2, y: -0.1, shape: HandShapes.OK, angle: 0, palmFacing: 'camera' }, duration: 380, hint: 'Ng�n c�i ch?m d?u ng�n tr?' },
+      { lHand: { x: -0.25, y: 0.4, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.22, y: -0.12, shape: HandShapes.OK, angle: 0.15, palmFacing: 'camera' }, duration: 380, hint: 'Xoa d?u ng�n c�i ra v�o bi?u th? d?m ti?n' }
     ]
   },
-
   'dung_lai': {
-    name: 'Dừng lại / Stop',
-    description: 'Bàn tay mở thẳng đứng chặn lại kiên quyết',
+    name: 'D?ng l?i / Stop',
+    description: 'B�n tay m? th?ng d?ng ch?n l?i ki�n quy?t',
     frames: [
-      {
-        lHand: { x: -0.25, y: 0.4, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.18, y: -0.15, shape: HandShapes.OPEN, angle: 0, palmFacing: 'camera' },
-        duration: 450,
-        hint: 'Đẩy thẳng bàn tay mở về phía trước'
-      },
-      {
-        lHand: { x: -0.25, y: 0.4, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.22, y: -0.18, shape: HandShapes.OPEN, angle: 0, palmFacing: 'camera' },
-        duration: 450,
-        hint: 'Giữ bàn tay đứng biểu thị hiệu lệnh dừng'
-      }
+      { lHand: { x: -0.25, y: 0.4, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.18, y: -0.15, shape: HandShapes.OPEN, angle: 0, palmFacing: 'camera' }, duration: 450, hint: '�?y th?ng b�n tay m? v? ph�a tru?c' },
+      { lHand: { x: -0.25, y: 0.4, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.22, y: -0.18, shape: HandShapes.OPEN, angle: 0, palmFacing: 'camera' }, duration: 450, hint: 'Gi? b�n tay d?ng bi?u th? hi?u l?nh d?ng' }
     ]
   },
-
   'co_len': {
-    name: 'Cố lên!',
-    description: 'Hai tay nắm đấm hạ dứt khoát cổ vũ tinh thần',
+    name: 'C? l�n!',
+    description: 'Hai tay n?m d?m h? d?t kho�t c? vu tinh th?n',
     frames: [
-      {
-        lHand: { x: -0.2, y: -0.25, shape: HandShapes.FIST, angle: 0.2, palmFacing: 'camera' },
-        rHand: { x: 0.2, y: -0.25, shape: HandShapes.FIST, angle: -0.2, palmFacing: 'camera' },
-        duration: 380,
-        hint: 'Hai tay nắm giơ cao ngang ngực'
-      },
-      {
-        lHand: { x: -0.2, y: -0.05, shape: HandShapes.FIST, angle: 0.2, palmFacing: 'camera' },
-        rHand: { x: 0.2, y: -0.05, shape: HandShapes.FIST, angle: -0.2, palmFacing: 'camera' },
-        duration: 380,
-        hint: 'Kéo mạnh xuống dứt khoát ("Cố lên!")'
-      }
+      { lHand: { x: -0.2, y: -0.25, shape: HandShapes.FIST, angle: 0.2, palmFacing: 'camera' }, rHand: { x: 0.2, y: -0.25, shape: HandShapes.FIST, angle: -0.2, palmFacing: 'camera' }, duration: 380, hint: 'Hai tay n?m gio cao ngang ng?c' },
+      { lHand: { x: -0.2, y: -0.05, shape: HandShapes.FIST, angle: 0.2, palmFacing: 'camera' }, rHand: { x: 0.2, y: -0.05, shape: HandShapes.FIST, angle: -0.2, palmFacing: 'camera' }, duration: 380, hint: 'K�o m?nh xu?ng d?t kho�t ("C? l�n!")' }
     ]
   },
-
   'binh_tinh': {
-    name: 'Bình tĩnh',
-    description: 'Hai bàn tay úp hạ từ từ từ ngực xuống bụng',
+    name: 'B�nh tinh',
+    description: 'Hai b�n tay �p h? t? t? t? ng?c xu?ng b?ng',
     frames: [
-      {
-        lHand: { x: -0.2, y: -0.15, shape: HandShapes.FLAT, angle: 0, palmFacing: 'downward' },
-        rHand: { x: 0.2, y: -0.15, shape: HandShapes.FLAT, angle: 0, palmFacing: 'downward' },
-        duration: 480,
-        hint: 'Hai lòng bàn tay úp ngang ngực'
-      },
-      {
-        lHand: { x: -0.2, y: 0.1, shape: HandShapes.FLAT, angle: 0, palmFacing: 'downward' },
-        rHand: { x: 0.2, y: 0.1, shape: HandShapes.FLAT, angle: 0, palmFacing: 'downward' },
-        duration: 520,
-        hint: 'Từ từ ấn nhẹ xuống để làm dịu tinh thần'
-      }
+      { lHand: { x: -0.2, y: -0.15, shape: HandShapes.FLAT, angle: 0, palmFacing: 'downward' }, rHand: { x: 0.2, y: -0.15, shape: HandShapes.FLAT, angle: 0, palmFacing: 'downward' }, duration: 480, hint: 'Hai l�ng b�n tay �p ngang ng?c' },
+      { lHand: { x: -0.2, y: 0.1, shape: HandShapes.FLAT, angle: 0, palmFacing: 'downward' }, rHand: { x: 0.2, y: 0.1, shape: HandShapes.FLAT, angle: 0, palmFacing: 'downward' }, duration: 520, hint: 'T? t? ?n nh? xu?ng d? l�m d?u tinh th?n' }
     ]
   },
-
   'giup_toi': {
-    name: 'Giúp tôi với',
-    description: 'Bàn tay phải đặt lên mu bàn tay trái rồi đưa cả hai tay ra phía trước',
+    name: 'Gi�p t�i v?i',
+    description: 'B�n tay ph?i d?t l�n mu b�n tay tr�i r?i dua c? hai tay ra ph�a tru?c',
     frames: [
-      {
-        lHand: { x: -0.18, y: 0.1, shape: HandShapes.FLAT, angle: 0, palmFacing: 'upward' },
-        rHand: { x: -0.1, y: 0.02, shape: HandShapes.FLAT, angle: 0, palmFacing: 'downward' },
-        duration: 420,
-        hint: 'Đặt bàn tay phải lên mu bàn tay trái'
-      },
-      {
-        lHand: { x: -0.2, y: -0.05, shape: HandShapes.FLAT, angle: 0, palmFacing: 'upward' },
-        rHand: { x: 0.02, y: -0.12, shape: HandShapes.FLAT, angle: 0.15, palmFacing: 'downward' },
-        duration: 450,
-        hint: 'Đưa cả hai tay ra phía trước ngang ngực, lặp lại 2 lần'
-      }
+      { lHand: { x: -0.18, y: 0.1, shape: HandShapes.FLAT, angle: 0, palmFacing: 'upward' }, rHand: { x: -0.1, y: 0.02, shape: HandShapes.FLAT, angle: 0, palmFacing: 'downward' }, duration: 420, hint: '�?t b�n tay ph?i l�n mu b�n tay tr�i' },
+      { lHand: { x: -0.2, y: -0.05, shape: HandShapes.FLAT, angle: 0, palmFacing: 'upward' }, rHand: { x: 0.02, y: -0.12, shape: HandShapes.FLAT, angle: 0.15, palmFacing: 'downward' }, duration: 450, hint: '�ua c? hai tay ra ph�a tru?c ngang ng?c, l?p l?i 2 l?n' }
     ]
   },
-
   'di_dau': {
-    name: 'Đi đâu? / Ở đâu?',
-    description: 'Ngón trỏ chỉ hướng, tay trái mở ngửa đặt câu hỏi',
+    name: '�i d�u? / ? d�u?',
+    description: 'Ng�n tr? ch? hu?ng, tay tr�i m? ng?a d?t c�u h?i',
     frames: [
-      {
-        lHand: { x: -0.25, y: 0.1, shape: HandShapes.PALM_UP, angle: 0, palmFacing: 'upward' },
-        rHand: { x: 0.25, y: -0.25, shape: HandShapes.POINTING, angle: 0, palmFacing: 'camera' },
-        duration: 420,
-        hint: 'Giơ ngón trỏ tay phải chỉ về phía trước'
-      },
-      {
-        lHand: { x: -0.32, y: 0.05, shape: HandShapes.PALM_UP, angle: -0.25, palmFacing: 'upward' },
-        rHand: { x: 0.32, y: -0.28, shape: HandShapes.POINTING, angle: 0.15, palmFacing: 'camera' },
-        duration: 450,
-        hint: 'Tay trái mở ngửa, nhướng mày giữ 1 nhịp'
-      }
+      { lHand: { x: -0.25, y: 0.1, shape: HandShapes.PALM_UP, angle: 0, palmFacing: 'upward' }, rHand: { x: 0.25, y: -0.25, shape: HandShapes.POINTING, angle: 0, palmFacing: 'camera' }, duration: 420, hint: 'Gio ng�n tr? tay ph?i ch? v? ph�a tru?c' },
+      { lHand: { x: -0.32, y: 0.05, shape: HandShapes.PALM_UP, angle: -0.25, palmFacing: 'upward' }, rHand: { x: 0.32, y: -0.28, shape: HandShapes.POINTING, angle: 0.15, palmFacing: 'camera' }, duration: 450, hint: 'Tay tr�i m? ng?a, nhu?ng m�y gi? 1 nh?p' }
     ]
   },
-
   'dau_bung': {
-    name: 'Đau bụng',
-    description: 'Bàn tay phải đặt lên bụng xoa nhẹ theo vòng tròn',
+    name: '�au b?ng',
+    description: 'B�n tay ph?i d?t l�n b?ng xoa nh? theo v�ng tr�n',
     frames: [
-      {
-        lHand: { x: -0.25, y: 0.45, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.05, y: 0.2, shape: HandShapes.FLAT, angle: 0, palmFacing: 'inward' },
-        duration: 450,
-        hint: 'Đặt bàn tay phải phẳng lên vùng bụng'
-      },
-      {
-        lHand: { x: -0.25, y: 0.45, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.12, y: 0.22, shape: HandShapes.FLAT, angle: 0.25, palmFacing: 'inward' },
-        duration: 450,
-        hint: 'Xoa nhẹ theo vòng tròn 2 lần'
-      }
+      { lHand: { x: -0.25, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.05, y: 0.2, shape: HandShapes.FLAT, angle: 0, palmFacing: 'inward' }, duration: 450, hint: '�?t b�n tay ph?i ph?ng l�n v�ng b?ng' },
+      { lHand: { x: -0.25, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.12, y: 0.22, shape: HandShapes.FLAT, angle: 0.25, palmFacing: 'inward' }, duration: 450, hint: 'Xoa nh? theo v�ng tr�n 2 l?n' }
     ]
   },
-
   'bac_si': {
-    name: 'Cần bác sĩ',
-    description: 'Chạm ngón tay vào cổ tay bắt mạch rồi chỉ về phía trước',
+    name: 'C?n b�c si',
+    description: 'Ch?m ng�n tay v�o c? tay b?t m?ch r?i ch? v? ph�a tru?c',
     frames: [
-      {
-        lHand: { x: -0.15, y: 0.15, shape: HandShapes.FLAT, angle: 0, palmFacing: 'upward' },
-        rHand: { x: -0.05, y: 0.1, shape: HandShapes.POINTING, angle: 0, palmFacing: 'camera' },
-        duration: 450,
-        hint: 'Đặt hai ngón tay phải lên cổ tay trái như bắt mạch'
-      },
-      {
-        lHand: { x: -0.2, y: 0.3, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.3, y: -0.2, shape: HandShapes.POINTING, angle: 0, palmFacing: 'camera' },
-        duration: 420,
-        hint: 'Giữ 1 nhịp rồi chỉ tay ra phía trước'
-      }
+      { lHand: { x: -0.15, y: 0.15, shape: HandShapes.FLAT, angle: 0, palmFacing: 'upward' }, rHand: { x: -0.05, y: 0.1, shape: HandShapes.POINTING, angle: 0, palmFacing: 'camera' }, duration: 450, hint: '�?t hai ng�n tay ph?i l�n c? tay tr�i nhu b?t m?ch' },
+      { lHand: { x: -0.2, y: 0.3, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.3, y: -0.2, shape: HandShapes.POINTING, angle: 0, palmFacing: 'camera' }, duration: 420, hint: 'Gi? 1 nh?p r?i ch? tay ra ph�a tru?c' }
     ]
   },
-
   'met_moi': {
-    name: 'Mệt / Cần nghỉ ngơi',
-    description: 'Hai bàn tay đặt lên ngực rồi hạ xuống chậm',
+    name: 'M?t / C?n ngh? ngoi',
+    description: 'Hai b�n tay d?t l�n ng?c r?i h? xu?ng ch?m',
     frames: [
-      {
-        lHand: { x: -0.2, y: -0.15, shape: HandShapes.FLAT, angle: 0, palmFacing: 'inward' },
-        rHand: { x: 0.2, y: -0.15, shape: HandShapes.FLAT, angle: 0, palmFacing: 'inward' },
-        duration: 480,
-        hint: 'Đặt hai bàn tay lên ngực'
-      },
-      {
-        lHand: { x: -0.2, y: 0.15, shape: HandShapes.FLAT, angle: 0, palmFacing: 'inward' },
-        rHand: { x: 0.2, y: 0.15, shape: HandShapes.FLAT, angle: 0, palmFacing: 'inward' },
-        duration: 520,
-        hint: 'Hạ hai tay xuống chậm, thả lỏng vai cúi đầu nhẹ'
-      }
+      { lHand: { x: -0.2, y: -0.15, shape: HandShapes.FLAT, angle: 0, palmFacing: 'inward' }, rHand: { x: 0.2, y: -0.15, shape: HandShapes.FLAT, angle: 0, palmFacing: 'inward' }, duration: 480, hint: '�?t hai b�n tay l�n ng?c' },
+      { lHand: { x: -0.2, y: 0.15, shape: HandShapes.FLAT, angle: 0, palmFacing: 'inward' }, rHand: { x: 0.2, y: 0.15, shape: HandShapes.FLAT, angle: 0, palmFacing: 'inward' }, duration: 520, hint: 'H? hai tay xu?ng ch?m, th? l?ng vai c�i d?u nh?' }
     ]
   },
-
   'me_oi': {
-    name: 'Ba / Mẹ',
-    description: 'Ngón cái tay phải chạm cằm gọi Ba, chạm má gọi Mẹ',
+    name: 'Ba / M?',
+    description: 'Ng�n c�i tay ph?i ch?m c?m g?i Ba, ch?m m� g?i M?',
     frames: [
-      {
-        lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.05, y: -0.42, shape: HandShapes.FLAT, angle: -0.15, palmFacing: 'inward' },
-        duration: 450,
-        hint: 'Ngón cái chạm cằm 2 lần để gọi Ba'
-      },
-      {
-        lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.12, y: -0.35, shape: HandShapes.FLAT, angle: 0.15, palmFacing: 'camera' },
-        duration: 450,
-        hint: 'Ngón cái chạm má 2 lần để gọi Mẹ'
-      }
+      { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.05, y: -0.42, shape: HandShapes.FLAT, angle: -0.15, palmFacing: 'inward' }, duration: 450, hint: 'Ng�n c�i ch?m c?m 2 l?n d? g?i Ba' },
+      { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.12, y: -0.35, shape: HandShapes.FLAT, angle: 0.15, palmFacing: 'camera' }, duration: 450, hint: 'Ng�n c�i ch?m m� 2 l?n d? g?i M?' }
     ]
   },
-
   'ban_be': {
-    name: 'Bạn bè',
-    description: 'Hai ngón trỏ móc vào nhau đổi chiều 2 lần trước ngực',
+    name: 'B?n b�',
+    description: 'Hai ng�n tr? m�c v�o nhau d?i chi?u 2 l?n tru?c ng?c',
     frames: [
-      {
-        lHand: { x: -0.18, y: 0, shape: HandShapes.POINTING, angle: 0.25, palmFacing: 'camera' },
-        rHand: { x: 0.18, y: 0, shape: HandShapes.POINTING, angle: -0.25, palmFacing: 'camera' },
-        duration: 420,
-        hint: 'Giơ hai ngón trỏ trước ngực hướng vào nhau'
-      },
-      {
-        lHand: { x: -0.12, y: 0.05, shape: HandShapes.POINTING, angle: -0.25, palmFacing: 'camera' },
-        rHand: { x: 0.12, y: 0.05, shape: HandShapes.POINTING, angle: 0.25, palmFacing: 'camera' },
-        duration: 450,
-        hint: 'Móc hai ngón trỏ vào nhau rồi đổi chiều'
-      }
+      { lHand: { x: -0.18, y: 0, shape: HandShapes.POINTING, angle: 0.25, palmFacing: 'camera' }, rHand: { x: 0.18, y: 0, shape: HandShapes.POINTING, angle: -0.25, palmFacing: 'camera' }, duration: 420, hint: 'Gio hai ng�n tr? tru?c ng?c hu?ng v�o nhau' },
+      { lHand: { x: -0.12, y: 0.05, shape: HandShapes.POINTING, angle: -0.25, palmFacing: 'camera' }, rHand: { x: 0.12, y: 0.05, shape: HandShapes.POINTING, angle: 0.25, palmFacing: 'camera' }, duration: 450, hint: 'M�c hai ng�n tr? v�o nhau r?i d?i chi?u' }
     ]
   },
-
   'hen_gap_lai': {
-    name: 'Hẹn gặp lại',
-    description: 'Vẫy tay tạm biệt rồi giơ ngón trỏ chỉ về phía trước như hẹn lần sau',
+    name: 'H?n g?p l?i',
+    description: 'V?y tay t?m bi?t r?i gio ng�n tr? ch? v? ph�a tru?c nhu h?n l?n sau',
     frames: [
-      {
-        lHand: { x: -0.32, y: 0.45, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.35, y: -0.25, shape: HandShapes.OPEN, angle: 0, palmFacing: 'camera' },
-        duration: 380,
-        hint: 'Giơ tay phải ngang vai vẫy nhẹ 2 lần'
-      },
-      {
-        lHand: { x: -0.25, y: 0.45, shape: HandShapes.REST, angle: 0 },
-        rHand: { x: 0.3, y: -0.2, shape: HandShapes.POINTING, angle: 0, palmFacing: 'camera' },
-        duration: 450,
-        hint: 'Giơ ngón trỏ chỉ về phía trước, gật đầu nhẹ'
-      }
+      { lHand: { x: -0.32, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.35, y: -0.25, shape: HandShapes.OPEN, angle: 0, palmFacing: 'camera' }, duration: 380, hint: 'Gio tay ph?i ngang vai v?y nh? 2 l?n' },
+      { lHand: { x: -0.25, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.3, y: -0.2, shape: HandShapes.POINTING, angle: 0, palmFacing: 'camera' }, duration: 450, hint: 'Gio ng�n tr? ch? v? ph�a tru?c, g?t d?u nh?' }
     ]
   },
-
   'cho_mot_chut': {
-    name: 'Chờ một chút',
-    description: 'Giơ ngón trỏ tay phải lên, các ngón còn lại nắm lại, giữ yên 1 nhịp',
+    name: 'Ch? m?t ch�t',
+    description: 'Gio ng�n tr? tay ph?i l�n, c�c ng�n c�n l?i n?m l?i, gi? y�n 1 nh?p',
     frames: [
-      {
-        lHand: { x: -0.2, y: 0.1, shape: HandShapes.PALM_UP, angle: 0, palmFacing: 'upward' },
-        rHand: { x: 0.25, y: -0.1, shape: HandShapes.POINTING, angle: 0, palmFacing: 'camera' },
-        duration: 450,
-        hint: 'Nắm tay phải, giơ riêng ngón trỏ lên'
-      },
-      {
-        lHand: { x: -0.2, y: 0.1, shape: HandShapes.PALM_UP, angle: 0, palmFacing: 'upward' },
-        rHand: { x: 0.25, y: -0.08, shape: HandShapes.POINTING, angle: 0.15, palmFacing: 'camera' },
-        duration: 450,
-        hint: 'Lắc nhẹ ngón trỏ 1 lần và giữ yên 1 nhịp'
-      }
+      { lHand: { x: -0.2, y: 0.1, shape: HandShapes.PALM_UP, angle: 0, palmFacing: 'upward' }, rHand: { x: 0.25, y: -0.1, shape: HandShapes.POINTING, angle: 0, palmFacing: 'camera' }, duration: 450, hint: 'N?m tay ph?i, gio ri�ng ng�n tr? l�n' },
+      { lHand: { x: -0.2, y: 0.1, shape: HandShapes.PALM_UP, angle: 0, palmFacing: 'upward' }, rHand: { x: 0.25, y: -0.08, shape: HandShapes.POINTING, angle: 0.15, palmFacing: 'camera' }, duration: 450, hint: 'L?c nh? ng�n tr? 1 l?n v� gi? y�n 1 nh?p' }
     ]
-  }
+  },
+  'letter_a': { name: 'Ch? A', description: 'N?m tay, ng�n c�i d?t b�n c?nh', frames: [ { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.25, y: -0.15, shape: HandShapes.FIST, angle: 0, palmFacing: 'camera' }, duration: 500, hint: 'N?m tay, ng�n c�i u?n ra d?t c?nh ng�n tr?' } ] },
+  'letter_b': { name: 'Ch? B', description: 'B�n tay m?, ng�n c�i u?n v�o l�ng b�n tay', frames: [ { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.25, y: -0.15, shape: HandShapes.FLAT, angle: 0, palmFacing: 'camera' }, duration: 500, hint: 'B�n tay m? ph?ng, ng�n c�i u?n v�o l�ng b�n tay' } ] },
+  'letter_c': { name: 'Ch? C', description: 'B�n tay cong h�nh ch? C', frames: [ { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.25, y: -0.15, shape: HandShapes.CUP, angle: 0, palmFacing: 'camera' }, duration: 500, hint: 'Khum tay h�nh ch? C' } ] },
+  'letter_d': { name: 'Ch? D', description: 'Ng�n tr? d?ng th?ng, c�c ng�n c�n l?i n?m, ng�n c�i ch?m ng�n gi?a', frames: [ { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.25, y: -0.15, shape: HandShapes.POINTING, angle: 0, palmFacing: 'camera' }, duration: 500, hint: 'Ng�n tr? d?ng, ng�n c�i ch?m ng�n gi?a' } ] },
+  'letter_e': { name: 'Ch? E', description: 'C�c ng�n u?n cong, ng�n c�i ch?m d?u ng�n tr?', frames: [ { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.25, y: -0.15, shape: HandShapes.CUP, angle: 0, palmFacing: 'camera' }, duration: 500, hint: 'U?n c�c ng�n, ng�n c�i ch?m d?u ng�n tr?' } ] },
+  'letter_f': { name: 'Ch? F', description: 'Ng�n c�i ch?m d?u ng�n tr? t?o h�nh O, 3 ng�n c�n l?i d?ng', frames: [ { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.25, y: -0.15, shape: HandShapes.OK, angle: 0, palmFacing: 'camera' }, duration: 500, hint: 'Ng�n c�i ch?m ng�n tr?, 3 ng�n c�n l?i d?ng' } ] },
+  'letter_g': { name: 'Ch? G', description: 'Ng�n c�i v� ng�n tr? t?o h�nh L, c�c ng�n c�n l?i n?m', frames: [ { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.25, y: -0.15, shape: HandShapes.POINTING, angle: -0.3, palmFacing: 'camera' }, duration: 500, hint: 'Ng�n c�i v� tr? t?o ch? L' } ] },
+  'letter_h': { name: 'Ch? H', description: 'Ng�n tr? v� ng�n gi?a d?ng song song, c�c ng�n c�n l?i n?m', frames: [ { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.25, y: -0.15, shape: HandShapes.PEACE, angle: 0, palmFacing: 'camera' }, duration: 500, hint: 'Hai ng�n tr?, gi?a d?ng song song' } ] },
+  'letter_i': { name: 'Ch? I', description: 'Ng�n �t d?ng th?ng, c�c ng�n c�n l?i n?m', frames: [ { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.25, y: -0.15, shape: HandShapes.FIST, angle: 0.3, palmFacing: 'camera' }, duration: 500, hint: 'Ch? d?ng ng�n �t' } ] },
+  'letter_j': { name: 'Ch? J', description: 'Ng�n �t d?ng, v? h�nh J trong kh�ng gian', frames: [ { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.25, y: -0.15, shape: HandShapes.FIST, angle: 0.3, palmFacing: 'camera' }, duration: 600, hint: 'Ng�n �t v? ch? J' } ] },
+  'letter_k': { name: 'Ch? K', description: 'Ng�n tr? v� gi?a d?ng, ng�n c�i ch?m gi?a hai ng�n', frames: [ { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.25, y: -0.15, shape: HandShapes.PEACE, angle: 0, palmFacing: 'camera' }, duration: 500, hint: 'Ng�n c�i ch?m gi?a ng�n tr? v� gi?a' } ] },
+  'letter_l': { name: 'Ch? L', description: 'Ng�n c�i v� ng�n tr? t?o h�nh L', frames: [ { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.25, y: -0.15, shape: HandShapes.POINTING, angle: -0.5, palmFacing: 'camera' }, duration: 500, hint: 'Ng�n c�i v� tr? t?o ch? L' } ] },
+  'letter_m': { name: 'Ch? M', description: 'Ba ng�n (tr?, gi?a, �p �t) u?n ng�n c�i ch?m', frames: [ { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.25, y: -0.15, shape: HandShapes.FIST, angle: 0, palmFacing: 'camera' }, duration: 500, hint: 'Ba ng�n u?n, ng�n c�i ch?m' } ] },
+  'letter_n': { name: 'Ch? N', description: 'Hai ng�n (tr?, gi?a) u?n ng�n c�i ch?m', frames: [ { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.25, y: -0.15, shape: HandShapes.FIST, angle: 0, palmFacing: 'camera' }, duration: 500, hint: 'Hai ng�n u?n, ng�n c�i ch?m' } ] },
+  'letter_o': { name: 'Ch? O', description: 'T?t c? ng�n u?n th�nh h�nh tr�n O', frames: [ { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.25, y: -0.15, shape: HandShapes.OK, angle: 0, palmFacing: 'camera' }, duration: 500, hint: 'U?n c�c ng�n th�nh h�nh tr�n O' } ] },
+  'letter_p': { name: 'Ch? P', description: 'Tuong t? K nhung ng�n tr?, gi?a cong xu?ng', frames: [ { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.25, y: -0.15, shape: HandShapes.PEACE, angle: 0.5, palmFacing: 'camera' }, duration: 500, hint: 'Ng�n tr?, gi?a cong xu?ng' } ] },
+  'letter_q': { name: 'Ch? Q', description: 'Ng�n tr?, gi?a cong xu?ng, ng�n c�i ch?m', frames: [ { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.25, y: -0.15, shape: HandShapes.PEACE, angle: 0.5, palmFacing: 'camera' }, duration: 500, hint: 'Ng�n tr?, gi?a cong, ng�n c�i ch?m' } ] },
+  'letter_r': { name: 'Ch? R', description: 'Ng�n tr? v� gi?a u?n ch�o nhau', frames: [ { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.25, y: -0.15, shape: HandShapes.PEACE, angle: 0.3, palmFacing: 'camera' }, duration: 500, hint: 'Hai ng�n u?n ch�o' } ] },
+  'letter_s': { name: 'Ch? S', description: 'N?m tay ch?t', frames: [ { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.25, y: -0.15, shape: HandShapes.FIST, angle: 0, palmFacing: 'camera' }, duration: 500, hint: 'N?m tay ch?t' } ] },
+  'letter_t': { name: 'Ch? T', description: 'Ng�n c�i k?p gi?a ng�n tr? v� gi?a', frames: [ { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.25, y: -0.15, shape: HandShapes.FIST, angle: 0, palmFacing: 'camera' }, duration: 500, hint: 'Ng�n c�i k?p gi?a hai ng�n' } ] },
+  'letter_u': { name: 'Ch? U', description: 'Ng�n tr? v� gi?a d?ng s�t nhau', frames: [ { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.25, y: -0.15, shape: HandShapes.PEACE, angle: 0, palmFacing: 'camera' }, duration: 500, hint: 'Hai ng�n d?ng s�t nhau' } ] },
+  'letter_v': { name: 'Ch? V', description: 'Ng�n tr? v� gi?a d?ng ch? V', frames: [ { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.25, y: -0.15, shape: HandShapes.PEACE, angle: 0, palmFacing: 'camera' }, duration: 500, hint: 'Hai ng�n d?ng ch? V' } ] },
+  'letter_w': { name: 'Ch? W', description: 'Ba ng�n (tr?, gi?a, �p �t) d?ng', frames: [ { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.25, y: -0.15, shape: HandShapes.PEACE, angle: 0, palmFacing: 'camera' }, duration: 500, hint: 'Ba ng�n d?ng' } ] },
+  'letter_x': { name: 'Ch? X', description: 'Ng�n tr? u?n cong nhu m�c', frames: [ { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.25, y: -0.15, shape: HandShapes.POINTING, angle: 0.5, palmFacing: 'camera' }, duration: 500, hint: 'Ng�n tr? u?n nhu m�c' } ] },
+  'letter_y': { name: 'Ch? Y', description: 'Ng�n c�i v� ng�n �t d?ng', frames: [ { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.25, y: -0.15, shape: HandShapes.ILY, angle: 0, palmFacing: 'camera' }, duration: 500, hint: 'Ng�n c�i v� �t d?ng (k� hi?u ILY)' } ] },
+  'letter_z': { name: 'Ch? Z', description: 'Ng�n tr? v? ch? Z trong kh�ng gian', frames: [ { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.25, y: -0.15, shape: HandShapes.POINTING, angle: 0, palmFacing: 'camera' }, duration: 600, hint: 'Ng�n tr? v? ch? Z' } ] },
+  'doi_dien': { name: 'Doi dien', description: 'Hai ban tay huong doi dien nhau truoc nguc', frames: [ { lHand: { x: -0.22, y: 0.12, shape: HandShapes.FLAT, angle: 0.15 }, rHand: { x: 0.22, y: 0.12, shape: HandShapes.FLAT, angle: -0.15, palmFacing: 'inward' }, duration: 420, hint: 'Dua hai ban tay doi dien nhau' }, { lHand: { x: -0.18, y: 0.10, shape: HandShapes.FLAT, angle: 0.10 }, rHand: { x: 0.18, y: 0.10, shape: HandShapes.FLAT, angle: -0.10, palmFacing: 'inward' }, duration: 420, hint: 'Giu nhip doi dien' } ] },
+  'mua_dong': { name: 'Mua dong', description: 'Hai tay khep nhe rung cam giac lanh mua dong', frames: [ { lHand: { x: -0.20, y: 0.18, shape: HandShapes.FIST, angle: 0.1 }, rHand: { x: 0.20, y: 0.18, shape: HandShapes.FIST, angle: -0.1, palmFacing: 'inward' }, duration: 360, hint: 'Khep hai tay truoc nguc' }, { lHand: { x: -0.24, y: 0.16, shape: HandShapes.FIST, angle: -0.1 }, rHand: { x: 0.24, y: 0.16, shape: HandShapes.FIST, angle: 0.1, palmFacing: 'inward' }, duration: 360, hint: 'Rung nhe bieu thi lanh' } ] },
+  'them': { name: 'Them', description: 'Tay khum vuot nhe tu cam xuong nguc', frames: [ { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.12, y: -0.18, shape: HandShapes.CUP, angle: 0, palmFacing: 'inward' }, duration: 400, hint: 'Dua tay khum gan cam' }, { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.14, y: 0.05, shape: HandShapes.CUP, angle: 0.12, palmFacing: 'inward' }, duration: 400, hint: 'Vuot nhe xuong nguc' } ] },
+  'mua_xuan': { name: 'Mua xuan', description: 'Hai tay no hoa bieu thi mua xuan', frames: [ { lHand: { x: -0.20, y: 0.10, shape: HandShapes.CUP, angle: 0 }, rHand: { x: 0.20, y: 0.10, shape: HandShapes.CUP, angle: 0, palmFacing: 'camera' }, duration: 400, hint: 'Khum tay chuan bi' }, { lHand: { x: -0.26, y: -0.05, shape: HandShapes.OPEN, angle: -0.15 }, rHand: { x: 0.26, y: -0.05, shape: HandShapes.OPEN, angle: 0.15, palmFacing: 'camera' }, duration: 420, hint: 'Xoe tay no hoa' } ] },
+  'mua_thu': { name: 'Mua thu', description: 'Tay luon nhe nhu la roi mua thu', frames: [ { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.26, y: -0.20, shape: HandShapes.OPEN, angle: -0.2, palmFacing: 'camera' }, duration: 400, hint: 'Dua tay ngang vai' }, { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.22, y: 0.08, shape: HandShapes.OPEN, angle: 0.2, palmFacing: 'camera' }, duration: 420, hint: 'Luon nhe xuong duoi' } ] },
+  'nguoi_yeu': { name: 'Nguoi yeu', description: 'Hai tay ap nhe truoc nguc tinh cam', frames: [ { lHand: { x: -0.18, y: 0.08, shape: HandShapes.FLAT, angle: 0.2 }, rHand: { x: 0.18, y: 0.08, shape: HandShapes.FLAT, angle: -0.2, palmFacing: 'inward' }, duration: 420, hint: 'Hai tay ap truoc nguc' }, { lHand: { x: -0.14, y: 0.06, shape: HandShapes.FLAT, angle: 0.15 }, rHand: { x: 0.14, y: 0.06, shape: HandShapes.FLAT, angle: -0.15, palmFacing: 'inward' }, duration: 420, hint: 'Giu nhip ap am' } ] },
+  'lam_quen': { name: 'Lam quen', description: 'Hai tay dua len chao lam quen', frames: [ { lHand: { x: -0.24, y: 0.10, shape: HandShapes.OPEN, angle: 0 }, rHand: { x: 0.24, y: 0.10, shape: HandShapes.OPEN, angle: 0, palmFacing: 'camera' }, duration: 400, hint: 'Mo hai tay than thien' }, { lHand: { x: -0.18, y: 0.04, shape: HandShapes.OPEN, angle: 0.12 }, rHand: { x: 0.18, y: 0.04, shape: HandShapes.OPEN, angle: -0.12, palmFacing: 'camera' }, duration: 400, hint: 'Ket noi lam quen' } ] },
+  'giao_tiep': { name: 'Giao tiep', description: 'Hai tay luon qua lai bieu thi giao tiep', frames: [ { lHand: { x: -0.22, y: 0.04, shape: HandShapes.OPEN, angle: -0.15 }, rHand: { x: 0.22, y: 0.04, shape: HandShapes.OPEN, angle: 0.15, palmFacing: 'inward' }, duration: 380, hint: 'Hai tay luan phien' }, { lHand: { x: -0.18, y: 0.06, shape: HandShapes.OPEN, angle: 0.15 }, rHand: { x: 0.18, y: 0.06, shape: HandShapes.OPEN, angle: -0.15, palmFacing: 'inward' }, duration: 380, hint: 'Chuyen dong doi dap' } ] },
+  'hieu_khong': { name: 'Hieu khong', description: 'Ngon tro dua gan thai duong hoi xac nhan', frames: [ { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.20, y: -0.25, shape: HandShapes.POINTING, angle: -0.1, palmFacing: 'camera' }, duration: 400, hint: 'Dua ngon tro gan thai duong' }, { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.24, y: -0.22, shape: HandShapes.POINTING, angle: 0.1, palmFacing: 'camera' }, duration: 400, hint: 'Nhuon may hoi xac nhan' } ] },
+  'thich_khong': { name: 'Thich khong', description: 'Tay cham nhe nguc keo ra hoi thich khong', frames: [ { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.12, y: 0.02, shape: HandShapes.CUP, angle: 0, palmFacing: 'inward' }, duration: 400, hint: 'Cham nhe truoc nguc' }, { lHand: { x: -0.3, y: 0.45, shape: HandShapes.REST, angle: 0 }, rHand: { x: 0.24, y: 0.02, shape: HandShapes.OK, angle: 0.1, palmFacing: 'camera' }, duration: 400, hint: 'Keo ra va nhuon may hoi' } ] }
 };

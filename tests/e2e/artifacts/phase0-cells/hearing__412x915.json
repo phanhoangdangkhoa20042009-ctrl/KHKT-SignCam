@@ -1,0 +1,156 @@
+{
+  "pageSlug": "hearing",
+  "pagePath": "/app/tro-thinh",
+  "pageLabel": "hearing",
+  "viewportId": "412x915",
+  "width": 412,
+  "height": 915,
+  "isMobile": true,
+  "overflow": {
+    "hasOverflow": false,
+    "scrollWidth": 412,
+    "innerWidth": 412,
+    "overflowPx": 0,
+    "bodyScrollWidth": 412,
+    "offenders": []
+  },
+  "overlap": {
+    "count": 0,
+    "items": [],
+    "overlayIntendedElements": []
+  },
+  "occluded": {
+    "count": 0,
+    "items": []
+  },
+  "smallTouch": {
+    "applicable": true,
+    "count": 3,
+    "items": [
+      {
+        "selector": "input#hearingGainSlider",
+        "width": 269.2,
+        "height": 12,
+        "text": "Mức khuếch đại âm thanh trợ thính DSP"
+      },
+      {
+        "selector": "button#btnOpenSettings",
+        "width": 36,
+        "height": 36,
+        "text": "settings"
+      },
+      {
+        "selector": "button#btnMobileMenuToggle",
+        "width": 38,
+        "height": 38,
+        "text": "menu"
+      }
+    ],
+    "blindPrimaryUnder56": [],
+    "tightSpacingCount": 4,
+    "tightSpacingSamples": [
+      {
+        "selectorA": "#mobileBottomNav > button.mobile-nav-btn[data-mode=\"pov-speak\"]:nth-of-type(1)",
+        "selectorB": "#mobileBottomNav > button.mobile-nav-btn[data-mode=\"pov-avatar\"]:nth-of-type(2)",
+        "gapPx": 7.2,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "#mobileBottomNav > button.mobile-nav-btn[data-mode=\"pov-avatar\"]:nth-of-type(2)",
+        "selectorB": "#mobileBottomNav > button.mobile-nav-btn[data-mode=\"observer\"]:nth-of-type(3)",
+        "gapPx": 7.2,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "#mobileBottomNav > button.mobile-nav-btn[data-mode=\"observer\"]:nth-of-type(3)",
+        "selectorB": "#mobileBottomNav > button.mobile-nav-btn[data-mode=\"speech-tutor\"]:nth-of-type(4)",
+        "gapPx": 7.2,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "#mobileBottomNav > button.mobile-nav-btn[data-mode=\"speech-tutor\"]:nth-of-type(4)",
+        "selectorB": "button#btnMobileMenuMore",
+        "gapPx": 7.2,
+        "axis": "horizontal"
+      }
+    ]
+  },
+  "smallFont": {
+    "count": 12,
+    "items": [
+      {
+        "selector": "span.mobile-nav-label",
+        "fontSizePx": 10.24,
+        "text": "Dịch POV"
+      },
+      {
+        "selector": "#btnMobileMenuMore > span.mobile-nav-label",
+        "fontSizePx": 10.24,
+        "text": "Thêm"
+      },
+      {
+        "selector": "span.dsp-gain-needle:nth-of-type(1)",
+        "fontSizePx": 10.4,
+        "text": "LEVEL"
+      },
+      {
+        "selector": "span.dsp-chip-active",
+        "fontSizePx": 10.4,
+        "text": "✓ HOẠT ĐỘNG"
+      },
+      {
+        "selector": "span.mobile-nav-badge-hot:nth-of-type(2)",
+        "fontSizePx": 10.4,
+        "text": "🔥"
+      },
+      {
+        "selector": "div.dsp-tech-spec:nth-of-type(2)",
+        "fontSizePx": 11.2,
+        "text": "Ngưỡng ngắt: -42dBFS · Đáp ứng: 15ms"
+      },
+      {
+        "selector": "span#fpsMeter",
+        "fontSizePx": 11.52,
+        "text": "60 FPS"
+      },
+      {
+        "selector": "div.washi-tape.washi-tape-orange.dsp-tape-label:nth-of-type(1)",
+        "fontSizePx": 11.52,
+        "text": "PHÒNG THÍ NGHIỆM ÂM HỌC ANALOG DSP"
+      },
+      {
+        "selector": "span:nth-of-type(2)",
+        "fontSizePx": 11.52,
+        "text": "DSP SẴN SÀNG"
+      },
+      {
+        "selector": "span:nth-of-type(1)",
+        "fontSizePx": 11.52,
+        "text": "1.0x (Êm dịu)"
+      },
+      {
+        "selector": "span:nth-of-type(3)",
+        "fontSizePx": 11.52,
+        "text": "3.0x (Tăng cường)"
+      },
+      {
+        "selector": "span:nth-of-type(4)",
+        "fontSizePx": 11.52,
+        "text": "4.0x (Tối đa)"
+      }
+    ],
+    "bodyFontSizePx": 16,
+    "bodyBelow14": false,
+    "subtitlesBelow18": [
+      {
+        "selector": "div.dsp-console-subtitle",
+        "fontSizePx": 13.6,
+        "text": "Lọc tạp âm môi trường và khuếch đại dải tần giọng "
+      }
+    ]
+  },
+  "consoleErrors": [
+    "Failed to load resource: net::ERR_CONNECTION_REFUSED"
+  ],
+  "pageErrors": []
+}

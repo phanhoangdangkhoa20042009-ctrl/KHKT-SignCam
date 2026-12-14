@@ -1,0 +1,47 @@
+{
+  "pageSlug": "pov-speak",
+  "pagePath": "/app/dich-pov",
+  "pageLabel": "pov-speak",
+  "viewportId": "360x640",
+  "width": 360,
+  "height": 640,
+  "isMobile": true,
+  "overflow": {
+    "hasOverflow": false,
+    "viewportWidth": 360,
+    "scrollWidth": 360,
+    "innerWidth": 360,
+    "zoomedOut": false,
+    "overflowPx": 0,
+    "bodyScrollWidth": 360,
+    "offenders": []
+  },
+  "overlap": {
+    "count": 0,
+    "items": [],
+    "bottomClearanceCount": 0,
+    "overlayIntendedElements": []
+  },
+  "occluded": {
+    "count": 0,
+    "items": []
+  },
+  "smallTouch": {
+    "applicable": true,
+    "count": 0,
+    "items": [],
+    "blindPrimaryUnder56": [],
+    "tightSpacingCount": 0,
+    "tightSpacingSamples": []
+  },
+  "smallFont": {
+    "count": 0,
+    "items": [],
+    "bodyFontSizePx": 15.2,
+    "bodyBelow14": false,
+    "subtitlesBelow18": []
+  },
+  "consoleErrors": [],
+  "pageErrors": [],
+  "screenshotPath": "C:\\Users\\ADMIN\\Downloads\\KHKT-SignCam\\tests\\e2e\\artifacts\\mobile-latest\\360x640\\pov-speak.png"
+}

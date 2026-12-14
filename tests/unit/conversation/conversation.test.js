@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { SentenceBuilder } from '@/conversation/sentenceBuilder.js';
 import { ConversationalPredictor, BeamSearchDecoder } from '@/conversation/predictor.js';
 
@@ -120,6 +120,16 @@ describe('Task 4.2 (Ý tưởng 17): Bộ giải mã ngữ cảnh Beam Search v�
 });
 
 describe('Non-Manual Marker (NMM) Grammatical Modulation in Conversation', () => {
+  beforeEach(() => {
+    vi.stubEnv('GEMINI_API_KEY', '');
+    vi.stubEnv('VITE_GEMINI_API_KEY', '');
+    vi.stubEnv('GOOGLE_API_KEY', '');
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
   it('biến đổi cử chỉ trần thuật khoe thành câu hỏi nghi vấn khi có nhướng mày POLAR_QUESTION', () => {
     const builder = new SentenceBuilder();
     const res = builder.addToken('khoe', 1000, { grammaticalMarker: 'POLAR_QUESTION' });

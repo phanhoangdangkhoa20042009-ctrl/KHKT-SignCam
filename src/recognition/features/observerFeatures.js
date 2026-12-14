@@ -7,47 +7,64 @@
  * - Tự động thích ứng cho người đối diện thuận tay trái (Left-Hand Adaptability)
  */
 
-import { dist3D, angle3D } from './geometry.js';
-import { extractHandFeatures, HAND_FEATURE_DIM } from './handFeatures.js';
+import { dist3D, angle3DScalar } from './geometry.js';
+import { writeHandFeatures, HAND_FEATURE_DIM } from './handFeatures.js';
 
 export const OBSERVER_ARM_DIM = 10;
 export const OBSERVER_FRAME_DIM = OBSERVER_ARM_DIM * 2 + HAND_FEATURE_DIM * 2 + 4; // 162 chiều
 
-export function extractObserverArm(shoulder, elbow, wrist, mirrorX = false) {
+const INV_PI = 1 / Math.PI;
+
+export function writeObserverArm(shoulder, elbow, wrist, mirrorX, out, offset = 0) {
   if (!shoulder || !elbow || !wrist || (wrist.visibility !== undefined && wrist.visibility < 0.25)) {
-    return new Array(OBSERVER_ARM_DIM).fill(0);
+    for (let i = 0; i < OBSERVER_ARM_DIM; i++) out[offset + i] = 0;
+    return out;
   }
 
   const upperLen = dist3D(shoulder, elbow) || 1e-4;
   const foreLen = dist3D(elbow, wrist) || 1e-4;
   const total = upperLen + foreLen;
+  const invTotal = 1 / total;
 
-  let elbowRelX = (elbow.x - shoulder.x) / total;
-  let wristRelX = (wrist.x - elbow.x) / total;
+  let elbowRelX = (elbow.x - shoulder.x) * invTotal;
+  let wristRelX = (wrist.x - elbow.x) * invTotal;
   if (mirrorX) {
     elbowRelX = -elbowRelX;
     wristRelX = -wristRelX;
   }
-  const elbowRelY = (elbow.y - shoulder.y) / total;
-  const wristRelY = (wrist.y - elbow.y) / total;
+  const elbowRelY = (elbow.y - shoulder.y) * invTotal;
+  const wristRelY = (wrist.y - elbow.y) * invTotal;
 
-  const elbowAngle = angle3D(shoulder, elbow, wrist);
-  const vertical = { x: shoulder.x, y: shoulder.y + 1, z: shoulder.z || 0 };
-  const shoulderAngle = angle3D(vertical, shoulder, elbow);
+  const sz = shoulder.z || 0;
+  const ez = elbow.z || 0;
+  const wz = wrist.z || 0;
 
-  return [
-    1.0,
-    mirrorX ? 1 - shoulder.x : shoulder.x, shoulder.y,
-    elbowRelX, elbowRelY,
-    wristRelX, wristRelY,
-    total,
-    elbowAngle / Math.PI,
-    shoulderAngle / Math.PI
-  ];
+  const elbowAngle = angle3DScalar(shoulder.x, shoulder.y, sz, elbow.x, elbow.y, ez, wrist.x, wrist.y, wz);
+  const shoulderAngle = angle3DScalar(shoulder.x, shoulder.y + 1, sz, shoulder.x, shoulder.y, sz, elbow.x, elbow.y, ez);
+
+  out[offset] = 1.0;
+  out[offset + 1] = mirrorX ? 1 - shoulder.x : shoulder.x;
+  out[offset + 2] = shoulder.y;
+  out[offset + 3] = elbowRelX;
+  out[offset + 4] = elbowRelY;
+  out[offset + 5] = wristRelX;
+  out[offset + 6] = wristRelY;
+  out[offset + 7] = total;
+  out[offset + 8] = elbowAngle * INV_PI;
+  out[offset + 9] = shoulderAngle * INV_PI;
+  return out;
+}
+
+export function extractObserverArm(shoulder, elbow, wrist, mirrorX = false, out = null, offset = 0) {
+  const buf = out || new Float32Array(OBSERVER_ARM_DIM);
+  return writeObserverArm(shoulder, elbow, wrist, mirrorX, buf, offset);
 }
 
 export function extractObserverFrameVector(poseLandmarks, leftHand, rightHand, options = {}) {
   const isLeftHanded = Boolean(options.isLeftHanded);
+  // M1 fix: ONLY mirror single left hand when explicitly left-handed (or opt-in autoMirrorSingleLeft === true).
+  // Preserves 0.000e+0 bit-exact parity with Python video_landmark_extractor.py on left_only frames.
+  const autoMirrorSingleLeft = options.autoMirrorSingleLeft === true;
 
   let effectiveLeft = leftHand;
   let effectiveRight = rightHand;
@@ -55,21 +72,28 @@ export function extractObserverFrameVector(poseLandmarks, leftHand, rightHand, o
   let mirrorRight = false;
 
   // Thích ứng người thuận tay trái trong góc nhìn đối diện:
-  if (isLeftHanded || (leftHand && !rightHand)) {
+  if (isLeftHanded) {
     if (leftHand && !rightHand) {
       effectiveRight = leftHand;
       effectiveLeft = null;
       mirrorRight = true;
+    } else if (rightHand && !leftHand) {
+      effectiveLeft = rightHand;
+      effectiveRight = null;
+      mirrorLeft = true;
     } else if (leftHand && rightHand) {
       effectiveRight = leftHand;
       effectiveLeft = rightHand;
       mirrorRight = true;
       mirrorLeft = true;
     }
+  } else if (autoMirrorSingleLeft && leftHand && !rightHand) {
+    effectiveRight = leftHand;
+    effectiveLeft = null;
+    mirrorRight = true;
   }
 
-  let leftArm = new Array(OBSERVER_ARM_DIM).fill(0);
-  let rightArm = new Array(OBSERVER_ARM_DIM).fill(0);
+  const out = options.out || new Float32Array(OBSERVER_FRAME_DIM);
 
   if (poseLandmarks && poseLandmarks.length >= 17) {
     // 11: Left Shoulder, 13: Left Elbow, 15: Left Wrist
@@ -79,36 +103,40 @@ export function extractObserverFrameVector(poseLandmarks, leftHand, rightHand, o
 
     if (mirrorRight && !effectiveLeft) {
       // Ánh xạ cánh tay trái sang tay phải đối xứng
-      rightArm = extractObserverArm(ls, le, lw, true);
+      for (let i = 0; i < 10; i++) out[i] = 0;
+      writeObserverArm(ls, le, lw, true, out, 10);
+    } else if (mirrorLeft && !effectiveRight) {
+      // Người thuận tay trái dùng tay phụ -> ánh xạ sang cánh tay trái đối xứng
+      writeObserverArm(rs, re, rw, true, out, 0);
+      for (let i = 10; i < 20; i++) out[i] = 0;
     } else if (mirrorRight && mirrorLeft) {
-      rightArm = extractObserverArm(ls, le, lw, true);
-      leftArm = extractObserverArm(rs, re, rw, true);
+      writeObserverArm(rs, re, rw, true, out, 0);
+      writeObserverArm(ls, le, lw, true, out, 10);
     } else {
-      leftArm = extractObserverArm(ls, le, lw, false);
-      rightArm = extractObserverArm(rs, re, rw, false);
+      writeObserverArm(ls, le, lw, false, out, 0);
+      writeObserverArm(rs, re, rw, false, out, 10);
     }
+  } else {
+    for (let i = 0; i < 20; i++) out[i] = 0;
   }
 
-  const leftHandFeat = extractHandFeatures(effectiveLeft, { mirrorX: mirrorLeft });
-  const rightHandFeat = extractHandFeatures(effectiveRight, { mirrorX: mirrorRight });
+  writeHandFeatures(effectiveLeft, out, 20, mirrorLeft);
+  writeHandFeatures(effectiveRight, out, 89, mirrorRight);
 
-  let interHand = [0, 0, 0, 0];
   if (effectiveLeft && effectiveRight) {
     const lw = effectiveLeft[0];
     const rw = effectiveRight[0];
-    interHand = [
-      rw.x - lw.x,
-      rw.y - lw.y,
-      (rw.z || 0) - (lw.z || 0),
-      dist3D(lw, rw)
-    ];
+    const interDx = (mirrorLeft && mirrorRight) ? (lw.x - rw.x) : (rw.x - lw.x);
+    out[158] = interDx;
+    out[159] = rw.y - lw.y;
+    out[160] = (rw.z || 0) - (lw.z || 0);
+    out[161] = dist3D(lw, rw);
+  } else {
+    out[158] = 0;
+    out[159] = 0;
+    out[160] = 0;
+    out[161] = 0;
   }
 
-  return [
-    ...leftArm,
-    ...rightArm,
-    ...leftHandFeat,
-    ...rightHandFeat,
-    ...interHand
-  ];
+  return out;
 }

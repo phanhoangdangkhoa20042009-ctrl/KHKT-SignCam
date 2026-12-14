@@ -10,12 +10,29 @@ describe('Speech Tutor mirror - Phase 4', () => {
     expect(cfg.mirrored).toBe(true);
   });
 
-  it('_switchMode phai gan lai speechMirrorVideo sau khi camera khoi dong', () => {
+  it('TabLifecycleManager onActivate SPEECH_TUTOR phai gan lai speechMirrorVideo sau khi camera khoi dong', () => {
     const main = readFileSync('src/main.js', 'utf8');
-    const start = main.indexOf('async _switchMode');
-    const end = main.indexOf('_initRouter()', start);
-    const body = main.slice(start, end);
-    expect(body).toContain('speechMirrorVideo');
-    expect(body.indexOf('_ensureCameraForMode')).toBeLessThan(body.indexOf('speechMirrorVideo'));
+
+    // Tim activateWithCamera function
+    const activateStart = main.indexOf('const activateWithCamera');
+    expect(activateStart).toBeGreaterThan(-1);
+
+    // Tim ket thuc cua activateWithCamera function (tim '};' dau tien SAU 'return _ensureCameraForMode' hoac gan cuoi)
+    const ensureIdx = main.indexOf('_ensureCameraForMode', activateStart);
+    expect(ensureIdx).toBeGreaterThan(-1);
+
+    // Tim 'speechMirrorVideo' trong activateWithCamera
+    const speechIdx = main.indexOf('speechMirrorVideo', activateStart);
+    expect(speechIdx).toBeGreaterThan(-1);
+
+    // _ensureCameraForMode phai xuat hien TRUOC speechMirrorVideo trong activateWithCamera
+    expect(ensureIdx).toBeLessThan(speechIdx);
+
+    // Kiem tra SPEECH_TUTOR mode su dung activateWithCamera
+    const registerStart = main.indexOf('_registerModeLifecycles()');
+    const registerEnd = main.indexOf('_disposeMode(modeId)', registerStart);
+    const registerBody = main.slice(registerStart, registerEnd);
+    expect(registerBody).toContain('SPEECH_TUTOR');
+    expect(registerBody).toContain('activateWithCamera(UserModes.SPEECH_TUTOR)');
   });
 });

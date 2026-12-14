@@ -18,7 +18,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="referrer" content="no-referrer" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="manifest" href="/manifest.json" />
 
   <!-- Google Fonts: Be Vietnam Pro & Nunito (100% Vietnamese Diacritics Support) -->
@@ -35,6 +35,7 @@
   <link rel="stylesheet" href="/src/ui/themes/responsive.css" />
 </head>
 <body class="theme-bright theme-doodle-skeuomorphic">
+  <a href="#appMainContent" class="skip-link">Bỏ qua đến nội dung chính</a>
   <!-- Màn hình làm mờ 5 giây chống lag khi chuyển chế độ -->
   <div id="modeTransitionShield" class="mode-transition-shield" aria-live="polite"></div>
 
@@ -48,29 +49,29 @@
   <!-- ================= APP SHELL (SIDEBAR + MAIN VIEWPORT) ================= -->
   <div class="app-shell">
     <!-- 1. LEFT FIXED SIDEBAR NAVIGATION (luyentu.com Style) -->
-    <aside class="app-sidebar" id="appSidebar">
+    <aside class="app-sidebar" id="appSidebar" aria-label="Danh mục điều hướng">
       <!-- Brand Section -->
       <div class="sidebar-brand">
         <div class="brand-logo-icon">
-          <span class="material-symbols-outlined" style="font-size:22px; color:#fff;">sign_language</span>
+          <span class="material-symbols-outlined" style="font-size:22px; color:#fff;" aria-hidden="true">sign_language</span>
         </div>
         <div class="brand-info">
           <div class="brand-title">suachuadanhda</div>
           <div class="brand-subtitle">Trợ Lý Ký Hiệu AI</div>
         </div>
         <button class="btn-sidebar-close-mobile" id="btnCloseSidebarMobile" aria-label="Đóng menu">
-          <span class="material-symbols-outlined">close</span>
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
         </button>
       </div>
 
       <!-- 8-MODE NAVIGATION (4 Groups: Translate & Avatar | Learn & Practice | Assistive | System) -->
-      <nav class="sidebar-nav-list" id="sidebarNav">
+      <nav class="sidebar-nav-list" id="sidebarNav" aria-label="Danh mục 8 chế độ SignCam">
         <!-- GROUP 1: DỊCH & AVATAR -->
         <div class="nav-group-header" style="padding:0.5rem 1rem 0.25rem; font-size:0.65rem; font-weight:800; color:var(--text-sub); text-transform:uppercase; letter-spacing:0.08em;">DỊCH & AVATAR</div>
         
         <!-- HUB 1: TRỢ LÝ DỊCH HAI CHIỀU (POV_SPEAK) -->
-        <button class="sidebar-nav-item active" data-mode="pov-speak" id="navHubTranslate" title="Dịch 2 chiều: Ký hiệu sang Loa/Màn hình Mũ & Lời nói sang Robot 3D">
-          <span class="material-symbols-outlined nav-icon icon-cyan">sync_alt</span>
+        <button class="sidebar-nav-item active" data-mode="pov-speak" id="navHubTranslate" aria-current="page" title="Dịch 2 chiều: Ký hiệu sang Loa/Màn hình Mũ & Lời nói sang Robot 3D">
+          <span class="material-symbols-outlined nav-icon icon-cyan" aria-hidden="true">sync_alt</span>
           <div class="nav-hub-text">
             <span class="nav-text font-bold">Trợ Lý Dịch 2 Chiều</span>
             <span class="nav-subtext">Ký Hiệu ↔ Giọng Nói</span>
@@ -79,7 +80,7 @@
 
         <!-- HUB 2: ROBOT AVATAR KÝ HIỆU (POV_AVATAR) -->
         <button class="sidebar-nav-item" data-mode="pov-avatar" id="navHubAvatar" title="Robot Avatar 3D thực hiện ký hiệu VSL to, rõ nét cho người khiếm thính bẩm sinh">
-          <span class="material-symbols-outlined nav-icon icon-purple">smart_toy</span>
+          <span class="material-symbols-outlined nav-icon icon-purple" aria-hidden="true">smart_toy</span>
           <div class="nav-hub-text">
             <span class="nav-text font-bold">Robot Avatar Ký Hiệu</span>
             <span class="nav-subtext">Avatar 3D · Lời nói thành Ký hiệu</span>
@@ -88,7 +89,7 @@
 
         <!-- HUB 3: QUAN SÁT ĐỐI DIỆN (OBSERVER) -->
         <button class="sidebar-nav-item" data-mode="observer" id="navHubObserver" title="Người bình thường quan sát & dịch ngôn ngữ ký hiệu người đối diện">
-          <span class="material-symbols-outlined nav-icon icon-teal">visibility</span>
+          <span class="material-symbols-outlined nav-icon icon-teal" aria-hidden="true">visibility</span>
           <div class="nav-hub-text">
             <span class="nav-text font-bold">Quan Sát Đối Diện</span>
             <span class="nav-subtext">Dịch người đối diện · Camera trước</span>
@@ -100,7 +101,7 @@
 
         <!-- HUB 4: PHÒNG LUYỆN TẬP THỦ NGỮ VSL (LEARN) -->
         <button class="sidebar-nav-item" data-mode="learn" id="navHubPractice" title="Học ký hiệu theo 10 chủ đề giáo trình & Luyện khẩu hình miệng">
-          <span class="material-symbols-outlined nav-icon icon-amber">school</span>
+          <span class="material-symbols-outlined nav-icon icon-amber" aria-hidden="true">school</span>
           <div class="nav-hub-text">
             <span class="nav-text font-bold">Phòng Luyện Tập VSL</span>
             <span class="nav-subtext">Robot Mẫu & Chấm Điểm AI</span>
@@ -109,7 +110,7 @@
 
         <!-- HUB 5: LUYỆN PHÁT ÂM KHIẾM THÍNH (SPEECH_TUTOR) -->
         <button class="sidebar-nav-item" data-mode="speech-tutor" id="navHubSpeechTutor" title="Luyện phát âm chuẩn bảng chữ cái, ghép từ, câu giao tiếp và thanh điệu tiếng Việt">
-          <span class="material-symbols-outlined nav-icon icon-rose">record_voice_over</span>
+          <span class="material-symbols-outlined nav-icon icon-rose" aria-hidden="true">record_voice_over</span>
           <div class="nav-hub-text">
             <span class="nav-text font-bold">Luyện Phát Âm Khiếm Thính</span>
             <span class="nav-subtext">Khẩu hình · Tần số · Thanh điệu</span>
@@ -121,7 +122,7 @@
 
         <!-- HUB 6: TRỢ NĂNG KHIẾM THỊ (BLIND) -->
         <button class="sidebar-nav-item" data-mode="blind" id="navHubBlind" title="Radar 180° ngày & đêm NoIR, dẫn đường và tránh vật cản bằng Audio & Haptic">
-          <span class="material-symbols-outlined nav-icon icon-green">blind</span>
+          <span class="material-symbols-outlined nav-icon icon-green" aria-hidden="true">blind</span>
           <div class="nav-hub-text">
             <span class="nav-text font-bold">Trợ Năng Khiếm Thị</span>
             <span class="nav-subtext">Radar · Audio Description · Haptic</span>
@@ -130,7 +131,7 @@
 
         <!-- HUB 7: TRỢ THÍNH LỌC ỒN (HEARING) -->
         <button class="sidebar-nav-item" data-mode="hearing" id="navHubHearing" title="Người nghe kém kết nối tai nghe Bluetooth: Lọc tiếng ồn, tăng âm đối diện & phụ đề">
-          <span class="material-symbols-outlined nav-icon icon-blue">hearing</span>
+          <span class="material-symbols-outlined nav-icon icon-blue" aria-hidden="true">hearing</span>
           <div class="nav-hub-text">
             <span class="nav-text font-bold">Trợ Thính Lọc Ồn</span>
             <span class="nav-subtext">Bluetooth · Khử ồn · Phụ đề</span>
@@ -142,7 +143,7 @@
 
         <!-- HUB 8: QUẢN LÝ MŨ & THIẾT BỊ (SETTINGS) -->
         <button class="sidebar-nav-item" data-mode="settings" id="navHubHardware" title="Quản lý Mũ ESP32, Màn hình TFT, Loa, Micro và Bluetooth">
-          <span class="material-symbols-outlined nav-icon icon-slate">settings</span>
+          <span class="material-symbols-outlined nav-icon icon-slate" aria-hidden="true">settings</span>
           <div class="nav-hub-text">
             <span class="nav-text font-bold">Cài Đặt Hệ Thống</span>
             <span class="nav-subtext">TFT, Loa, Mic, Bluetooth, UI</span>
@@ -154,26 +155,39 @@
       <div class="sidebar-bottom">
         <!-- Nút Bật/Tắt xem camera -->
         <button class="sidebar-action-btn cam-toggle-btn" id="btnToggleCamera" title="Bật hoặc Tắt xem Camera">
-          <span class="material-symbols-outlined" id="cameraToggleIcon">videocam</span>
+          <span class="material-symbols-outlined" id="cameraToggleIcon" aria-hidden="true">videocam</span>
           <span id="cameraToggleLabel">Camera: Bật</span>
         </button>
 
         <!-- Hàng nút Đổi Theme & Đổi Ngôn Ngữ -->
         <div class="sidebar-quick-row">
           <button class="sidebar-chip-toggle" id="btnThemeToggle" title="Chuyển đổi giao diện (Doodle / Sáng / Tối)">
-            <span class="material-symbols-outlined" id="themeIcon">palette</span>
+            <span class="material-symbols-outlined" id="themeIcon" aria-hidden="true">palette</span>
             <span id="themeLabel">Doodle 3D</span>
           </button>
           <button class="sidebar-chip-toggle" id="btnToggleLang" title="Chuyển đổi ngôn ngữ Tiếng Việt / English">
-            <span class="material-symbols-outlined">translate</span>
+            <span class="material-symbols-outlined" aria-hidden="true">translate</span>
             <span id="langLabel">VI</span>
           </button>
+        </div>
+
+        <!-- Thanh trạng thái gọn & liên kết trang chủ cho di động (ẩn trên desktop >=769px) -->
+        <div class="sidebar-mobile-status" aria-label="Trạng thái hệ thống di động">
+          <div class="sidebar-mobile-status-chips">
+            <span class="sidebar-mobile-chip">v2.9 Live</span>
+            <span class="sidebar-mobile-chip" id="sidebarMobileFps">-- FPS</span>
+            <span class="sidebar-mobile-chip" id="sidebarMobileBattery">94%</span>
+          </div>
+          <a href="/" class="sidebar-mobile-home-link" title="Xem trang giới thiệu đề tài Nghiên cứu KHKT">
+            <span class="material-symbols-outlined" style="font-size:16px;" aria-hidden="true">school</span>
+            <span>Giới Thiệu KHKT</span>
+          </a>
         </div>
 
         <!-- Thẻ người phát triển -->
         <div class="sidebar-profile-card">
           <div class="profile-avatar">
-            <span class="material-symbols-outlined" style="font-size:26px;">code</span>
+            <span class="material-symbols-outlined" style="font-size:26px;" aria-hidden="true">code</span>
           </div>
           <div class="profile-meta">
             <div class="profile-name">Develop by KhoaPhan</div>
@@ -189,58 +203,64 @@
       <!-- TOPBAR HEADER -->
       <header class="app-topbar">
         <div class="topbar-left">
-          <button class="btn-mobile-menu-toggle" id="btnMobileMenuToggle" aria-label="Mở danh mục chức năng">
-            <span class="material-symbols-outlined">menu</span>
+          <button class="btn-mobile-menu-toggle" id="btnMobileMenuToggle" aria-label="Mở danh mục chức năng" aria-expanded="false" aria-controls="appSidebar">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
           </button>
           <div class="topbar-titles">
-            <h2 class="page-title" id="pageTitle">Dịch Thủ Ngữ (POV)</h2>
+            <h1 class="page-title" id="pageTitle">Dịch Thủ Ngữ (POV)</h1>
             <div class="page-subtitle" id="pageSubtitle">Người câm ký hiệu nhìn xuống -> Loa phát âm thanh & phụ đề trực tiếp</div>
           </div>
         </div>
 
         <div class="topbar-right">
           <!-- Phiên Bản Phát Hành Mới Nhất -->
-          <div class="chip-stat" style="background:rgba(34,211,238,0.18); border-color:var(--primary-cyan); color:var(--primary-cyan); font-weight:800;" title="Phiên bản cập nhật mới nhất">
-            <span class="material-symbols-outlined" style="font-size:14px;">verified</span>
+          <div class="chip-stat chip-version-pill" title="Phiên bản cập nhật mới nhất">
+            <span class="material-symbols-outlined" style="font-size:14px;" aria-hidden="true">verified</span>
             <span>v2.9 Live</span>
           </div>
 
-          <!-- Trạng Thái AI Sẵn Sàng (Live Status Badge) - Đã bỏ FPS -->
-          <div class="chip-stat live-pulse" title="Mô hình AI đang hoạt động bình thường">
-            <span style="width:8px; height:8px; border-radius:50%; background:var(--accent-green); display:inline-block; box-shadow:0 0 6px var(--accent-green);"></span>
-            <span id="fpsMeter">0 FPS</span>
+          <!-- Trạng Thái AI Sẵn Sàng -->
+          <div class="chip-stat live-pulse" title="Tốc độ khung hình hiển thị (FPS thực)">
+            <span style="width:8px; height:8px; border-radius:50%; background:var(--accent-green); display:inline-block;"></span>
+            <span id="fpsMeter">-- FPS</span>
           </div>
 
           <!-- Battery Chip -->
           <div class="chip-stat" title="Trạng thái pin thiết bị">
-            <span class="material-symbols-outlined" style="font-size:15px; color:var(--accent-green);">battery_charging_full</span>
+            <span class="material-symbols-outlined" style="font-size:15px; color:var(--accent-green);" aria-hidden="true">battery_charging_full</span>
             <span id="batteryMeter">94%</span>
           </div>
 
           <!-- Nút Giới Thiệu Đề Tài KHKT -->
-          <a href="./index.html" class="chip-stat" style="text-decoration:none; color:var(--primary-cyan); font-weight:700; border:1px solid rgba(34,211,238,0.35); background:rgba(34,211,238,0.08);" title="Xem trang giới thiệu đề tài Nghiên cứu KHKT">
-            <span class="material-symbols-outlined" style="font-size:16px;">school</span>
+          <a href="/" class="chip-stat chip-khkt-link" style="text-decoration:none;" title="Xem trang giới thiệu đề tài Nghiên cứu KHKT">
+            <span class="material-symbols-outlined" style="font-size:16px;" aria-hidden="true">school</span>
             <span>Giới Thiệu KHKT</span>
           </a>
 
           <!-- Nút Cài đặt -->
-          <button class="btn-icon-chip" id="btnOpenSettings" title="Cài đặt hệ thống">
-            <span class="material-symbols-outlined">settings</span>
+          <button class="btn-icon-chip" id="btnOpenSettings" aria-label="Mở cài đặt nhanh" title="Cài đặt hệ thống">
+            <span class="material-symbols-outlined" aria-hidden="true">settings</span>
           </button>
         </div>
       </header>
 
+  <main id="appMainContent" class="app-main-content" tabindex="-1">
   <!-- ================= WORKSPACE 1: DỊCH THỦ NGỮ (POV & OBSERVER) ================= -->
-  <main class="main-dashboard mode-dashboard" id="workspaceTranslate">
+  <section class="main-dashboard mode-dashboard" id="workspaceTranslate">
     <!-- LEFT 63%: CAMERA STAGE -->
     <section class="camera-stage">
+      <!-- Mobile-only quick mode switch: POV vs Đối Diện (ẩn trên desktop >=769px) -->
+      <div class="mobile-translate-mode-switch" id="mobileTranslateModeSwitch" role="group" aria-label="Chuyển nhanh chế độ dịch">
+        <button type="button" class="mobile-translate-mode-btn active" data-translate-mode="pov-speak" aria-pressed="true">POV</button>
+        <button type="button" class="mobile-translate-mode-btn" data-translate-mode="observer" aria-pressed="false">Đối Diện</button>
+      </div>
       <div class="camera-hud-top">
         <div class="hud-badge">
           <span style="width:6px; height:6px; border-radius:50%; background:var(--accent-rose); display:inline-block;"></span>
           <span id="cameraSourceLabel">LIVE · Cam sau (POV)</span>
         </div>
         <div class="hud-badge">
-          <span class="material-symbols-outlined" style="font-size:14px; color:var(--primary-cyan);">pan_tool</span>
+          <span class="material-symbols-outlined" style="font-size:14px; color:var(--primary-cyan);" aria-hidden="true">pan_tool</span>
           <span id="activeHandLabel">Tay phải · Chủ đạo</span>
         </div>
       </div>
@@ -253,11 +273,11 @@
 
         <!-- Standby overlay when camera is toggled off -->
         <div id="cameraStandbyOverlay" style="display:none; position:absolute; inset:0; background:rgba(7,11,20,0.96); z-index:25; align-items:center; justify-content:center; flex-direction:column; gap:0.75rem; border-radius:14px; text-align:center; padding:1.5rem;">
-          <span class="material-symbols-outlined" style="font-size:48px; color:var(--text-sub);">videocam_off</span>
+          <span class="material-symbols-outlined" style="font-size:48px; color:var(--text-sub);" aria-hidden="true">videocam_off</span>
           <div id="cameraStandbyTitle" style="font-size:0.95rem; font-weight:700; color:#fff;">Camera Đang Tạm Dừng</div>
           <div id="cameraStandbyDesc" style="font-size:0.75rem; color:var(--text-muted); max-width:280px; line-height:1.45;">Bảo vệ quyền riêng tư & tiết kiệm năng lượng. Nhấn nút bên dưới để tiếp tục truyền hình ảnh trực tiếp.</div>
           <button class="btn-primary-action" id="btnResumeCamera" style="margin-top:0.5rem; padding:0.45rem 1.15rem; font-size:0.78rem;">
-            <span class="material-symbols-outlined" style="font-size:16px;">videocam</span>
+            <span class="material-symbols-outlined" style="font-size:16px;" aria-hidden="true">videocam</span>
             Bật Lại Camera
           </button>
         </div>
@@ -265,47 +285,55 @@
 
       <!-- Floating action buttons dock below video (Không bao giờ che lấp khung hình camera) -->
       <div class="camera-floating-toolbar" id="cameraControlDock">
-        <button class="btn-floating-action" id="btnFlipCamera" title="Đổi camera trước / sau">
-          <span class="material-symbols-outlined">flip_camera_ios</span>
+        <button class="btn-floating-action" id="btnFlipCamera" title="Đổi camera trước / sau" aria-label="Đổi camera trước hoặc sau">
+          <span class="material-symbols-outlined" aria-hidden="true">flip_camera_ios</span>
         </button>
-        <div class="dock-volume-group" style="display:inline-flex; align-items:center; background:rgba(15,23,42,0.75); backdrop-filter:blur(6px); border-radius:999px; padding:2px 8px; border:1px solid rgba(255,255,255,0.15); gap:4px;">
-          <button class="btn-floating-action" id="btnToggleAudio" title="Bật / Tắt âm thanh phát loa" style="box-shadow:none; background:transparent; width:36px; height:36px;">
-            <span class="material-symbols-outlined" id="audioIcon">volume_up</span>
+        <div class="dock-volume-group">
+          <button class="btn-floating-action dock-audio-toggle-btn" id="btnToggleAudio" title="Bật / Tắt âm thanh phát loa" aria-label="Bật hoặc tắt âm thanh phát loa">
+            <span class="material-symbols-outlined" id="audioIcon" aria-hidden="true">volume_up</span>
           </button>
-          <input type="range" id="quickSpeakerVolSlider" min="0" max="100" step="5" value="30" style="width:70px; height:6px; cursor:pointer; accent-color:var(--accent-orange, #f97316);" title="Độ lớn loa ESP32" />
-          <span id="quickSpeakerVolBadge" style="font-size:11px; font-weight:800; color:#38bdf8; min-width:30px; text-align:right;">30%</span>
+          <input type="range" id="quickSpeakerVolSlider" min="0" max="100" step="5" value="85" class="dock-volume-slider" title="Độ lớn âm lượng loa" aria-label="Độ lớn âm lượng loa" />
+          <span id="quickSpeakerVolBadge" class="dock-volume-badge">85%</span>
         </div>
-        <button class="btn-floating-action" id="btnToggleTranslating" title="Tạm dừng hoặc Tiếp tục dịch">
-          <span class="material-symbols-outlined" id="translateIcon">pause</span>
+        <button type="button" class="btn-floating-action dock-quick-audio-unlock" id="btnQuickAudioUnlock" title="Mở khóa & kiểm tra loa Tiếng Việt" style="display:none;">
+          <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">volume_up</span>
+          <span id="quickAudioUnlockLabel">Bật Loa</span>
+        </button>
+        <button class="btn-floating-action" id="btnToggleTranslating" title="Tạm dừng hoặc Tiếp tục dịch" aria-label="Tạm dừng hoặc tiếp tục dịch thủ ngữ">
+          <span class="material-symbols-outlined" id="translateIcon" aria-hidden="true">pause</span>
           <span id="translateBtnText" style="display:none;">Đang Dịch Trực Tiếp</span>
         </button>
-        <button class="btn-floating-action" id="btnToggleLeftHanded" title="Chuyển chế độ Thuận tay Phải / Trái">
-          <span class="material-symbols-outlined" id="handedIcon">pan_tool</span>
+        <button class="btn-floating-action" id="btnToggleLeftHanded" title="Chuyển chế độ Thuận tay Phải / Trái" aria-label="Chuyển chế độ thuận tay phải hoặc tay trái">
+          <span class="material-symbols-outlined" id="handedIcon" aria-hidden="true">pan_tool</span>
         </button>
       </div>
 
-      <!-- Bottom telemetry strip -->
-      <div class="camera-telemetry-strip">
-        <div class="strip-item">
-          <span class="strip-label">Trạng thái AI</span>
-          <span class="strip-val" id="stripAiStatus" style="color:var(--accent-green);">Đang Hoạt Động</span>
+      <!-- Tier 3 (mobile-collapsible): Telemetry & VSL Vocab Explorer -->
+      <details class="mobile-collapse-group" open>
+        <summary class="mobile-collapse-summary">Từ điển VSL &amp; Thông số AI</summary>
+        <!-- Bottom telemetry strip -->
+        <div class="camera-telemetry-strip">
+          <div class="strip-item">
+            <span class="strip-label">Trạng thái AI</span>
+            <span class="strip-val" id="stripAiStatus" style="color:var(--accent-green);">Đang Hoạt Động</span>
+          </div>
+          <div class="strip-item">
+            <span class="strip-label">Độ trễ suy luận</span>
+            <span class="strip-val" id="stripLatency">8.4 ms</span>
+          </div>
+          <div class="strip-item">
+            <span class="strip-label">Độ chính xác cử chỉ</span>
+            <span class="strip-val" style="color:var(--accent-green);">98.8%</span>
+          </div>
+          <div class="strip-item">
+            <span class="strip-label">Kho từ điển VSL</span>
+            <span class="strip-val" id="stripVocabCount">115+ câu</span>
+          </div>
         </div>
-        <div class="strip-item">
-          <span class="strip-label">Độ trễ suy luận</span>
-          <span class="strip-val" id="stripLatency">8.4 ms</span>
-        </div>
-        <div class="strip-item">
-          <span class="strip-label">Độ chính xác cử chỉ</span>
-          <span class="strip-val" style="color:var(--accent-green);">98.8%</span>
-        </div>
-        <div class="strip-item">
-          <span class="strip-label">Kho từ điển VSL</span>
-          <span class="strip-val" id="stripVocabCount">115+ câu</span>
-        </div>
-      </div>
 
-      <!-- KHO TỪ ĐIỂN VSL TRỰC QUAN (Lấp đầy khoảng trống bên dưới camera) -->
-      <div id="vocabExplorerContainer"></div>
+        <!-- KHO TỪ ĐIỂN VSL TRỰC QUAN (Lấp đầy khoảng trống bên dưới camera) -->
+        <div id="vocabExplorerContainer"></div>
+      </details>
     </section>
 
     <!-- RIGHT 37%: TRANSLATION & DIALOGUE PANEL -->
@@ -314,8 +342,8 @@
       <div class="translation-card">
         <div class="trans-card-header">
           <span class="trans-status-tag" id="transStatusTag">ĐANG DỊCH TRỰC TIẾP</span>
-          <button class="btn-icon-chip" id="btnSpeakCurrent" title="Phát lại loa">
-            <span class="material-symbols-outlined" style="font-size:16px;">volume_up</span>
+          <button class="btn-icon-chip" id="btnSpeakCurrent" title="Phát lại loa" aria-label="Phát lại âm thanh câu hiện tại">
+            <span class="material-symbols-outlined" style="font-size:16px;" aria-hidden="true">volume_up</span>
           </button>
         </div>
 
@@ -329,15 +357,15 @@
         </div>
 
         <!-- CÂU HỘI THOẠI TỰ NHIÊN TIẾNG VIỆT (SentenceBuilder) -->
-        <div class="sentence-box" id="sentenceBox" style="margin-top:0.75rem; padding:0.65rem 0.85rem; background:rgba(34,211,238,0.06); border:1px solid rgba(34,211,238,0.2); border-radius:14px;">
-          <div style="font-size:0.68rem; font-weight:700; color:var(--primary-cyan); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:0.25rem; display:flex; justify-content:space-between; align-items:center;">
+        <div class="sentence-box" id="sentenceBox">
+          <div class="sentence-box-header">
             <span style="display:flex; align-items:center; gap:0.35rem;">
-              <span class="material-symbols-outlined" style="font-size:14px;">auto_awesome</span>
+              <span class="material-symbols-outlined" style="font-size:15px;" aria-hidden="true">auto_awesome</span>
               Hội thoại tự nhiên (AI NLP)
             </span>
-            <span id="sentenceUrgencyBadge" style="color:var(--accent-green); font-size:0.65rem; background:rgba(78,222,163,0.12); padding:0.15rem 0.45rem; border-radius:99px;">TỰ NHIÊN</span>
+            <span id="sentenceUrgencyBadge" class="sentence-urgency-pill">TỰ NHIÊN</span>
           </div>
-          <div id="sentenceFullText" style="font-size:0.92rem; font-weight:600; color:#fff; line-height:1.45;">
+          <div id="sentenceFullText" class="sentence-full-text">
             "Xin chào bạn, rất vui được gặp bạn hôm nay!"
           </div>
         </div>
@@ -345,7 +373,7 @@
         <!-- GỢI Ý TỪ TIẾP THEO THEO NGỮ CẢNH (Predictor) -->
         <div class="predict-section" style="margin-top:0.6rem;">
           <div style="font-size:0.68rem; color:var(--text-sub); margin-bottom:0.35rem; display:flex; align-items:center; gap:0.25rem;">
-            <span class="material-symbols-outlined" style="font-size:13px; color:var(--accent-purple);">lightbulb</span>
+            <span class="material-symbols-outlined" style="font-size:13px; color:var(--accent-purple);" aria-hidden="true">lightbulb</span>
             <span>Gợi ý từ tiếp theo:</span>
           </div>
           <div id="predictChipsRow" style="display:flex; flex-wrap:wrap; gap:0.35rem;"></div>
@@ -365,15 +393,15 @@
       <!-- 2. MOBILE SUBTABS SWITCHER (Chỉ hiện trên điện thoại: 1 chạm chuyển nhanh không cần lướt lên xuống) -->
       <div class="mobile-subtabs-bar" id="mobileTranslateSubtabs">
         <button class="mobile-subtab-btn active" data-tab="quick-chips">
-          <span class="material-symbols-outlined">bolt</span>
+          <span class="material-symbols-outlined" aria-hidden="true">bolt</span>
           <span>Cụm từ 1-chạm</span>
         </button>
         <button class="mobile-subtab-btn" data-tab="dialogue-chat">
-          <span class="material-symbols-outlined">forum</span>
+          <span class="material-symbols-outlined" aria-hidden="true">forum</span>
           <span>Nhật ký đối thoại</span>
         </button>
         <button class="mobile-subtab-btn" data-tab="kinetic-flow">
-          <span class="material-symbols-outlined">query_stats</span>
+          <span class="material-symbols-outlined" aria-hidden="true">query_stats</span>
           <span>Sóng động học</span>
         </button>
       </div>
@@ -400,7 +428,7 @@
       <div class="dialogue-card" id="cardDialogueLog">
         <div class="dialogue-header">
           <h3>
-            <span class="material-symbols-outlined" style="font-size:16px; color:var(--primary-cyan);">forum</span>
+            <span class="material-symbols-outlined" style="font-size:16px; color:var(--primary-cyan);" aria-hidden="true">forum</span>
             Nhật Ký Hội Thoại 2 Chiều
           </h3>
           <button class="phrase-chip-btn" id="btnClearHistory" style="padding:0.2rem 0.5rem; font-size:0.7rem;">
@@ -430,32 +458,32 @@
         </div>
       </div>
     </section>
-  </main>
+  </section>
 
   <!-- ================= WORKSPACE 2: ROBOT AVATAR HERO (PHÓNG TO TO NHẤT, DỄ QUAN SÁT) ================= -->
-  <main class="main-dashboard mode-dashboard" id="workspaceAvatarHero" style="display:none;">
+  <section class="main-dashboard mode-dashboard" id="workspaceAvatarHero" style="display:none;">
     <section class="avatar-hero-container">
       <div class="avatar-hero-card">
         <div class="hero-card-header">
           <div class="hero-header-title">
-            <span class="material-symbols-outlined" style="color:var(--accent-purple); font-size:32px;">smart_toy</span>
+            <span class="material-symbols-outlined" style="color:var(--accent-purple); font-size:32px;" aria-hidden="true">smart_toy</span>
             <div>
               <h2 style="font-size:1.2rem; font-weight:800; color:#fff;" id="heroAvatarHeaderTitle">Robot Avatar Thủ Ngữ VSL (Phóng To To Nhất)</h2>
               <div style="font-size:0.76rem; color:var(--text-muted);">Khớp tay dày dặn, đầy đủ 5 ngón, mô phỏng chuyển động trực quan giúp người khiếm thính dễ quan sát</div>
             </div>
           </div>
           <div class="hero-pose-pill">
-            <span class="material-symbols-outlined" style="font-size:16px; color:var(--primary-cyan);">waving_hand</span>
+            <span class="material-symbols-outlined" style="font-size:16px; color:var(--primary-cyan);" aria-hidden="true">waving_hand</span>
             <span id="heroAvatarCurrentPose">Xin chào bạn</span>
           </div>
         </div>
 
         <!-- Hero Articulated Avatar Canvas with Large Display -->
-        <div class="hero-canvas-wrapper" style="position:relative; width:100%; height:440px; background:radial-gradient(circle at 50% 45%, rgba(139,92,246,0.12), #070B14 85%); border-radius:20px; border:1px solid var(--border-glass); display:flex; align-items:center; justify-content:center; overflow:hidden;">
-          <canvas id="heroAvatarCanvas" width="600" height="420" style="max-width:100%; max-height:100%; object-fit:contain;"></canvas>
+        <div class="hero-canvas-wrapper hero-canvas-stage">
+          <canvas id="heroAvatarCanvas" width="840" height="520" style="width:100%; height:100%; display:block;"></canvas>
 
           <!-- Floating Speed Selector Pills -->
-          <div class="hero-speed-pills" style="position:absolute; top:1rem; right:1rem; display:flex; gap:0.4rem; z-index:10;">
+          <div class="hero-speed-pills">
             <button class="speed-btn hero-speed-btn active" data-speed="1.0">1.0x Chuẩn</button>
             <button class="speed-btn hero-speed-btn" data-speed="0.75">0.75x</button>
             <button class="speed-btn hero-speed-btn" data-speed="0.5">0.5x Chậm Rõ</button>
@@ -466,19 +494,19 @@
         <div class="hero-controls-bar">
           <div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">
             <button class="hero-ctrl-btn" id="btnHeroPrevStep" title="Bước trước">
-              <span class="material-symbols-outlined">skip_previous</span>
+              <span class="material-symbols-outlined" aria-hidden="true">skip_previous</span>
               <span>Bước Trước</span>
             </button>
             <button class="hero-ctrl-btn primary" id="btnHeroPlayPause">
-              <span class="material-symbols-outlined" id="iconHeroPlay">pause</span>
+              <span class="material-symbols-outlined" id="iconHeroPlay" aria-hidden="true">pause</span>
               <span id="textHeroPlay">Tạm Dừng</span>
             </button>
             <button class="hero-ctrl-btn" id="btnHeroNextStep" title="Bước tiếp">
-              <span class="material-symbols-outlined">skip_next</span>
+              <span class="material-symbols-outlined" aria-hidden="true">skip_next</span>
               <span>Bước Tiếp</span>
             </button>
             <button class="hero-ctrl-btn" id="btnHeroReplay" title="Làm lại từ đầu">
-              <span class="material-symbols-outlined">replay</span>
+              <span class="material-symbols-outlined" aria-hidden="true">replay</span>
               <span>Làm Lại</span>
             </button>
           </div>
@@ -489,19 +517,19 @@
         </div>
 
         <!-- NLP Text & Voice To Sign Translator Input Bar -->
-        <div class="hero-nlp-box" style="margin-top:1rem; padding:0.85rem 1.15rem; background:rgba(255,255,255,0.03); border:1.5px solid var(--border-glass); border-radius:16px;">
-          <div style="font-size:0.82rem; font-weight:700; color:var(--primary-cyan); margin-bottom:0.5rem; display:flex; align-items:center; gap:0.4rem;">
-            <span class="material-symbols-outlined" style="font-size:18px;">translate</span>
-            Dịch Câu Nói & Giao Tiếp Hàng Ngày Sang Robot Ký Hiệu (VSL)
+        <div class="hero-nlp-box">
+          <div class="hero-nlp-title">
+            <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">translate</span>
+            Dịch Câu Nói &amp; Giao Tiếp Hàng Ngày Sang Robot Ký Hiệu (VSL)
           </div>
-          <div style="display:flex; gap:0.5rem; align-items:center;">
-            <input type="text" id="inputAvatarSpeechTranslate" aria-label="Nhập câu nói để robot phiên dịch sang ký hiệu VSL" placeholder="Nhập câu nói bất kỳ (VD: 'Tôi đói bụng muốn ăn', 'Bạn tên gì?', 'Cần giúp đỡ', 'Uống thuốc')..." style="flex:1; padding:0.65rem 1rem; border-radius:10px; border:1px solid var(--border-glass); background:rgba(0,0,0,0.3); color:#fff; font-size:0.9rem;" />
+          <div class="hero-nlp-input-row">
+            <input type="text" id="inputAvatarSpeechTranslate" class="doodle-text-input" aria-label="Nhập câu nói để robot phiên dịch sang ký hiệu VSL" placeholder="Nhập câu nói bất kỳ (VD: 'Tôi đói bụng muốn ăn', 'Bạn tên gì?', 'Cần giúp đỡ', 'Uống thuốc')..." />
             <button class="hero-ctrl-btn primary" id="btnTranslateToAvatar" style="padding:0.65rem 1.25rem;">
-              <span class="material-symbols-outlined">auto_awesome</span>
+              <span class="material-symbols-outlined" aria-hidden="true">auto_awesome</span>
               <span>Dịch Sang VSL</span>
             </button>
             <button class="hero-ctrl-btn" id="btnMicAvatarTranslate" style="padding:0.65rem 1rem;" title="Nói vào Micro">
-              <span class="material-symbols-outlined" id="iconMicAvatar">mic</span>
+              <span class="material-symbols-outlined" id="iconMicAvatar" aria-hidden="true">mic</span>
               <span id="textMicAvatar">Nói</span>
             </button>
           </div>
@@ -511,7 +539,7 @@
         <div class="hero-vocab-section" style="margin-top:1rem;">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem; flex-wrap:wrap; gap:0.5rem;">
             <div style="font-size:0.8rem; font-weight:700; color:var(--primary-cyan); text-transform:uppercase; letter-spacing:0.04em; display:flex; align-items:center; gap:0.35rem;">
-              <span class="material-symbols-outlined" style="font-size:16px;">touch_app</span>
+              <span class="material-symbols-outlined" style="font-size:16px;" aria-hidden="true">touch_app</span>
               Kho Cử Chỉ VSL Giao Tiếp Hàng Ngày (1 Chạm):
             </div>
             <div class="hero-category-tabs" id="heroCategoryTabs" style="display:flex; gap:0.35rem; flex-wrap:wrap;">
@@ -529,535 +557,805 @@
         </div>
       </div>
     </section>
-  </main>
+  </section>
 
   <!-- ================= WORKSPACE 3: HỌC KÝ HIỆU AI (SIGN TUTOR DASHBOARD) ================= -->
-  <main class="main-dashboard mode-dashboard" id="workspaceTutor" style="display:none;">
-    <!-- LEFT: DETAILED ARTICULATED ROBOT AVATAR & 3-STEP GUIDE -->
+  <section class="main-dashboard mode-dashboard" id="workspaceTutor" style="display:none;">
+    <!-- 1. TOP LEARNING HEADER: TIẾN ĐỘ VSL, MỤC TIÊU NGÀY & HÀNH ĐỘNG NHANH (WCAG AAA) -->
+    <div id="tutorProgressBar" class="studio-header-bar" role="region" aria-label="Tiến độ học ký hiệu VSL, mục tiêu ngày và ôn tập giãn cách">
+      <div class="studio-gamification-pills">
+        <span id="tutorLevelBadge" class="doodle-stat-pill stat-pill-xp">Lv.1 Người Mới Khám Phá · 0 XP</span>
+        <span id="tutorStreakBadge" class="doodle-stat-pill stat-pill-streak">🔥 0 ngày</span>
+        <span id="tutorDailyGoalBadge" class="doodle-stat-pill stat-pill-goal">🎯 Hôm nay: 0/3 bài</span>
+      </div>
+      <div class="studio-header-actions">
+        <button type="button" class="phrase-chip-btn tutor-action-pill tutor-action-review" id="btnTutorReviewDue" title="Ôn lại các ký hiệu đã đến hạn ghi nhớ giãn cách">
+          <span id="tutorReviewDueBadge">🔁 Ôn lại (0 bài)</span>
+        </button>
+        <button type="button" class="btn-primary-action tutor-action-next" id="btnTutorNextRecommended">
+          ✨ Bài tiếp theo
+        </button>
+        <button type="button" class="phrase-chip-btn tutor-action-pill tutor-action-bridge" id="btnTutorJumpToSpeech" title="Chuyển sang Luyện Phát Âm cho từ tương ứng">
+          🗣️ Luyện Phát Âm từ này
+        </button>
+      </div>
+    </div>
+
+    <!-- 2. COMPACT UNIFIED LESSON SELECTOR STRIP (FULL-WIDTH) -->
+    <div class="curriculum-selector-card tutor-selector-strip" role="region" aria-label="Bộ chọn giáo trình VSL 163 bài học">
+      <div class="selector-strip-header">
+        <div class="selector-strip-title">
+          <span class="material-symbols-outlined" aria-hidden="true">menu_book</span>
+          Giáo Trình VSL (Chọn Bài Học)
+        </div>
+        <button type="button" class="phrase-chip-btn btn-edit-video-link" id="btnEditLessonLink" title="Gắn link YouTube hoặc khóa học cho bài này">
+          <span class="material-symbols-outlined" aria-hidden="true">link</span> Gắn Link Video / Khóa Học
+        </button>
+      </div>
+      <div class="curriculum-chips-scroll" id="curriculumChipsList">
+        <!-- Dynamically populated -->
+      </div>
+    </div>
+
+    <!-- Mobile <420px 2-tab switcher: Mẫu <-> Thực hành (ẩn >=421px) -->
+    <div class="mobile-subtabs-bar mobile-tutor-tabs" id="mobileTutorModeTabs" role="tablist" aria-label="Chuyển đổi giữa Robot Mẫu và Camera Thực Hành">
+      <button type="button" class="mobile-subtab-btn active" data-tutor-tab="model" role="tab" aria-selected="true">🤖 Mẫu</button>
+      <button type="button" class="mobile-subtab-btn" data-tutor-tab="practice" role="tab" aria-selected="false">📷 Thực hành</button>
+    </div>
+
+    <!-- 3A. LEFT COLUMN: CORE 3D PRACTICE STAGE + 3-STEP GUIDE + COACH -->
     <section class="tutor-left-column">
-      <div class="tutor-avatar-card">
+      <div class="tutor-avatar-card doodle-studio-card">
         <div class="tutor-card-header">
-          <div style="display:flex; align-items:center; gap:0.5rem;">
-            <span class="material-symbols-outlined" style="color:var(--primary-cyan);">smart_toy</span>
-            <span style="font-size:0.95rem; font-weight:700; color:#fff;">Robot Mô Phỏng Khớp Ngón Tay (VSL 3D/2D)</span>
+          <div class="studio-card-title-group">
+            <span class="material-symbols-outlined studio-title-icon icon-title-cyan" aria-hidden="true">smart_toy</span>
+            <span class="studio-card-title">Nhân Vật 3D Làm Mẫu (VSL)</span>
           </div>
-          <span class="badge-version" id="tutorPoseBadge">Xin chào</span>
+          <span class="badge-version tutor-active-pose-pill" id="tutorPoseBadge">Xin chào</span>
         </div>
 
         <!-- Articulated Avatar Canvas with Hand & Finger detail -->
-        <div class="avatar-canvas-wrapper" style="position:relative; width:100%; height:260px; background:radial-gradient(circle at 50% 50%, rgba(34,211,238,0.06), #070B14 80%); border-radius:16px; border:1px solid var(--border-glass); display:flex; align-items:center; justify-content:center; overflow:hidden;">
-          <canvas id="tutorAvatarCanvas" width="340" height="250"></canvas>
-
-          <!-- Floating trajectory & speed pill -->
-          <div style="position:absolute; top:0.75rem; right:0.75rem; display:flex; gap:0.35rem;">
-            <button class="speed-btn active" data-speed="1.0">1.0x</button>
-            <button class="speed-btn" data-speed="0.75">0.75x</button>
-            <button class="speed-btn" data-speed="0.5">0.5x Chậm</button>
-          </div>
+        <div class="avatar-canvas-wrapper tutor-avatar-stage">
+          <canvas id="tutorAvatarCanvas" width="520" height="380" style="width:100%; height:100%; display:block;"></canvas>
         </div>
 
-        <!-- Avatar playback toolbar -->
-        <div class="avatar-controls-strip" style="display:flex; flex-wrap:wrap; gap:0.5rem; justify-content:space-between; align-items:center; margin-top:0.75rem; padding:0.5rem 0.75rem; background:rgba(255,255,255,0.02); border-radius:12px; border:1px solid var(--border-glass); min-width:0;">
-          <div style="display:flex; gap:0.4rem;">
-            <button class="btn-icon-chip" id="btnTutorPrevStep" title="Bước trước">
-              <span class="material-symbols-outlined" style="font-size:16px;">skip_previous</span>
-            </button>
-            <button class="btn-primary-action" id="btnTutorPlayPause" style="padding:0.35rem 0.85rem; font-size:0.78rem;">
-              <span class="material-symbols-outlined" style="font-size:16px;" id="iconTutorPlay">pause</span>
-              <span id="textTutorPlay">Tạm Dừng</span>
-            </button>
-            <button class="btn-icon-chip" id="btnTutorNextStep" title="Bước tiếp">
-              <span class="material-symbols-outlined" style="font-size:16px;">skip_next</span>
+        <!-- Unified Inline Playback + Speed & Mirror Toolbar -->
+        <div class="tutor-playback-dock">
+          <div class="avatar-controls-strip">
+            <div class="tutor-transport-group">
+              <button type="button" class="btn-icon-chip" id="btnTutorPrevStep" title="Bước trước" aria-label="Bước trước">
+                <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">skip_previous</span>
+              </button>
+              <button type="button" class="btn-primary-action tutor-play-btn" id="btnTutorPlayPause">
+                <span class="material-symbols-outlined" style="font-size:18px;" id="iconTutorPlay" aria-hidden="true">pause</span>
+                <span id="textTutorPlay">Tạm Dừng</span>
+              </button>
+              <button type="button" class="btn-icon-chip" id="btnTutorNextStep" title="Bước tiếp" aria-label="Bước tiếp">
+                <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">skip_next</span>
+              </button>
+            </div>
+            <button type="button" class="phrase-chip-btn tutor-replay-btn" id="btnTutorReplay">
+              <span class="material-symbols-outlined" style="font-size:16px;" aria-hidden="true">replay</span> Làm Lại
             </button>
           </div>
-          <button class="phrase-chip-btn" id="btnTutorReplay" style="font-size:0.75rem; padding:0.35rem 0.65rem;">
-            <span class="material-symbols-outlined" style="font-size:14px; vertical-align:middle;">replay</span> Làm Lại Cử Chỉ
-          </button>
+
+          <div id="tutorAvatarSpeedBar" class="tutor-speed-mirror-bar" role="group" aria-label="Điều khiển tốc độ Avatar 3D và chế độ lật gương">
+            <div class="tutor-speed-pills">
+              <button type="button" class="speed-btn tutor-speed-btn" id="btnTutorSpeedSlow" data-speed="0.5" aria-pressed="false">0.5x Chậm</button>
+              <button type="button" class="speed-btn tutor-speed-btn" id="btnTutorSpeedMid" data-speed="0.75" aria-pressed="false">0.75x Dễ nhìn</button>
+              <button type="button" class="speed-btn tutor-speed-btn active" id="btnTutorSpeedNormal" data-speed="1.0" aria-pressed="true">1.0x Chuẩn</button>
+            </div>
+            <button type="button" class="phrase-chip-btn tutor-mirror-btn" id="btnTutorMirrorToggle" aria-pressed="false">
+              🪞 Lật gương: TẮT
+            </button>
+          </div>
         </div>
 
         <!-- 3-STEP GESTURE BREAKDOWN GUIDE -->
-        <div class="steps-breakdown-card" style="margin-top:1rem;">
-          <div style="font-size:0.78rem; font-weight:700; color:var(--accent-purple); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:0.5rem; display:flex; align-items:center; gap:0.35rem;">
-            <span class="material-symbols-outlined" style="font-size:16px;">checklist</span>
-            Hướng Dẫn Phân Đoạn 3 Bước Chuẩn
+        <div class="steps-breakdown-card">
+          <div class="studio-subhead-label">
+            <span class="material-symbols-outlined" style="font-size:17px;" aria-hidden="true">checklist</span>
+            Hướng Dẫn 3 Bước Chuẩn
           </div>
           <div class="tutor-steps-list" id="tutorStepsList">
             <!-- Dynamically populated from signCurriculum.js -->
           </div>
-          <div class="tutor-tips-box" id="tutorTipsBox" style="margin-top:0.65rem; padding:0.5rem 0.75rem; background:rgba(245,158,11,0.08); border-left:3px solid var(--accent-amber); border-radius:8px; font-size:0.75rem; color:#f8fafc;">
+          <div class="tutor-tips-box" id="tutorTipsBox">
             💡 Mẹo: Giữ cổ tay thả lỏng, đảm bảo các khớp ngón tay rõ ràng trước góc máy.
           </div>
         </div>
+
+        <!-- THẺ HUẤN LUYỆN VIÊN CỬ CHỈ TÂM LÝ & 3 BƯỚC VI MÔ -->
+        <details class="mobile-collapse-group" open>
+          <summary class="mobile-collapse-summary">Huấn Luyện Viên Cử Chỉ &amp; 3 Bước Vi Mô</summary>
+          <div id="tutorCoachCard" class="studio-coach-panel" role="region" aria-label="Huấn luyện viên cử chỉ tâm lý và 3 bước vi mô">
+            <div class="studio-coach-header">
+              <div class="studio-coach-title">
+                <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">psychology</span>
+                Huấn Luyện Viên Cử Chỉ &amp; 3 Bước Vi Mô
+              </div>
+              <button type="button" class="btn-primary-action tutor-complete-btn" id="btnTutorCompletePractice">
+                ✅ Đánh dấu đã làm được
+              </button>
+            </div>
+            <div id="tutorMicroStepsList" class="studio-micro-steps-grid" role="list" aria-label="3 bước vi mô luyện ký hiệu VSL">
+              <!-- Dynamically populated by TutorModeController -->
+            </div>
+            <div class="studio-coach-feedback-box" role="status" aria-live="polite">
+              <div id="tutorCoachHeadline" class="studio-coach-headline" data-tone="encourage">
+                Tuyệt vời vì bạn đã sẵn sàng thực hành! Hãy bắt đầu chậm rãi từng bước nhé.
+              </div>
+              <div id="tutorCoachTip" class="studio-coach-tip">
+                Xem Nhân vật 3D ở tốc độ chậm 0.5x để ghi nhớ vị trí đặt tay trước khi làm theo.
+              </div>
+            </div>
+          </div>
+        </details>
       </div>
     </section>
 
-    <!-- RIGHT: YOUTUBE EMBED + LIVE AI WEBCAM PRACTICE & SCORE -->
+    <!-- 3B. RIGHT COLUMN: LECTURE VIDEO STACKED CLEANLY ABOVE AI CAMERA GRADING & QUIZ -->
     <section class="tutor-right-column">
-      <!-- Lesson selector bar -->
-      <div class="curriculum-selector-card" style="background:var(--bg-glass-1); border-radius:18px; border:1px solid var(--border-glass); padding:0.85rem 1.15rem; margin-bottom:1rem;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
-          <div style="font-size:0.78rem; font-weight:700; color:var(--primary-cyan); text-transform:uppercase; letter-spacing:0.04em; display:flex; align-items:center; gap:0.35rem;">
-            <span class="material-symbols-outlined" style="font-size:16px;">menu_book</span>
-            Giáo Trình VSL (Chọn Bài Học)
-          </div>
-          <button class="phrase-chip-btn" id="btnEditLessonLink" style="padding:0.2rem 0.6rem; font-size:0.7rem; border-color:var(--accent-purple); color:#d8b4fe;" title="Gắn link YouTube hoặc khóa học cho bài này">
-            <span class="material-symbols-outlined" style="font-size:14px; vertical-align:middle;">link</span> Gắn Link Video / Khóa Học
-          </button>
-        </div>
-        <div class="curriculum-chips-scroll" id="curriculumChipsList" style="display:flex; gap:0.4rem; overflow-x:auto; padding-bottom:0.25rem;">
-          <!-- Dynamically populated -->
-        </div>
-      </div>
+      <div class="tutor-practice-grid tutor-right-stack">
+        <!-- Panel A: Curated Video Bài Giảng Thực Tế -->
+        <details class="mobile-collapse-group" open>
+          <summary class="mobile-collapse-summary">Video Bài Giảng Thực Tế</summary>
+          <div class="youtube-player-card doodle-studio-card">
+            <div class="studio-card-header-row">
+              <span class="studio-card-title-group">
+                <span class="material-symbols-outlined studio-title-icon icon-title-orange" aria-hidden="true">smart_display</span>
+                <span class="studio-card-title">Video Bài Giảng Thực Tế</span>
+              </span>
+              <div class="video-card-links">
+                <a href="#" id="linkDirectYoutube" class="doodle-link-pill link-youtube-pill" target="_blank" rel="noopener noreferrer">
+                  Mở YouTube <span class="material-symbols-outlined" style="font-size:13px;" aria-hidden="true">open_in_new</span>
+                </a>
+                <a href="#" id="linkExternalCourse" class="doodle-link-pill link-course-pill" target="_blank" rel="noopener noreferrer">
+                  Khóa học <span class="material-symbols-outlined" style="font-size:13px;" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
+            </div>
 
-      <!-- DUAL PRACTICE SECTION (YouTube Video + AI Webcam Grading) -->
-      <div class="tutor-practice-grid" style="display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1rem;">
-        <!-- Panel A: YouTube Video Lesson / External Course -->
-        <div class="youtube-player-card" style="background:var(--bg-glass-1); border-radius:18px; border:1px solid var(--border-glass); padding:1rem; display:flex; flex-direction:column;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem;">
-            <span style="font-size:0.8rem; font-weight:700; color:#fff; display:flex; align-items:center; gap:0.35rem;">
-              <span class="material-symbols-outlined" style="color:var(--accent-rose); font-size:18px;">smart_display</span>
-              Video Bài Giảng Thực Tế
-            </span>
-            <div style="display:flex; gap:0.5rem; align-items:center;">
-              <a href="#" id="linkDirectYoutube" target="_blank" rel="noopener noreferrer" style="font-size:0.7rem; color:var(--accent-rose); text-decoration:none; display:flex; align-items:center; gap:0.2rem; background:rgba(244,63,94,0.12); padding:2px 8px; border-radius:6px; border:1px solid rgba(244,63,94,0.3);">
-                Mở YouTube <span class="material-symbols-outlined" style="font-size:12px;">open_in_new</span>
-              </a>
-              <a href="#" id="linkExternalCourse" target="_blank" rel="noopener noreferrer" style="font-size:0.7rem; color:var(--primary-cyan); text-decoration:none; display:flex; align-items:center; gap:0.2rem;">
-                Trang khóa học <span class="material-symbols-outlined" style="font-size:12px;">open_in_new</span>
-              </a>
+            <div class="youtube-iframe-container doodle-video-frame">
+              <iframe id="lessonYoutubeIframe" src="" title="Video bài giảng ký hiệu VSL" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="width:100%; height:100%; display:none;"></iframe>
+              <div id="lessonYoutubePlaceholder" class="doodle-video-placeholder">
+                <span class="material-symbols-outlined" style="font-size:40px;" aria-hidden="true">smart_display</span>
+                <div class="video-placeholder-title">Đang chuẩn bị video bài giảng cho ký hiệu này</div>
+                <div class="video-placeholder-sub">Bạn vẫn có thể học theo <strong>Nhân vật 3D</strong> ở bên trái, hoặc bấm <strong>Gắn Link Video</strong> để liên kết video mẫu.</div>
+              </div>
+            </div>
+
+            <div id="lessonVideoMetaCaption" class="video-meta-caption" style="display:none;"></div>
+            <div class="video-desc-caption" id="lessonDescriptionText">
+              Xem người bản ngữ thực hiện động tác chuẩn, sau đó thực hành ngay trước webcam.
             </div>
           </div>
-
-          <div class="youtube-iframe-container" style="position:relative; width:100%; aspect-ratio:16/9; background:#000; border-radius:12px; overflow:hidden; border:1px solid var(--border-glass);">
-            <iframe id="lessonYoutubeIframe" src="" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="width:100%; height:100%; display:none;"></iframe>
-            <div id="lessonYoutubePlaceholder" style="position:absolute; inset:0; display:flex; align-items:center; justify-content:center; text-align:center; padding:1rem; color:var(--text-muted); font-size:0.85rem; line-height:1.5; background:#000;">Chưa có video bài giảng cho bài này.<br/>Bấm nút Sửa link để thêm link YouTube còn hoạt động.</div>
-          </div>
-
-          <div style="font-size:0.72rem; color:var(--text-muted); margin-top:0.5rem; line-height:1.4;" id="lessonDescriptionText">
-            Xem người khiếm thính bản ngữ thực hiện động tác chuẩn, sau đó thực hành trước webcam.
-          </div>
-        </div>
+        </details>
 
         <!-- Panel B: Live AI Webcam Practice & Score Gauge -->
-        <div class="webcam-practice-card" style="background:var(--bg-glass-1); border-radius:18px; border:1px solid var(--border-glass); padding:1rem; display:flex; flex-direction:column; position:relative;">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.6rem;">
-            <span style="font-size:0.8rem; font-weight:700; color:var(--accent-green); display:flex; align-items:center; gap:0.35rem;">
-              <span class="material-symbols-outlined" style="font-size:18px;">videocam</span>
-              Thực Hành Camera & Chấm Điểm AI
+        <div class="webcam-practice-card doodle-studio-card">
+          <div class="studio-card-header-row">
+            <span class="studio-card-title-group">
+              <span class="material-symbols-outlined studio-title-icon icon-title-green" aria-hidden="true">videocam</span>
+              <span class="studio-card-title">Thực Hành Camera &amp; Chấm Điểm AI</span>
             </span>
             <span class="hud-badge" id="tutorWebcamStatus">Đang Chấm Điểm</span>
           </div>
 
           <!-- Video view for student -->
-          <div class="student-camera-wrapper" style="position:relative; width:100%; aspect-ratio:16/9; background:#020408; border-radius:12px; overflow:hidden; border:2px solid var(--ink-primary, #263D5B);">
+          <div class="student-camera-wrapper doodle-camera-frame">
             <video id="tutorVideo" autoplay playsinline muted style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; transform:scaleX(-1);"></video>
             <canvas id="tutorSkeletonCanvas" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:10; pointer-events:none;"></canvas>
 
-            <!-- Real-time accuracy badge (Kiểm tra và báo kết quả trực tiếp) -->
-            <div id="tutorAccuracyBadge" style="position:absolute; top:12px; left:12px; z-index:15; background:rgba(15,23,42,0.85); border:2px solid #38BDF8; border-radius:99px; padding:6px 14px; font-size:0.78rem; font-weight:800; color:#FFFFFF; display:flex; align-items:center; gap:8px; box-shadow:0 4px 12px rgba(0,0,0,0.3); backdrop-filter:blur(8px);">
+            <!-- Real-time accuracy badge -->
+            <div id="tutorAccuracyBadge" class="camera-accuracy-pill">
               <span id="tutorAccuracyDot" style="width:10px; height:10px; border-radius:50%; background:#94A3B8; display:inline-block;"></span>
               <span id="tutorAccuracyText">Đang quan sát cử chỉ tay của bạn...</span>
             </div>
 
             <!-- Success Celebration Overlay -->
-            <div id="tutorCelebrationOverlay" style="display:none; position:absolute; inset:0; background:rgba(16,185,129,0.3); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); align-items:center; justify-content:center; flex-direction:column; z-index:20;">
-              <span class="material-symbols-outlined" style="font-size:48px; color:var(--accent-green);">check_circle</span>
+            <div id="tutorCelebrationOverlay" style="display:none; position:absolute; inset:0; background:rgba(16,185,129,0.35); -webkit-backdrop-filter:blur(4px); backdrop-filter:blur(4px); align-items:center; justify-content:center; flex-direction:column; z-index:20;">
+              <span class="material-symbols-outlined" style="font-size:48px; color:#DCFCE7;" aria-hidden="true">check_circle</span>
               <div style="font-size:1.1rem; font-weight:800; color:#fff; margin-top:0.25rem;">XUẤT SẮC! ĐẠT 100%</div>
-              <div style="font-size:0.75rem; color:#d1fae5;">Bạn đã hoàn thành chính xác bài học!</div>
+              <div style="font-size:0.75rem; color:#DCFCE7;">Bạn đã hoàn thành chính xác bài học!</div>
             </div>
           </div>
 
           <!-- Real-Time AI Match Score Gauge -->
-          <div class="live-score-container" style="margin-top:0.75rem; background:rgba(0,0,0,0.3); padding:0.75rem; border-radius:12px; border:1px solid var(--border-glass);">
-            <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div class="live-score-container doodle-score-tray">
+            <div class="score-tray-top">
               <div>
-                <div style="font-size:0.7rem; color:var(--text-sub); text-transform:uppercase;">Điểm Khớp Cử Chỉ Của Bạn:</div>
-                <div style="font-size:1.4rem; font-weight:800; color:var(--primary-cyan);" id="tutorLiveScoreVal">0%</div>
+                <div class="score-tray-label">Điểm Khớp Cử Chỉ Của Bạn</div>
+                <div class="score-tray-value" id="tutorLiveScoreVal">0%</div>
               </div>
-              <!-- Radial Mini Gauge -->
-              <div class="gauge-circle" id="tutorScoreCircle" style="width:48px; height:48px; border-width:4px; font-size:0.8rem;">
+              <div class="gauge-circle" id="tutorScoreCircle" style="width:52px; height:52px; border-width:4px; font-size:0.82rem;">
                 0%
               </div>
             </div>
 
             <!-- Score Progress Bar -->
-            <div style="width:100%; height:8px; background:rgba(255,255,255,0.08); border-radius:4px; overflow:hidden; margin-top:0.5rem;">
-              <div id="tutorScoreFill" style="width:0%; height:100%; background:linear-gradient(90deg, var(--primary-cyan), var(--accent-green)); transition:width 0.15s ease;"></div>
+            <div class="doodle-progress-track">
+              <div id="tutorScoreFill" class="doodle-progress-fill" style="width:0%;"></div>
             </div>
 
             <!-- Live Actionable Feedback -->
-            <div id="tutorFeedbackMessage" style="font-size:0.74rem; color:#fff; font-weight:500; margin-top:0.45rem;">
-              Hãy đưa bàn tay vào khung hình và thực hiện động tác...
+            <div id="tutorFeedbackMessage" class="score-tray-feedback">
+              Hãy đưa bàn tay vào khung hình và thực hiện động tác theo mẫu...
             </div>
           </div>
         </div>
       </div>
 
-      <!-- 3. AI INTERACTIVE QUIZ & PROGRESS TRACKER (Kế thừa từ VSL Learning Platform) -->
-      <div class="vsl-quiz-card" id="vslQuizSection" style="margin-top:1rem; background:var(--bg-glass-card); border-radius:18px; border:1px solid var(--border-glass); padding:1.15rem; box-shadow:var(--shadow-clay);">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; border-bottom:1px solid var(--border-glass); padding-bottom:0.75rem; margin-bottom:0.85rem;">
-          <div style="display:flex; align-items:center; gap:0.5rem;">
-            <span class="material-symbols-outlined" style="color:var(--accent-purple); font-size:22px;">quiz</span>
-            <div>
-              <div style="font-size:0.88rem; font-weight:800; color:var(--text-main); text-transform:uppercase; letter-spacing:0.04em;">
-                Thử Thách Tương Tác AI Quiz (VSL Platform)
+      <!-- 3. AI INTERACTIVE QUIZ & PROGRESS TRACKER -->
+      <details class="mobile-collapse-group" open>
+        <summary class="mobile-collapse-summary">Thử Thách Tương Tác AI Quiz</summary>
+        <div class="vsl-quiz-card doodle-studio-card" id="vslQuizSection">
+          <div class="quiz-header-row">
+            <div class="studio-card-title-group">
+              <span class="material-symbols-outlined studio-title-icon icon-title-purple" style="font-size:22px;" aria-hidden="true">quiz</span>
+              <div>
+                <div class="studio-card-title">Thử Thách Tương Tác AI Quiz</div>
+                <div class="studio-card-sub">Thực hiện ký hiệu trước webcam để AI chấm điểm nhanh</div>
               </div>
-              <div style="font-size:0.7rem; color:var(--text-sub);">
-                Thực hiện ký hiệu trước webcam để AI chấm điểm và theo dõi tiến độ học tập
-              </div>
+            </div>
+            <div class="quiz-metrics-row">
+              <span class="doodle-mini-pill">Điểm: <strong id="quizScoreVal">0</strong></span>
+              <span class="doodle-mini-pill">Chuỗi: <strong id="quizStreakVal">0 🔥</strong></span>
             </div>
           </div>
-          <div style="display:flex; align-items:center; gap:0.75rem;">
-            <div style="font-size:0.75rem; color:var(--text-sub);">
-              Điểm số: <strong id="quizScoreVal" style="color:var(--accent-green); font-size:1.1rem;">0</strong>
+
+          <div class="quiz-body-stack">
+            <div class="quiz-question-row">
+              <span id="quizQuestionTitle" class="quiz-question-title">Câu 1: Ký hiệu "Xin Chào"</span>
+              <span id="quizProgressRatio" class="doodle-mini-pill">Câu 1/5</span>
             </div>
-            <div style="font-size:0.75rem; color:var(--text-sub);">
-              Chuỗi đúng: <strong id="quizStreakVal" style="color:var(--accent-amber); font-size:1.1rem;">0 🔥</strong>
+
+            <div id="quizPromptText" class="quiz-prompt-text">
+              Hãy thực hiện cử chỉ Xin Chào trước camera để gửi lời chào thân thiện.
+            </div>
+
+            <div class="quiz-hint-banner">
+              <span class="material-symbols-outlined" style="font-size:17px; flex-shrink:0;" aria-hidden="true">lightbulb</span>
+              <span id="quizHintText">Gợi ý: Mở rộng lòng bàn tay phải, đưa lên ngang thái dương và vẫy nhẹ hướng về trước.</span>
+            </div>
+
+            <div class="quiz-footer-row">
+              <div id="quizStatusFeedback" class="quiz-status-text">
+                <span class="material-symbols-outlined" style="font-size:16px;" aria-hidden="true">videocam</span>
+                Sẵn sàng: Hãy làm động tác trước camera...
+              </div>
+              <div class="quiz-actions-row">
+                <button type="button" class="phrase-chip-btn" id="btnQuizSkip">Bỏ qua câu này</button>
+                <button type="button" class="phrase-chip-btn" id="btnQuizRestart">Làm lại từ đầu</button>
+              </div>
             </div>
           </div>
         </div>
-
-        <div style="display:flex; flex-direction:column; gap:0.65rem;">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <span id="quizQuestionTitle" style="font-size:0.85rem; font-weight:700; color:var(--primary-cyan);">Câu 1: Ký hiệu "Xin Chào"</span>
-            <span id="quizProgressRatio" style="font-size:0.72rem; color:var(--text-sub); background:rgba(255,255,255,0.06); padding:0.15rem 0.5rem; border-radius:99px;">Câu 1/5</span>
-          </div>
-
-          <div id="quizPromptText" style="font-size:0.92rem; font-weight:600; color:var(--text-main); line-height:1.45;">
-            Hãy thực hiện cử chỉ Xin Chào trước camera để gửi lời chào thân thiện.
-          </div>
-
-          <div style="display:flex; align-items:flex-start; gap:0.4rem; background:rgba(245,158,11,0.08); border-left:3px solid #F59E0B; padding:0.5rem 0.75rem; border-radius:8px; font-size:0.74rem; color:var(--text-muted); line-height:1.4;">
-            <span class="material-symbols-outlined" style="font-size:16px; color:#F59E0B; flex-shrink:0;">lightbulb</span>
-            <span id="quizHintText">Gợi ý: Mở rộng lòng bàn tay phải, đưa lên ngang thái dương và vẫy nhẹ hướng về trước.</span>
-          </div>
-
-          <!-- Quiz Status & Action Buttons -->
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-top:0.4rem; flex-wrap:wrap; gap:0.5rem;">
-            <div id="quizStatusFeedback" style="font-size:0.78rem; font-weight:700; color:var(--primary-cyan); display:flex; align-items:center; gap:0.35rem;">
-              <span class="material-symbols-outlined" style="font-size:16px;">videocam</span>
-              Sẵn sàng: Hãy làm động tác trước camera...
-            </div>
-            <div style="display:flex; gap:0.5rem;">
-              <button class="phrase-chip-btn" id="btnQuizSkip" style="font-size:0.72rem; padding:0.35rem 0.75rem;">
-                Bỏ qua câu này
-              </button>
-              <button class="phrase-chip-btn" id="btnQuizRestart" style="font-size:0.72rem; padding:0.35rem 0.75rem;">
-                Làm lại từ đầu
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
+      </details>
     </section>
-  </main>
+  </section>
 
   <!-- ================= WORKSPACE 4: LUYỆN PHÁT ÂM KHIẾM THÍNH (SPEECH TUTOR FOR THE DEAF) ================= -->
-  <main class="main-dashboard mode-dashboard" id="workspaceSpeechTutor" style="display:none;">
-    <!-- 1. 5 CANDY CATEGORY CARDS (luyentu.com style: Flashcard, Trắc nghiệm, Nối từ, Đặc biệt, Thiếu nhi) -->
-    <div class="candy-grid" style="grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));">
-      <div class="candy-card candy-purple active" data-cat="alphabet" id="speechCatAlphabet">
-        <span class="candy-badge">CƠ BẢN</span>
-        <span class="material-symbols-outlined candy-card-icon">font_download</span>
-        <div class="candy-card-title">Bảng Chữ Cái & Âm Tiết</div>
-        <div class="candy-card-sub">Khẩu hình A, Ă, Â, B, C, D...</div>
+  <section class="main-dashboard mode-dashboard" id="workspaceSpeechTutor" style="display:none;">
+    <!-- 1. TOP LEARNING HEADER: XP, CHUỖI NGÀY, MỤC TIÊU, HUY HIỆU & CẦU NỐI VSL (WCAG AAA) -->
+    <div id="speechGamificationBar" class="studio-header-bar speech-gamification-header" role="region" aria-label="Tiến độ, điểm kinh nghiệm và huy hiệu luyện phát âm">
+      <div class="speech-gamification-top-row">
+        <div class="studio-gamification-pills">
+          <span id="speechLevelBadge" class="doodle-stat-pill stat-pill-xp">Lv.1 Hạt Mầm Âm Thanh · 0 XP</span>
+          <span id="speechStreakBadge" class="doodle-stat-pill stat-pill-streak">🔥 0 ngày</span>
+          <span id="speechDailyGoalBadge" class="doodle-stat-pill stat-pill-goal">🎯 Hôm nay: 0/3 bài</span>
+          <span id="speechBadgesCount" class="doodle-stat-pill stat-pill-badge">🏅 0/8 huy hiệu</span>
+        </div>
+        <div class="studio-header-actions">
+          <button type="button" class="phrase-chip-btn tutor-action-pill tutor-action-bridge" id="btnSpeechJumpToSign" title="Xem và luyện ký hiệu VSL tương ứng với từ đang học">
+            🤟 Xem Ký Hiệu VSL tương ứng
+          </button>
+          <button type="button" class="btn-primary-action tutor-action-next" id="btnSpeechNextRecommended">
+            ✨ Bài gợi ý tiếp theo
+          </button>
+        </div>
       </div>
-
-      <div class="candy-card candy-orange" data-cat="words" id="speechCatWords">
-        <span class="candy-badge">THƯỜNG GẶP</span>
-        <span class="material-symbols-outlined candy-card-icon">translate</span>
-        <div class="candy-card-title">Từ Đơn Hàng Ngày</div>
-        <div class="candy-card-sub">Mẹ, Ba, Cơm, Nước, Đi, Học...</div>
-      </div>
-
-      <div class="candy-card candy-blue" data-cat="sentences" id="speechCatSentences">
-        <span class="candy-badge">GIAO TIẾP</span>
-        <span class="material-symbols-outlined candy-card-icon">forum</span>
-        <div class="candy-card-title">Ghép Câu Giao Tiếp</div>
-        <div class="candy-card-sub">Xin chào, Cảm ơn, Tôi muốn...</div>
-      </div>
-
-      <div class="candy-card candy-pink" data-cat="tones" id="speechCatTones">
-        <span class="candy-badge">NÂNG CAO</span>
-        <span class="material-symbols-outlined candy-card-icon">graphic_eq</span>
-        <div class="candy-card-title">Dấu Thanh & Ngữ Điệu</div>
-        <div class="candy-card-sub">Ngang, Huyền, Sắc, Hỏi, Ngã, Nặng</div>
-      </div>
-
-      <div class="candy-card candy-green" data-cat="kids" id="speechCatKids">
-        <span class="candy-badge" style="background:#10B981; color:#fff;">THIẾU NHI 👶</span>
-        <span class="material-symbols-outlined candy-card-icon">child_care</span>
-        <div class="candy-card-title">Hoạt Hình Thiếu Nhi</div>
-        <div class="candy-card-sub">Con vật, chữ cái, chào hỏi nhí...</div>
+      <div id="speechBadgesTray" class="speech-badges-tray" aria-label="Danh sách huy hiệu đã đạt">
+        Hoàn thành bài luyện đầu tiên để mở khóa huy hiệu khích lệ!
       </div>
     </div>
 
-    <!-- 2. HORIZONTAL LESSON SELECTOR PILLS -->
-    <div class="curriculum-selector-card" style="background:var(--bg-glass-1); border-radius:18px; border:1px solid var(--border-glass); padding:0.85rem 1.15rem; margin-bottom:1rem;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem; flex-wrap:wrap; gap:0.5rem;">
-        <div style="font-size:0.8rem; font-weight:700; color:var(--primary-cyan); text-transform:uppercase; letter-spacing:0.04em; display:flex; align-items:center; gap:0.35rem;">
-          <span class="material-symbols-outlined" style="font-size:16px;">school</span>
-          Danh Sách Bài Luyện Phát Âm
+    <!-- 2. TOP LESSON & CATEGORY PICKER (8 NHÓM PHÁT ÂM + CHIPS BÀI HỌC + HERO ÂM TIẾT MỤC TIÊU) -->
+    <div class="speech-picker-deck doodle-studio-card" role="region" aria-label="Chọn nhóm phát âm và bài luyện tập">
+      <div class="selector-strip-header">
+        <div class="selector-strip-title">
+          <span class="material-symbols-outlined" aria-hidden="true">school</span>
+          Nhóm Luyện Phát Âm &amp; Bài Học Tiếng Việt
         </div>
-        <button class="phrase-chip-btn" id="btnEditSpeechLessonLink" style="padding:0.25rem 0.65rem; font-size:0.72rem; border-color:var(--accent-purple); color:#d8b4fe;" title="Gắn link YouTube hoặc khóa học ngoài">
-          <span class="material-symbols-outlined" style="font-size:14px; vertical-align:middle;">link</span> Gắn Link Video / Khóa Học
+        <button type="button" class="phrase-chip-btn btn-edit-video-link" id="btnEditSpeechLessonLink" title="Gắn link YouTube hoặc khóa học ngoài">
+          <span class="material-symbols-outlined" aria-hidden="true">link</span> Gắn Link Video / Khóa Học
         </button>
       </div>
-      <div class="curriculum-chips-scroll" id="speechLessonChipsList" style="display:flex; gap:0.4rem; overflow-x:auto; padding-bottom:0.25rem;">
-        <!-- Dynamically populated from speechCurriculum.js -->
+
+      <!-- 8 COMPACT DOODLE CATEGORY PILL-CARDS -->
+      <div class="candy-grid speech-cat-tabs-strip">
+        <div class="candy-card speech-cat-card candy-purple active" data-cat="alphabet" id="speechCatAlphabet" role="button" tabindex="0">
+          <span class="candy-badge">CƠ BẢN</span>
+          <span class="material-symbols-outlined candy-card-icon" aria-hidden="true">font_download</span>
+          <div class="candy-card-title">Nguyên Âm &amp; Chữ Cái</div>
+          <div class="candy-card-sub">A, Ă, Â, E, Ê, I, O, Ô, Ơ...</div>
+        </div>
+
+        <div class="candy-card speech-cat-card candy-pink" data-cat="tones" id="speechCatTones" role="button" tabindex="0">
+          <span class="candy-badge">THANH ĐIỆU</span>
+          <span class="material-symbols-outlined candy-card-icon" aria-hidden="true">graphic_eq</span>
+          <div class="candy-card-title">6 Thanh Điệu</div>
+          <div class="candy-card-sub">Ngang, Huyền, Sắc, Hỏi, Ngã, Nặng</div>
+        </div>
+
+        <div class="candy-card speech-cat-card candy-orange" data-cat="words" id="speechCatWords" role="button" tabindex="0">
+          <span class="candy-badge">TỪ ĐƠN</span>
+          <span class="material-symbols-outlined candy-card-icon" aria-hidden="true">translate</span>
+          <div class="candy-card-title">Từ Đơn Hàng Ngày</div>
+          <div class="candy-card-sub">Mẹ, Ba, Cơm, Nước, Đi, Học...</div>
+        </div>
+
+        <div class="candy-card speech-cat-card candy-blue" data-cat="sentences" id="speechCatSentences" role="button" tabindex="0">
+          <span class="candy-badge">GIAO TIẾP</span>
+          <span class="material-symbols-outlined candy-card-icon" aria-hidden="true">forum</span>
+          <div class="candy-card-title">Cụm Từ Giao Tiếp</div>
+          <div class="candy-card-sub">Xin chào, Cảm ơn, Tôi muốn...</div>
+        </div>
+
+        <div class="candy-card speech-cat-card candy-green" data-cat="kids" id="speechCatKids" role="button" tabindex="0">
+          <span class="candy-badge">THIẾU NHI 👶</span>
+          <span class="material-symbols-outlined candy-card-icon" aria-hidden="true">child_care</span>
+          <div class="candy-card-title">Hoạt Hình Thiếu Nhi</div>
+          <div class="candy-card-sub">Con vật, chữ cái, chào hỏi nhí</div>
+        </div>
+
+        <div class="candy-card speech-cat-card candy-blue" data-cat="breath" id="speechCatBreath" role="button" tabindex="0">
+          <span class="candy-badge">HƠI THỞ 🌬️</span>
+          <span class="material-symbols-outlined candy-card-icon" aria-hidden="true">air</span>
+          <div class="candy-card-title">Khởi Động Hơi Thở</div>
+          <div class="candy-card-sub">6 bài nền tảng kiểm soát hơi</div>
+        </div>
+
+        <div class="candy-card speech-cat-card candy-purple" data-cat="pairs" id="speechCatPairs" role="button" tabindex="0">
+          <span class="candy-badge">CHUYÊN SÂU 🎯</span>
+          <span class="material-symbols-outlined candy-card-icon" aria-hidden="true">compare_arrows</span>
+          <div class="candy-card-title">Cặp Âm Dễ Nhầm</div>
+          <div class="candy-card-sub">8 bài phân biệt âm vị</div>
+        </div>
+
+        <div class="candy-card speech-cat-card candy-green" data-cat="daily_survival" id="speechCatDailySurvival" role="button" tabindex="0">
+          <span class="candy-badge">ĐỜI SỐNG 💬</span>
+          <span class="material-symbols-outlined candy-card-icon" aria-hidden="true">volunteer_activism</span>
+          <div class="candy-card-title">Giao Tiếp Đời Sống</div>
+          <div class="candy-card-sub">8 tình huống thiết thực</div>
+        </div>
+      </div>
+
+      <!-- HORIZONTAL LESSON CHIPS -->
+      <div class="curriculum-selector-card speech-chips-subbar">
+        <div class="curriculum-chips-scroll" id="speechLessonChipsList">
+          <!-- Dynamically populated from speechCurriculum.js -->
+        </div>
+      </div>
+
+      <!-- ACTIVE TARGET SYLLABLE / WORD HERO BADGE -->
+      <div class="speech-target-hero-bar">
+        <div class="speech-hero-left">
+          <div class="speech-hero-phoneme-badge" id="speechHeroPhonemeBadge" aria-label="Âm tiết mục tiêu">A</div>
+          <div class="speech-hero-meta">
+            <h3 class="speech-hero-title" id="speechActiveLessonTitle">Nguyên âm A (Há rộng miệng)</h3>
+            <div class="speech-hero-sub-row">
+              <span class="speech-hero-sample" id="speechActiveSampleWord">Từ mẫu: Áo / An</span>
+              <span class="doodle-mini-pill">🎵 Cao độ mục tiêu: <strong id="speechTargetPitchHz">185 Hz</strong></span>
+            </div>
+          </div>
+        </div>
+        <div class="speech-hero-audio-actions">
+          <button type="button" class="btn-primary-action speech-cta-listen" id="btnPlayPhonemeAudio">
+            <span class="material-symbols-outlined" style="font-size:20px;" aria-hidden="true">volume_up</span>
+            Nghe Mẫu Chuẩn
+          </button>
+          <button type="button" class="phrase-chip-btn speech-cta-slow" id="btnSpeechPlaySlow" title="Nghe phát âm mẫu chậm 0.7x để rõ từng âm tiết">
+            🐢 Nghe chậm 0.7x
+          </button>
+        </div>
       </div>
     </div>
 
-    <!-- VIDEO BAI GIANG PHAT AM: chi hien iframe khi bai co youtubeUrl, khong thi hien placeholder -->
-    <div class="youtube-player-card" style="background:var(--bg-glass-1); border-radius:18px; border:1px solid var(--border-glass); padding:1rem; margin-bottom:1rem;">
-      <div style="font-size:0.8rem; font-weight:700; color:#fff; margin-bottom:0.6rem;">Video Bài Giảng Phát Âm</div>
-      <div class="youtube-iframe-container" style="position:relative; width:100%; aspect-ratio:16/9; background:#000; border-radius:12px; overflow:hidden; border:1px solid var(--border-glass);">
-        <iframe id="speechYoutubeIframe" src="" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="width:100%; height:100%; display:none;"></iframe>
-        <div id="speechYoutubePlaceholder" style="position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:1.25rem; gap:0.75rem; background:linear-gradient(135deg,#0a0f1e 0%,#1a1040 100%); border-radius:12px;">
-          <span class="material-symbols-outlined" style="font-size:48px; color:#6366f1; opacity:0.8;">play_circle</span>
-          <div style="color:#e2e8f0; font-size:0.9rem; font-weight:600; line-height:1.4;">Chưa có video bài giảng cho bài này.</div>
-          <div style="color:#94a3b8; font-size:0.78rem; line-height:1.5;">Bấm nút <strong style="color:#818cf8;">Gắn Link Video / Khóa Học</strong><br/>để thêm link YouTube còn hoạt động.</div>
-        </div>
-      </div>
+    <!-- Mobile <420px 2-tab switcher: Mẫu <-> Thực hành (ẩn >=421px) -->
+    <div class="mobile-subtabs-bar mobile-speech-tabs" id="mobileSpeechModeTabs" role="tablist" aria-label="Chuyển đổi giữa Khẩu Hình Mẫu và Thực Hành Nói">
+      <button type="button" class="mobile-subtab-btn active" data-speech-tab="model" role="tab" aria-selected="true">👄 Mẫu</button>
+      <button type="button" class="mobile-subtab-btn" data-speech-tab="practice" role="tab" aria-selected="false">🎤 Thực hành</button>
     </div>
 
-    <!-- 3. BỐ CỤC ĐỐI CHIẾU TRỰC QUAN GẮN KẾT: KHẨU HÌNH MẪU VS CAMERA GƯƠNG SOI CỦA BẠN -->
-    <div class="speech-tutor-container" style="display:flex; flex-direction:column; gap:1.25rem;">
-      <!-- HÀNG 1: ĐỐI CHIẾU SONG SONG (DUAL VISUAL COMPARISON) -->
-      <div class="speech-dual-station-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap:1.25rem;">
-        
-        <!-- CARD TRÁI: KHẨU HÌNH MẪU CHUẨN AI -->
-        <div class="speech-card-model" style="background:var(--bg-glass-1); border-radius:20px; border:1px solid var(--border-glass); padding:1.25rem; display:flex; flex-direction:column; gap:0.85rem;">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <div style="display:flex; align-items:center; gap:0.5rem;">
-              <span class="material-symbols-outlined" style="color:var(--accent-rose); font-size:24px;">face</span>
-              <div>
-                <h3 style="font-size:1rem; font-weight:800; color:#fff;" id="speechActiveLessonTitle">Nguyên âm A (Há rộng miệng)</h3>
-                <div style="font-size:0.75rem; color:var(--text-muted);" id="speechActiveSampleWord">Từ mẫu: Áo / An</div>
+    <!-- 3. BALANCED 2-COLUMN SPEECH PRACTICE STUDIO STAGE -->
+    <div class="speech-tutor-container speech-studio-grid">
+      <!-- LEFT COLUMN: VISUAL ARTICULATION + PITCH/AIRFLOW + CURATED VIDEO GUIDE -->
+      <section class="speech-studio-left">
+        <!-- Card A: Mô phỏng Khẩu Hình Miệng & Gương Soi -->
+        <div class="doodle-studio-card speech-articulation-card">
+          <div class="studio-card-header-row">
+            <span class="studio-card-title-group">
+              <span class="material-symbols-outlined studio-title-icon icon-title-orange" aria-hidden="true">face</span>
+              <span class="studio-card-title">Mô Phỏng Khẩu Hình Miệng &amp; Gương Soi</span>
+            </span>
+            <span class="hud-badge">Gương Sống 60FPS</span>
+          </div>
+
+          <div class="speech-dual-station-grid">
+            <!-- Sub-panel 1: 3D Pronunciation Mouth Model (with SVG fallback) -->
+            <div class="speech-card-model speech-sub-box">
+              <div class="speech-sub-label">⭐ Khẩu Hình Mẫu Chuẩn AI (3D)</div>
+              <div class="viseme-mouth-container" id="visemeMouthContainer">
+                <div id="speechMouth3dHost" class="speech-mouth-3d-host" aria-label="Mô hình miệng phát âm 3D trực quan"></div>
+                <div id="speechMouthLiveBadge" class="speech-mouth-live-badge" aria-live="polite" hidden></div>
+                <svg class="speech-mouth-svg-fallback" id="speechVisemeSvg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Mô hình khẩu hình miệng phát âm chuẩn tiếng Việt"></svg>
+              </div>
+              <div class="speech-mouth-toolbar" role="toolbar" aria-label="Điều khiển góc nhìn và tốc độ khẩu hình miệng 3D">
+                <button type="button" class="mouth-view-pill active" id="btnMouthViewFront" data-view="front" aria-pressed="true">👤 Chính diện</button>
+                <button type="button" class="mouth-view-pill" id="btnMouthViewSide35" data-view="side35" aria-pressed="false">📐 Nghiêng 35°</button>
+                <button type="button" class="mouth-view-pill mouth-watch-slow-btn" id="btnSpeechWatchSlow" title="Xem khẩu hình miệng chuyển động chậm 0.5x không cần loa">👄 Xem miệng chậm 0.5x</button>
               </div>
             </div>
-            <button class="btn-primary-action" id="btnPlayPhonemeAudio" style="padding:0.4rem 0.85rem; font-size:0.75rem;">
-              <span class="material-symbols-outlined" style="font-size:16px;">volume_up</span>
-              Nghe Giọng Mẫu
-            </button>
+
+            <!-- Sub-panel 2: Live Practice Mirror -->
+            <div class="speech-card-mirror speech-sub-box">
+              <div class="speech-sub-label">📹 Gương Soi Khẩu Hình Của Bạn</div>
+              <div class="speech-mirror-video-box">
+                <video id="speechMirrorVideo" autoplay playsinline muted style="width:100%; height:100%; object-fit:cover; transform:scaleX(-1);"></video>
+                <div class="speech-mirror-oval">
+                  <span>Vùng đặt môi</span>
+                </div>
+              </div>
+              <div class="speech-sub-caption">Giữ miệng trong khung bầu dục để so khớp</div>
+            </div>
           </div>
 
-          <!-- Dynamic SVG Mouth Viseme Visualizer -->
-          <div class="viseme-mouth-container" id="visemeMouthContainer" style="width:100%; height:200px; display:flex; align-items:center; justify-content:center; background:rgba(0,0,0,0.3); border-radius:14px; border:1px solid var(--border-glass);">
-            <svg id="speechVisemeSvg" width="240" height="180" viewBox="0 0 240 180"></svg>
-          </div>
-          <div style="text-align:center; font-size:0.75rem; color:var(--primary-cyan); font-weight:700;">
-            ⭐ Khẩu Hình Mẫu Chuẩn AI (Môi - Răng - Vòm Họng)
-          </div>
-        </div>
+          <!-- 3 Thẻ Giải Phẫu Phát Âm (WCAG AAA) -->
+          <details class="mobile-collapse-group speech-anatomy-collapse" open>
+            <summary class="mobile-collapse-summary">3 Thẻ Giải Phẫu Phát Âm (Miệng · Lưỡi · Thanh Quản)</summary>
+            <div class="speech-anatomy-cards-grid">
+              <div class="speech-anatomy-card anatomy-mouth">
+                <div class="speech-anatomy-head">
+                  <span class="material-symbols-outlined" style="font-size:16px;" aria-hidden="true">lips</span> 1. Khẩu hình miệng
+                </div>
+                <div class="speech-anatomy-body" id="speechMouthShapeText">Mở rộng cả chiều dọc và ngang, môi thả lỏng tròn đều.</div>
+              </div>
 
-        <!-- CARD PHẢI: CAMERA GƯƠNG SOI KHẨU HÌNH CỦA BẠN (YOUR PRACTICE MIRROR) -->
-        <div class="speech-card-mirror" style="background:var(--bg-glass-1); border-radius:20px; border:1px solid var(--border-glass); padding:1.25rem; display:flex; flex-direction:column; gap:0.85rem;">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <div style="display:flex; align-items:center; gap:0.5rem;">
-              <span class="material-symbols-outlined" style="color:var(--primary-cyan); font-size:24px;">videocam</span>
-              <div>
-                <h3 style="font-size:1rem; font-weight:800; color:#fff;">Gương Soi Khẩu Hình Của Bạn</h3>
-                <div style="font-size:0.75rem; color:var(--text-muted);">Soi gương trực tiếp để so khớp và uốn nắn khẩu hình miệng</div>
+              <div class="speech-anatomy-card anatomy-tongue">
+                <div class="speech-anatomy-head">
+                  <span class="material-symbols-outlined" style="font-size:16px;" aria-hidden="true">dentistry</span> 2. Vị trí lưỡi &amp; Răng
+                </div>
+                <div class="speech-anatomy-body" id="speechTonguePositionText">Thân lưỡi nằm dẹt tự nhiên ở đáy miệng, đầu lưỡi chạm chân răng dưới.</div>
+              </div>
+
+              <div class="speech-anatomy-card anatomy-vibration">
+                <div class="speech-anatomy-head">
+                  <span class="material-symbols-outlined" style="font-size:16px;" aria-hidden="true">graphic_eq</span> 3. Độ rung thanh quản
+                </div>
+                <div class="speech-anatomy-body" id="speechVibrationNoteText">Dây thanh quản rung mạnh và đều đặn khi đẩy hơi ra. Đặt ngón tay lên cổ họng để cảm nhận.</div>
               </div>
             </div>
-            <span class="hud-badge" style="color:#22C55E; border-color:#22C55E;">Gương Sống 60FPS</span>
-          </div>
+          </details>
+        </div>
 
-          <!-- Mirror Video Container with Visual Alignment Oval -->
-          <div class="speech-mirror-video-box" style="position:relative; width:100%; height:200px; background:#000; border-radius:14px; overflow:hidden; border:1px solid var(--border-glass); display:flex; align-items:center; justify-content:center;">
-            <video id="speechMirrorVideo" autoplay playsinline muted style="width:100%; height:100%; object-fit:cover; transform:scaleX(-1);"></video>
-            <!-- Guide Crosshair / Mouth Target Oval Overlay -->
-            <div style="position:absolute; width:110px; height:75px; border:2px dashed rgba(34,211,238,0.7); border-radius:50%; pointer-events:none; box-shadow:0 0 15px rgba(34,211,238,0.25);">
-              <span style="position:absolute; bottom:-18px; left:50%; transform:translateX(-50%); font-size:0.65rem; color:var(--primary-cyan); font-weight:700; white-space:nowrap;">Vùng đặt môi</span>
+        <!-- Card B: Biểu Đồ Cao Độ / Sóng Âm & Nhịp Thở Trực Quan -->
+        <details class="mobile-collapse-group speech-waveform-collapse" open>
+          <summary class="mobile-collapse-summary">Biểu Đồ Cao Độ (Pitch) &amp; Nhịp Thở Trực Quan</summary>
+          <div class="doodle-studio-card speech-waveform-card">
+            <div class="studio-card-header-row">
+              <span class="studio-card-title-group">
+                <span class="material-symbols-outlined studio-title-icon icon-title-cyan" aria-hidden="true">waves</span>
+                <span class="studio-card-title">Biểu Đồ Cao Độ (Pitch) &amp; Sóng Âm Đối Chiếu</span>
+              </span>
+              <span class="doodle-mini-pill" id="waveformMatchStatus">Dải sóng mục tiêu</span>
+            </div>
+
+            <div class="dual-waveform-deck">
+              <div class="waveform-canvas-box">
+                <canvas id="speechWaveformCanvas" width="580" height="130" style="width:100%; height:100%; display:block;"></canvas>
+              </div>
+              <div class="waveform-legend-row">
+                <span class="legend-target">● Đường xanh lục: Sóng âm mẫu chuẩn</span>
+                <span class="legend-live">● Đường xanh lam: Giọng nói trực tiếp của bạn</span>
+              </div>
+            </div>
+
+            <!-- Bộ Dẫn Nhịp Thở Trực Quan (Airflow Pacer) -->
+            <div id="speechBreathingPacerBox" class="speech-pacer-panel" role="region" aria-label="Bộ dẫn nhịp thở trực quan">
+              <div class="speech-pacer-left">
+                <div class="speech-pacer-orb-slot">
+                  <div id="speechPacerOrb" data-phase="idle"></div>
+                </div>
+                <div class="speech-pacer-info">
+                  <div class="speech-pacer-kicker">Nhịp Thở &amp; Luồng Hơi Trực Quan</div>
+                  <div id="speechPacerPhaseLabel" role="status" aria-live="polite" class="speech-pacer-phase">Hít vào nhẹ bằng mũi</div>
+                  <div id="speechPacerCueText" class="speech-pacer-cue">Bấm Bật Nhịp Thở để theo dõi vòng co giãn trước khi đẩy hơi phát âm.</div>
+                </div>
+              </div>
+              <div class="speech-pacer-controls">
+                <select id="selectSpeechPacerPreset" class="tactile-select speech-pacer-select" aria-label="Chọn tốc độ nhịp thở">
+                  <option value="slow">Chậm (Thư giãn)</option>
+                  <option value="normal" selected>Vừa (Chuẩn)</option>
+                  <option value="quick">Nhanh (Gọn nhịp)</option>
+                </select>
+                <button type="button" class="btn-primary-action speech-pacer-btn" id="btnSpeechPacerToggle" aria-pressed="false">
+                  🌬️ Bật Nhịp Thở Trực Quan
+                </button>
+              </div>
             </div>
           </div>
-          <div style="text-align:center; font-size:0.75rem; color:#A7F3D0; font-weight:700;">
-            🔍 Hãy giữ miệng trong khung bầu dục và bắt chước khẩu hình bên trái
-          </div>
-        </div>
-      </div>
+        </details>
 
-      <!-- HÀNG 2: 3 THẺ CHỈ DẪN GIẢI PHẪU PHÁT ÂM (LIÊN KẾT TRỰC TIẾP) -->
-      <div class="speech-anatomy-cards-grid" style="display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:0.85rem;">
-        <div style="padding:0.85rem; background:rgba(34,211,238,0.06); border-left:3px solid var(--primary-cyan); border-radius:12px; border:1px solid rgba(34,211,238,0.15);">
-          <div style="font-size:0.75rem; font-weight:800; color:var(--primary-cyan); text-transform:uppercase; display:flex; align-items:center; gap:0.3rem;">
-            <span class="material-symbols-outlined" style="font-size:16px;">lips</span> 1. Khẩu hình miệng:
-          </div>
-          <div style="font-size:0.82rem; color:#fff; margin-top:0.35rem; line-height:1.45;" id="speechMouthShapeText">Mở rộng cả chiều dọc và ngang, môi thả lỏng tròn đều.</div>
-        </div>
-
-        <div style="padding:0.85rem; background:rgba(139,92,246,0.06); border-left:3px solid var(--accent-purple); border-radius:12px; border:1px solid rgba(139,92,246,0.15);">
-          <div style="font-size:0.75rem; font-weight:800; color:var(--accent-purple); text-transform:uppercase; display:flex; align-items:center; gap:0.3rem;">
-            <span class="material-symbols-outlined" style="font-size:16px;">dentistry</span> 2. Vị trí lưỡi & Răng:
-          </div>
-          <div style="font-size:0.82rem; color:#fff; margin-top:0.35rem; line-height:1.45;" id="speechTonguePositionText">Thân lưỡi nằm dẹt tự nhiên ở đáy miệng, đầu lưỡi chạm chân răng dưới.</div>
-        </div>
-
-        <div style="padding:0.85rem; background:rgba(16,185,129,0.06); border-left:3px solid var(--accent-green); border-radius:12px; border:1px solid rgba(16,185,129,0.15);">
-          <div style="font-size:0.75rem; font-weight:800; color:var(--accent-green); text-transform:uppercase; display:flex; align-items:center; gap:0.3rem;">
-            <span class="material-symbols-outlined" style="font-size:16px;">graphic_eq</span> 3. Độ rung thanh quản:
-          </div>
-          <div style="font-size:0.82rem; color:#fff; margin-top:0.35rem; line-height:1.45;" id="speechVibrationNoteText">Dây thanh quản rung mạnh và đều đặn khi đẩy hơi ra. Đặt ngón tay lên cổ họng để cảm nhận.</div>
-        </div>
-      </div>
-
-      <!-- HÀNG 3: BẢNG PHÂN TÍCH ÂM HỌC THỜI GIAN THỰC & SÓNG ÂM ĐỐI CHIẾU KÉP -->
-      <div style="background:var(--bg-glass-1); border-radius:20px; border:1px solid var(--border-glass); padding:1.25rem; display:flex; flex-direction:column; gap:1rem;">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
-          <div style="display:flex; align-items:center; gap:0.5rem;">
-            <span class="material-symbols-outlined" style="color:var(--accent-green); font-size:24px;">mic</span>
-            <div>
-              <h3 style="font-size:1rem; font-weight:800; color:#fff;">Thực Hành Micro & Phân Tích Sóng Âm Đối Chiếu</h3>
-              <div style="font-size:0.75rem; color:var(--text-muted);">AI phân tích cao độ (Pitch), phổ tần số và chấm điểm độ chuẩn xác âm vị</div>
+        <!-- Card C: Video Bài Giảng Phát Âm Chuẩn -->
+        <details class="mobile-collapse-group speech-video-collapse" open>
+          <summary class="mobile-collapse-summary">Video Bài Giảng Phát Âm Chuẩn</summary>
+          <div class="youtube-player-card doodle-studio-card speech-video-card">
+            <div class="studio-card-header-row">
+              <span class="studio-card-title-group">
+                <span class="material-symbols-outlined studio-title-icon icon-title-orange" aria-hidden="true">smart_display</span>
+                <span class="studio-card-title">Video Bài Giảng Phát Âm Chuẩn</span>
+              </span>
+              <div class="video-card-links">
+                <a href="#" id="speechLinkDirectYoutube" class="doodle-link-pill link-youtube-pill" target="_blank" rel="noopener noreferrer">
+                  Mở YouTube <span class="material-symbols-outlined" style="font-size:13px;" aria-hidden="true">open_in_new</span>
+                </a>
+                <a href="#" id="speechLinkExternalCourse" class="doodle-link-pill link-course-pill" target="_blank" rel="noopener noreferrer">
+                  Tài liệu <span class="material-symbols-outlined" style="font-size:13px;" aria-hidden="true">open_in_new</span>
+                </a>
+              </div>
             </div>
+
+            <div class="youtube-iframe-container doodle-video-frame">
+              <iframe id="speechYoutubeIframe" src="" title="Video bài giảng phát âm tiếng Việt" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen style="width:100%; height:100%; display:none;"></iframe>
+              <div id="speechYoutubePlaceholder" class="doodle-video-placeholder">
+                <span class="material-symbols-outlined" style="font-size:40px;" aria-hidden="true">play_circle</span>
+                <div class="video-placeholder-title">Đang chuẩn bị video bài giảng cho âm này</div>
+                <div class="video-placeholder-sub">Bấm nút <strong>Gắn Link Video / Khóa Học</strong> phía trên để liên kết video mẫu YouTube.</div>
+              </div>
+            </div>
+
+            <div id="speechVideoTitleCaption" class="video-meta-caption" style="display:none;"></div>
           </div>
-          <div style="display:flex; align-items:center; gap:0.5rem;">
+        </details>
+      </section>
+
+      <!-- RIGHT COLUMN: VOICE PRACTICE PRIMARY CTAs, LIVE GAUGES & ACTIONABLE COACHING -->
+      <section class="speech-studio-right">
+        <!-- Card A: Thực Hành Micro & Chấm Điểm Thời Gian Thực -->
+        <div class="doodle-studio-card speech-practice-station-card">
+          <div class="studio-card-header-row">
+            <span class="studio-card-title-group">
+              <span class="material-symbols-outlined studio-title-icon icon-title-green" style="font-size:24px;" aria-hidden="true">mic</span>
+              <div>
+                <h3 class="studio-card-title">Thực Hành Nói &amp; Chấm Điểm AI</h3>
+                <div class="studio-card-sub">Phân tích cao độ (Pitch), luồng hơi &amp; độ chuẩn khẩu hình theo thời gian thực</div>
+              </div>
+            </span>
             <span class="hud-badge" id="speechMicStatusBadge">Sẵn Sàng</span>
-            <button class="btn-primary-action" id="btnToggleSpeechPractice" style="padding:0.55rem 1.4rem; font-size:0.85rem;">
-              <span class="material-symbols-outlined" id="speechMicActionIcon">mic</span>
+          </div>
+
+          <!-- Primary Prominent Tactile Practice CTA (>= 52px touch target) -->
+          <div class="speech-primary-cta-bar">
+            <button type="button" class="btn-primary-action primary speech-big-mic-cta" id="btnToggleSpeechPractice">
+              <span class="material-symbols-outlined" id="speechMicActionIcon" aria-hidden="true">mic</span>
               <span id="speechMicActionText">Bắt Đầu Luyện Âm</span>
             </button>
           </div>
-        </div>
 
-        <!-- Gauge & Live Feedback Row -->
-        <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:1rem; background:rgba(0,0,0,0.3); padding:1rem; border-radius:16px; border:1px solid var(--border-glass);">
-          <div>
-            <div style="display:flex; justify-content:space-between; align-items:center;">
+          <!-- Live Score Gauge & Pitch Telemetry -->
+          <div class="doodle-score-tray speech-live-score-box">
+            <div class="score-tray-top">
               <div>
-                <div style="font-size:0.72rem; color:var(--text-sub); text-transform:uppercase;">Độ Chuẩn Xác Âm Vị:</div>
-                <div style="font-size:2rem; font-weight:800; color:var(--primary-cyan);" id="speechLiveScoreVal">0%</div>
-                <div style="font-size:0.75rem; color:var(--text-muted); margin-top:0.2rem;">
-                  Cao độ: <strong id="speechLivePitchHz" style="color:#fff;">0 Hz</strong> · Mục tiêu: <span id="speechTargetPitchHz">185 Hz</span>
+                <div class="score-tray-label">Độ Chuẩn Xác Âm Vị</div>
+                <div class="speech-score-big" id="speechLiveScoreVal">0%</div>
+                <div class="speech-pitch-readout">
+                  Cao độ hiện tại: <strong id="speechLivePitchHz">0 Hz</strong>
                 </div>
               </div>
-              <div class="gauge-circle" id="speechScoreCircle" style="width:58px; height:58px; border-width:4.5px; font-size:0.95rem;">
+              <div class="gauge-circle" id="speechScoreCircle" style="width:62px; height:62px; border-width:4.5px; font-size:0.95rem;">
                 0%
               </div>
             </div>
-            <!-- Progress bar -->
-            <div style="width:100%; height:8px; background:rgba(255,255,255,0.08); border-radius:4px; overflow:hidden; margin-top:0.75rem;">
-              <div id="speechScoreFill" style="width:0%; height:100%; background:linear-gradient(90deg, var(--accent-rose), var(--accent-amber), var(--accent-green)); transition:width 0.15s ease;"></div>
+
+            <div class="doodle-progress-track">
+              <div id="speechScoreFill" class="doodle-progress-fill speech-score-gradient" style="width:0%;"></div>
+            </div>
+
+            <div class="speech-ai-feedback-box">
+              <div class="score-tray-label">Hướng Dẫn Điều Chỉnh Từ AI Gia Sư</div>
+              <div id="speechFeedbackMessage" class="score-tray-feedback">
+                Nhấn nút "Bắt Đầu Luyện Âm" và phát âm trước microphone để AI chấm điểm.
+              </div>
             </div>
           </div>
 
-          <div style="display:flex; flex-direction:column; justify-content:center; border-left:1px solid var(--border-glass); padding-left:1rem;">
-            <div style="font-size:0.72rem; color:var(--text-sub); text-transform:uppercase; margin-bottom:0.35rem;">Hướng Dẫn Điều Chỉnh Từ AI Gia Sư:</div>
-            <div id="speechFeedbackMessage" style="font-size:0.85rem; color:#fff; font-weight:600; line-height:1.5;">
-              Nhấn nút "Bắt Đầu Luyện Âm" và phát âm trước microphone để AI chấm điểm.
+          <!-- 3 THANH ĐIỂM THÀNH PHẦN TRỰC QUAN & THANH GIỮ ỔN ĐỊNH 450MS -->
+          <div id="speechBreakdownPanel" class="speech-breakdown-tray" role="region" aria-label="Điểm chi tiết 3 trụ cột phát âm và thanh giữ ổn định">
+            <div class="speech-pillars-grid">
+              <div class="speech-pillar-item">
+                <div class="speech-pillar-head">
+                  <span>Khẩu hình (40%)</span>
+                  <strong id="speechPillarMouthVal">--</strong>
+                </div>
+                <div class="doodle-progress-track thin">
+                  <div id="speechPillarMouthBar" class="doodle-progress-fill fill-cyan" style="width:0%;"></div>
+                </div>
+              </div>
+              <div class="speech-pillar-item">
+                <div class="speech-pillar-head">
+                  <span>Hơi thở (30%)</span>
+                  <strong id="speechPillarBreathVal">0%</strong>
+                </div>
+                <div class="doodle-progress-track thin">
+                  <div id="speechPillarBreathBar" class="doodle-progress-fill fill-green" style="width:0%;"></div>
+                </div>
+              </div>
+              <div class="speech-pillar-item">
+                <div class="speech-pillar-head">
+                  <span>Thanh điệu (30%)</span>
+                  <strong id="speechPillarPitchVal">0%</strong>
+                </div>
+                <div class="doodle-progress-track thin">
+                  <div id="speechPillarPitchBar" class="doodle-progress-fill fill-purple" style="width:0%;"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="speech-hold-row">
+              <div class="speech-hold-head">
+                <span>⏱️ Thanh giữ ổn định 450ms (Giữ đều thêm 1 nhịp là đạt!)</span>
+                <strong id="speechHoldProgressVal">0%</strong>
+              </div>
+              <div class="doodle-progress-track">
+                <div id="speechHoldProgressBar" class="doodle-progress-fill fill-amber" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="width:0%;"></div>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- DUAL WAVEFORM VISUALIZER CANVAS -->
-        <div style="background:rgba(0,0,0,0.35); padding:1rem; border-radius:16px; border:1px solid var(--border-glass);">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
-            <span style="font-size:0.78rem; font-weight:700; color:var(--primary-cyan); text-transform:uppercase; letter-spacing:0.04em; display:flex; align-items:center; gap:0.35rem;">
-              <span class="material-symbols-outlined" style="font-size:16px;">waves</span> Biểu Đồ Sóng Âm Đối Chiếu 2 Kênh
-            </span>
-            <span style="font-size:0.72rem; color:var(--accent-green);" id="waveformMatchStatus">Dải sóng mục tiêu</span>
+        <!-- Card B: Huấn Luyện Viên Tâm Lý & 3 Bước Vi Mô (WCAG AAA) -->
+        <details class="mobile-collapse-group" open>
+          <summary class="mobile-collapse-summary">Huấn Luyện Viên Tâm Lý &amp; 3 Bước Vi Mô</summary>
+          <div id="speechCoachCard" class="doodle-studio-card studio-coach-panel" role="region" aria-label="Huấn luyện viên tâm lý sư phạm và 3 bước vi mô">
+            <div class="studio-coach-header">
+              <div class="studio-coach-title">
+                <span class="material-symbols-outlined" style="font-size:20px;" aria-hidden="true">psychology</span>
+                Huấn Luyện Viên Tâm Lý &amp; 3 Bước Vi Mô
+              </div>
+              <span class="doodle-stat-pill stat-pill-xp compact">Nhẹ nhàng · Không áp lực</span>
+            </div>
+
+            <!-- 3 Bước Vi Mô -->
+            <div id="speechMicroStepsList" class="studio-micro-steps-grid" role="list" aria-label="3 bước vi mô luyện phát âm">
+              <!-- Dynamically populated by SpeechTutorController -->
+            </div>
+
+            <!-- Thông tin sư phạm: Hơi thở / Xúc giác / Lỗi hay gặp -->
+            <div id="speechPedagogyCues" class="speech-cues-grid">
+              <!-- Dynamically populated by SpeechTutorController -->
+            </div>
+
+            <!-- Phản hồi cảm thông từ SpeechLearnerCoach -->
+            <div class="studio-coach-feedback-box" role="status" aria-live="polite">
+              <div id="speechCoachHeadline" class="studio-coach-headline" data-tone="encourage">
+                Mình cùng khởi động nhẹ nhàng từng bước nhỏ nhé!
+              </div>
+              <div id="speechCoachTip" class="studio-coach-tip">
+                Thả lỏng vai, hít nhẹ bằng mũi và quan sát khẩu hình trong gương.
+              </div>
+            </div>
           </div>
-          <div style="width:100%; height:130px; background:#04070d; border-radius:10px; overflow:hidden; border:1px solid var(--border-glass-bright);">
-            <canvas id="speechWaveformCanvas" width="580" height="130" style="width:100%; height:100%; display:block;"></canvas>
-          </div>
-          <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:var(--text-muted); margin-top:0.4rem;">
-            <span style="color:#22C55E;">● Đường xanh lục đứt nét: Dải sóng âm mẫu chuẩn</span>
-            <span style="color:#38BDF8;">● Đường Cyan phát sáng: Tín hiệu giọng nói của bạn</span>
-          </div>
-        </div>
-      </div>
+        </details>
+      </section>
     </div>
-  </main>
+  </section>
 
   <!-- ================= WORKSPACE 5: DẪN ĐƯỜNG KHIẾM THỊ (DAY & NIGHT MOBILITY RADAR) ================= -->
-  <main class="main-dashboard mode-dashboard" id="workspaceBlind" style="display:none;">
+  <section class="main-dashboard mode-dashboard" id="workspaceBlind" style="display:none;">
     <!-- LEFT: DAY/NIGHT RADAR SCANNER & CAMERA FEED -->
     <section class="blind-radar-stage" style="background:var(--bg-glass-1); border-radius:22px; border:1px solid var(--border-glass); padding:1.25rem; display:flex; flex-direction:column; gap:1rem;">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
-        <div style="display:flex; align-items:center; gap:0.5rem;">
-          <span class="material-symbols-outlined" style="color:var(--accent-amber); font-size:26px;">radar</span>
+      <div class="blind-stage-topbar" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+        <div class="blind-title-block" style="display:flex; align-items:center; gap:0.5rem;">
+          <span class="material-symbols-outlined" style="color:var(--accent-amber); font-size:26px;" aria-hidden="true">radar</span>
           <div>
             <h2 style="font-size:1.05rem; font-weight:800; color:#fff;">Radar Dẫn Đường & Tránh Vật Cản Không Gian</h2>
-            <div style="font-size:0.72rem; color:var(--text-muted);">Quét 180° mặt đường phía trước, cảnh báo bậc thang, cột mốc & người đi bộ</div>
-            <div style="font-size:0.68rem; color:var(--text-muted); margin-top:0.2rem;">Model: EfficientDet Lite0 (score ≥ 0.40) • VisionNet 26 lớp: CHƯA NỐI vào luồng camera trực tiếp, chưa dùng để nhận diện tiền/vật thể • Chưa có số đo accuracy • Dữ liệu mô phỏng được gắn cờ, không dùng để dẫn đường</div>
+            <div class="blind-sub-caption" style="font-size:0.72rem; color:var(--text-muted);">Quét 180° mặt đường phía trước, cảnh báo bậc thang, cột mốc & người đi bộ</div>
+            <div class="blind-tech-disclaimer" style="font-size:0.68rem; color:var(--text-muted); margin-top:0.2rem;">Model: EfficientDet Lite0 (score ≥ 0.40) • VisionNet 26 lớp: CHƯA NỐI vào luồng camera trực tiếp, chưa dùng để nhận diện tiền/vật thể • Chưa có số đo accuracy • Dữ liệu mô phỏng được gắn cờ, không dùng để dẫn đường</div>
           </div>
         </div>
 
         <!-- View Switcher & Day/Night Toggles -->
-        <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+        <div class="blind-controls-wrap" style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
           <!-- Environment selector: Street / Home / Public / Quiet -->
-          <div class='blind-env-group' style='display:flex; gap:0.4rem; flex-wrap:wrap; margin-bottom:0.5rem;' role='group' aria-label='Moi truong dan duong'>
-            <button class='mode-tab-btn active' id='btnBlindEnvStreet' data-env='street' style='padding:0.5rem 0.7rem; font-size:0.8rem; min-height:44px;'>Ngoài đường</button>
-            <button class='mode-tab-btn' id='btnBlindEnvHome' data-env='home' style='padding:0.5rem 0.7rem; font-size:0.8rem; min-height:44px;'>Trong nhà</button>
-            <button class='mode-tab-btn' id='btnBlindEnvPublic' data-env='public' style='padding:0.5rem 0.7rem; font-size:0.8rem; min-height:44px;'>Nơi công cộng</button>
-            <button class='mode-tab-btn' id='btnBlindEnvQuiet' data-env='quiet' style='padding:0.5rem 0.7rem; font-size:0.8rem; min-height:44px;'>Chỉ nguy hiểm</button>
+          <div class='blind-env-group' style='display:flex; gap:0.4rem; flex-wrap:wrap; margin-bottom:0.5rem;' role='group' aria-label='Môi trường dẫn đường'>
+            <button class='mode-tab-btn active' id='btnBlindEnvStreet' data-env='street' aria-pressed='true' style='padding:0.5rem 0.7rem; font-size:0.8rem; min-height:44px;'>Ngoài đường</button>
+            <button class='mode-tab-btn' id='btnBlindEnvHome' data-env='home' aria-pressed='false' style='padding:0.5rem 0.7rem; font-size:0.8rem; min-height:44px;'>Trong nhà</button>
+            <button class='mode-tab-btn' id='btnBlindEnvPublic' data-env='public' aria-pressed='false' style='padding:0.5rem 0.7rem; font-size:0.8rem; min-height:44px;'>Nơi công cộng</button>
+            <button class='mode-tab-btn' id='btnBlindEnvQuiet' data-env='quiet' aria-pressed='false' style='padding:0.5rem 0.7rem; font-size:0.8rem; min-height:44px;'>Chỉ nguy hiểm</button>
             <button class='mode-tab-btn' id='btnBlindEnvVoice' style='padding:0.5rem 0.7rem; font-size:0.8rem; min-height:44px;'>🎤 Nói để đổi</button>
+            <button type='button' class='mode-tab-btn' id='btnBlindThreeZoneScan' aria-label='Quét 3 hướng Trái, Trước, Phải' style='padding:0.5rem 0.85rem; font-size:0.8rem; min-height:44px; font-weight:700;'>🧭 Quét 3 hướng</button>
           </div>
+          <!-- Active Detectors, Focus Mode & Voice Sync Status Bar (A11y) -->
+          <details class="mobile-collapse-group blind-modules-collapse" open>
+            <summary class="mobile-collapse-summary">Trạng Thái Bộ Nhận Diện &amp; Đồng Bộ Giọng</summary>
+            <div id="blindActiveModulesBar" class="blind-active-modules-bar" role="status" aria-live="polite" aria-label="Trạng thái chế độ tập trung, bộ nhận diện và đồng bộ giọng đọc">
+              <span id="blindFocusModeBadge" class="blind-status-pill pill-info" data-focus-mode="normal">🧭 Dẫn đường bình thường</span>
+              <span id="blindPowerSaveBadge" class="blind-status-pill pill-info" data-power-saving="false">⚡ Quét chủ động</span>
+              <div id="blindActiveDetectorsList" class="blind-detectors-row" role="list" aria-label="Trạng thái các bộ nhận diện theo môi trường">
+                <span role="listitem" class="blind-detector-chip is-enabled" data-detector="objectDetector" data-enabled="true">● Vật cản: BẬT</span>
+                <span role="listitem" class="blind-detector-chip is-enabled" data-detector="crosswalk" data-enabled="true">● Qua đường: BẬT</span>
+                <span role="listitem" class="blind-detector-chip is-enabled" data-detector="signage" data-enabled="true">● Biển báo: BẬT</span>
+                <span role="listitem" class="blind-detector-chip is-enabled" data-detector="opticalExpansion" data-enabled="true">● Chống lao tới: BẬT</span>
+                <span role="listitem" class="blind-detector-chip is-disabled" data-detector="objectFinder" data-enabled="false">○ Tìm đồ: TẮT</span>
+              </div>
+              <span id="blindVoiceSyncBadge" class="blind-status-pill pill-voice" data-external-voice="false">🔊 1 giọng Tiếng Việt đồng nhất</span>
+            </div>
+          </details>
           <!-- View switcher: Camera Tracking vs Radar Sonar vs Split View -->
-          <div class="view-switch-group" style="display:flex; background:rgba(0,0,0,0.3); padding:2px; border-radius:10px; border:1px solid var(--border-glass);">
-            <button class="mode-tab-btn active" id="btnBlindViewCamera" style="padding:0.3rem 0.65rem; font-size:0.72rem;">
-              <span class="material-symbols-outlined" style="font-size:14px; color:var(--primary-cyan);">videocam</span>
+          <div class="view-switch-group">
+            <button class="mode-tab-btn active" id="btnBlindViewCamera" style="padding:0.35rem 0.7rem; font-size:0.74rem;">
+              <span class="material-symbols-outlined" style="font-size:15px;" aria-hidden="true">videocam</span>
               Camera Tracking
             </button>
-            <button class="mode-tab-btn" id="btnBlindViewRadar" style="padding:0.3rem 0.65rem; font-size:0.72rem;">
-              <span class="material-symbols-outlined" style="font-size:14px; color:var(--accent-amber);">radar</span>
+            <button class="mode-tab-btn" id="btnBlindViewRadar" style="padding:0.35rem 0.7rem; font-size:0.74rem;">
+              <span class="material-symbols-outlined" style="font-size:15px;" aria-hidden="true">radar</span>
               Radar 180°
             </button>
-            <button class="mode-tab-btn" id="btnBlindViewSplit" style="padding:0.3rem 0.65rem; font-size:0.72rem;">
-              <span class="material-symbols-outlined" style="font-size:14px; color:var(--accent-green);">splitscreen</span>
+            <button class="mode-tab-btn" id="btnBlindViewSplit" style="padding:0.35rem 0.7rem; font-size:0.74rem;">
+              <span class="material-symbols-outlined" style="font-size:15px;" aria-hidden="true">splitscreen</span>
               Xem Kép
             </button>
           </div>
 
           <!-- Mode Toggles: Day vs Night NoIR -->
-          <button class="mode-tab-btn active" id="btnBlindDayMode" style="padding:0.35rem 0.65rem; font-size:0.75rem;">
-            <span class="material-symbols-outlined" style="font-size:14px; color:var(--primary-cyan);">wb_sunny</span>
+          <button class="mode-tab-btn active" id="btnBlindDayMode" style="padding:0.38rem 0.72rem; font-size:0.76rem;">
+            <span class="material-symbols-outlined" style="font-size:15px;" aria-hidden="true">wb_sunny</span>
             Ngày
           </button>
-          <button class="mode-tab-btn" id="btnBlindNightMode" style="padding:0.35rem 0.65rem; font-size:0.75rem;">
-            <span class="material-symbols-outlined" style="font-size:14px; color:var(--accent-green);">nightlight</span>
+          <button class="mode-tab-btn" id="btnBlindNightMode" style="padding:0.38rem 0.72rem; font-size:0.76rem;">
+            <span class="material-symbols-outlined" style="font-size:15px;" aria-hidden="true">nightlight</span>
             Đêm (NoIR)
           </button>
-          <button class="btn-primary-action" id="btnBlindSosAlarm" style="background:linear-gradient(135deg, #ef4444, #f43f5e); padding:0.35rem 0.75rem; font-size:0.75rem;" title="Báo động khẩn cấp">
-            <span class="material-symbols-outlined" style="font-size:16px;">sos</span>
+          <button class="btn-primary-action btn-danger-solid blind-sos-btn" id="btnBlindSosAlarm" title="Báo động khẩn cấp">
+            <span class="material-symbols-outlined" style="font-size:16px;" aria-hidden="true">sos</span>
             Còi SOS
           </button>
         </div>
       </div>
 
       <!-- MAIN DISPLAY AREA (CAMERA AI TRACKING & RADAR DISPLAY) -->
-      <div id="blindDisplayWrapper" class="blind-view-camera" style="width:100%; min-height:340px;">
+      <div id="blindDisplayWrapper" class="blind-view-camera blind-display-stage">
         <!-- 1. CAMERA AI OBJECT & HUMAN TRACKING STAGE -->
-        <div id="blindCameraStageContainer" style="position:relative; width:100%; height:340px; background:#04070d; border-radius:18px; border:2px solid var(--primary-cyan, #22d3ee); overflow:hidden; display:flex; align-items:center; justify-content:center; box-shadow:0 0 20px rgba(34,211,238,0.15);">
+        <div id="blindCameraStageContainer" class="blind-camera-stage" style="position:relative; width:100%; background:#04070d; border-radius:18px; border:2px solid var(--primary-cyan, #22d3ee); overflow:hidden; display:flex; align-items:center; justify-content:center; box-shadow:0 0 20px rgba(34,211,238,0.15);">
           <!-- Video camera trực tiếp -->
           <video id="blindTrackingVideo" autoplay playsinline muted style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover;"></video>
           <!-- Canvas vẽ Bounding Boxes và Mũi tên chỉ dẫn lấy đồ -->
           <canvas id="blindTrackingCanvas" width="640" height="480" style="position:absolute; inset:0; width:100%; height:100%; object-fit:cover; z-index:5; pointer-events:none;"></canvas>
 
           <!-- Status HUD Badges Overlay -->
-          <div style="position:absolute; top:0.75rem; left:0.75rem; z-index:10; display:flex; flex-direction:column; gap:0.4rem;">
+          <div aria-hidden="true" style="position:absolute; top:0.75rem; left:0.75rem; z-index:10; display:flex; flex-direction:column; gap:0.4rem;">
             <div class="hud-badge" id="blindVisionStatusBadge" style="background:rgba(15,23,42,0.85); backdrop-filter:blur(8px);">
               <span style="width:7px; height:7px; border-radius:50%; background:var(--primary-cyan); display:inline-block;" class="live-pulse"></span>
               <span>AI Tracking: Đang Nhận Diện Đồ Vật & Người</span>
             </div>
             <div class="hud-badge" id="blindDetectedCountBadge" style="background:rgba(15,23,42,0.85); backdrop-filter:blur(8px); font-size:0.72rem; color:var(--text-main);">
-              <span class="material-symbols-outlined" style="font-size:14px; color:var(--accent-green);">center_focus_strong</span>
+              <span class="material-symbols-outlined" style="font-size:14px; color:var(--accent-green);" aria-hidden="true">center_focus_strong</span>
               <span>Đang theo dõi: <strong id="blindTrackedCountText" style="color:#22C55E;">0 đồ vật</strong></span>
             </div>
           </div>
 
           <!-- Top-right Safety Alert -->
-          <div style="position:absolute; top:0.75rem; right:0.75rem; z-index:10;">
+          <div aria-hidden="true" style="position:absolute; top:0.75rem; right:0.75rem; z-index:10;">
             <div class="hud-badge" id="safetyLevelBadge" style="background:rgba(245,158,11,0.25); color:var(--accent-amber); border-color:rgba(245,158,11,0.5); backdrop-filter:blur(8px);">
               MÔ PHỎNG — CHƯA CÓ DỮ LIỆU THẬT
             </div>
           </div>
 
           <!-- Bottom HUD Guidance Overlay -->
-          <div id="blindCameraGuidanceOverlay" style="position:absolute; bottom:0.65rem; left:0.75rem; right:0.75rem; z-index:10; background:rgba(15,23,42,0.88); backdrop-filter:blur(8px); padding:0.45rem 0.85rem; border-radius:10px; border:1px solid rgba(34,211,238,0.3); display:flex; justify-content:space-between; align-items:center;">
+          <div id="blindCameraGuidanceOverlay" aria-hidden="true" style="position:absolute; bottom:0.65rem; left:0.75rem; right:0.75rem; z-index:10; background:rgba(15,23,42,0.88); backdrop-filter:blur(8px); padding:0.45rem 0.85rem; border-radius:10px; border:1px solid rgba(34,211,238,0.3); display:flex; justify-content:space-between; align-items:center;">
             <div style="display:flex; align-items:center; gap:0.45rem; font-size:0.75rem; color:#fff;">
-              <span class="material-symbols-outlined" style="font-size:16px; color:var(--accent-amber);">pan_tool</span>
+              <span class="material-symbols-outlined" style="font-size:16px; color:var(--accent-amber);" aria-hidden="true">pan_tool</span>
               <span id="blindPickUpActionText">🎯 Hướng dẫn lấy đồ: Đưa tay theo hướng viền sáng để cầm đồ vật</span>
             </div>
             <span style="font-size:0.7rem; color:var(--primary-cyan); font-weight:700;" id="blindNearestObjectLabel">Gần nhất: --</span>
@@ -1065,11 +1363,11 @@
         </div>
 
         <!-- 2. RADAR DISPLAY CANVAS (SONAR SCANNER) -->
-        <div id="blindRadarStageContainer" class="radar-canvas-container" style="display:none; position:relative; width:100%; height:340px; background:#04070d; border-radius:18px; border:1px solid var(--border-glass-bright); overflow:hidden; align-items:center; justify-content:center;">
+        <div id="blindRadarStageContainer" class="radar-canvas-container blind-radar-stage-box" style="display:none; position:relative; width:100%; background:#04070d; border-radius:18px; border:1px solid var(--border-glass-bright); overflow:hidden; align-items:center; justify-content:center;">
           <canvas id="blindRadarCanvas" width="600" height="330" style="width:100%; height:100%; display:block;"></canvas>
-          <div style="position:absolute; top:0.75rem; left:0.75rem; display:flex; gap:0.5rem; z-index:10;">
+          <div aria-hidden="true" style="position:absolute; top:0.75rem; left:0.75rem; display:flex; gap:0.5rem; z-index:10;">
             <div class="hud-badge">
-              <span class="material-symbols-outlined" style="font-size:14px; color:var(--accent-amber);">straighten</span>
+              <span class="material-symbols-outlined" style="font-size:14px; color:var(--accent-amber);" aria-hidden="true">straighten</span>
               <span>Gần nhất: <strong id="nearestDistVal" style="color:#fff;">--</strong></span>
             </div>
           </div>
@@ -1077,17 +1375,17 @@
       </div>
 
       <!-- Action buttons for blind users -->
-      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:0.75rem;">
+      <div class="blind-primary-actions-grid">
         <button class="btn-primary-action" id="btnSpeakEnvironment" style="justify-content:center; padding:0.65rem 1rem; font-size:0.82rem;">
-          <span class="material-symbols-outlined" style="font-size:18px;">record_voice_over</span>
+          <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">record_voice_over</span>
           Đọc To Môi Trường (Voiceover)
         </button>
         <button class="phrase-chip-btn" id="btnTriggerHapticPulse" style="justify-content:center; padding:0.65rem 1rem; font-size:0.82rem; display:flex; align-items:center; gap:0.35rem;">
-          <span class="material-symbols-outlined" style="font-size:18px; color:var(--accent-green);">vibration</span>
+          <span class="material-symbols-outlined" style="font-size:18px; color:var(--accent-green);" aria-hidden="true">vibration</span>
           Thử Nhịp Rung Xúc Giác
         </button>
         <button class="phrase-chip-btn" id="btnToggleHighContrast" style="justify-content:center; padding:0.65rem 1rem; font-size:0.82rem; display:flex; align-items:center; gap:0.35rem;">
-          <span class="material-symbols-outlined" style="font-size:18px; color:var(--accent-amber);">contrast</span>
+          <span class="material-symbols-outlined" style="font-size:18px; color:var(--accent-amber);" aria-hidden="true">contrast</span>
           Tương Phản Cao AAA
         </button>
       </div>
@@ -1101,10 +1399,10 @@
           <span id="radarSafetyStatus" class="badge chip-warning">MÔ PHỎNG — CHƯA CÓ DỮ LIỆU THẬT</span>
           <span style="font-size:0.78rem; color:var(--text-main);">Gần nhất: <strong id="radarNearestDist">--</strong></span>
         </div>
-        <div id="blindVoiceTranscript" role="status" aria-live="polite" style="font-size:0.8rem; line-height:1.5; color:var(--text-main); margin-bottom:0.75rem;">Đang ở chế độ mô phỏng — chưa có dữ liệu camera thật. Không dùng để dẫn đường.</div>
+        <div id="blindVoiceTranscript" class="blind-voice-transcript" role="status" aria-live="polite" style="line-height:1.5; color:var(--text-main); margin-bottom:0.75rem;">Đang ở chế độ mô phỏng — chưa có dữ liệu camera thật. Không dùng để dẫn đường.</div>
 
         <div style="font-size:0.82rem; font-weight:700; color:var(--accent-amber); text-transform:uppercase; letter-spacing:0.04em; margin-bottom:0.75rem; display:flex; align-items:center; gap:0.35rem;">
-          <span class="material-symbols-outlined" style="font-size:18px;">warning</span>
+          <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">warning</span>
           Cảnh Báo Khoảng Cách Chướng Ngại Vật
         </div>
 
@@ -1116,20 +1414,77 @@
         </div>
       </div>
 
+      <!-- TÌM ĐỒ THÔNG MINH (GEMINI LIVE + ESP32 HOTSPOT — OPT-IN) -->
+      <div id="blindGeminiLivePanel" class="gemini-live-finder-card" role="region" aria-label="Tìm Đồ Thông Minh Gemini Live và ESP32 Hotspot" style="background:var(--bg-glass-1); border-radius:22px; border:1px solid rgba(56,189,248,0.35); padding:1.25rem; display:flex; flex-direction:column; gap:0.75rem;">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem;">
+          <div style="font-size:0.84rem; font-weight:800; color:var(--primary-cyan); text-transform:uppercase; letter-spacing:0.04em; display:flex; align-items:center; gap:0.4rem;">
+            <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">travel_explore</span>
+            Tìm Đồ Thông Minh (Gemini Live + ESP32 Hotspot)
+          </div>
+          <span style="font-size:0.7rem; color:var(--accent-amber); background:rgba(245,158,11,0.14); border:1px solid rgba(245,158,11,0.35); padding:0.18rem 0.5rem; border-radius:999px; font-weight:700;">Opt-in · Mặc định tắt</span>
+        </div>
+
+        <button type="button" class="btn-primary-action" id="btnBlindGeminiLive" aria-label="Tìm Đồ Thông Minh bằng Gemini Live (chế độ Opt-in, 1 chạm)" aria-pressed="false" style="width:100%; min-height:48px; justify-content:center; padding:0.7rem 1rem; font-size:0.9rem; font-weight:700;">
+          🔍 Tìm Đồ Thông Minh
+        </button>
+
+        <div id="blindGeminiLiveStatus" role="status" aria-live="polite" style="padding:0.65rem 0.85rem; background:rgba(15,23,42,0.72); border-radius:12px; border:1px solid rgba(56,189,248,0.28); font-size:0.84rem; font-weight:700; color:#fff; line-height:1.4;">
+          Sẵn sàng (Chế độ Opt-in · Mặc định tắt)
+        </div>
+
+        <div id="blindGeminiLiveTranscript" class="blind-gemini-transcript" role="log" tabindex="0" aria-live="polite" aria-label="Bản ghi hội thoại Tìm Đồ Thông Minh" style="padding:0.6rem 0.8rem; min-height:44px; max-height:120px; overflow-y:auto; background:rgba(0,0,0,0.32); border-radius:10px; border:1px solid var(--border-glass); color:var(--text-main); line-height:1.45; white-space:pre-line;">
+          Chế độ đám mây mặc định TẮT. Chỉ khi bạn bấm bắt đầu hoặc nói "tìm đồ", ứng dụng mới gửi 1 FPS ảnh JPEG và âm thanh micro tới Gemini Live (gói miễn phí AI Studio có thể sử dụng dữ liệu phiên bật để cải thiện dịch vụ). Khi ngoại tuyến hoặc mất kết nối, hệ thống tự chuyển sang dẫn đường cục bộ bằng Sonar và phát hiện vật cản.
+        </div>
+
+        <!-- Nhập tay tên vật cần tìm (dự phòng khi không có mic hoặc muốn gõ nhanh) -->
+        <div class="blind-input-row">
+          <input type="text" id="inputBlindLiveTarget" aria-label="Nhập tay tên vật cần tìm cho Gemini Live" placeholder="Nhập tên vật cần tìm (VD: chìa khóa, ly nước) hoặc gõ 'thấy rồi'..." style="flex:1; min-height:44px; padding:0.55rem 0.75rem; background:rgba(0,0,0,0.35); border:1px solid var(--border-glass-bright); border-radius:10px; color:#fff; font-size:0.82rem;" />
+          <button type="button" class="btn-primary-action" id="btnBlindLiveTargetSubmit" aria-label="Xác nhận tên vật cần tìm" style="min-height:44px; padding:0.55rem 0.95rem; font-size:0.82rem; white-space:nowrap;">
+            Xác nhận
+          </button>
+        </div>
+
+        <!-- Cấu hình IP ESP32 Hotspot -->
+        <div class="blind-input-row">
+          <input type="text" id="inputBlindEsp32Ip" aria-label="Địa chỉ IP ESP32 Hotspot" placeholder="192.168.4.1 hoặc IP Hotspot" style="flex:1; min-height:44px; padding:0.55rem 0.75rem; background:rgba(0,0,0,0.35); border:1px solid var(--border-glass-bright); border-radius:10px; color:#fff; font-size:0.82rem;" />
+          <button type="button" class="phrase-chip-btn" id="btnBlindSaveEsp32Ip" aria-label="Lưu IP ESP32 Hotspot" style="min-height:44px; padding:0.55rem 0.9rem; font-size:0.8rem; white-space:nowrap;">
+            Lưu IP
+          </button>
+        </div>
+
+        <!-- Tùy chọn nâng cao BYOK (thu gọn mặc định, không lưu localStorage) -->
+        <details id="blindGeminiByokDetails" style="background:#1e293b; border:1px solid var(--border-glass); border-radius:12px; padding:0.55rem 0.75rem; color:#f8fafc;">
+          <summary style="cursor:pointer; font-size:0.78rem; font-weight:700; color:#f8fafc; user-select:none; list-style-position:inside;">
+            ⚙️ Nâng cao (BYOK — chỉ lưu phiên hiện tại)
+          </summary>
+          <div style="margin-top:0.55rem; display:flex; flex-direction:column; gap:0.45rem;">
+            <div style="font-size:0.72rem; color:#e2e8f0; line-height:1.4;">
+              Không cần nhập khóa khi đã có Proxy an toàn. Nếu dùng khóa cá nhân (Google AI Studio <code>AIza...</code>, không hỗ trợ Vertex Express <code>AQ.</code>), khóa chỉ được giữ trong phiên trình duyệt hiện tại và không lưu vào <code>localStorage</code>.
+            </div>
+            <div class="blind-input-row">
+              <input type="password" id="inputBlindGeminiApiKey" autocomplete="off" aria-label="Gemini API Key tùy chọn cho phiên hiện tại" placeholder="Tùy chọn: Dán AI Studio Key (AIza...) cho phiên này..." style="flex:1; min-height:44px; padding:0.55rem 0.75rem; background:rgba(0,0,0,0.35); border:1px solid var(--border-glass-bright); border-radius:10px; color:#fff; font-size:0.82rem;" />
+              <button type="button" class="phrase-chip-btn" id="btnBlindSaveGeminiApiKey" aria-label="Áp dụng Gemini API Key cho phiên hiện tại" style="min-height:44px; padding:0.55rem 0.9rem; font-size:0.8rem; white-space:nowrap;">
+                Dùng phiên này
+              </button>
+            </div>
+          </div>
+        </details>
+      </div>
+
       <!-- TÌM ĐỒ VẬT BẰNG GIỌNG NÓI CHO NGƯỜI KHIẾM THỊ -->
       <div class="finder-voice-container" style="background:var(--bg-glass-1); border-radius:22px; border:1px solid var(--border-glass); padding:1.25rem;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
           <div style="font-size:0.82rem; font-weight:700; color:var(--primary-cyan); text-transform:uppercase; letter-spacing:0.04em; display:flex; align-items:center; gap:0.4rem;">
-            <span class="material-symbols-outlined" style="font-size:18px;">search_check</span>
+            <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">search_check</span>
             Tìm Đồ Vật Bằng Giọng Nói
           </div>
           <span style="font-size:0.7rem; color:var(--text-muted); background:rgba(34,211,238,0.1); padding:0.15rem 0.45rem; border-radius:6px;">Trợ lý rảnh tay</span>
         </div>
 
-        <div style="display:flex; gap:0.5rem; margin-bottom:0.75rem;">
+        <div class="blind-input-row" style="margin-bottom:0.75rem;">
           <input type="text" id="inputTargetObject" aria-label="Nhập tên đồ vật cần tìm kiếm" placeholder="Nhập tên đồ vật (chai nước, điện thoại, ly, chìa khóa...)" style="flex:1; padding:0.55rem 0.75rem; background:rgba(0,0,0,0.35); border:1px solid var(--border-glass-bright); border-radius:10px; color:#fff; font-size:0.8rem;" />
           <button class="btn-primary-action" id="btnStartFindObject" style="padding:0.55rem 0.95rem; font-size:0.8rem; white-space:nowrap;">
-            <span class="material-symbols-outlined" style="font-size:16px;">mic</span>
+            <span class="material-symbols-outlined" style="font-size:16px;" aria-hidden="true">mic</span>
             Tìm Ngay
           </button>
           <button class="phrase-chip-btn" id="btnStopFindObject" style="display:none; padding:0.55rem 0.8rem; font-size:0.8rem; border-color:var(--accent-rose); color:var(--accent-rose);">
@@ -1166,7 +1521,7 @@
       <div class="audio-sign-tutor-card" style="background:var(--bg-glass-1); border-radius:22px; border:1px solid var(--border-glass); padding:1.25rem;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.65rem;">
           <div style="font-size:0.82rem; font-weight:700; color:var(--primary-cyan); text-transform:uppercase; letter-spacing:0.04em; display:flex; align-items:center; gap:0.35rem;">
-            <span class="material-symbols-outlined" style="font-size:18px;">school</span>
+            <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">school</span>
             Gia Sư Âm Thanh Học Ký Hiệu
           </div>
           <button class="phrase-chip-btn" id="btnNextBlindLesson2" style="font-size:0.7rem; padding:0.2rem 0.5rem; border-color:var(--accent-amber);">
@@ -1182,19 +1537,19 @@
         </div>
 
         <button class="btn-primary-action" id="btnSpeakLesson2" style="width:100%; justify-content:center; padding:0.5rem 0.8rem; font-size:0.78rem;">
-          <span class="material-symbols-outlined" style="font-size:16px;">volume_up</span>
+          <span class="material-symbols-outlined" style="font-size:16px;" aria-hidden="true">volume_up</span>
           Nghe Hướng Dẫn Ký Hiệu
         </button>
       </div>
     </section>
-  </main>
+  </section>
 
   <!-- ================= WORKSPACE 4: TRỢ THÍNH DSP (HEARING ASSIST) ================= -->
-  <main class="main-dashboard mode-dashboard" id="workspaceHearing" style="display:none;">
+  <section class="main-dashboard mode-dashboard" id="workspaceHearing" style="display:none;">
     <div class="dsp-console-chassis">
       <!-- Washi tape label banner at top -->
       <div class="washi-tape washi-tape-orange dsp-tape-label">
-        <span class="material-symbols-outlined" style="font-size:16px;">tune</span> PHÒNG THÍ NGHIỆM ÂM HỌC ANALOG DSP
+        <span class="material-symbols-outlined" style="font-size:16px;" aria-hidden="true">tune</span> PHÒNG THÍ NGHIỆM ÂM HỌC ANALOG DSP
       </div>
 
       <!-- 4 Corner Metallic Screw Studs -->
@@ -1207,7 +1562,7 @@
       <div class="dsp-console-header">
         <div class="dsp-header-left">
           <div class="dsp-analog-badge">
-            <span class="material-symbols-outlined" style="font-size:28px;">graphic_eq</span>
+            <span class="material-symbols-outlined" style="font-size:28px;" aria-hidden="true">graphic_eq</span>
           </div>
           <div>
             <h2 class="dsp-console-title">Bộ Trợ Thính Kỹ Thuật Số (DSP Hearing Assist)</h2>
@@ -1224,7 +1579,7 @@
       <div class="dsp-slider-chassis tactile-bevel-tray">
         <div class="dsp-slider-header">
           <div class="dsp-slider-label">
-            <span class="material-symbols-outlined" style="font-size:18px;">volume_up</span>
+            <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">volume_up</span>
             <span>ĐỘ KHUẾCH ĐẠI ÂM LƯỢNG GIỌNG NÓI (MASTER GAIN):</span>
           </div>
           <div class="dsp-gain-display">
@@ -1249,7 +1604,7 @@
         <div class="dsp-module-card">
           <div class="dsp-module-header">
             <div class="dsp-module-title">
-              <span class="material-symbols-outlined" style="font-size:20px; color:var(--accent-orange);">volume_off</span>
+              <span class="material-symbols-outlined" style="font-size:20px; color:var(--accent-orange);" aria-hidden="true">volume_off</span>
               <span>1. Khử Tạp Âm Nền (Noise Gate)</span>
             </div>
             <span class="dsp-chip-active">✓ HOẠT ĐỘNG</span>
@@ -1258,7 +1613,7 @@
             Tự động ngắt tiếng ồn nền (quạt gió, máy lạnh, tiếng thì thầm xa) khi không có người nói chuyện trực tiếp.
           </p>
           <div class="dsp-tech-spec">
-            <span class="material-symbols-outlined" style="font-size:14px;">check_circle</span> Ngưỡng ngắt: -42dBFS · Đáp ứng: 15ms
+            <span class="material-symbols-outlined" style="font-size:14px;" aria-hidden="true">check_circle</span> Ngưỡng ngắt: -42dBFS · Đáp ứng: 15ms
           </div>
         </div>
 
@@ -1266,7 +1621,7 @@
         <div class="dsp-module-card">
           <div class="dsp-module-header">
             <div class="dsp-module-title">
-              <span class="material-symbols-outlined" style="font-size:20px; color:var(--accent-cyan);">filter_alt</span>
+              <span class="material-symbols-outlined" style="font-size:20px; color:var(--accent-cyan);" aria-hidden="true">filter_alt</span>
               <span>2. Lọc Tần Số Thấp (&lt; 120Hz)</span>
             </div>
             <span class="dsp-chip-active">✓ HOẠT ĐỘNG</span>
@@ -1275,21 +1630,21 @@
             Triệt tiêu hoàn toàn tiếng ù gió, rung chấn mặt đường và tiếng động cơ xe cộ ngoài trời, giữ âm nói rõ nét.
           </p>
           <div class="dsp-tech-spec">
-            <span class="material-symbols-outlined" style="font-size:14px;">check_circle</span> Bộ lọc: Butterworth High-Pass Biquad 24dB/oct
+            <span class="material-symbols-outlined" style="font-size:14px;" aria-hidden="true">check_circle</span> Bộ lọc: Butterworth High-Pass Biquad 24dB/oct
           </div>
         </div>
       </div>
 
       <!-- Hand-drawn Doodle Note -->
       <div class="dsp-doodle-tip">
-        <span class="material-symbols-outlined" style="font-size:20px; color:var(--accent-amber);">tips_and_updates</span>
+        <span class="material-symbols-outlined" style="font-size:20px; color:var(--accent-amber);" aria-hidden="true">tips_and_updates</span>
         <span>Mẹo Kỹ Thuật Viên: Kết nối tai nghe có độ trễ thấp (Bluetooth aptX LL hoặc tai nghe có dây) để đạt phản hồi âm thanh tức thì &lt; 20ms mà không bị trễ tiếng.</span>
       </div>
     </div>
-  </main>
+  </section>
 
   <!-- ================= WORKSPACE 7: CÀI ĐẶT HỆ THỐNG (GENERAL SETTINGS) ================= -->
-  <main class="main-dashboard mode-dashboard" id="workspaceSettings" style="display:none;">
+  <section class="main-dashboard mode-dashboard" id="workspaceSettings" style="display:none;">
     <!-- 1. CỠ CHỮ & ĐỘ TƯƠNG PHẢN -->
     <div class="settings-section-card">
       <div class="screw-stud card-screw-tl"></div>
@@ -1297,7 +1652,7 @@
       <div class="washi-tape washi-tape-cyan card-tape-header">MÔ-ĐUN 01 · THỊ GIÁC & CỠ CHỮ</div>
       
       <div class="settings-section-title">
-        <span class="material-symbols-outlined icon-title-orange">format_size</span>
+        <span class="material-symbols-outlined icon-title-orange" aria-hidden="true">format_size</span>
         <span>1. Tùy Chỉnh Độ To Của Chữ & Độ Tương Phản</span>
       </div>
       <div class="settings-section-desc">
@@ -1332,7 +1687,7 @@
       <div class="washi-tape washi-tape-orange card-tape-header">MÔ-ĐUN 02 · GIAO DIỆN & PHONG CÁCH</div>
 
       <div class="settings-section-title">
-        <span class="material-symbols-outlined icon-title-cyan">palette</span>
+        <span class="material-symbols-outlined icon-title-cyan" aria-hidden="true">palette</span>
         <span>2. Giao Diện & Chủ Đề Màu Sắc</span>
       </div>
       <div class="settings-section-desc">
@@ -1340,12 +1695,12 @@
       </div>
       <div class="settings-theme-deck">
         <button class="hero-ctrl-btn tactile-theme-card-btn" id="btnSettingThemeBright">
-          <span class="material-symbols-outlined theme-card-icon sun">wb_sunny</span>
+          <span class="material-symbols-outlined theme-card-icon sun" aria-hidden="true">wb_sunny</span>
           <span class="theme-card-title">Skeuomorphic Doodle (Mặc Định)</span>
           <span class="theme-card-sub">Phong cách Sổ Tay Kỹ Thuật Viên, giấy Kraft, nút nổi 3D, viền mực sắc nét</span>
         </button>
         <button class="hero-ctrl-btn tactile-theme-card-btn" id="btnSettingThemeDark">
-          <span class="material-symbols-outlined theme-card-icon moon">dark_mode</span>
+          <span class="material-symbols-outlined theme-card-icon moon" aria-hidden="true">dark_mode</span>
           <span class="theme-card-title">Bảng Đen & Kim Loại (Chalkboard Lab)</span>
           <span class="theme-card-sub">Nền đá phiến sẫm màu, phấn trắng tương phản cao, chốt ốc đồng, chống mỏi mắt</span>
         </button>
@@ -1359,7 +1714,7 @@
       <div class="washi-tape washi-tape-cyan card-tape-header">MÔ-ĐUN 03 · ĐA NGÔN NGỮ</div>
 
       <div class="settings-section-title">
-        <span class="material-symbols-outlined icon-title-purple">translate</span>
+        <span class="material-symbols-outlined icon-title-purple" aria-hidden="true">translate</span>
         <span>3. Ngôn Ngữ Hệ Thống (Language)</span>
       </div>
       <div class="settings-section-desc">
@@ -1384,7 +1739,7 @@
       <div class="washi-tape washi-tape-orange card-tape-header">MÔ-ĐUN 04 · BẢO MẬT & QUYỀN RIÊNG TƯ</div>
 
       <div class="settings-section-title">
-        <span class="material-symbols-outlined icon-title-green">videocam</span>
+        <span class="material-symbols-outlined icon-title-green" aria-hidden="true">videocam</span>
         <span>4. Camera & Quyền Riêng Tư</span>
       </div>
       <div class="settings-camera-row">
@@ -1393,7 +1748,7 @@
           <div class="camera-status-sub">Tắt camera khi chỉ muốn dùng Robot Avatar hoặc nghe phát âm để tiết kiệm pin và bảo vệ không gian riêng tư</div>
         </div>
         <button class="btn-primary-action tactile-button-3d" id="btnSettingToggleCamera">
-          <span class="material-symbols-outlined" id="settingCameraIcon">videocam</span>
+          <span class="material-symbols-outlined" id="settingCameraIcon" aria-hidden="true">videocam</span>
           <span id="settingCameraText">Đang Bật Camera</span>
         </button>
       </div>
@@ -1406,13 +1761,16 @@
       <div class="washi-tape washi-tape-cyan card-tape-header">MÔ-ĐUN 05 · TỔNG HỢP GIỌNG NÓI TTS</div>
 
       <div class="settings-section-title">
-        <span class="material-symbols-outlined icon-title-amber">record_voice_over</span>
+        <span class="material-symbols-outlined icon-title-amber" aria-hidden="true">record_voice_over</span>
         <span>5. Giọng Đọc AI (Text-to-Speech) & Tốc Độ Phát Âm</span>
       </div>
       <div class="settings-tts-grid">
         <div class="tts-field-card tactile-bevel-tray">
           <label class="tts-label" for="selectVoiceSettings">CHỌN GIỌNG ĐỌC PHÁT ÂM TIẾNG VIỆT:</label>
           <select id="selectVoiceSettings" class="tactile-select" aria-label="Chọn giọng đọc phát âm tiếng Việt"></select>
+          <div id="ttsVoiceStatusBanner" class="signcam-tts-status-banner" role="status" aria-live="polite">
+            Đang kiểm tra giọng đọc Tiếng Việt (vi-VN)...
+          </div>
         </div>
         <div class="tts-field-card tactile-bevel-tray">
           <div class="tts-slider-header">
@@ -1427,17 +1785,17 @@
           </div>
         </div>
 
-        <!-- ĐIỀU CHỈNH ĐỘ LỚN LOA ESP32 (MAX98357A) -->
-        <div class="tts-field-card tactile-bevel-tray" style="grid-column: 1 / -1; border: 1.5px solid var(--accent-orange, #f97316); background: rgba(249, 115, 22, 0.05);">
+        <!-- ĐIỀU CHỈNH ĐỘ LỚN LOA & TEST LOA -->
+        <div class="tts-field-card tactile-bevel-tray settings-hardware-subcard">
           <div class="tts-slider-header">
             <div style="display:flex; align-items:center; gap:8px;">
-              <span class="material-symbols-outlined" style="color:var(--accent-orange, #f97316); font-size:22px;" id="speakerVolIcon">volume_up</span>
-              <label class="tts-label" for="speakerVolumeSettingsSlider" style="margin-bottom:0; font-weight:800; color:var(--text-main);">ĐỘ LỚN ÂM LƯỢNG LOA ESP32 (SPEAKER VOLUME):</label>
+              <span class="material-symbols-outlined icon-title-amber" style="font-size:22px;" id="speakerVolIcon" aria-hidden="true">volume_up</span>
+              <label class="tts-label" for="speakerVolumeSettingsSlider" style="margin-bottom:0; font-weight:800;">ĐỘ LỚN ÂM LƯỢNG LOA (SPEAKER VOLUME):</label>
             </div>
-            <span id="speakerVolumeSettingsVal" class="tts-val-badge" style="background:var(--accent-orange, #f97316); color:#fff; font-weight:800;">30%</span>
+            <span id="speakerVolumeSettingsVal" class="tts-val-badge">85%</span>
           </div>
           <div style="margin-top:10px;">
-            <input type="range" id="speakerVolumeSettingsSlider" aria-label="Độ lớn âm lượng loa phát âm ESP32" min="0" max="100" step="5" value="30" class="dsp-range-control" style="width:100%; accent-color:var(--accent-orange, #f97316);" />
+            <input type="range" id="speakerVolumeSettingsSlider" aria-label="Độ lớn âm lượng loa phát âm" min="0" max="100" step="5" value="85" class="dsp-range-control" style="width:100%;" />
           </div>
           <div class="tts-scale-legend" style="margin-top:6px;">
             <span>0% (Tắt tiếng)</span>
@@ -1446,36 +1804,50 @@
             <span>100% (Cực đại)</span>
           </div>
           <div style="display:flex; gap:8px; margin-top:12px; align-items:center; flex-wrap:wrap;">
-            <div style="display:flex; gap:6px; flex:1;">
-              <button type="button" class="btn-sub-action tactile-button-3d" id="btnVolPreset0" style="flex:1; padding:6px; font-size:12px;">🔇 0%</button>
-              <button type="button" class="btn-sub-action tactile-button-3d" id="btnVolPreset30" style="flex:1; padding:6px; font-size:12px;">30%</button>
-              <button type="button" class="btn-sub-action tactile-button-3d" id="btnVolPreset70" style="flex:1; padding:6px; font-size:12px;">70%</button>
-              <button type="button" class="btn-sub-action tactile-button-3d" id="btnVolPreset100" style="flex:1; padding:6px; font-size:12px;">100%</button>
+            <div class="vol-preset-group">
+              <button type="button" class="phrase-chip-btn btn-sub-action vol-preset-btn" id="btnVolPreset0">🔇 0%</button>
+              <button type="button" class="phrase-chip-btn btn-sub-action vol-preset-btn" id="btnVolPreset30">30%</button>
+              <button type="button" class="phrase-chip-btn btn-sub-action vol-preset-btn" id="btnVolPreset70">70%</button>
+              <button type="button" class="phrase-chip-btn btn-sub-action vol-preset-btn" id="btnVolPreset100">100%</button>
             </div>
-            <button type="button" class="btn-primary-action tactile-button-3d" id="btnTestSpeakerVol" style="padding:7px 14px; font-size:12px; display:inline-flex; align-items:center; gap:6px; background:linear-gradient(135deg, #f97316, #ea580c); color:#fff; border:none; border-radius:8px; cursor:pointer;">
-              <span class="material-symbols-outlined" style="font-size:16px;">volume_up</span> Thử Loa ESP32
+            <button type="button" class="btn-primary-action tactile-button-3d speaker-test-btn" id="btnTestSpeakerVol">
+              🔊 Test Loa
             </button>
           </div>
+          <div id="ttsTestFeedback" class="signcam-tts-test-feedback" role="status" aria-live="polite" style="display:none;"></div>
+        </div>
+
+        <!-- TÙY CHỌN GIỌNG TIẾNG VIỆT DỰ PHÒNG (OPT-IN, MẶC ĐỊNH TẮT) -->
+        <div class="tts-field-card tactile-bevel-tray signcam-tts-fallback-card" id="ttsOnlineFallbackCard">
+          <label for="toggleTtsOnlineFallback" class="signcam-tts-fallback-label">
+            <input type="checkbox" id="toggleTtsOnlineFallback" class="signcam-tts-fallback-checkbox" />
+            <span>
+              <strong>Giọng Tiếng Việt dự phòng (Online — chỉ gửi chữ ngắn)</strong>
+              <small class="signcam-tts-fallback-desc">
+                Mặc định TẮT để bảo vệ quyền riêng tư 100% trên thiết bị. Chỉ bật nếu trình duyệt máy tính thiếu gói giọng Tiếng Việt (vi-VN). Không bao giờ gửi camera, micro hay tọa độ tay.
+              </small>
+            </span>
+          </label>
         </div>
 
         <!-- ĐIỀU HƯỚNG MÀN HÌNH TFT ST7735 -->
-        <div class="tts-field-card tactile-bevel-tray" style="grid-column: 1 / -1; border: 1.5px solid var(--accent-cyan, #06b6d4); background: rgba(6, 182, 212, 0.05); margin-top: 10px;">
+        <div class="tts-field-card tactile-bevel-tray settings-hardware-subcard" style="margin-top: 10px;">
           <div class="tts-slider-header">
             <div style="display:flex; align-items:center; gap:8px;">
-              <span class="material-symbols-outlined" style="color:var(--accent-cyan, #06b6d4); font-size:22px;">screen_rotation</span>
-              <label class="tts-label" style="margin-bottom:0; font-weight:800; color:var(--text-main);">HƯỚNG XOAY MÀN HÌNH TFT ESP32 (ST7735):</label>
+              <span class="material-symbols-outlined icon-title-cyan" style="font-size:22px;" aria-hidden="true">screen_rotation</span>
+              <label class="tts-label" style="margin-bottom:0; font-weight:800;">HƯỚNG XOAY MÀN HÌNH TFT ESP32 (ST7735):</label>
             </div>
-            <span id="tftRotationValBadge" class="tts-val-badge" style="background:var(--accent-cyan, #06b6d4); color:#fff; font-weight:800;">Ngang Lật 180° (Mặc định)</span>
+            <span id="tftRotationValBadge" class="tts-val-badge">Ngang Lật 180° (Mặc định)</span>
           </div>
           <div style="display:flex; gap:8px; margin-top:12px; align-items:center; flex-wrap:wrap;">
-            <div style="display:flex; gap:6px; flex:1; flex-wrap:wrap;">
-              <button type="button" class="btn-sub-action tactile-button-3d" id="btnRotPreset3" style="flex:1.3; min-width:140px; padding:6px; font-size:12px; font-weight:bold; background:rgba(6, 182, 212, 0.2); border:1px solid var(--accent-cyan, #06b6d4);">🔄 Ngang Lật 180°</button>
-              <button type="button" class="btn-sub-action tactile-button-3d" id="btnRotPreset1" style="flex:1; min-width:110px; padding:6px; font-size:12px;">Ngang Thuận (90°)</button>
-              <button type="button" class="btn-sub-action tactile-button-3d" id="btnRotPreset0" style="flex:1; min-width:100px; padding:6px; font-size:12px;">Dọc Chuẩn (0°)</button>
-              <button type="button" class="btn-sub-action tactile-button-3d" id="btnRotPreset2" style="flex:1; min-width:100px; padding:6px; font-size:12px;">Dọc Lật (180°)</button>
+            <div class="rot-preset-group">
+              <button type="button" class="phrase-chip-btn btn-sub-action rot-preset-btn rot-preset-primary active" id="btnRotPreset3">🔄 Ngang Lật 180°</button>
+              <button type="button" class="phrase-chip-btn btn-sub-action rot-preset-btn" id="btnRotPreset1">Ngang Thuận (90°)</button>
+              <button type="button" class="phrase-chip-btn btn-sub-action rot-preset-btn" id="btnRotPreset0">Dọc Chuẩn (0°)</button>
+              <button type="button" class="phrase-chip-btn btn-sub-action rot-preset-btn" id="btnRotPreset2">Dọc Lật (180°)</button>
             </div>
-            <button type="button" class="btn-primary-action tactile-button-3d" id="btnFlipScreen180" style="padding:7px 14px; font-size:12px; display:inline-flex; align-items:center; gap:6px; background:linear-gradient(135deg, #06b6d4, #0284c7); color:#fff; border:none; border-radius:8px; cursor:pointer;">
-              <span class="material-symbols-outlined" style="font-size:16px;">screen_rotation</span> Lật 180° Ngay
+            <button type="button" class="btn-primary-action tactile-button-3d tft-flip-btn" id="btnFlipScreen180">
+              <span class="material-symbols-outlined" style="font-size:16px;" aria-hidden="true">screen_rotation</span> Lật 180° Ngay
             </button>
           </div>
         </div>
@@ -1489,28 +1861,31 @@
       <div class="washi-tape washi-tape-orange card-tape-header">MÔ-ĐUN 06 · TRẠM KẾT NỐI PHẦN CỨNG</div>
 
       <div class="settings-section-title">
-        <span class="material-symbols-outlined icon-title-cyan">developer_board</span>
+        <span class="material-symbols-outlined icon-title-cyan" aria-hidden="true">developer_board</span>
         <span>6. Kết Nối Phần Cứng IoT ESP32-S3 & Bluetooth BLE</span>
       </div>
-      <div class="settings-section-desc">
-        Ghép nối trực tiếp với kính thông minh NoIR, bộ rung cảm biến Haptic và vi điều khiển ESP32-S3:
-      </div>
-      <div class="settings-buttons-bank">
-        <button class="phrase-chip-btn tactile-button-3d" id="btnSettingConnectBle">
-          <span class="material-symbols-outlined">bluetooth</span> Kết nối BLE ESP32
-        </button>
-        <button class="phrase-chip-btn tactile-button-3d" id="btnBluetoothScan">
-          <span class="material-symbols-outlined">headphones</span> Quét Tai Nghe Bluetooth
-        </button>
-        <button class="phrase-chip-btn tactile-button-3d" id="btnSettingConnectEsp">
-          <span class="material-symbols-outlined">wifi</span> Kết nối WiFi ESP32
-        </button>
-        <button class="btn-primary-action tactile-button-3d" id="btnSettingOpenIotDiag">
-          <span class="material-symbols-outlined">build</span> Chẩn Đoán Phần Cứng IoT
-        </button>
-      </div>
-      <div id="bluetoothDeviceList" style="margin-top:0.75rem;"></div>
-      <div id="mobileControllerContainer" style="margin-top:1rem;"></div>
+      <details class="mobile-collapse-group" open>
+        <summary class="mobile-collapse-summary">Mở Trạm Kết Nối Phần Cứng ESP32-S3 &amp; Bluetooth BLE</summary>
+        <div class="settings-section-desc">
+          Ghép nối trực tiếp với kính thông minh NoIR, bộ rung cảm biến Haptic và vi điều khiển ESP32-S3:
+        </div>
+          <div class="settings-buttons-bank">
+          <button class="phrase-chip-btn" id="btnSettingConnectBle">
+            <span class="material-symbols-outlined" aria-hidden="true">bluetooth</span> Kết nối BLE ESP32
+          </button>
+          <button class="phrase-chip-btn" id="btnBluetoothScan">
+            <span class="material-symbols-outlined" aria-hidden="true">headphones</span> Quét Tai Nghe Bluetooth
+          </button>
+          <button class="phrase-chip-btn" id="btnSettingConnectEsp">
+            <span class="material-symbols-outlined" aria-hidden="true">wifi</span> Kết nối WiFi ESP32
+          </button>
+          <button class="btn-primary-action tactile-button-3d" id="btnSettingOpenIotDiag">
+            <span class="material-symbols-outlined" aria-hidden="true">build</span> Chẩn Đoán Phần Cứng IoT
+          </button>
+        </div>
+        <div id="bluetoothDeviceList" style="margin-top:0.75rem;"></div>
+        <div id="mobileControllerContainer" style="margin-top:1rem;"></div>
+      </details>
     </div>
 
     <!-- 7. THÍCH ỨNG THUẬN TAY TRÁI & QUẢN LÝ DỮ LIỆU CỬ CHỈ -->
@@ -1520,7 +1895,7 @@
       <div class="washi-tape washi-tape-purple card-tape-header">MÔ-ĐUN 07 · THÍCH ỨNG & DỮ LIỆU AI</div>
 
       <div class="settings-section-title">
-        <span class="material-symbols-outlined icon-title-purple">front_hand</span>
+        <span class="material-symbols-outlined icon-title-purple" aria-hidden="true">front_hand</span>
         <span>7. Thích Ứng Người Thuận Tay Trái & Quản Lý Dữ Liệu AI</span>
       </div>
       <div class="settings-section-desc">
@@ -1528,11 +1903,11 @@
       </div>
       <div class="settings-buttons-bank" style="margin-bottom:1rem;">
         <button class="hero-ctrl-btn primary tactile-button-inset" id="btnSettingHandRight">
-          <span class="material-symbols-outlined">front_hand</span>
+          <span class="material-symbols-outlined" aria-hidden="true">front_hand</span>
           <span>Thuận Tay Phải (Mặc Định)</span>
         </button>
         <button class="hero-ctrl-btn tactile-button-3d" id="btnSettingHandLeft">
-          <span class="material-symbols-outlined">pan_tool</span>
+          <span class="material-symbols-outlined" aria-hidden="true">pan_tool</span>
           <span>Thuận Tay Trái (Phản Chiếu AI)</span>
         </button>
       </div>
@@ -1541,20 +1916,89 @@
         Khôi phục kho mẫu cơ bản hoặc thu mẫu cử chỉ mới:
       </div>
       <div class="settings-buttons-bank">
-        <button class="phrase-chip-btn tactile-button-3d" id="btnResetDefaultDataset" style="border-color:var(--accent-cyan); color:var(--accent-cyan);">
-          <span class="material-symbols-outlined">restart_alt</span> Khôi Phục Mẫu Cơ Sở Chuẩn (15 Câu)
+        <button class="phrase-chip-btn" id="btnResetDefaultDataset">
+          <span class="material-symbols-outlined" aria-hidden="true">restart_alt</span> Khôi Phục Mẫu Cơ Sở Chuẩn (15 Câu)
         </button>
-        <button class="phrase-chip-btn tactile-button-3d btn-record-studio-highlight" id="btnRecordStudio">
-          <span class="material-symbols-outlined">fiber_manual_record</span> + Thu Mẫu Ký Hiệu Mới (Studio)
+        <button class="phrase-chip-btn btn-record-studio-highlight" id="btnRecordStudio">
+          <span class="material-symbols-outlined" aria-hidden="true">fiber_manual_record</span> + Thu Mẫu Ký Hiệu Mới (Studio)
         </button>
-        <button class="phrase-chip-btn tactile-button-3d" id="btnRecalibrate">
-          <span class="material-symbols-outlined">center_focus_strong</span> Cân Chỉnh Bộ Lọc One-Euro
+        <button class="phrase-chip-btn" id="btnRecalibrate">
+          <span class="material-symbols-outlined" aria-hidden="true">center_focus_strong</span> Cân Chỉnh Bộ Lọc One-Euro
         </button>
-        <button class="phrase-chip-btn tactile-button-3d" id="btnInstallApk">
-          <span class="material-symbols-outlined">android</span> Cài Đặt Gói Cài Đặt APK
+        <button class="phrase-chip-btn" id="btnInstallApk">
+          <span class="material-symbols-outlined" aria-hidden="true">android</span> Cài Đặt Gói Cài Đặt APK
         </button>
       </div>
     </div>
+
+    <!-- 8. HƯỚNG DẪN CÀI WEB LÊN ĐIỆN THOẠI (PWA) & KẾT NỐI ESP32-S3 -->
+    <div class="settings-section-card" id="settingsConnectionGuideCard">
+      <div class="screw-stud card-screw-tl"></div>
+      <div class="screw-stud card-screw-tr"></div>
+      <div class="washi-tape washi-tape-cyan card-tape-header">MÔ-ĐUN 08 · CÀI ĐẶT PWA & KẾT NỐI ESP32-S3</div>
+
+      <div class="settings-section-title">
+        <span class="material-symbols-outlined icon-title-cyan" aria-hidden="true">install_mobile</span>
+        <span>8. Cài Thẳng Web Vào Điện Thoại (PWA) & Kết Nối Camera ESP32-S3</span>
+      </div>
+      <div class="settings-section-desc">
+        Dùng trực tiếp SignCam như ứng dụng di động trên Android/iPhone mà <strong>không cần tải file APK</strong>, sau đó kết nối với mũ/camera ESP32-S3 qua WiFi nội bộ hoặc USB-C:
+      </div>
+
+      <div class="settings-buttons-bank" style="margin-bottom:1rem;">
+        <button type="button" class="btn-primary-action tactile-button-3d" id="btnInstallPwa">
+          <span class="material-symbols-outlined" aria-hidden="true">add_to_home_screen</span> Cài Đặt Web App (PWA) Lên Điện Thoại
+        </button>
+      </div>
+
+      <details class="mobile-collapse-group" open>
+        <summary class="mobile-collapse-summary">Xem Hướng Dẫn Cài PWA &amp; Kết Nối ESP32-S3</summary>
+        <div style="display:grid; gap:0.85rem; font-size:0.82rem; line-height:1.6;">
+          <div class="tts-field-card tactile-bevel-tray" style="padding:0.9rem 1rem;">
+            <div class="guide-sub-heading guide-heading-info" style="font-weight:800; margin-bottom:0.35rem;">
+              📱 Phần A · Cài thẳng Web SignCam vào màn hình chính (PWA — Không cần cài App)
+            </div>
+            <div style="margin-bottom:0.45rem;">
+              <strong>• Android (Google Chrome / Edge):</strong><br/>
+              1. Mở trang <code>https://suachuadanhda-bnh.web.app/app</code> bằng trình duyệt <strong>Chrome</strong>.<br/>
+              2. Bấm nút <strong>Cài Đặt Web App (PWA) Lên Điện Thoại</strong> ở trên, hoặc bấm menu <strong>⋮</strong> (góc trên phải) → chọn <strong>"Thêm vào màn hình chính"</strong> / <strong>"Cài đặt ứng dụng"</strong>.<br/>
+              3. Xác nhận <strong>Cài đặt</strong> → Biểu tượng <strong>SignCam AI</strong> xuất hiện trên màn hình chính, chạy toàn màn hình như app thật.
+            </div>
+            <div>
+              <strong>• iPhone / iPad (iOS Safari):</strong><br/>
+              1. Mở trang <code>https://suachuadanhda-bnh.web.app/app</code> bằng trình duyệt <strong>Safari</strong>.<br/>
+              2. Bấm nút <strong>Chia sẻ (Share)</strong> (biểu tượng ô vuông có mũi tên lên ở thanh dưới cùng).<br/>
+              3. Cuộn xuống chọn <strong>"Thêm vào MH chính" (Add to Home Screen)</strong> → bấm <strong>Thêm</strong>.
+            </div>
+          </div>
+
+          <div class="tts-field-card tactile-bevel-tray" style="padding:0.9rem 1rem;">
+            <div class="guide-sub-heading guide-heading-warm" style="font-weight:800; margin-bottom:0.35rem;">
+              📷 Phần B · Kết nối ESP32-S3 SignCam và sử dụng trên Điện thoại / Trình duyệt
+            </div>
+            <div style="margin-bottom:0.5rem;">
+              <strong>• Cách 1 — Kết nối WiFi trực tiếp từ Điện thoại / PWA (Khuyên dùng):</strong><br/>
+              1. Cấp nguồn 5V cho mạch <strong>ESP32-S3 SignCam</strong>. Cho điện thoại và ESP32-S3 dùng <strong>cùng mạng WiFi</strong> (hoặc kết nối trực tiếp vào WiFi do ESP32 phát ra, IP mặc định <code>192.168.4.1</code>).<br/>
+              2. Cuộn lên <strong>Mô-đun 06 · Trạm Kết Nối Phần Cứng</strong> ở trên → nhập địa chỉ IP của ESP32 (ví dụ <code>192.168.4.1</code> hoặc IP hiển thị trên màn hình TFT) vào ô <strong>SignCam Controller</strong> (hoặc bấm <strong>Scan</strong>) → bấm <strong>Kết Nối</strong>.<br/>
+              3. Hệ thống sẽ mở luồng WebSocket (<code>ws://&lt;IP&gt;/ws</code>) và camera MJPEG (<code>http://&lt;IP&gt;/stream</code>) để xem video, bật/tắt LED và điều chỉnh độ phân giải ngay trên điện thoại.
+            </div>
+            <div style="margin-bottom:0.5rem;">
+              <strong>• Lưu ý khi dùng link HTTPS (<code>suachuadanhda-bnh.web.app</code>) — Mở chặn Mixed Content:</strong><br/>
+              Trình duyệt Chrome mặc định chặn trang HTTPS kết nối tới IP/HTTP nội bộ (ESP32 hoặc máy tính). Để dùng camera ESP32 trên bản web HTTPS:<br/>
+              1. Bấm vào biểu tượng <strong>Cài đặt trang web / Ổ khóa</strong> bên trái thanh địa chỉ URL.<br/>
+              2. Chọn <strong>Cài đặt trang web (Site settings)</strong> → tìm mục <strong>Nội dung không an toàn (Insecure content)</strong> → đổi sang <strong>Cho phép (Allow)</strong>.<br/>
+              3. Tải lại trang (F5 / kéo xuống làm mới) để nhận luồng camera ESP32-S3 ngay lập tức.
+            </div>
+            <div>
+              <strong>• Cách 2 — Kết nối qua cáp USB-C trên máy tính (60 FPS) hoặc Bluetooth BLE:</strong><br/>
+              - <strong>USB-C (Máy tính):</strong> Cắm cáp USB-C ESP32-S3 vào máy tính, bật bridge cục bộ (<code>127.0.0.1:5000</code>) và mở <a href="http://localhost:5173/app/dich-pov" target="_blank" rel="noopener noreferrer" class="settings-guide-link">http://localhost:5173/app/dich-pov</a> (hoặc cho phép <em>Insecure content</em> như trên).<br/>
+              - <strong>Bluetooth BLE / Tai nghe:</strong> Bấm <strong>Kết nối BLE ESP32</strong> hoặc <strong>Quét Tai Nghe Bluetooth</strong> ở Mô-đun 06 để ghép nối trực tiếp từ Chrome trên Android/Máy tính.
+            </div>
+          </div>
+        </div>
+      </details>
+    </div>
+  </section>
   </main>
 
     </div> <!-- END .main-viewport -->
@@ -1563,15 +2007,15 @@
   <!-- ================= MODALS ================= -->
 
   <!-- MODAL GẮN LINK YOUTUBE / KHÓA HỌC CHO BÀI HỌC -->
-  <div class="modal-overlay" id="editLinkModal">
+  <div class="modal-overlay" id="editLinkModal" role="dialog" aria-modal="true" aria-labelledby="editLinkModalTitle">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-        <h3 style="font-size:1rem; font-weight:700; color:#fff; display:flex; align-items:center; gap:0.4rem;">
-          <span class="material-symbols-outlined" style="color:var(--accent-purple);">link</span>
+        <h3 id="editLinkModalTitle" style="font-size:1rem; font-weight:700; color:#fff; display:flex; align-items:center; gap:0.4rem;">
+          <span class="material-symbols-outlined" style="color:var(--accent-purple);" aria-hidden="true">link</span>
           Gắn Link Video / Khóa Học Cho Bài Học
         </h3>
-        <button class="btn-icon-chip" id="btnCloseEditLink">
-          <span class="material-symbols-outlined">close</span>
+        <button class="btn-icon-chip" id="btnCloseEditLink" aria-label="Đóng hộp thoại gắn liên kết bài học">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
         </button>
       </div>
 
@@ -1580,13 +2024,13 @@
       </div>
 
       <div style="margin-bottom:0.85rem;">
-        <label for="inputYoutubeLink" style="font-size:0.75rem; color:var(--text-sub); display:block; margin-bottom:0.35rem;">Link Video YouTube (URL nhúng hoặc link thường):</label>
-        <input type="text" id="inputYoutubeLink" aria-label="Link Video YouTube" placeholder="https://www.youtube.com/watch?v=... hoặc embed" style="width:100%; padding:0.55rem 0.75rem; background:rgba(0,0,0,0.4); border:1px solid var(--border-glass); border-radius:8px; color:#fff; font-size:0.82rem;" />
+        <label for="inputYoutubeLink" class="modal-field-label">Link Video YouTube (URL nhúng hoặc link thường):</label>
+        <input type="text" id="inputYoutubeLink" class="doodle-text-input" aria-label="Link Video YouTube" placeholder="https://www.youtube.com/watch?v=... hoặc embed" />
       </div>
 
       <div style="margin-bottom:1.25rem;">
-        <label for="inputCourseLink" style="font-size:0.75rem; color:var(--text-sub); display:block; margin-bottom:0.35rem;">Link Trang Khóa Học / Tài Liệu Tham Khảo:</label>
-        <input type="text" id="inputCourseLink" aria-label="Link Trang Khóa Học" placeholder="https://..." style="width:100%; padding:0.55rem 0.75rem; background:rgba(0,0,0,0.4); border:1px solid var(--border-glass); border-radius:8px; color:#fff; font-size:0.82rem;" />
+        <label for="inputCourseLink" class="modal-field-label">Link Trang Khóa Học / Tài Liệu Tham Khảo:</label>
+        <input type="text" id="inputCourseLink" class="doodle-text-input" aria-label="Link Trang Khóa Học" placeholder="https://..." />
       </div>
 
       <div style="display:flex; justify-content:flex-end; gap:0.5rem;">
@@ -1597,15 +2041,15 @@
   </div>
 
   <!-- MODAL IOT DIAGNOSTICS ESP32-S3 -->
-  <div class="modal-overlay" id="iotModal">
+  <div class="modal-overlay" id="iotModal" role="dialog" aria-modal="true" aria-labelledby="iotModalTitle">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-        <h3 style="font-size:1rem; font-weight:700; color:#fff; display:flex; align-items:center; gap:0.4rem;">
-          <span class="material-symbols-outlined" style="color:var(--primary-cyan);">developer_board</span>
+        <h3 id="iotModalTitle" style="font-size:1rem; font-weight:700; color:#fff; display:flex; align-items:center; gap:0.4rem;">
+          <span class="material-symbols-outlined" style="color:var(--primary-cyan);" aria-hidden="true">developer_board</span>
           Kiểm Tra Phần Cứng IoT ESP32-S3 & Đèn NoIR
         </h3>
-        <button class="btn-icon-chip" id="btnCloseIotModal">
-          <span class="material-symbols-outlined">close</span>
+        <button class="btn-icon-chip" id="btnCloseIotModal" aria-label="Đóng hộp thoại kiểm tra phần cứng IoT">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
         </button>
       </div>
 
@@ -1634,18 +2078,18 @@
   </div>
 
   <!-- MODAL CÀI ĐẶT HỆ THỐNG -->
-  <div class="modal-overlay" id="settingsModal">
+  <div class="modal-overlay" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-        <h3 style="font-size:1rem; font-weight:700; color:#fff;">Cài Đặt Hệ Thống SignCam</h3>
-        <button class="btn-icon-chip" id="btnCloseSettings">
-          <span class="material-symbols-outlined">close</span>
+        <h3 id="settingsModalTitle" style="font-size:1rem; font-weight:700; color:#fff;">Cài Đặt Hệ Thống SignCam</h3>
+        <button class="btn-icon-chip" id="btnCloseSettings" aria-label="Đóng hộp thoại cài đặt hệ thống">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
         </button>
       </div>
 
       <div style="margin-bottom:1rem;">
-        <label for="selectVoice" style="font-size:0.78rem; color:var(--text-sub); display:block; margin-bottom:0.35rem;">Giọng đọc AI (TTS):</label>
-        <select id="selectVoice" aria-label="Chọn giọng đọc AI" style="width:100%; padding:0.5rem; background:rgba(0,0,0,0.4); border:1px solid var(--border-glass); border-radius:8px; color:#fff; font-size:0.8rem;"></select>
+        <label for="selectVoice" class="modal-field-label">Giọng đọc AI (TTS):</label>
+        <select id="selectVoice" class="tactile-select" aria-label="Chọn giọng đọc AI"></select>
       </div>
 
       <div style="margin-bottom:1rem;">
@@ -1667,31 +2111,31 @@
         <div id="blindAudioDescText"></div>
         <div id="blindLessonTitle"></div>
         <div id="blindLessonInstruction"></div>
-        <button id="btnNextBlindLesson" style="display:none;"></button>
-        <button id="btnSpeakLesson" style="display:none;"></button>
-        <button id="btnTestHaptic" style="display:none;"></button>
+        <button id="btnNextBlindLesson" aria-label="Bài học khiếm thị tiếp theo" style="display:none;"></button>
+        <button id="btnSpeakLesson" aria-label="Đọc hướng dẫn bài học" style="display:none;"></button>
+        <button id="btnTestHaptic" aria-label="Kiểm tra phản hồi rung" style="display:none;"></button>
       </div>
       <div class="learn-panel" id="learnPanel" style="display:none;"></div>
       <div class="hearing-panel" id="hearingPanel" style="display:none;"></div>
-      <button id="btnExportData" style="display:none;"></button>
-      <button id="btnClearData" style="display:none;"></button>
+      <button id="btnExportData" aria-label="Xuất dữ liệu cử chỉ" style="display:none;"></button>
+      <button id="btnClearData" aria-label="Xóa dữ liệu cử chỉ" style="display:none;"></button>
     </div>
   </div>
 
   <!-- STUDIO MODAL (Ghi mẫu cử chỉ mới) -->
-  <div class="modal-overlay" id="studioModal">
+  <div class="modal-overlay" id="studioModal" role="dialog" aria-modal="true" aria-labelledby="studioModalTitle">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.75rem;">
-        <h3 style="font-size:1rem; font-weight:700; color:#fff;">Ghi Mẫu Cử Chỉ Mới (AI Studio)</h3>
-        <button class="btn-icon-chip" id="btnCloseStudio">
-          <span class="material-symbols-outlined">close</span>
+        <h3 id="studioModalTitle" style="font-size:1rem; font-weight:700; color:#fff;">Ghi Mẫu Cử Chỉ Mới (AI Studio)</h3>
+        <button class="btn-icon-chip" id="btnCloseStudio" aria-label="Đóng hộp thoại ghi mẫu cử chỉ">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
         </button>
       </div>
       <div class="badge-version" id="studioModeBadge" style="margin-bottom:0.75rem; display:inline-block;">Chế độ: dataset_pov</div>
 
       <div style="margin-bottom:0.75rem;">
-        <label for="studioPhraseVi" style="font-size:0.75rem; color:var(--text-sub);">Tên cử chỉ (Tiếng Việt):</label>
-        <input type="text" id="studioPhraseVi" aria-label="Tên cử chỉ thủ ngữ Tiếng Việt" placeholder="Ví dụ: Xin chào, Cảm ơn..." style="width:100%; padding:0.5rem; background:rgba(0,0,0,0.4); border:1px solid var(--border-glass); border-radius:8px; color:#fff; font-size:0.8rem; margin-top:0.25rem;" />
+        <label for="studioPhraseVi" class="modal-field-label">Tên cử chỉ (Tiếng Việt):</label>
+        <input type="text" id="studioPhraseVi" class="doodle-text-input" aria-label="Tên cử chỉ thủ ngữ Tiếng Việt" placeholder="Ví dụ: Xin chào, Cảm ơn..." />
       </div>
 
       <input type="hidden" id="studioPhraseEn" value="" />
@@ -1713,15 +2157,15 @@
   </div>
 
   <!-- CUSTOM CHIP MODAL -->
-  <div class="modal-overlay" id="customChipModal">
+  <div class="modal-overlay" id="customChipModal" role="dialog" aria-modal="true" aria-labelledby="customChipModalTitle">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
-        <h3 style="font-size:1rem; font-weight:700; color:#fff;">Thêm Cụm Từ Phản Hồi Nhanh</h3>
-        <button class="btn-icon-chip" id="btnCloseCustomChip">
-          <span class="material-symbols-outlined">close</span>
+        <h3 id="customChipModalTitle" style="font-size:1rem; font-weight:700; color:#fff;">Thêm Cụm Từ Phản Hồi Nhanh</h3>
+        <button class="btn-icon-chip" id="btnCloseCustomChip" aria-label="Đóng hộp thoại thêm cụm từ phản hồi nhanh">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
         </button>
       </div>
-      <input type="text" id="customChipInput" aria-label="Nhập câu hoặc từ phản hồi nhanh" placeholder="Nhập câu hoặc từ..." style="width:100%; padding:0.6rem; background:rgba(0,0,0,0.4); border:1px solid var(--border-glass); border-radius:8px; color:#fff; font-size:0.82rem; margin-bottom:1rem;" />
+      <input type="text" id="customChipInput" class="doodle-text-input" aria-label="Nhập câu hoặc từ phản hồi nhanh" placeholder="Nhập câu hoặc từ..." style="margin-bottom:1rem;" />
       <div style="display:flex; justify-content:flex-end; gap:0.5rem;">
         <button class="phrase-chip-btn" id="btnCancelCustomChip">Hủy</button>
         <button class="btn-primary-action" id="btnSaveCustomChip">Thêm Vào Danh Sách</button>
@@ -1730,35 +2174,34 @@
   </div>
 
   <!-- ================= TACTILE MOBILE BOTTOM NAVIGATION (THUMB ZONE) ================= -->
-  <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Điều hướng nhanh điện thoại">
-    <button class="mobile-nav-btn active" data-mode="pov-speak">
+  <nav class="mobile-bottom-nav" id="mobileBottomNav" aria-label="Điều hướng nhanh di động">
+    <button class="mobile-nav-btn active" data-mode="pov-speak" aria-current="page">
       <div class="mobile-nav-icon-wrap">
-        <span class="material-symbols-outlined mobile-nav-icon">record_voice_over</span>
+        <span class="material-symbols-outlined mobile-nav-icon" aria-hidden="true">sign_language</span>
       </div>
-      <span class="mobile-nav-label">Dịch POV</span>
+      <span class="mobile-nav-label">Dịch</span>
     </button>
     <button class="mobile-nav-btn" data-mode="pov-avatar">
       <div class="mobile-nav-icon-wrap">
-        <span class="material-symbols-outlined mobile-nav-icon">smart_toy</span>
+        <span class="material-symbols-outlined mobile-nav-icon" aria-hidden="true">smart_toy</span>
       </div>
       <span class="mobile-nav-label">Robot VSL</span>
     </button>
-    <button class="mobile-nav-btn" data-mode="observer">
+    <button class="mobile-nav-btn" data-mode="learn">
       <div class="mobile-nav-icon-wrap">
-        <span class="material-symbols-outlined mobile-nav-icon">visibility</span>
+        <span class="material-symbols-outlined mobile-nav-icon" aria-hidden="true">school</span>
       </div>
-      <span class="mobile-nav-label">Đối Diện</span>
+      <span class="mobile-nav-label">Luyện Tập</span>
     </button>
-    <button class="mobile-nav-btn" data-mode="speech-tutor">
+    <button class="mobile-nav-btn" data-mode="blind">
       <div class="mobile-nav-icon-wrap">
-        <span class="material-symbols-outlined mobile-nav-icon">mic</span>
-        <span class="mobile-nav-badge-hot">🔥</span>
+        <span class="material-symbols-outlined mobile-nav-icon" aria-hidden="true">blind</span>
       </div>
-      <span class="mobile-nav-label">Luyện Âm</span>
+      <span class="mobile-nav-label">Khiếm Thị</span>
     </button>
-    <button class="mobile-nav-btn" id="btnMobileMenuMore">
+    <button class="mobile-nav-btn" id="btnMobileMenuMore" aria-expanded="false" aria-controls="appSidebar">
       <div class="mobile-nav-icon-wrap">
-        <span class="material-symbols-outlined mobile-nav-icon">grid_view</span>
+        <span class="material-symbols-outlined mobile-nav-icon" aria-hidden="true">menu</span>
       </div>
       <span class="mobile-nav-label">Thêm</span>
     </button>
@@ -1766,7 +2209,7 @@
 
   <!-- TOAST NOTIFICATION -->
   <div class="app-toast" id="appToast" role="status" aria-live="polite">
-    <span class="material-symbols-outlined" style="font-size:18px; color:var(--primary-cyan);">notifications_active</span>
+    <span class="material-symbols-outlined" style="font-size:18px; color:var(--primary-cyan);" aria-hidden="true">notifications_active</span>
     <span id="appToastText">Thông báo hệ thống</span>
   </div>
 

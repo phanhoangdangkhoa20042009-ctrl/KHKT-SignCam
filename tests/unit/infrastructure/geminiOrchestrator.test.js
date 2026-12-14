@@ -1,10 +1,20 @@
-import { describe, it, expect, beforeEach, vi } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import { GeminiConfig } from '@/infrastructure/gemini/geminiConfig.js';
 import { SemanticCache } from '@/infrastructure/gemini/semanticCache.js';
 import { SlidingRateLimiter } from '@/infrastructure/gemini/rateLimiter.js';
 import { GeminiOrchestrator } from '@/infrastructure/gemini/geminiOrchestrator.js';
 
 describe('Gemini Infrastructure & Multimodal Brain Core', () => {
+  beforeEach(() => {
+    vi.stubEnv('GEMINI_API_KEY', '');
+    vi.stubEnv('VITE_GEMINI_API_KEY', '');
+    vi.stubEnv('GOOGLE_API_KEY', '');
+  });
+
+  afterEach(() => {
+    vi.unstubAllEnvs();
+  });
+
   describe('GeminiConfig', () => {
     it('khởi tạo với các giá trị mặc định chuẩn xác', () => {
       const config = new GeminiConfig();

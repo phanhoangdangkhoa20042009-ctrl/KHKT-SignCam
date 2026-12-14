@@ -1,7 +1,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { HapticFeedback, HAPTIC_PATTERNS } from '@/blind/hapticFeedback.js';
 import { SpatialSonarRadar } from '@/blind/spatialSonarRadar.js';
-import { ObstacleAvoidanceSystem } from '@/modules/blind-assist/avoidance/ObstacleAvoidanceSystem.js';
+import { ObstacleAvoidanceSystem } from '@/blind/avoidance/ObstacleAvoidanceSystem.js';
 import { ToneScorer, VIETNAMESE_TONES } from '@/speechTutor/pitchScorer.js';
 import { spectralSubtraction, applyNoiseGate } from '@/audio/dsp.js';
 import { VslQuizEngine } from '@/learning/vslQuizEngine.js';

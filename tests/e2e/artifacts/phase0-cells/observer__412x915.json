@@ -1,0 +1,197 @@
+{
+  "pageSlug": "observer",
+  "pagePath": "/app/quan-sat-doi-dien",
+  "pageLabel": "observer",
+  "viewportId": "412x915",
+  "width": 412,
+  "height": 915,
+  "isMobile": true,
+  "overflow": {
+    "hasOverflow": false,
+    "scrollWidth": 412,
+    "innerWidth": 412,
+    "overflowPx": 0,
+    "bodyScrollWidth": 412,
+    "offenders": []
+  },
+  "overlap": {
+    "count": 0,
+    "items": [],
+    "overlayIntendedElements": []
+  },
+  "occluded": {
+    "count": 0,
+    "items": []
+  },
+  "smallTouch": {
+    "applicable": true,
+    "count": 9,
+    "items": [
+      {
+        "selector": "input#quickSpeakerVolSlider",
+        "width": 72,
+        "height": 6,
+        "text": "Độ lớn âm lượng loa"
+      },
+      {
+        "selector": "button#btnOpenSettings",
+        "width": 36,
+        "height": 36,
+        "text": "settings"
+      },
+      {
+        "selector": "button#btnSpeakCurrent",
+        "width": 36,
+        "height": 36,
+        "text": "volume_up"
+      },
+      {
+        "selector": "button#btnMobileMenuToggle",
+        "width": 38,
+        "height": 38,
+        "text": "menu"
+      },
+      {
+        "selector": "button#btnFlipCamera",
+        "width": 40,
+        "height": 40,
+        "text": "flip_camera_ios"
+      },
+      {
+        "selector": "button#btnToggleAudio",
+        "width": 40,
+        "height": 40,
+        "text": "volume_up"
+      },
+      {
+        "selector": "button#btnQuickAudioUnlock",
+        "width": 40,
+        "height": 40,
+        "text": "volume_up Kích hoạt Loa"
+      },
+      {
+        "selector": "button#btnToggleTranslating",
+        "width": 40,
+        "height": 40,
+        "text": "pause"
+      },
+      {
+        "selector": "button#btnToggleLeftHanded",
+        "width": 40,
+        "height": 40,
+        "text": "pan_tool"
+      }
+    ],
+    "blindPrimaryUnder56": [],
+    "tightSpacingCount": 6,
+    "tightSpacingSamples": [
+      {
+        "selectorA": "button.signcam-media-perm-btn-secondary:nth-of-type(2)",
+        "selectorB": "button#btnToggleAudio",
+        "gapPx": 6.7,
+        "axis": "vertical"
+      },
+      {
+        "selectorA": "button#btnToggleAudio",
+        "selectorB": "input#quickSpeakerVolSlider",
+        "gapPx": 6,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "#mobileBottomNav > button.mobile-nav-btn[data-mode=\"pov-speak\"]:nth-of-type(1)",
+        "selectorB": "#mobileBottomNav > button.mobile-nav-btn[data-mode=\"pov-avatar\"]:nth-of-type(2)",
+        "gapPx": 7.2,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "#mobileBottomNav > button.mobile-nav-btn[data-mode=\"pov-avatar\"]:nth-of-type(2)",
+        "selectorB": "#mobileBottomNav > button.mobile-nav-btn.active[data-mode=\"observer\"]:nth-of-type(3)",
+        "gapPx": 7.2,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "#mobileBottomNav > button.mobile-nav-btn.active[data-mode=\"observer\"]:nth-of-type(3)",
+        "selectorB": "#mobileBottomNav > button.mobile-nav-btn[data-mode=\"speech-tutor\"]:nth-of-type(4)",
+        "gapPx": 7.2,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "#mobileBottomNav > button.mobile-nav-btn[data-mode=\"speech-tutor\"]:nth-of-type(4)",
+        "selectorB": "button#btnMobileMenuMore",
+        "gapPx": 7.2,
+        "axis": "horizontal"
+      }
+    ]
+  },
+  "smallFont": {
+    "count": 10,
+    "items": [
+      {
+        "selector": "span.mobile-nav-label",
+        "fontSizePx": 10.24,
+        "text": "Dịch POV"
+      },
+      {
+        "selector": "#btnMobileMenuMore > span.mobile-nav-label",
+        "fontSizePx": 10.24,
+        "text": "Thêm"
+      },
+      {
+        "selector": "span.mobile-nav-badge-hot:nth-of-type(2)",
+        "fontSizePx": 10.4,
+        "text": "🔥"
+      },
+      {
+        "selector": "span#cameraSourceLabel",
+        "fontSizePx": 10.88,
+        "text": "Quan Sát Đối Diện"
+      },
+      {
+        "selector": "span#activeHandLabel",
+        "fontSizePx": 10.88,
+        "text": "Tay phải · Chủ đạo"
+      },
+      {
+        "selector": "span#sentenceUrgencyBadge",
+        "fontSizePx": 10.88,
+        "text": "TỰ NHIÊN"
+      },
+      {
+        "selector": "span#quickSpeakerVolBadge",
+        "fontSizePx": 11,
+        "text": "85%"
+      },
+      {
+        "selector": "span#fpsMeter",
+        "fontSizePx": 11.52,
+        "text": "8 FPS"
+      },
+      {
+        "selector": "span#transStatusTag",
+        "fontSizePx": 11.52,
+        "text": "ĐANG DỊCH TRỰC TIẾP"
+      },
+      {
+        "selector": "span:nth-of-type(1)",
+        "fontSizePx": 11.52,
+        "text": "Hội thoại tự nhiên (AI NLP)"
+      }
+    ],
+    "bodyFontSizePx": 16,
+    "bodyBelow14": false,
+    "subtitlesBelow18": [
+      {
+        "selector": "main#workspaceTranslate",
+        "fontSizePx": 16,
+        "text": "Quan Sát Đối Diện pan_tool Tay phải · Chủ đạo Khôn"
+      },
+      {
+        "selector": "div#sentenceFullText",
+        "fontSizePx": 13.6,
+        "text": "\"Xin chào bạn, rất vui được gặp bạn hôm nay!\""
+      }
+    ]
+  },
+  "consoleErrors": [],
+  "pageErrors": []
+}

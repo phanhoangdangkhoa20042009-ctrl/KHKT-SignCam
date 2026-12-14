@@ -1,0 +1,391 @@
+{
+  "pageSlug": "learn",
+  "pagePath": "/app/hoc-ky-hieu",
+  "pageLabel": "learn",
+  "viewportId": "390x844",
+  "width": 390,
+  "height": 844,
+  "isMobile": true,
+  "overflow": {
+    "hasOverflow": false,
+    "scrollWidth": 390,
+    "innerWidth": 390,
+    "overflowPx": 0,
+    "bodyScrollWidth": 390,
+    "offenders": []
+  },
+  "overlap": {
+    "count": 0,
+    "items": [],
+    "overlayIntendedElements": []
+  },
+  "occluded": {
+    "count": 0,
+    "items": []
+  },
+  "smallTouch": {
+    "applicable": true,
+    "count": 23,
+    "items": [
+      {
+        "selector": "a#linkDirectYoutube",
+        "width": 114.2,
+        "height": 32,
+        "text": "Mở YouTube open_in_new"
+      },
+      {
+        "selector": "a#linkExternalCourse",
+        "width": 97.8,
+        "height": 32,
+        "text": "Khóa học open_in_new"
+      },
+      {
+        "selector": "button#btnOpenSettings",
+        "width": 36,
+        "height": 36,
+        "text": "settings"
+      },
+      {
+        "selector": "#curriculumChipsList > button.curriculum-chip-btn.active:nth-of-type(1)",
+        "width": 121.5,
+        "height": 36,
+        "text": "Bài 1: Xin chào"
+      },
+      {
+        "selector": "#curriculumChipsList > button.curriculum-chip-btn:nth-of-type(2)",
+        "width": 116.7,
+        "height": 36,
+        "text": "Bài 2: Cảm ơn"
+      },
+      {
+        "selector": "#curriculumChipsList > button.curriculum-chip-btn:nth-of-type(3)",
+        "width": 120.9,
+        "height": 36,
+        "text": "Bài 3: Tạm biệt"
+      },
+      {
+        "selector": "button#btnTutorPrevStep",
+        "width": 36,
+        "height": 36,
+        "text": "skip_previous"
+      },
+      {
+        "selector": "button#btnTutorNextStep",
+        "width": 36,
+        "height": 36,
+        "text": "skip_next"
+      },
+      {
+        "selector": "button#btnMobileMenuToggle",
+        "width": 38,
+        "height": 38,
+        "text": "menu"
+      },
+      {
+        "selector": "button#btnEditLessonLink",
+        "width": 206.2,
+        "height": 38,
+        "text": "link Gắn Link Video / Khóa Học"
+      },
+      {
+        "selector": "#curriculumTopicTabs > button.phrase-chip-btn.tutor-topic-pill.active[role=\"tab\"]:nth-of-type(1)",
+        "width": 96.1,
+        "height": 38,
+        "text": "Tất cả (163)"
+      },
+      {
+        "selector": "#curriculumTopicTabs > button.phrase-chip-btn.tutor-topic-pill[role=\"tab\"]:nth-of-type(2)",
+        "width": 135.8,
+        "height": 38,
+        "text": "Cơ bản chuẩn (24)"
+      },
+      {
+        "selector": "#curriculumTopicTabs > button.phrase-chip-btn.tutor-topic-pill[role=\"tab\"]:nth-of-type(3)",
+        "width": 187,
+        "height": 38,
+        "text": "Ăn uống & Món ăn Việt (17)"
+      },
+      {
+        "selector": "button#btnTutorReplay",
+        "width": 95.9,
+        "height": 38,
+        "text": "replay Làm Lại"
+      },
+      {
+        "selector": "button#btnTutorCompletePractice",
+        "width": 195,
+        "height": 38,
+        "text": "✅ Đánh dấu đã làm được"
+      },
+      {
+        "selector": "button#btnQuizSkip",
+        "width": 119.1,
+        "height": 38,
+        "text": "Bỏ qua câu này"
+      },
+      {
+        "selector": "button#btnQuizRestart",
+        "width": 112.3,
+        "height": 38,
+        "text": "Làm lại từ đầu"
+      },
+      {
+        "selector": "button#btnTutorPlayPause",
+        "width": 125.4,
+        "height": 40,
+        "text": "pause Tạm Dừng"
+      },
+      {
+        "selector": "button#btnTutorSpeedSlow",
+        "width": 93,
+        "height": 40,
+        "text": "0.5x Chậm"
+      },
+      {
+        "selector": "button#btnTutorSpeedMid",
+        "width": 110.4,
+        "height": 40,
+        "text": "0.75x Dễ nhìn"
+      },
+      {
+        "selector": "button#btnTutorSpeedNormal",
+        "width": 97,
+        "height": 40,
+        "text": "1.0x Chuẩn"
+      },
+      {
+        "selector": "input#curriculumSearchInput",
+        "width": 339.6,
+        "height": 42,
+        "text": "Tìm bài học ký hiệu VSL"
+      },
+      {
+        "selector": "button#btnTutorMirrorToggle",
+        "width": 311.6,
+        "height": 42,
+        "text": "🪞 Lật gương: TẮT"
+      }
+    ],
+    "blindPrimaryUnder56": [],
+    "tightSpacingCount": 16,
+    "tightSpacingSamples": [
+      {
+        "selectorA": "#curriculumTopicTabs > button.phrase-chip-btn.tutor-topic-pill.active[role=\"tab\"]:nth-of-type(1)",
+        "selectorB": "#curriculumTopicTabs > button.phrase-chip-btn.tutor-topic-pill[role=\"tab\"]:nth-of-type(2)",
+        "gapPx": 6.4,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "#curriculumTopicTabs > button.phrase-chip-btn.tutor-topic-pill[role=\"tab\"]:nth-of-type(2)",
+        "selectorB": "#curriculumTopicTabs > button.phrase-chip-btn.tutor-topic-pill[role=\"tab\"]:nth-of-type(3)",
+        "gapPx": 6.4,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "#curriculumChipsList > button.curriculum-chip-btn.active:nth-of-type(1)",
+        "selectorB": "#curriculumChipsList > button.curriculum-chip-btn:nth-of-type(2)",
+        "gapPx": 7.2,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "#curriculumChipsList > button.curriculum-chip-btn:nth-of-type(2)",
+        "selectorB": "#curriculumChipsList > button.curriculum-chip-btn:nth-of-type(3)",
+        "gapPx": 7.2,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "button#btnTutorPrevStep",
+        "selectorB": "button#btnTutorPlayPause",
+        "gapPx": 6.4,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "button#btnTutorPlayPause",
+        "selectorB": "button#btnTutorNextStep",
+        "gapPx": 6.4,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "button#btnTutorSpeedSlow",
+        "selectorB": "button#btnTutorSpeedMid",
+        "gapPx": 5.6,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "button#btnTutorSpeedMid",
+        "selectorB": "button#btnTutorSpeedNormal",
+        "gapPx": 5.6,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "#tutorMicroStepsList > button.tutor-micro-step-btn.active[role=\"listitem\"]:nth-of-type(1)",
+        "selectorB": "#tutorMicroStepsList > button.tutor-micro-step-btn[role=\"listitem\"]:nth-of-type(2)",
+        "gapPx": 7.2,
+        "axis": "vertical"
+      },
+      {
+        "selectorA": "#tutorMicroStepsList > button.tutor-micro-step-btn[role=\"listitem\"]:nth-of-type(2)",
+        "selectorB": "#tutorMicroStepsList > button.tutor-micro-step-btn[role=\"listitem\"]:nth-of-type(3)",
+        "gapPx": 7.2,
+        "axis": "vertical"
+      },
+      {
+        "selectorA": "a#linkDirectYoutube",
+        "selectorB": "a#linkExternalCourse",
+        "gapPx": 7.2,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "button#btnQuizSkip",
+        "selectorB": "button#btnQuizRestart",
+        "gapPx": 7.2,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "#mobileBottomNav > button.mobile-nav-btn[data-mode=\"pov-speak\"]:nth-of-type(1)",
+        "selectorB": "#mobileBottomNav > button.mobile-nav-btn[data-mode=\"pov-avatar\"]:nth-of-type(2)",
+        "gapPx": 2.8,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "#mobileBottomNav > button.mobile-nav-btn[data-mode=\"pov-avatar\"]:nth-of-type(2)",
+        "selectorB": "#mobileBottomNav > button.mobile-nav-btn[data-mode=\"observer\"]:nth-of-type(3)",
+        "gapPx": 2.8,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "#mobileBottomNav > button.mobile-nav-btn[data-mode=\"observer\"]:nth-of-type(3)",
+        "selectorB": "#mobileBottomNav > button.mobile-nav-btn[data-mode=\"speech-tutor\"]:nth-of-type(4)",
+        "gapPx": 2.8,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "#mobileBottomNav > button.mobile-nav-btn[data-mode=\"speech-tutor\"]:nth-of-type(4)",
+        "selectorB": "button#btnMobileMenuMore",
+        "gapPx": 2.8,
+        "axis": "horizontal"
+      }
+    ]
+  },
+  "smallFont": {
+    "count": 20,
+    "items": [
+      {
+        "selector": "span.mobile-nav-label",
+        "fontSizePx": 10.24,
+        "text": "Dịch POV"
+      },
+      {
+        "selector": "#btnMobileMenuMore > span.mobile-nav-label",
+        "fontSizePx": 10.24,
+        "text": "Thêm"
+      },
+      {
+        "selector": "span.mobile-nav-badge-hot:nth-of-type(2)",
+        "fontSizePx": 10.4,
+        "text": "🔥"
+      },
+      {
+        "selector": "span#tutorPoseBadge",
+        "fontSizePx": 10.88,
+        "text": "Xin chào · Cơ bản"
+      },
+      {
+        "selector": "span#tutorWebcamStatus",
+        "fontSizePx": 10.88,
+        "text": "Đang Chấm Điểm"
+      },
+      {
+        "selector": "span.tutor-step-badge:nth-of-type(1)",
+        "fontSizePx": 11.2,
+        "text": "Bước 1"
+      },
+      {
+        "selector": "span#fpsMeter",
+        "fontSizePx": 11.52,
+        "text": "7 FPS"
+      },
+      {
+        "selector": "span#tutorLevelBadge",
+        "fontSizePx": 11.52,
+        "text": "Lv.1 Người Mới Khám Phá · 0 XP"
+      },
+      {
+        "selector": "span#tutorStreakBadge",
+        "fontSizePx": 11.52,
+        "text": "🔥 0 ngày"
+      },
+      {
+        "selector": "span#tutorDailyGoalBadge",
+        "fontSizePx": 11.52,
+        "text": "🎯 Hôm nay: 0/3 bài"
+      },
+      {
+        "selector": "div.micro-step-desc:nth-of-type(2)",
+        "fontSizePx": 11.52,
+        "text": "Xem Robot Avatar thực hiện chậm 0.5x để ghi n"
+      },
+      {
+        "selector": "div.score-tray-label:nth-of-type(1)",
+        "fontSizePx": 11.52,
+        "text": "Điểm Khớp Cử Chỉ Của Bạn"
+      },
+      {
+        "selector": "a#linkDirectYoutube",
+        "fontSizePx": 11.68,
+        "text": "Mở YouTube"
+      },
+      {
+        "selector": "a#linkExternalCourse",
+        "fontSizePx": 11.68,
+        "text": "Khóa học"
+      },
+      {
+        "selector": "div.studio-card-sub:nth-of-type(2)",
+        "fontSizePx": 11.84,
+        "text": "Thực hiện ký hiệu trước webcam để AI chấm điể"
+      },
+      {
+        "selector": "span.doodle-mini-pill:nth-of-type(1)",
+        "fontSizePx": 11.84,
+        "text": "Điểm:"
+      },
+      {
+        "selector": "strong#quizScoreVal",
+        "fontSizePx": 11.84,
+        "text": "0"
+      },
+      {
+        "selector": "span.doodle-mini-pill:nth-of-type(2)",
+        "fontSizePx": 11.84,
+        "text": "Chuỗi:"
+      },
+      {
+        "selector": "strong#quizStreakVal",
+        "fontSizePx": 11.84,
+        "text": "0 🔥"
+      },
+      {
+        "selector": "span#quizProgressRatio",
+        "fontSizePx": 11.84,
+        "text": "Câu 1/5"
+      }
+    ],
+    "bodyFontSizePx": 16,
+    "bodyBelow14": false,
+    "subtitlesBelow18": [
+      {
+        "selector": "div#lessonVideoMetaCaption",
+        "fontSizePx": 12.16,
+        "text": "🎬 [5 KÝ HIỆU MỖI TUẦN] Giới thiệu bản thân bằng N"
+      },
+      {
+        "selector": "div#lessonDescriptionText",
+        "fontSizePx": 12.48,
+        "text": "Cử chỉ vẫy tay chào hỏi lịch sự trong giao tiếp hà"
+      }
+    ]
+  },
+  "consoleErrors": [],
+  "pageErrors": []
+}

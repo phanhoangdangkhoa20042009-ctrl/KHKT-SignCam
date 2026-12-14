@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { computeDtwDistance, DtwGestureClassifier } from '@/recognition/dtwClassifier.js';
+import { computeDtwDistance, DtwGestureClassifier, extractDirectionVector, FEATURE_LAYOUTS } from '@/recognition/dtwClassifier.js';
 import { DecisionGate } from '@/recognition/decisionGate.js';
 
 describe('dtwClassifier & decisionGate', () => {
@@ -186,6 +186,79 @@ describe('dtwClassifier & decisionGate', () => {
     expect(predChest.label).toBe('toi_nguc');
     expect(predChest.confidence).toBeGreaterThan(0.70);
     expect(predChest.margin).toBeGreaterThan(0.20);
+  });
+
+  it('extractDirectionVector ho tro featureLayout observer ([5,6]/[15,16] wristRel) vs pov ([1,2]/[11,12] wrist)', () => {
+    const prev = new Float32Array(162);
+    const curr = new Float32Array(162);
+
+    // Observer right arm: shoulder [11,12] dung yen, wristRel [15,16] di chuyen (+0.3, +0.4)
+    prev[10] = 1.0; curr[10] = 1.0;
+    prev[11] = 0.4; curr[11] = 0.4;
+    prev[12] = 0.3; curr[12] = 0.3;
+    prev[15] = 0.1; curr[15] = 0.4;
+    prev[16] = 0.2; curr[16] = 0.6;
+
+    const povDir = extractDirectionVector(curr, prev, FEATURE_LAYOUTS.POV);
+    expect(povDir.mag).toBeCloseTo(0, 5); // POV doc [11,12] nen bang 0
+
+    const obsDir = extractDirectionVector(curr, prev, FEATURE_LAYOUTS.OBSERVER);
+    expect(obsDir.dx).toBeCloseTo(0.3, 5);
+    expect(obsDir.dy).toBeCloseTo(0.4, 5);
+    expect(obsDir.mag).toBeCloseTo(0.5, 5);
+
+    // Observer left arm (rightPresence = 0): shoulder [1,2] dung yen, wristRel [5,6] di chuyen (-0.2, +0.0)
+    const prevL = new Float32Array(162);
+    const currL = new Float32Array(162);
+    prevL[0] = 1.0; currL[0] = 1.0;
+    prevL[1] = 0.6; currL[1] = 0.6;
+    prevL[5] = 0.3; currL[5] = 0.1;
+    const obsLeftDir = extractDirectionVector(currL, prevL, { featureLayout: 'observer' });
+    expect(obsLeftDir.dx).toBeCloseTo(-0.2, 5);
+    expect(obsLeftDir.dy).toBeCloseTo(0, 5);
+    expect(obsLeftDir.mag).toBeCloseTo(0.2, 5);
+  });
+
+  it('DtwGestureClassifier voi featureLayout=observer phat dung nguoc chieu wristRel [15,16] du vai [11,12] dung yen', () => {
+    const makeObserverSeq = (xStart, xEnd) => {
+      return Array.from({ length: 8 }, (_, t) => {
+        const frame = new Float32Array(162);
+        const alpha = t / 7;
+        frame[10] = 1.0; // Right arm presence
+        frame[11] = 0.42; // Stationary shoulder X
+        frame[12] = 0.30; // Stationary shoulder Y
+        frame[15] = xStart + (xEnd - xStart) * alpha; // Moving wristRel X
+        frame[16] = -0.15; // wristRel Y
+        frame[157] = 1.0; // Right hand presence
+        return frame;
+      });
+    };
+
+    const rightSweep = makeObserverSeq(-0.35, 0.35);
+    const leftSweep = makeObserverSeq(0.35, -0.35);
+
+    // Khoang cach observer voi directionWeight > 0 phai lon hon dang ke khi nguoc chieu so voi directionWeight = 0
+    const distObsNoDir = computeDtwDistance(rightSweep, leftSweep, 6, {
+      featureLayout: 'observer',
+      directionWeight: 0
+    });
+    const distObsWithDir = computeDtwDistance(rightSweep, leftSweep, 6, {
+      featureLayout: 'observer',
+      directionWeight: 0.65
+    });
+    expect(distObsWithDir).toBeGreaterThan(distObsNoDir + 0.1);
+
+    // Classifier o che do observer phan loai chinh xac 2 cu chi nguoc huong
+    const clf = new DtwGestureClassifier({ k: 1, featureLayout: 'observer', useClustering: false });
+    clf.loadDataset([
+      { id: 'obs_r', label: 'vuot_phai_obs', title: 'Vuốt phải Observer', sequence: rightSweep },
+      { id: 'obs_l', label: 'vuot_trai_obs', title: 'Vuốt trái Observer', sequence: leftSweep }
+    ]);
+
+    const predR = clf.predict(makeObserverSeq(-0.33, 0.34));
+    const predL = clf.predict(makeObserverSeq(0.34, -0.33));
+    expect(predR.label).toBe('vuot_phai_obs');
+    expect(predL.label).toBe('vuot_trai_obs');
   });
 });
 

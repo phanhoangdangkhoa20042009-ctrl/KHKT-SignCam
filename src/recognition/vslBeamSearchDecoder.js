@@ -253,7 +253,53 @@ export const VSL_BIGRAM_PRIORS = {
   'tu_giac->ky_nang': 0.72,
   'mu_chu->khuyen_khich': 0.70,
   'ai_cho->khong_cho': 0.75,
-  'suyt->nguy_hiem': 0.75
+  'suyt->nguy_hiem': 0.75,
+
+  // 8. Mở rộng ngữ liệu hội thoại liên tục VSL v4 (3-5 từ đời sống, y tế, ăn uống, học tập)
+  'toi->ten_toi': 0.65,
+  'chao_ban->ten_toi': 0.68,
+  'chao_ban->toi': 0.62,
+  'chao->toi': 0.60,
+  'toi->ban': 0.50,
+  'toi->o_dau': 0.55,
+  'toi->benh_vien': 0.65,
+  'toi->bac_si': 0.65,
+  'toi->thuoc': 0.62,
+  'toi->giup': 0.68,
+  'toi->cam_on': 0.60,
+  'toi->xin_loi': 0.60,
+  'toi->no_roi': 0.68,
+  'toi->chao_ban': 0.52,
+  'com->ngon': 0.80,
+  'banh_mi->ngon': 0.76,
+  'ngon->cam_on': 0.74,
+  'nuoc_loc->cam_on': 0.76,
+  'o_dau->cam_on': 0.72,
+  'bao_nhieu->tien': 0.82,
+  'bao_nhieu->cam_on': 0.62,
+  'tien->cam_on': 0.65,
+  'yeu->gia_dinh_bac': 0.72,
+  'yeu->gia_dinh_nam': 0.72,
+  'me->khoe': 0.74,
+  'bo->khoe': 0.74,
+  'me->an': 0.66,
+  'me->uong': 0.66,
+  'me->thuoc': 0.68,
+  'thuoc->uong': 0.78,
+  'uong->roi': 0.76,
+  'an->roi': 0.72,
+  'bac_si->giup': 0.74,
+  'bac_si->thuoc': 0.76,
+  'dau->can_gap': 0.74,
+  'dau->bac_si': 0.76,
+  'dau->benh_vien': 0.72,
+  'hieu_roi->cam_on': 0.80,
+  'viet_ra->cam_on': 0.74,
+  'cho_mot_chut->cam_on': 0.72,
+  'hoc_tap->vui': 0.72,
+  'ban->an': 0.62,
+  'ban->uong': 0.62,
+  'ban->ten_toi': 0.55
 };
 
 // Bảng ma trận xác suất chuyển tiếp Trigram VSL thực tế P(w_t | w_{t-2}, w_{t-1})
@@ -361,7 +407,40 @@ export const VSL_TRIGRAM_PRIORS = {
   "dong_bang_song_cuu_long->nhieu->con_ca_sau": 0.9003,
   "dong_bang_song_hong->dong_bang_duyen_hai_mien_trung->phat_trien": 0.9003,
   "ca_voi->ca_kiem->duoi_ca": 0.9003,
-  "ca_kiem->duoi_ca->bien": 0.9003
+  "ca_kiem->duoi_ca->bien": 0.9003,
+  // Mở rộng Trigram hội thoại liên tục VSL v4 (3-5 từ thực tế)
+  "toi->an->com": 0.84,
+  "an->com->ngon": 0.86,
+  "com->ngon->cam_on": 0.82,
+  "toi->uong->nuoc_loc": 0.86,
+  "uong->nuoc_loc->cam_on": 0.84,
+  "toi->an->banh_mi": 0.78,
+  "an->banh_mi->ngon": 0.80,
+  "xin_loi->cho_hoi->ve_sinh": 0.85,
+  "cho_hoi->ve_sinh->o_dau": 0.91,
+  "ve_sinh->o_dau->cam_on": 0.82,
+  "nha_ve_sinh->o_dau->cam_on": 0.82,
+  "xin_loi->cho_hoi->benh_vien": 0.82,
+  "benh_vien->o_dau->cam_on": 0.80,
+  "xin_loi->cho_hoi->xe_bus": 0.82,
+  "xe_bus->o_dau->cam_on": 0.80,
+  "cho_hoi->bao_nhieu->tien": 0.88,
+  "bao_nhieu->tien->cam_on": 0.78,
+  "toi->yeu->me": 0.86,
+  "toi->yeu->bo": 0.86,
+  "toi->yeu->ban": 0.80,
+  "toi->dau_dau->thuoc": 0.84,
+  "toi->sot->thuoc": 0.84,
+  "toi->dau_bung->bac_si": 0.84,
+  "toi->met->ngu": 0.80,
+  "chao_ban->toi->khoe": 0.78,
+  "chao->ban->khoe": 0.82,
+  "chua_hieu->noi_lai->cam_on": 0.84,
+  "chua_hieu->viet_ra->cam_on": 0.82,
+  "toi->hieu_roi->cam_on": 0.84,
+  "toi->dong_y->cam_on": 0.82,
+  "me->thuoc->uong": 0.82,
+  "thuoc->uong->roi": 0.86
 };
 
 
@@ -506,17 +585,19 @@ export class VslBeamSearchDecoder {
 
       for (let c = 0; c < candidates.length; c++) {
         const cand = candidates[c];
-        const token = cand.token;
+        if (!cand) continue;
+        const rawTok = typeof cand === 'string' ? cand : (cand.token || cand.label);
+        if (!rawTok || rawTok === 'none' || rawTok === 'unknown') continue;
+        const token = String(rawTok).toLowerCase().trim();
         if (!token) continue;
 
         // 1. Observation Likelihood:
-        // Nếu có confidence (0..1) -> log(confidence)
-        // Nếu có distance -> -distance (khoảng cách DTW càng nhỏ điểm càng cao)
+        // Hỗ trợ cả confidence (0..1), prob (SignNet top3), và distance (DTW)
         let logObs = 0;
-        let conf = cand.confidence;
-        if (conf !== undefined && conf > 0) {
+        let conf = cand.confidence !== undefined ? cand.confidence : cand.prob;
+        if (typeof conf === 'number' && Number.isFinite(conf) && conf > 0) {
           logObs = Math.log(Math.max(0.001, Math.min(1.0, conf)));
-        } else if (cand.distance !== undefined) {
+        } else if (typeof cand.distance === 'number' && Number.isFinite(cand.distance)) {
           // Chuẩn hóa khoảng cách DTW qua phân phối Boltzmann với nhiệt độ tau = 1.8
           logObs = - (cand.distance / 1.8);
           conf = Math.exp(logObs);
@@ -569,9 +650,10 @@ export class VslBeamSearchDecoder {
     // Sắp xếp các ứng viên giảm dần theo điểm tích lũy
     candidatePool.sort((a, b) => b.score - a.score);
 
-    // Cắt tỉa Beam Search (Pruning)
+    // Cắt tỉa Beam Search (Pruning) + khử nhánh trùng chuỗi token để giữ đa dạng chùm tia
     const bestScore = candidatePool[0].score;
     const prunedBeam = [];
+    const seenPaths = new Set();
 
     for (let i = 0; i < candidatePool.length && prunedBeam.length < this.beamWidth; i++) {
       const candidate = candidatePool[i];
@@ -582,6 +664,9 @@ export class VslBeamSearchDecoder {
           candidate.tokens = candidate.tokens.slice(-this.maxHistoryLength);
           candidate.confidences = candidate.confidences.slice(-this.maxHistoryLength);
         }
+        const pathKey = candidate.tokens.join('|');
+        if (seenPaths.has(pathKey)) continue;
+        seenPaths.add(pathKey);
         prunedBeam.push(candidate);
       }
     }

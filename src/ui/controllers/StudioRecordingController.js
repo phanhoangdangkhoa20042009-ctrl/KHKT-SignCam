@@ -3,8 +3,8 @@
  * Hỗ trợ thu thập dữ liệu MediaPipe, resample chuẩn 35 timesteps x 162 dims và tăng cường Data Augmentation
  */
 
-import { UserModes } from '../../core/config/modes.js';
-import { resampleSequence } from '../../domains/sign-recognition/resampler.js';
+import { UserModes } from '../../config/modes.js';
+import { resampleSequence } from '../../recognition/resampler.js';
 
 export class StudioRecordingController {
   constructor(app) {

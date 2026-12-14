@@ -142,13 +142,12 @@ xclk_freq_hz = 10000000             // 10MHz: Quét dòng siêu ổn định, tr
 // Dual-Core FreeRTOS: Core 0 ghim WebSocket Server port 81 (PULL Model 'f'), Core 1 chạy Camera DMA + Loa + Mic + ST7735 Tiếng Việt.
 ```
 
-### Cơ Chế Coexistence Màn Hình ST7735 & Camera OV2640 Triệt Để (2026-11-19):
-1. **Khóa 100% sơ đồ dây phần cứng không đổi**: Màn hình ST7735 (SCLK=12, MOSI=11, CS=10, DC=9, RST=14), Camera OV2640 (D0..D7: 11,9,8,10,12,18,17,16, XCLK=15, PCLK=13, VSYNC=6, HREF=7), Loa MAX98357A (DIN=1, BCLK=2, LRC=39), Mic INMP441 (SCK=40, WS=41, SD=42).
-2. **Software SPI 5 tham số**: `Adafruit_ST7735 g_tft(TFT_CS, TFT_DC, TFT_MOSI, TFT_SCLK, TFT_RST);` — không gọi `SPI.begin()` để triệt tiêu 100% tranh chấp IO MUX giữa ngoại vi phần cứng FSPI và LCD_CAM.
-3. **Cô lập chân CS (GPIO 10) về INPUT_PULLUP**: Sau khi ST7735 vẽ GUI lúc boot, CS được đặt về `pinMode(TFT_CS, INPUT_PULLUP)`. Nhờ đó ESP32 không đấu dòng với chân D3 của Camera OV2640, triệt tiêu 100% sọc vỡ hình và méo màu.
-4. **Cắt giảm đỉnh sụt áp RF & CPU**: `setCpuFrequencyMhz(160);` tiết kiệm 35mA, `WiFi.setTxPower(WIFI_POWER_2dBm);` cắt giảm đỉnh dòng phát từ 350mA xuống <90mA, giữ điện áp ray 3.3V ổn định trên 3.2V, bộ nhân áp ST7735 không bao giờ bị sập (triệt tiêu 100% trắng màn hình).
-5. **Ảnh kiểm chứng camera thực tế**: [camera_solution2_test.jpg](file:///C:/Users/ADMIN/.gemini/antigravity/brain/2c34e347-febd-4acb-b11e-e834b7a66d80/camera_solution2_test.jpg) và [camera_after_display.jpg](file:///C:/Users/ADMIN/.gemini/antigravity/brain/2c34e347-febd-4acb-b11e-e834b7a66d80/camera_after_display.jpg) (13.3 KB, ảnh chụp phòng cực nét, màu sắc chân thực).
-6. **Web App Camera**: Chế độ Dịch thủ ngữ / Quan sát đối diện luôn dùng Webcam Full HD 1080p @ 60 FPS (`WEBCAM_USER`), đạt độ chính xác >95%, triệt tiêu hoàn toàn lag.
+### Cơ Chế Coexistence Màn Hình ST7735 & Camera OV2640 Triệt Để (Cập Nhật 2026-12-14):
+1. **Khóa 100% sơ đồ dây độc lập (xem `docs/HARDWARE_SIGNCAM.md`)**: Màn hình ST7735 (`SCLK=21`, `MOSI=47`, `CS=GND/-1`, `DC=38`, `RST=14`), Camera OV2640 (`D0..D7: 11,9,8,10,12,18,17,16`, `XCLK=15`, `PCLK=13`, `VSYNC=6`, `HREF=7`, `SIOD=4`, `SIOC=5`), Loa MAX98357A (`DIN=1`, `BCLK=2`, `LRC=39`), Mic INMP441 (`SCK=40`, `WS=41`, `SD=42`).
+2. **Software SPI 5 tham số mặc định (`TFT_USE_HW_HSPI=0`) + tùy chọn `SPIClass(HSPI)` trên đúng chân `21/47` (`TFT_USE_HW_HSPI=1`)**: Không trùng bất kỳ chân DVP/PSRAM nào.
+3. **Đa lõi an toàn (`FW_VERSION="2026-12-14-VSL-V4-TFTBOT"`)**: Core 0 chạy độc quyền `g_ws_server.loop()` (`wifi_ws_task`, stack 8192) nhận `WStype_BIN` copy vào PSRAM double-buffer (`2 × 25,088 B`); CHỈ Core 1 vẽ `g_tft.*` (vùng robot `Y=0..97`, phụ đề tiếng Việt có dấu `Y=99..127` khi `botmode=on`; giữ Size 3 khi `botmode=off`) và gửi ack `bot:ack:<frameId>` qua hàng đợi mutex về Core 0. *(Chưa nạp/đo trên thiết bị thật do không có COM8 trong phiên 2026-12-14; backup tại `firmware/backups/main_pre_tftbot_20261214.cpp`.)*
+4. **Cắt giảm đỉnh sụt áp RF & CPU**: `setCpuFrequencyMhz(160);`, `WiFi.setTxPower(WIFI_POWER_2dBm);` giữ ray 3.3V ổn định.
+5. **Ảnh kiểm chứng camera thực tế (baseline trước đó)**: [camera_solution2_test.jpg](file:///C:/Users/ADMIN/.gemini/antigravity/brain/2c34e347-febd-4acb-b11e-e834b7a66d80/camera_solution2_test.jpg) và [camera_after_display.jpg](file:///C:/Users/ADMIN/.gemini/antigravity/brain/2c34e347-febd-4acb-b11e-e834b7a66d80/camera_after_display.jpg) (13.3 KB).
 
 ### Brownout Fix (2 lớp bảo vệ):
 ```cpp
@@ -160,9 +159,9 @@ WRITE_PERI_REG(RTC_CNTL_BROWN_OUT_REG, 0);
 ```
 
 ### File Firmware Chính Thức:
-- **main.cpp:** [`firmware/src/main.cpp`](file:///c:/Users/ADMIN/Downloads/KHKT-SignCam/firmware/src/main.cpp) (924 dòng)
+- **main.cpp:** [`firmware/src/main.cpp`](file:///c:/Users/ADMIN/Downloads/KHKT-SignCam/firmware/src/main.cpp) (`FW_VERSION="2026-12-14-VSL-V4-TFTBOT"`, backup tại `firmware/backups/main_pre_tftbot_20261214.cpp`)
 - **platformio.ini:** Có `-DBOARD_HAS_PSRAM`, `-DCONFIG_ESP_SYSTEM_BROWNOUT_INTR=0`, board `lolin_s3`
-- **Nạp firmware:** PlatformIO env `esp32s3_cam`, COM8, 921600 baud
+- **Nạp firmware:** PlatformIO env `esp32s3_cam`, COM8, 921600 baud (Build PASS 2026-12-14: RAM 20.8%, Flash 16.9%; chưa nạp lên mạch thật)
 
 ---
 
@@ -172,3 +171,38 @@ WRITE_PERI_REG(RTC_CNTL_BROWN_OUT_REG, 0);
 3. Không để Camera và Màn hình cùng chiếm dụng đồng thời 4 chân GPIO 12, 11, 10, 9. Mọi thay đổi phần cứng phải tra cứu [docs/HARDWARE_SIGNCAM.md](file:///c:/Users/ADMIN/Downloads/KHKT-SignCam/docs/HARDWARE_SIGNCAM.md).
 4. Không comment/xóa `g_camera_ready = initCameraHardware()` để fix màn hình — phải dùng Software SPI + CS HIGH thay thế.
 5. Không đảo thứ tự khởi tạo: TFT → Loa → Mic → Camera (đảo = màn hình trắng hoặc camera fail).
+
+---
+
+## 🧠 L6: VẤN ĐỀ HIỆN TẠI & BACKLOG (Cập nhật 2026-12-14)
+
+> **Baseline kiểm chứng tổng hợp (2026-12-14 — Mobile UX + VSL v4):** `Vitest: 1104/1104 PASS (131 files)` · `TypeScript typecheck: 0 errors` · `Python pytest: 186 passed, 3 skipped` · `npm run build: PASS` · `Playwright E2E: 89/89 PASS` · `PlatformIO: SUCCESS (RAM 20.8%, Flash 16.9%)` · `Android Gradle: lint 0 errors, APK 111.19 MB`.
+
+### 🟢 VẤN ĐỀ ĐÃ HOÀN THÀNH & NÂNG CẤP CỐT LÕI (VERIFIED PASS)
+| ID | Vấn đề / Hạng mục | Kết quả & Số liệu đã kiểm chứng | File/Module chính | Trạng thái |
+|---|---|---|---|---|
+| MOB | **Mobile-First UX/UI & WCAG 2.2 (9 trang × 7 viewport)** | 0 tràn ngang, 0 chồng lấn, 0 bị che, 0 nút `<44px`, 0 `blind<56px`, 0 chữ `<12px`, desktop diff `0.00–0.35%`; `!important` `1628→1208` (`index.html` `39→0`); focus trap + 151 icons `aria-hidden`; **89/89 Playwright PASS** | `index.html`, `app.html`, `spa.html`, `src/ui/themes/`, `src/ui/a11y/focusTrap.js` | ✅ **HOÀN THÀNH** |
+| V4 | **VSL v4 Phases 0–6 (2-Chiều Câu + POV/Obs + 168 YT + Latency + TFT Bot + Android APK)** | Chiều B unintended `letter_*`: `75.42%→0.00%`, phủ `377/379`; Chiều A N=69 Obs `0%→49.28%`, POV45 `0%→47.83%`, Beam WER `73.7%→0.0%`; 168 YT nguồn thật (`vsl_youtube_sources.json`), `vsl_clean_templates.json`, SignNet v4 INT8 (POV45 `0%→41.03%` test); E8 `0/12→12/12`; Firmware `2026-12-14-VSL-V4-TFTBOT` + `TftAvatarStreamer` + `app-debug.apk` `111.19 MB` (0 lint errors). *(Chưa đo trực tiếp trên ESP32/Android thật)* | `reports/vsl-v4/FINAL.md`, `src/conversation/`, `src/recognition/`, `src/hardware/tftAvatarStreamer.js`, `firmware/src/main.cpp`, `android/` | ✅ **CODE & BUILD PASS (Chờ test thiết bị thật)** |
+| W1 | Quy trình PRE-TASK PROTOCOL | Đã tích hợp Bước 0–3 bắt buộc vào `GEMINI.md` | `GEMINI.md`, `.agents/PROJECT_MEMORY.md` | ✅ **HOÀN THÀNH** |
+| UX1 | UX/UI lag khi chuyển ứng dụng/tab | Trung tâm hóa vòng đời 8 mode qua `TabLifecycleManager` | `src/main.js`, `src/core/lifecycle/TabLifecycleManager.js` | ✅ **HOÀN THÀNH** |
+| UX2 | Ô hướng dẫn ESP32-S3 camera dialog | Thêm nút dismiss lưu `localStorage` | `src/main.js` (`_showMixedContentNotice`) | ✅ **HOÀN THÀNH** |
+| P1 | **Phase 1 — Zero-Leak Gemini Live Proxy** | Ephemeral token proxy (Cloudflare Worker + ESP32 bridge), BYOK session-only (chặn `AQ.`), `spa.html` ↔ `app.html` đồng bộ 100%; **0 leaked keys** (656 files + `dist/`); **24/24 pytest**, **105/105 Vitest** PASS | `proxy/cloudflare-worker/`, `scripts/esp32_bridge/`, `src/blind/gemini-live/`, `app.html`, `spa.html` | ✅ **HOÀN THÀNH** |
+| P2 | **Phase 2 — Dual 3D VSL Pipeline + 379-Sign Motion Library + Gate 1–3** | 33/33 local videos trích xuất (`41,218` frames, `0` NaN); `vsl_robot_motion_library.json` (379 signs, 3,032 keyframes, 14,712 unit quaternions, 0 ROM violations); `lesson_templates.json` (379 templates `(20,11)`); ONNX FP32/INT8 100% argmax parity (`max_abs_diff=1.91e-6`, `cos=0.999877`). Gate 1 (36 multi-signer classes, signer/video disjoint): Test Top-1 `38.46%` / Top-5 `58.97%` / Val Top-1 `66.67%`. Gate 2 báo trung thực few-shot overfitting (`overfitting_detected: true`, 0 leakage). Gate 3: 395/395 local + 50/50 QIPEDC PASS. **134/134 pytest** (+3 skipped) & **203/203 Vitest** PASS | `src/khkt_signcam/`, `public/models/{vsl_robot_motion_library.json,lesson_templates.json,signnet_vsl_*.onnx,signnet_vsl_manifest.json}`, `models/model_registry.json` | ✅ **HOÀN THÀNH** |
+| R1 / P3 | **Phase 3 — Robot Avatar 3D Quaternion SLERP + 153-Pose Gate 4 + 100% Coverage** | Đã sửa triệt để lỗi đóng băng hero avatar trên `/app/robot-avatar`, xoay đúng lòng bàn tay hướng `+Z`, 0 cắt khớp cổ tay, ghép câu đa token mượt. **Gate 4:** `poses=153 samples=612 nan=0 elbowZ=0 wristX=0 wristZ=0 palmN=0 elbowFlex=0 clips=0`, 20 core signs `nearIdentical=0`. **96/96 Vitest** PASS + kiểm chứng trực quan DevTools PASS cả 5 ký hiệu chuẩn & chuỗi câu (0 console/page/network errors) | `src/avatar/{motion,poses,rig,scene}/`, `src/avatar/threeAvatarRenderer.js`, `src/ui/controllers/AvatarHeroController.js` | ✅ **HOÀN THÀNH & ĐÃ NÂNG CẤP** |
+| V1 | **Đồng bộ video bài giảng VSL (`lesson_chao` + 24/24 core videos)** | Đã sửa embed YouTube sai của `lesson_chao` ("Xin chào" chuẩn Trung tâm đào tạo NNKH Hà Nội, hết nhầm "Xin lỗi / Sorry") và đồng bộ toàn vẹn 24/24 video bài giảng cốt lõi (`curriculumVideoIntegrity.test.js` 5/5 PASS + kiểm chứng trực tiếp `/app/hoc-ky-hieu` 0 lỗi) | `src/data/curriculum/vslCorpusLessons.js`, `tests/curriculumVideoIntegrity.test.js` | ✅ **HOÀN THÀNH & ĐÃ ĐỒNG BỘ** |
+| P4 | **Phase 4 — Hybrid Continuous Gesture Evaluator (0–100%)** | Ma trận hiệu chuẩn: Exact `98–100%`, Noise ±5–8% `99–100%`, Left-hand/Scale/Tilt Invariance `98–100%`, Single-Error `79–82%` kèm gợi ý tiếng Việt cụ thể, Wrong/Static `10–44%` bị chặn, phủ **222/222 entries** (`0` fallthrough). **58/58 Vitest** PASS | `src/speechTutor/gestureEvaluator.js`, `tests/gestureEvaluatorCalibration.test.js` | ✅ **HOÀN THÀNH** |
+
+### 🟡 VẤN ĐỀ CHỜ NÂNG CẤP & BACKLOG NGOÀI PHẠM VI (Chi tiết tại `BACKLOG.md`)
+| ID | Vấn đề | Root Cause / Ghi chú | Trạng thái |
+|----|--------|----------------------|------------|
+| R2 | Dịch ký hiệu khi tay im lặng (trạng thái tĩnh / fingerspelling) | Pipeline DTW phụ thuộc vận tốc; cần bổ sung mode pose-only riêng | ⏳ CHỜ NÂNG CẤP |
+| B1 | Deploy Cloudflare Worker proxy cho `suachuadanhda-bnh.web.app` | Cần user nạp key AI Studio đã rotate qua `wrangler secret put GEMINI_API_KEY` + set `VITE_GEMINI_TOKEN_PROXY_URL` | ⏳ BACKLOG |
+| B2 | Thu thập ≥3 người ký độc lập / lớp cho nhóm `vid33` | Giảm khoảng cách few-shot overfitting ở Gate 2 (hiện train có 1 signer/class) | ⏳ BACKLOG |
+| B3 | Dọn dẹp `realVslTemplates.js` (17MB) & repo pack 245MB | Nối 161 VOYA DBA centroids vào `DatasetStore` hoặc gỡ file thừa + dọn Git LFS | ⏳ BACKLOG |
+| B4 | Đồng bộ token `VslQuizEngine` (`'chao'`, `'cuu'`, `'kham_benh'`) với `activeLesson.signKey` | Phát hiện khi audit curriculum/quiz; ghi backlog giữ nguyên Scope Lock | ⏳ BACKLOG |
+| B5 | Tinh chỉnh nhẹ `yeu_thuong` (ILY) & test cầu nối ESP32 thật | Mở rộng nhẹ góc dang ngón cái trên `yeu_thuong` và kiểm thử end-to-end với phần cứng ESP32 thật | ⏳ BACKLOG (Tùy chọn) |
+
+---
+
+## 📋 BACKLOG CHI TIẾT
+Xem file `BACKLOG.md` tại root dự án cho danh sách đầy đủ, tiêu chí nghiệm thu, và trạng thái cập nhật.

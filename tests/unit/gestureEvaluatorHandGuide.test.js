@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { GestureEvaluator } from '../../src/domains/speech-tutor/gestureEvaluator.js';
+import { GestureEvaluator } from '../../src/speechTutor/gestureEvaluator.js';
 
 // Phase 3 - Huong dan dat tay tung buoc (hand placement guide)
 // May trang thai 3 buoc: 1 dua tay -> 2 giu yen khoa -> 3 bat dau lam cu chi.

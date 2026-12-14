@@ -3,9 +3,68 @@
  * Hỗ trợ dịch văn bản/giọng nói sang thủ ngữ VSL trực quan và tra cứu từ vựng cử chỉ
  */
 
-import { SignAvatarRenderer } from '../render/signAvatar.js';
+import { ThreeAvatarRenderer } from '../../avatar/threeAvatarRenderer.js';
 import { getLanguage } from '../../core/i18n/index.js';
-import { parseVietnameseToSignGloss } from '../../conversation/vietnameseToSignParser.js';
+import { parseVietnameseToSignGloss, getTokenDisplayLabel } from '../../conversation/vietnameseToSignParser.js';
+
+const TOKEN_DISPLAY_LABELS = {
+  chao_ban: 'Xin chào',
+  cam_on: 'Cảm ơn',
+  xin_loi: 'Xin lỗi',
+  tam_biet: 'Tạm biệt',
+  khoe_khong: 'Khỏe không?',
+  ten_gi: 'Tên gì?',
+  rat_vui: 'Rất vui',
+  doi_bung: 'Đói bụng',
+  uong_nuoc: 'Uống nước',
+  can_nuoc: 'Uống nước',
+  ve_sinh: 'Vệ sinh',
+  nha_ve_sinh: 'Vệ sinh',
+  nghi_ngoi: 'Nghỉ ngơi',
+  troi_nong: 'Trời nóng',
+  troi_lanh: 'Trời lạnh',
+  giup_do: 'Giúp đỡ',
+  giup_toi: 'Giúp tôi',
+  cuu_toi: 'Cứu tôi',
+  dau_met: 'Đau / Mệt',
+  uong_thuoc: 'Uống thuốc',
+  di_benh_vien: 'Đi bệnh viện',
+  kham_benh: 'Khám bệnh',
+  yeu_thuong: 'Yêu thương',
+  dong_y: 'Đồng ý',
+  khong_dong_y: 'Không',
+  tuyet_voi: 'Tuyệt vời',
+  co_len: 'Cố lên',
+  binh_tinh: 'Bình tĩnh',
+  o_dau: 'Ở đâu?',
+  bao_nhieu_tien: 'Bao nhiêu tiền?',
+  dung_lai: 'Dừng lại',
+  toi: 'Tôi',
+  ban: 'Bạn',
+  muon: 'Muốn',
+  an: 'Ăn',
+  hieu_khong: 'Hiểu không?',
+  thich_khong: 'Thích không?',
+  hom_nay: 'Hôm nay',
+  ngay_mai: 'Ngày mai',
+  hom_qua: 'Hôm qua',
+  me_oi: 'Mẹ',
+  bo_oi: 'Bố',
+  ban_be: 'Bạn bè',
+  di_dau: 'Đi đâu?'
+};
+
+function formatTokenChipLabel(token) {
+  if (!token) return '';
+  const key = String(token).toLowerCase().trim();
+  if (TOKEN_DISPLAY_LABELS[key]) return TOKEN_DISPLAY_LABELS[key];
+  if (key.startsWith('letter_')) {
+    return key.slice(7).toUpperCase();
+  }
+  const vocabHit = AVATAR_VOCAB_LIST.find((v) => v.id === key);
+  if (vocabHit) return vocabHit.vi;
+  return getTokenDisplayLabel(key);
+}
 
 export const AVATAR_VOCAB_LIST = [
   // 1. Xã giao
@@ -45,15 +104,38 @@ export const AVATAR_VOCAB_LIST = [
 export class AvatarHeroController {
   constructor(app) {
     this.app = app;
-    this.dom = app.dom;
+    this.dom = app.dom || {};
     this.heroAvatarRenderer = null;
     this._heroVocabInitialized = false;
+    this.lastSentenceTokens = [];
+    this.lastSentenceClauses = [];
+    this.lastSentenceDisplay = '';
+    this.lastSentenceNmm = 'neutral';
+    this.lastSentenceLoopSingle = false;
+    this._chipStripEl = null;
+  }
+
+  _getActiveRenderer() {
+    const active = this.app?.heroAvatarRenderer || this.heroAvatarRenderer || null;
+    if (active && this.heroAvatarRenderer !== active) {
+      this.heroAvatarRenderer = active;
+    }
+    return active;
+  }
+
+  _guardManualPlayback(tokenCount = 1) {
+    if (!this.app) return;
+    const now = typeof performance !== 'undefined' && typeof performance.now === 'function'
+      ? performance.now()
+      : Date.now();
+    const holdMs = Math.max(8000, Math.max(1, tokenCount) * 2200);
+    this.app._manualAvatarActiveUntil = now + holdMs;
   }
 
   initWorkspace() {
     if (!this.heroAvatarRenderer && this.dom.heroAvatarCanvas) {
-      // Phase 6: dung lai renderer main.js da tao o _initRenderers, tranh 2 wrapper/2 engine Three tren cung 1 canvas.
-      this.heroAvatarRenderer = this.app.heroAvatarRenderer || new SignAvatarRenderer(this.dom.heroAvatarCanvas);
+      // Phase 4/6: dùng trực tiếp ThreeAvatarRenderer (không còn phụ thuộc SignAvatarRenderer 2D)
+      this.heroAvatarRenderer = this.app.heroAvatarRenderer || new ThreeAvatarRenderer(this.dom.heroAvatarCanvas);
       this.app.heroAvatarRenderer = this.heroAvatarRenderer;
     }
     if (this.dom.heroVocabGrid && !this._heroVocabInitialized) {
@@ -197,40 +279,221 @@ export class AvatarHeroController {
     }
   }
 
-  executeAvatarSign(keyOrSentence, displayText) {
-    if (!keyOrSentence) return;
+  _ensureChipStripContainer() {
+    if (typeof document === 'undefined') return null;
+    if (this._chipStripEl && this._chipStripEl.isConnected) return this._chipStripEl;
+    const existing = document.getElementById('heroSentenceChipStrip');
+    if (existing) {
+      this._chipStripEl = existing;
+      return existing;
+    }
+    const anchor = this.dom.heroAvatarCurrentPose?.parentElement || this.dom.heroPhraseHintText || this.dom.heroAvatarCurrentPose;
+    if (!anchor || !anchor.parentElement) return null;
+
+    const strip = document.createElement('div');
+    strip.id = 'heroSentenceChipStrip';
+    strip.className = 'hero-sentence-chip-strip';
+    strip.setAttribute('role', 'list');
+    strip.setAttribute('aria-label', 'Tiến độ dịch câu sang thủ ngữ VSL');
+    strip.style.cssText = [
+      'display:flex',
+      'flex-wrap:wrap',
+      'align-items:center',
+      'gap:6px',
+      'margin-top:8px',
+      'padding:6px 10px',
+      'border-radius:12px',
+      'background:rgba(15,23,42,0.88)',
+      'border:1px solid rgba(56,189,248,0.35)'
+    ].join(';');
+    anchor.parentElement.insertBefore(strip, anchor.nextSibling);
+    this._chipStripEl = strip;
+    return strip;
+  }
+
+  _renderSentenceChips(tokens, activeIndex = 0) {
+    const strip = this._ensureChipStripContainer();
+    if (!strip || !Array.isArray(tokens) || tokens.length === 0) return;
+    strip.innerHTML = '';
+
+    tokens.forEach((tok, idx) => {
+      const chip = document.createElement('span');
+      const isActive = idx === activeIndex;
+      const isDone = idx < activeIndex;
+      chip.className = `hero-sentence-chip${isActive ? ' active' : ''}${isDone ? ' done' : ''}`;
+      chip.setAttribute('role', 'listitem');
+      chip.dataset.token = String(tok);
+      chip.dataset.index = String(idx);
+      chip.dataset.active = isActive ? 'true' : 'false';
+      if (isActive) {
+        chip.setAttribute('aria-current', 'step');
+      }
+      chip.textContent = formatTokenChipLabel(tok);
+      chip.style.cssText = isActive
+        ? 'padding:4px 10px;border-radius:999px;font-size:0.82rem;font-weight:700;color:#ffffff;background:linear-gradient(135deg,#06b6d4,#8b5cf6);border:1.5px solid #67e8f9;box-shadow:0 0 10px rgba(6,182,212,0.55);transition:all 0.18s ease;'
+        : isDone
+          ? 'padding:4px 10px;border-radius:999px;font-size:0.8rem;font-weight:600;color:#a7f3d0;background:rgba(16,185,129,0.22);border:1px solid rgba(52,211,153,0.45);transition:all 0.18s ease;'
+          : 'padding:4px 10px;border-radius:999px;font-size:0.8rem;font-weight:600;color:#e2e8f0;background:rgba(51,65,85,0.75);border:1px solid rgba(148,163,184,0.35);transition:all 0.18s ease;';
+      strip.appendChild(chip);
+
+      if (idx < tokens.length - 1) {
+        const arrow = document.createElement('span');
+        arrow.textContent = '→';
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.style.cssText = 'color:#64748b;font-size:0.78rem;font-weight:700;user-select:none;';
+        strip.appendChild(arrow);
+      }
+    });
+  }
+
+  _playTokenSequence(rawTokens, displayLabel, nmmTag = 'neutral', options = {}) {
+    const renderer = this._getActiveRenderer();
+    if (!renderer || !Array.isArray(rawTokens) || rawTokens.length === 0) return false;
     if (this.dom.iconHeroPlay) this.dom.iconHeroPlay.textContent = 'pause';
     if (this.dom.textHeroPlay) this.dom.textHeroPlay.textContent = 'Tạm Dừng';
-    if (this.heroAvatarRenderer) {
-      this.heroAvatarRenderer.resume();
-      // Dung parser da co san thay vi playSign ca cau: tach cau thanh token VSL roi phat chuoi.
-      // Vocab chip truyen id nhu 'chao_ban' -> parser tra [] -> fallback [id] van chay dung.
-      const parsed = parseVietnameseToSignGloss(keyOrSentence);
-      const rawTokens = (parsed && parsed.tokens && parsed.tokens.length > 0) ? parsed.tokens : [keyOrSentence];
-      const resolve = (t) => (typeof this.heroAvatarRenderer._resolvePoseKey === 'function' ? this.heroAvatarRenderer._resolvePoseKey(t) : t);
-      const tokenList = rawTokens.map(resolve).filter(Boolean);
-      if (tokenList.length === 0) {
-        if (this.dom.heroAvatarCurrentPose) this.dom.heroAvatarCurrentPose.textContent = `Chưa có cử chỉ cho: "${displayText || keyOrSentence}"`;
-        if (this.dom.heroPhraseHintText) this.dom.heroPhraseHintText.textContent = 'Chưa có cử chỉ cho câu này — thử từ trong danh sách từ vựng.';
-        if (this.dom.iconHeroPlay) this.dom.iconHeroPlay.textContent = 'play_arrow';
-        if (this.dom.textHeroPlay) this.dom.textHeroPlay.textContent = 'Phát';
-      } else {
-        const onStep = (poseKey, idx, total) => {
-          if (this.dom.heroAvatarCurrentPose) {
-            this.dom.heroAvatarCurrentPose.textContent = poseKey ? `${displayText || keyOrSentence} [${idx + 1}/${total}]` : `Chưa có cử chỉ cho: "${displayText || keyOrSentence}"`;
-          }
-          if (this.dom.heroPhraseHintText) {
-            this.dom.heroPhraseHintText.textContent = poseKey ? `Đang thực hiện cử chỉ: "${poseKey}" (${idx + 1}/${total})` : 'Chưa có cử chỉ cho từ này.';
-          }
-        };
-        this.heroAvatarRenderer.playSequence(tokenList, onStep);
-        if (this.dom.heroAvatarCurrentPose && !this.dom.heroAvatarCurrentPose.textContent.includes('[') && !this.dom.heroAvatarCurrentPose.textContent.includes('Chưa có cử chỉ')) {
-          this.dom.heroAvatarCurrentPose.textContent = `${displayText || keyOrSentence} [1/${tokenList.length}]`;
+
+    // Nút từ vựng nhanh 1 chạm: phát lặp mượt bằng playSign() để người dùng quan sát rõ ràng (không tự tắt về rest pose sau 1.4s)
+    if (options.loopSingle && rawTokens.length === 1 && typeof renderer.playSign === 'function') {
+      const resolvedSingle = typeof renderer._resolvePoseKey === 'function'
+        ? renderer._resolvePoseKey(rawTokens[0])
+        : rawTokens[0];
+      if (resolvedSingle) {
+        renderer.playSign(resolvedSingle, { nmmTag });
+        const stepLabel = formatTokenChipLabel(resolvedSingle);
+        if (this.dom.heroAvatarCurrentPose) {
+          this.dom.heroAvatarCurrentPose.textContent = `${displayLabel} [1/1]`;
         }
+        if (this.dom.heroPhraseHintText) {
+          this.dom.heroPhraseHintText.textContent = `Đang thực hiện cử chỉ: "${stepLabel}" (${resolvedSingle}) [1/1]`;
+        }
+        this._renderSentenceChips([resolvedSingle], 0);
+        return true;
       }
     }
+
+    let activeTokens = [...rawTokens];
+    const clauses = Array.isArray(options.clauses) ? options.clauses : [];
+    let renderedInitial = false;
+    const onStep = (poseKey, idx, total) => {
+      renderedInitial = true;
+      if (Array.isArray(renderer.sequenceQueue) && renderer.sequenceQueue.length > 0) {
+        activeTokens = [...renderer.sequenceQueue];
+      }
+      // Chuyển NMM theo từng mệnh đề khi phát chuỗi đa câu/câu ghép liên tục (không reset về rest pose)
+      if (clauses.length > 1 && idx > 0) {
+        const activeClause = clauses.find((c) => idx >= c.startIndex && idx < c.endIndex);
+        if (activeClause && activeClause.nmmTag) {
+          renderer.currentNmmTag = activeClause.nmmTag;
+        }
+      }
+      const stepLabel = formatTokenChipLabel(poseKey || activeTokens[idx]);
+      if (this.dom.heroAvatarCurrentPose) {
+        this.dom.heroAvatarCurrentPose.textContent = `${displayLabel} [${idx + 1}/${total}]`;
+      }
+      if (this.dom.heroPhraseHintText) {
+        this.dom.heroPhraseHintText.textContent = poseKey
+          ? `Đang thực hiện cử chỉ: "${stepLabel}" (${poseKey}) [${idx + 1}/${total}]`
+          : `Đang thực hiện: "${displayLabel}" [${idx + 1}/${total}]`;
+      }
+      this._renderSentenceChips(activeTokens, idx);
+    };
+
+    const onComplete = () => {
+      if (this.dom.iconHeroPlay) this.dom.iconHeroPlay.textContent = 'play_arrow';
+      if (this.dom.textHeroPlay) this.dom.textHeroPlay.textContent = 'Phát';
+      if (activeTokens.length > 0) {
+        this._renderSentenceChips(activeTokens, activeTokens.length);
+      }
+    };
+
+    renderer.playSequence(rawTokens, onStep, onComplete, { nmmTag });
+    const queued = Array.isArray(renderer.sequenceQueue) && renderer.sequenceQueue.length > 0
+      ? renderer.sequenceQueue
+      : rawTokens;
+    if (!renderedInitial) {
+      this._renderSentenceChips(queued, 0);
+      if (this.dom.heroAvatarCurrentPose) {
+        this.dom.heroAvatarCurrentPose.textContent = `${displayLabel} [1/${queued.length}]`;
+      }
+    }
+    return true;
+  }
+
+  replayLastSentence() {
+    const renderer = this._getActiveRenderer();
+    if (!renderer) return false;
+    if (!this.lastSentenceTokens || this.lastSentenceTokens.length === 0) {
+      this.executeAvatarSign('chao_ban', 'Xin chào');
+      return true;
+    }
+    this._guardManualPlayback(this.lastSentenceTokens.length);
+    return this._playTokenSequence(
+      this.lastSentenceTokens,
+      this.lastSentenceDisplay || this.lastSentenceTokens.join(' '),
+      this.lastSentenceNmm || 'neutral',
+      { loopSingle: this.lastSentenceLoopSingle, clauses: this.lastSentenceClauses }
+    );
+  }
+
+  executeAvatarSign(keyOrSentence, displayText) {
+    if (!keyOrSentence) return;
+    const trimmed = String(keyOrSentence).trim();
+    if (!trimmed) return;
+
+    const renderer = this._getActiveRenderer();
+    if (this.app?.stt && typeof this.app.stt.stop === 'function') {
+      this.app.stt.stop();
+    }
+
+    // Nhận diện trực tiếp mã cử chỉ đơn lẻ (vd: 'chao_ban', 'di_benh_vien', 'uong_nuoc') từ nút từ vựng
+    // tránh để parser coi mã có dấu gạch dưới như từ lạ rồi đánh vần từng chữ cái.
+    const isDirectPoseId = !/\s/.test(trimmed) && (
+      /^[a-z0-9]+(?:_[a-z0-9]+)+$/i.test(trimmed) ||
+      (renderer && typeof renderer._resolvePoseKey === 'function' &&
+        renderer._resolvePoseKey(trimmed) === trimmed.toLowerCase())
+    );
+
+    let rawTokens;
+    let clauses = [];
+    let nmmTag = 'neutral';
+    if (isDirectPoseId) {
+      const directKey = trimmed.toLowerCase();
+      rawTokens = [directKey];
+      nmmTag = (renderer && typeof renderer._inferPoseNmmTag === 'function')
+        ? renderer._inferPoseNmmTag(directKey)
+        : 'neutral';
+    } else {
+      const parsed = parseVietnameseToSignGloss(trimmed);
+      // Truyền toàn bộ rawTokens liên tục cho playSequence() (SLERP co-articulation giữa mọi mệnh đề,
+      // không reset về rest pose giữa các từ), đồng thời giữ metadata mệnh đề cho NMM theo mệnh đề.
+      rawTokens = (parsed && Array.isArray(parsed.tokens) && parsed.tokens.length > 0)
+        ? parsed.tokens
+        : [trimmed];
+      clauses = (parsed && Array.isArray(parsed.clauses)) ? parsed.clauses : [];
+      nmmTag = (parsed && parsed.nmmTag) || 'neutral';
+    }
+
+    const canLoopSingle = rawTokens.length === 1 && Boolean(
+      isDirectPoseId ||
+      (renderer && typeof renderer._resolvePoseKey === 'function' &&
+        renderer._resolvePoseKey(rawTokens[0]) &&
+        !String(rawTokens[0]).startsWith('letter_'))
+    );
+
+    this._guardManualPlayback(rawTokens.length);
+
+    const displayLabel = displayText || trimmed;
+    this.lastSentenceTokens = [...rawTokens];
+    this.lastSentenceClauses = clauses;
+    this.lastSentenceDisplay = displayLabel;
+    this.lastSentenceNmm = nmmTag;
+    this.lastSentenceLoopSingle = canLoopSingle;
+
+    if (renderer) {
+      this._playTokenSequence(rawTokens, displayLabel, nmmTag, { loopSingle: canLoopSingle, clauses });
+    }
     if (this.app.tts) {
-      this.app.tts.speak(displayText || keyOrSentence, getLanguage(), true);
+      this.app.tts.speak(displayLabel, getLanguage(), true);
     }
   }
 }

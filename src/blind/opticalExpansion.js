@@ -11,6 +11,8 @@
  * - Kháng hoàn toàn hiện tượng số âm (vật thể đang lùi ra xa hoặc người dùng đi giật lùi).
  */
 
+import { EgoMotionGuard, MotionClassification } from './motion/egoMotionGuard.js';
+
 export class OpticalExpansionTracker {
   /**
    * @param {Object} options
@@ -18,6 +20,8 @@ export class OpticalExpansionTracker {
    * @param {number} [options.criticalTtcSec=1.5] - Ngưỡng TTC nguy hiểm báo động đỏ (giây)
    * @param {number} [options.warningTtcSec=3.0] - Ngưỡng TTC cảnh báo vàng (giây)
    * @param {number} [options.minExpansionRate=0.04] - Tốc độ giãn nở diện tích tối thiểu/giây để tính looming
+   * @param {Object} [options.egoMotionOptions] - Cấu hình cho EgoMotionGuard
+   * @param {EgoMotionGuard} [options.egoMotionGuard] - Instance EgoMotionGuard tùy chỉnh
    */
   constructor(options = {}) {
     this.historySize = options.historySize || 10;
@@ -28,6 +32,8 @@ export class OpticalExpansionTracker {
     // Bộ nhớ đệm lịch sử theo dõi
     // Map từ trackId -> { timestamps: Float64Array, areas: Float32Array, head: number, count: number }
     this.tracks = new Map();
+    this.egoMotionGuard =
+      options.egoMotionGuard || new EgoMotionGuard(options.egoMotionOptions || {});
   }
 
   /**
@@ -35,6 +41,7 @@ export class OpticalExpansionTracker {
    */
   clear() {
     this.tracks.clear();
+    this.egoMotionGuard.clear();
   }
 
   /**
@@ -158,6 +165,102 @@ export class OpticalExpansionTracker {
       threatLevel,
       expansionRate: parseFloat(dr_dt.toFixed(4)),
       area: parseFloat(area.toFixed(4))
+    };
+  }
+
+  /**
+   * Cập nhật đồng thời toàn bộ danh sách vật thể trong 1 frame, kết hợp Optical Expansion
+   * với EgoMotionGuard để tách chuyển động người dùng (đi bộ / quay đầu) khỏi vật thể lao tới thật.
+   *
+   * @param {Array<{
+   *   trackId?: string|number,
+   *   id?: string|number,
+   *   label?: string,
+   *   rawLabel?: string,
+   *   box?: { x: number, y: number, w: number, h: number, centerX?: number, centerY?: number },
+   *   x?: number, y?: number, w?: number, h?: number,
+   *   distanceMeters?: number|null,
+   *   distanceM?: number|null
+   * }>} detections
+   * @param {number} [timestamp=performance.now()]
+   * @returns {{
+   *   egoExpansionRate: number,
+   *   isCameraPanning: boolean,
+   *   results: Array<Object>,
+   *   resultsById: Map<string|number, Object>,
+   *   loomingAlerts: Array<Object>
+   * }}
+   */
+  updateFrame(detections, timestamp = performance.now()) {
+    if (!Array.isArray(detections) || detections.length === 0) {
+      return this.egoMotionGuard.analyzeFrame([], timestamp);
+    }
+
+    const snapshots = [];
+    const rawMetricsById = new Map();
+
+    for (let i = 0; i < detections.length; i++) {
+      const det = detections[i];
+      if (!det || typeof det !== 'object') {
+        continue;
+      }
+
+      const trackId =
+        det.trackId !== undefined && det.trackId !== null
+          ? det.trackId
+          : det.id !== undefined && det.id !== null
+            ? det.id
+            : `${det.label || det.rawLabel || 'track'}_${i}`;
+
+      const box = det.box || (typeof det.w === 'number' && typeof det.h === 'number' ? det : null);
+      const metrics = this.updateTrack(trackId, box, timestamp);
+      rawMetricsById.set(trackId, metrics);
+
+      snapshots.push({
+        trackId,
+        label: det.label ?? det.rawLabel ?? null,
+        box,
+        area: metrics.area,
+        expansionRate: metrics.expansionRate,
+        ttcSeconds: metrics.ttcSeconds,
+        distanceMeters: det.distanceMeters ?? det.distanceM ?? null
+      });
+    }
+
+    const analysis = this.egoMotionGuard.analyzeFrame(snapshots, timestamp);
+
+    const enrichedResults = analysis.results.map((item) => {
+      const raw = rawMetricsById.get(item.trackId);
+      const isTrueLooming = item.motionType === MotionClassification.OBJECT_LOOMING;
+      const threatLevel = isTrueLooming
+        ? raw && raw.threatLevel !== 'SAFE'
+          ? raw.threatLevel
+          : 'WARNING'
+        : 'SAFE';
+
+      return {
+        ...item,
+        isLooming: isTrueLooming,
+        rawIsLooming: raw ? raw.isLooming : false,
+        threatLevel
+      };
+    });
+
+    const resultsById = new Map();
+    const loomingAlerts = [];
+    for (const item of enrichedResults) {
+      resultsById.set(item.trackId, item);
+      if (item.shouldAlertLooming) {
+        loomingAlerts.push(item);
+      }
+    }
+
+    return {
+      egoExpansionRate: analysis.egoExpansionRate,
+      isCameraPanning: analysis.isCameraPanning,
+      results: enrichedResults,
+      resultsById,
+      loomingAlerts
     };
   }
 }

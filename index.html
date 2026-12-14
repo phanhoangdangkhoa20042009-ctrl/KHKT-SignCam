@@ -7,7 +7,7 @@
 
   <meta name="theme-color" content="#06b6d4" />
   <meta name="description" content="Đề tài nghiên cứu Khoa học Kỹ thuật: Mũ thông minh AI SignCam Hat hỗ trợ người khiếm thính, câm và khiếm thị. Dịch VSL 2 chiều, radar hồng ngoại ban đêm và gia sư luyện phát âm trực quan." />
-  <meta name="referrer" content="no-referrer" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
   <link rel="manifest" href="/manifest.json" />
 
   <!-- Google Fonts: Space Grotesk, Be Vietnam Pro, Nunito -->
@@ -108,6 +108,20 @@
       gap: 0.85rem;
       text-decoration: none;
       color: var(--landing-ink);
+      min-height: 44px;
+      min-width: 44px;
+    }
+    .nav-brand-sub {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #FA3C00;
+      letter-spacing: 0.04em;
+    }
+    .drawer-brand-sub {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: #FA3C00;
+      letter-spacing: 0.04em;
     }
     .brand-icon-box {
       width: 44px;
@@ -197,6 +211,30 @@
     .btn-3d-white:active {
       transform: translateY(4px);
       box-shadow: 0 1px 0 #263D5B, 0 3px 6px rgba(38, 61, 91, 0.1);
+    }
+    .btn-3d-green {
+      background: #15803D;
+      box-shadow: 0 5px 0 #14532D;
+    }
+    .btn-3d-purple {
+      background: #6D28D9;
+      box-shadow: 0 5px 0 #4C1D95;
+    }
+    .btn-3d.nav-cta-desktop {
+      padding: 0.55rem 1.4rem;
+      font-size: 0.88rem;
+    }
+    .hero-cta-primary {
+      font-size: 1.05rem;
+      padding: 0.95rem 2.2rem;
+    }
+    .hero-cta-secondary {
+      font-size: 1.05rem;
+      padding: 0.95rem 2rem;
+    }
+    .module-cta-btn {
+      padding: 0.45rem 1rem;
+      font-size: 0.82rem;
     }
 
     /* Container */
@@ -430,6 +468,18 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .mod-hw-subgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+    @media (min-width: 769px) {
+      .module-card-wide {
+        grid-column: span 2;
+      }
     }
 
     /* Comparison Matrix Table */
@@ -472,10 +522,11 @@
     .compare-table tr:last-child td:last-child { border-bottom-right-radius: 12px; border-right: var(--landing-border); }
     .compare-table td:first-child { border-left: var(--landing-border); }
     .compare-table td:last-child { border-right: var(--landing-border); }
-    .winner-col {
+    .compare-table th.winner-col,
+    .compare-table td.winner-col {
       background: rgba(254, 240, 138, 0.25);
-      font-weight: 700 !important;
-      color: #1E3A8A !important;
+      font-weight: 700;
+      color: #1E3A8A;
     }
 
     /* Hardware Showcase Section */
@@ -493,10 +544,6 @@
       gap: 2.5rem;
       align-items: center;
     }
-    @media (max-width: 960px) {
-      .hw-grid { grid-template-columns: 1fr; }
-      .hero-title { font-size: 2.5rem; }
-    }
 
     /* ==========================================================================
        MOBILE UI/UX SYSTEM (Mobile Drawer, Bottom Dock, Chips, A11y Controls)
@@ -507,6 +554,8 @@
       display: none;
       width: 44px;
       height: 44px;
+      min-width: 44px;
+      min-height: 44px;
       border-radius: 12px;
       background: var(--landing-card);
       border: var(--landing-border);
@@ -542,6 +591,7 @@
       opacity: 1;
       pointer-events: auto;
       visibility: visible;
+      transition: opacity 0.25s ease, visibility 0s;
     }
     .mobile-drawer {
       position: fixed;
@@ -575,8 +625,10 @@
       margin-bottom: 1.25rem;
     }
     .drawer-close-btn {
-      width: 40px;
-      height: 40px;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
       border-radius: 12px;
       background: #FFF;
       border: var(--landing-border);
@@ -603,6 +655,7 @@
       display: flex;
       align-items: center;
       gap: 0.85rem;
+      min-height: 44px;
       padding: 0.75rem 0.9rem;
       background: var(--landing-card);
       border: 2px solid rgba(38, 61, 91, 0.25);
@@ -635,7 +688,7 @@
       line-height: 1.2;
     }
     .drawer-link-sub {
-      font-size: 0.74rem;
+      font-size: 0.75rem;
       color: #64748B;
       margin-top: 2px;
     }
@@ -669,16 +722,21 @@
     }
     .font-size-btn-group {
       display: flex;
-      gap: 0.35rem;
+      gap: 0.5rem;
     }
     .font-size-btn {
-      width: 34px;
-      height: 32px;
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       background: #FFF;
       border: 2px solid var(--landing-ink);
       border-radius: 8px;
       font-weight: 800;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       cursor: pointer;
       box-shadow: 0 2px 0 var(--landing-ink);
       touch-action: manipulation;
@@ -688,12 +746,17 @@
       color: #FFF;
     }
     .toggle-switch-btn {
-      padding: 0.35rem 0.75rem;
+      min-height: 44px;
+      min-width: 64px;
+      padding: 0.5rem 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       background: #FFF;
       border: 2px solid var(--landing-ink);
       border-radius: 999px;
       font-weight: 800;
-      font-size: 0.76rem;
+      font-size: 0.78rem;
       cursor: pointer;
       box-shadow: 0 2px 0 var(--landing-ink);
       touch-action: manipulation;
@@ -708,7 +771,7 @@
       display: none;
       margin: 0.5rem 0 1.5rem;
       position: sticky;
-      top: 60px;
+      top: 66px;
       z-index: 40;
       background: rgba(250, 247, 240, 0.94);
       backdrop-filter: blur(12px);
@@ -721,7 +784,7 @@
     }
     .mobile-chips-scroll {
       display: flex;
-      gap: 0.5rem;
+      gap: 0.625rem;
       overflow-x: auto;
       padding: 0.25rem 0.1rem;
       -webkit-overflow-scrolling: touch;
@@ -734,7 +797,9 @@
       display: inline-flex;
       align-items: center;
       gap: 0.35rem;
-      padding: 0.45rem 0.85rem;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 0.5rem 0.9rem;
       background: var(--landing-card);
       border: 2px solid var(--landing-ink);
       border-radius: 999px;
@@ -754,11 +819,16 @@
       transform: translateY(2px);
       box-shadow: 0 1px 0 var(--landing-ink);
     }
-    .mobile-chip.active .chip-icon {
-      color: #FFF !important;
-    }
     .chip-icon {
       font-size: 16px;
+    }
+    .chip-icon-cyan { color: #0284C7; }
+    .chip-icon-orange { color: #FA3C00; }
+    .chip-icon-green { color: #16A34A; }
+    .chip-icon-purple { color: #8B5CF6; }
+    .chip-icon-amber { color: #F59E0B; }
+    .mobile-chip.active .chip-icon {
+      color: #FFF;
     }
 
     /* Table Scroll Wrapper & Mobile Hint */
@@ -830,6 +900,8 @@
       right: 1rem;
       width: 44px;
       height: 44px;
+      min-width: 44px;
+      min-height: 44px;
       background: #FA3C00;
       color: #FFF;
       border: 2px solid #FFF;
@@ -861,26 +933,31 @@
       -webkit-backdrop-filter: blur(16px);
       border-top: var(--landing-border);
       box-shadow: 0 -4px 16px rgba(38, 61, 91, 0.12);
-      padding: 0.55rem 0.85rem calc(0.55rem + var(--safe-bottom));
-      gap: 0.6rem;
+      padding: 0.5rem 0.75rem calc(0.5rem + env(safe-area-inset-bottom, 0px));
+      gap: 0.55rem;
       align-items: center;
     }
-    .dock-btn-main {
+    .btn-3d.btn-3d-orange.dock-btn-main {
       flex: 1;
-      height: 46px;
-      padding: 0 1rem !important;
-      font-size: 0.88rem !important;
-      border-radius: 14px !important;
-      box-shadow: 0 4px 0 #B32B00 !important;
+      min-width: 0;
+      min-height: 48px;
+      height: 48px;
+      padding: 0 0.75rem;
+      font-size: 0.85rem;
+      border-radius: 14px;
+      box-shadow: 0 4px 0 #B32B00;
       white-space: nowrap;
     }
-    .dock-btn-main:active {
-      transform: translateY(3px) !important;
-      box-shadow: 0 1px 0 #B32B00 !important;
+    .btn-3d.btn-3d-orange.dock-btn-main:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px 0 #B32B00;
     }
     .dock-btn-secondary {
-      width: 46px;
-      height: 46px;
+      min-width: 62px;
+      width: auto;
+      min-height: 48px;
+      height: auto;
+      padding: 0.25rem 0.5rem;
       border-radius: 14px;
       background: #FFFFFF;
       border: var(--landing-border);
@@ -890,7 +967,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 1px;
+      gap: 2px;
       cursor: pointer;
       touch-action: manipulation;
       flex-shrink: 0;
@@ -899,9 +976,10 @@
       font-size: 20px;
     }
     .dock-btn-secondary span:not(.material-symbols-outlined) {
-      font-size: 0.58rem;
+      font-size: 0.75rem;
       font-weight: 800;
-      line-height: 1;
+      line-height: 1.1;
+      white-space: nowrap;
     }
     .dock-btn-secondary:active {
       transform: translateY(3px);
@@ -923,122 +1001,6 @@
       scroll-margin-top: 85px;
     }
 
-    /* Môi trường điện thoại (Mobile Screens <= 768px) */
-    @media (max-width: 768px) {
-      body.landing-body {
-        padding-bottom: calc(var(--dock-height) + 1.25rem + var(--safe-bottom));
-      }
-      .tactile-nav {
-        padding: calc(0.55rem + var(--safe-top)) 0.85rem 0.55rem;
-      }
-      .nav-links .nav-link-item,
-      .nav-links .nav-cta-desktop {
-        display: none !important;
-      }
-      .mobile-menu-btn {
-        display: inline-flex;
-      }
-      .mobile-chips-container {
-        display: block;
-      }
-      .mobile-bottom-dock {
-        display: flex;
-      }
-      .mobile-scroll-hint {
-        display: inline-flex;
-      }
-      .hero-box {
-        padding: 1.5rem 0.5rem 2.25rem;
-      }
-      .badge-stamp {
-        font-size: 0.7rem;
-        padding: 0.35rem 0.65rem;
-        text-align: center;
-        line-height: 1.3;
-      }
-      .hero-title {
-        font-size: clamp(1.65rem, 6.2vw, 2.2rem) !important;
-        line-height: 1.25;
-        margin-top: 1rem;
-      }
-      .hero-desc {
-        font-size: 0.92rem;
-        line-height: 1.55;
-        padding: 0 0.25rem;
-        margin-bottom: 2rem;
-      }
-      .hero-cta-group {
-        flex-direction: column;
-        width: 100%;
-        gap: 0.75rem;
-      }
-      .hero-cta-group .btn-3d {
-        width: 100%;
-        box-sizing: border-box;
-        justify-content: center;
-        padding: 0.85rem 1.2rem !important;
-        font-size: 0.95rem !important;
-      }
-
-      /* Tự động căn chỉnh 4 thẻ chỉ số thành lưới 2x2 gọn gàng */
-      .stats-meter-grid {
-        grid-template-columns: repeat(2, 1fr) !important;
-        gap: 0.65rem !important;
-        margin-bottom: 2.5rem !important;
-      }
-      .meter-card {
-        padding: 0.85rem !important;
-        border-radius: 14px !important;
-      }
-      .meter-tag {
-        font-size: 0.64rem !important;
-      }
-      .meter-val {
-        font-size: 1.65rem !important;
-      }
-      .meter-sub {
-        font-size: 0.72rem !important;
-        line-height: 1.3 !important;
-      }
-
-      /* Các module và linh kiện xếp 1 cột */
-      .module-card-grid {
-        grid-template-columns: 1fr !important;
-        gap: 1.25rem !important;
-        margin-bottom: 3rem !important;
-      }
-      .module-item-card {
-        padding: 1.25rem !important;
-        border-radius: 18px !important;
-      }
-      .hardware-section-card {
-        padding: 1.25rem !important;
-        border-radius: 18px !important;
-        margin-bottom: 3rem !important;
-      }
-      .compare-card {
-        padding: 1rem 0.75rem !important;
-        border-radius: 18px !important;
-        margin-bottom: 1.5rem !important;
-      }
-      .compare-table {
-        min-width: 580px;
-      }
-      .cta-banner {
-        padding: 2rem 1rem !important;
-        border-radius: 20px !important;
-        margin-bottom: 3rem !important;
-      }
-      .cta-banner h2 {
-        font-size: 1.65rem !important;
-      }
-    }
-
-    @media (max-width: 380px) {
-      .stats-meter-grid {
-        grid-template-columns: 1fr !important;
-      }
-    }
     .hw-img-wrap {
       border: var(--landing-border);
       border-radius: 18px;
@@ -1087,6 +1049,60 @@
       box-shadow: 0 8px 0 #263D5B, 0 16px 32px rgba(38, 61, 91, 0.15);
       margin-bottom: 5rem;
     }
+    .cta-banner-heading {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin: 0 0 1rem;
+      color: var(--landing-ink);
+    }
+    .cta-banner-btn {
+      font-size: 1.15rem;
+      padding: 1.1rem 2.8rem;
+    }
+
+    /* Author Section */
+    .author-section-card {
+      margin-top: 4rem;
+      margin-bottom: 2rem;
+      padding: 2.5rem 2rem;
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+      border: 2px solid var(--landing-ink);
+      border-radius: 24px;
+      box-shadow: 6px 6px 0 var(--landing-ink);
+    }
+    .author-avatar-box {
+      width: 160px;
+      height: 160px;
+      max-width: 100%;
+      border-radius: 24px;
+      border: 3px solid var(--landing-ink);
+      overflow: hidden;
+      box-shadow: 4px 4px 0 var(--landing-ink);
+      background: #e2e8f0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .author-badge {
+      position: absolute;
+      right: -10px;
+      background: #065F46;
+      color: #ffffff;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 0.25rem 0.65rem;
+      border-radius: 99px;
+      border: 2px solid var(--landing-ink);
+      box-shadow: 2px 2px 0 var(--landing-ink);
+    }
+    .author-name-h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--landing-ink);
+      margin: 0 0 0.5rem;
+    }
 
     /* Tactile Footer */
     .tactile-footer {
@@ -1097,29 +1113,291 @@
       font-size: 0.9rem;
       color: #526581;
     }
+
+    /* Tablet & Touch Viewports (<= 1024px) */
+    @media (max-width: 1024px) {
+      .nav-brand-sub,
+      .meter-tag,
+      .hw-img-hint {
+        font-size: 0.75rem;
+      }
+      .nav-links {
+        gap: 0.75rem;
+      }
+      .nav-link-item,
+      .nav-cta-desktop,
+      .tactile-footer a {
+        min-height: 44px;
+        min-width: 44px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .module-cta-btn {
+        min-height: 44px;
+        min-width: 44px;
+        padding: 0.65rem 1.1rem;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 960px) {
+      .hw-grid { grid-template-columns: 1fr; }
+      .hero-title { font-size: 2.5rem; }
+    }
+
+    /* Môi trường điện thoại (Mobile Screens <= 768px) */
+    @media (max-width: 768px) {
+      :root {
+        --landing-shadow: 0 4px 0 #263D5B;
+      }
+      body.landing-body {
+        background-attachment: scroll;
+        padding-bottom: calc(var(--dock-height) + 2.25rem + env(safe-area-inset-bottom, 0px));
+      }
+      .ambient-canvas,
+      .ambient-canvas .blob {
+        display: none;
+        filter: none;
+      }
+      .landing-wrapper {
+        padding: 0 1rem;
+      }
+      .tactile-nav {
+        padding: calc(0.55rem + var(--safe-top)) 0.85rem 0.55rem;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: rgba(250, 247, 240, 0.98);
+      }
+      .nav-links .nav-link-item,
+      .nav-links .nav-cta-desktop {
+        display: none;
+      }
+      .mobile-menu-btn {
+        display: inline-flex;
+      }
+      .mobile-chips-container {
+        display: block;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: rgba(250, 247, 240, 0.98);
+      }
+      .mobile-bottom-dock {
+        display: flex;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: rgba(250, 247, 240, 0.98);
+      }
+      .mobile-scroll-hint {
+        display: inline-flex;
+      }
+      .btn-3d-orange {
+        box-shadow: 0 4px 0 #992400;
+      }
+      .btn-3d-cyan {
+        box-shadow: 0 4px 0 #024b74;
+      }
+      .btn-3d-white {
+        box-shadow: 0 4px 0 #263D5B;
+      }
+      .hero-box {
+        padding: 1.5rem 0.5rem 2.25rem;
+      }
+      .badge-stamp {
+        font-size: 0.75rem;
+        padding: 0.35rem 0.65rem;
+        text-align: center;
+        line-height: 1.3;
+      }
+      .hero-title {
+        font-size: clamp(1.65rem, 6.2vw, 2.2rem);
+        line-height: 1.25;
+        margin-top: 1rem;
+      }
+      .hero-desc {
+        font-size: 0.92rem;
+        line-height: 1.55;
+        padding: 0 0.25rem;
+        margin-bottom: 2rem;
+      }
+      .hero-cta-group {
+        flex-direction: column;
+        width: 100%;
+        gap: 0.75rem;
+      }
+      .hero-cta-group .btn-3d {
+        width: 100%;
+        box-sizing: border-box;
+        justify-content: center;
+        min-height: 48px;
+        padding: 0.85rem 1.2rem;
+        font-size: 0.95rem;
+      }
+
+      /* Tự động căn chỉnh 4 thẻ chỉ số thành lưới 2x2 gọn gàng */
+      .stats-meter-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+        margin-bottom: 2.5rem;
+      }
+      .meter-card {
+        padding: 0.85rem;
+        border-radius: 14px;
+      }
+      .meter-tag {
+        font-size: 0.75rem;
+      }
+      .meter-val {
+        font-size: 1.65rem;
+      }
+      .meter-sub {
+        font-size: 0.75rem;
+        line-height: 1.35;
+      }
+
+      /* Các module và linh kiện xếp 1 cột */
+      .module-card-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.25rem;
+        margin-bottom: 3rem;
+      }
+      .module-card-wide {
+        grid-column: auto;
+      }
+      .mod-hw-subgrid {
+        grid-template-columns: repeat(auto-fit, minmax(min(200px, 100%), 1fr));
+      }
+      .module-item-card {
+        padding: 1.25rem;
+        border-radius: 18px;
+      }
+      .module-action-row {
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+      .hardware-section-card {
+        padding: 1.25rem;
+        border-radius: 18px;
+        margin-bottom: 3rem;
+      }
+      .compare-card {
+        padding: 1rem 0.75rem;
+        border-radius: 18px;
+        margin-bottom: 1.5rem;
+      }
+      .compare-table {
+        min-width: 580px;
+      }
+      .cta-banner {
+        padding: 2rem 1rem;
+        border-radius: 20px;
+        margin-bottom: 3rem;
+        box-shadow: 0 5px 0 #263D5B;
+      }
+      .cta-banner-heading {
+        font-size: 1.65rem;
+      }
+      .cta-banner-btn {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        font-size: 1rem;
+        padding: 0.95rem 1.25rem;
+      }
+      .author-section-card {
+        margin-top: 2.5rem;
+        padding: 1.5rem 1.25rem;
+        box-shadow: 4px 4px 0 var(--landing-ink);
+      }
+      .tactile-footer {
+        padding: 2rem 1rem;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .stats-meter-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    /* Compact Mobile Landscape (e.g., 667x375) */
+    @media (max-width: 1024px) and (orientation: landscape) and (max-height: 500px) {
+      .tactile-nav {
+        padding: 0.35rem 0.85rem;
+      }
+      .mobile-chips-container {
+        position: static;
+        margin-top: 0.25rem;
+        margin-bottom: 1rem;
+      }
+      .hero-box {
+        padding: 1rem 0.5rem 1.5rem;
+      }
+      .hero-cta-group {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+      }
+      .hero-cta-group .btn-3d {
+        width: auto;
+        flex: 1 1 220px;
+        min-height: 44px;
+      }
+      .mobile-bottom-dock {
+        padding: 0.35rem 0.75rem calc(0.35rem + env(safe-area-inset-bottom, 0px));
+      }
+      body.landing-body {
+        padding-bottom: calc(var(--dock-height) + 2.25rem + env(safe-area-inset-bottom, 0px));
+      }
+    }
+
+    /* Reduced Motion Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .nav-link-item,
+      .btn-3d,
+      .meter-card,
+      .module-item-card,
+      .mobile-menu-btn,
+      .mobile-drawer-overlay,
+      .mobile-drawer,
+      .drawer-link-item,
+      .mobile-chip,
+      .module-item-card.pulse-highlight {
+        animation: none;
+        transition: none;
+      }
+      .ambient-canvas .blob {
+        filter: none;
+      }
+    }
   </style>
 </head>
 
 <body class="landing-body theme-bright theme-doodle-skeuomorphic">
 
   <!-- Ambient Blurred Blobs -->
-  <div class="ambient-canvas">
+  <div class="ambient-canvas" aria-hidden="true">
     <div class="blob blob-orange"></div>
     <div class="blob blob-cyan"></div>
     <div class="blob blob-amber"></div>
   </div>
 
   <!-- 1. TACTILE NAVBAR -->
-  <nav class="tactile-nav">
+  <nav class="tactile-nav" aria-label="Điều hướng chính">
     <a href="./index.html" class="nav-brand">
       <div class="brand-icon-box">
-        <span class="material-symbols-outlined" style="font-size: 26px;">sign_language</span>
+        <span class="material-symbols-outlined" aria-hidden="true" style="font-size: 26px;">sign_language</span>
       </div>
       <div>
         <div style="font-family:'Space Grotesk',sans-serif; font-weight:800; font-size:1.2rem; line-height:1.1;">
           SignCam Hat AI
         </div>
-        <div style="font-size:0.7rem; font-weight:800; color:#FA3C00; letter-spacing:0.04em;">
+        <div class="nav-brand-sub">
           DỰ ÁN KHOA HỌC KỸ THUẬT (KHKT)
         </div>
       </div>
@@ -1127,24 +1405,24 @@
 
     <div class="nav-links">
       <a href="#innovations" class="nav-link-item">
-        <span class="material-symbols-outlined" style="font-size:18px;">auto_awesome</span>
+        <span class="material-symbols-outlined" aria-hidden="true" style="font-size:18px;">auto_awesome</span>
         5 Đột Phá AI
       </a>
       <a href="#hardware" class="nav-link-item">
-        <span class="material-symbols-outlined" style="font-size:18px;">memory</span>
+        <span class="material-symbols-outlined" aria-hidden="true" style="font-size:18px;">memory</span>
         Phần Cứng Smart Hat
       </a>
       <a href="#comparison" class="nav-link-item">
-        <span class="material-symbols-outlined" style="font-size:18px;">balance</span>
+        <span class="material-symbols-outlined" aria-hidden="true" style="font-size:18px;">balance</span>
         Bảng So Sánh KHKT
       </a>
-      <a href="./app.html" class="btn-3d btn-3d-orange nav-cta-desktop" style="padding: 0.55rem 1.4rem; font-size: 0.88rem;">
-        <span class="material-symbols-outlined" style="font-size: 19px;">rocket_launch</span>
+      <a href="./app.html" class="btn-3d btn-3d-orange nav-cta-desktop">
+        <span class="material-symbols-outlined" aria-hidden="true" style="font-size: 19px;">rocket_launch</span>
         Vào Studio Ngay
       </a>
       <!-- Nút Hamburger Menu trên điện thoại -->
-      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mobileNavDrawer">
-        <span class="material-symbols-outlined" style="font-size:24px;">menu</span>
+      <button type="button" class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Mở menu điều hướng" aria-expanded="false" aria-controls="mobileNavDrawer">
+        <span class="material-symbols-outlined" aria-hidden="true" style="font-size:24px;">menu</span>
       </button>
     </div>
   </nav>
@@ -1155,46 +1433,46 @@
       <div class="drawer-header">
         <div class="nav-brand" style="gap: 0.6rem;">
           <div class="brand-icon-box" style="width:36px; height:36px; border-radius:10px;">
-            <span class="material-symbols-outlined" style="font-size: 20px;">sign_language</span>
+            <span class="material-symbols-outlined" aria-hidden="true" style="font-size: 20px;">sign_language</span>
           </div>
           <div>
             <div style="font-family:'Space Grotesk',sans-serif; font-weight:800; font-size:1.05rem; line-height:1.1;">
               SignCam Hat AI
             </div>
-            <div style="font-size:0.62rem; font-weight:800; color:#FA3C00; letter-spacing:0.04em;">
+            <div class="drawer-brand-sub">
               DỰ ÁN KHKT 2026
             </div>
           </div>
         </div>
-        <button class="drawer-close-btn" id="drawerCloseBtn" aria-label="Đóng menu">
-          <span class="material-symbols-outlined">close</span>
+        <button type="button" class="drawer-close-btn" id="drawerCloseBtn" aria-label="Đóng menu">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
         </button>
       </div>
 
       <div class="drawer-nav-list">
         <a href="#innovations" class="drawer-link-item" data-drawer-nav>
-          <span class="material-symbols-outlined drawer-icon" style="background:#E0F2FE; color:#0284C7;">auto_awesome</span>
+          <span class="material-symbols-outlined drawer-icon" aria-hidden="true" style="background:#E0F2FE; color:#0284C7;">auto_awesome</span>
           <div>
             <div class="drawer-link-title">5 Đột Phá AI KHKT</div>
             <div class="drawer-link-sub">VSL, NoIR Radar, Luyện âm, Avatar 3D</div>
           </div>
         </a>
         <a href="#hardware" class="drawer-link-item" data-drawer-nav>
-          <span class="material-symbols-outlined drawer-icon" style="background:#FEF3C7; color:#D97706;">memory</span>
+          <span class="material-symbols-outlined drawer-icon" aria-hidden="true" style="background:#FEF3C7; color:#D97706;">memory</span>
           <div>
             <div class="drawer-link-title">Phần Cứng Smart Hat</div>
             <div class="drawer-link-sub">Sơ đồ bóc tách mạch ESP32-S3 & Pin</div>
           </div>
         </a>
         <a href="#comparison" class="drawer-link-item" data-drawer-nav>
-          <span class="material-symbols-outlined drawer-icon" style="background:#DCFCE7; color:#16A34A;">balance</span>
+          <span class="material-symbols-outlined drawer-icon" aria-hidden="true" style="background:#DCFCE7; color:#16A34A;">balance</span>
           <div>
             <div class="drawer-link-title">Bảng So Sánh KHKT</div>
             <div class="drawer-link-sub">So sánh với Data Glove & Camera thường</div>
           </div>
         </a>
         <a href="#author-section" class="drawer-link-item" data-drawer-nav>
-          <span class="material-symbols-outlined drawer-icon" style="background:#F3E8FF; color:#9333EA;">person</span>
+          <span class="material-symbols-outlined drawer-icon" aria-hidden="true" style="background:#F3E8FF; color:#9333EA;">person</span>
           <div>
             <div class="drawer-link-title">Hồ Sơ Tác Giả & Đội Ngũ</div>
             <div class="drawer-link-sub">Chủ nhiệm đề tài KhoaPhan</div>
@@ -1205,30 +1483,30 @@
       <!-- Quick Accessibility Box inside drawer -->
       <div class="drawer-a11y-box">
         <div class="drawer-a11y-title">
-          <span class="material-symbols-outlined" style="font-size:18px; color:#FA3C00;">accessibility_new</span>
+          <span class="material-symbols-outlined" aria-hidden="true" style="font-size:18px; color:#FA3C00;">accessibility_new</span>
           TÙY CHỌN TRỢ NĂNG (A11Y)
         </div>
         <div class="drawer-a11y-row">
           <span>Cỡ chữ hiển thị:</span>
           <div class="font-size-btn-group" role="group" aria-label="Chọn cỡ chữ">
-            <button class="font-size-btn" id="btnFontSm" title="Cỡ chữ chuẩn (Nhỏ)">A</button>
-            <button class="font-size-btn active" id="btnFontMd" title="Cỡ chữ vừa (Mặc định)">A+</button>
-            <button class="font-size-btn" id="btnFontLg" title="Cỡ chữ to (Dễ đọc)">A++</button>
+            <button type="button" class="font-size-btn" id="btnFontSm" title="Cỡ chữ chuẩn (Nhỏ)" aria-label="Cỡ chữ nhỏ" aria-pressed="false">A</button>
+            <button type="button" class="font-size-btn active" id="btnFontMd" title="Cỡ chữ vừa (Mặc định)" aria-label="Cỡ chữ vừa" aria-pressed="true">A+</button>
+            <button type="button" class="font-size-btn" id="btnFontLg" title="Cỡ chữ to (Dễ đọc)" aria-label="Cỡ chữ lớn" aria-pressed="false">A++</button>
           </div>
         </div>
         <div class="drawer-a11y-row" style="margin-top:0.75rem;">
           <span>Tương phản cao AAA:</span>
-          <button class="toggle-switch-btn" id="btnToggleContrast" aria-pressed="false">Tắt</button>
+          <button type="button" class="toggle-switch-btn" id="btnToggleContrast" aria-pressed="false">Tắt</button>
         </div>
         <div class="drawer-a11y-row" style="margin-top:0.75rem;">
           <span>Rung phản hồi (Haptic):</span>
-          <button class="toggle-switch-btn active" id="btnToggleHaptic" aria-pressed="true">Bật</button>
+          <button type="button" class="toggle-switch-btn active" id="btnToggleHaptic" aria-pressed="true">Bật</button>
         </div>
       </div>
 
       <div style="margin-top: auto; padding-top: 1rem;">
         <a href="./app.html" class="btn-3d btn-3d-orange" style="width:100%; box-sizing:border-box; font-size:0.95rem; padding:0.85rem; justify-content:center;">
-          <span class="material-symbols-outlined" style="font-size:22px;">rocket_launch</span>
+          <span class="material-symbols-outlined" aria-hidden="true" style="font-size:22px;">rocket_launch</span>
           Khởi Động Studio
         </a>
       </div>
@@ -1241,7 +1519,7 @@
     <!-- HERO SECTION -->
     <header class="hero-box">
       <div class="badge-stamp">
-        <span class="material-symbols-outlined" style="font-size: 18px; color: #FA3C00;">verified</span>
+        <span class="material-symbols-outlined" aria-hidden="true" style="font-size: 18px; color: #FA3C00;">verified</span>
         ĐỀ TÀI NGHIÊN CỨU KHOA HỌC KỸ THUẬT (KHKT) DÀNH CHO HỌC SINH 2026
       </div>
 
@@ -1258,12 +1536,12 @@
       </p>
 
       <div class="hero-cta-group">
-        <a href="./app.html" class="btn-3d btn-3d-orange" style="font-size: 1.05rem; padding: 0.95rem 2.2rem;">
-          <span class="material-symbols-outlined" style="font-size: 24px;">play_circle</span>
+        <a href="./app.html" class="btn-3d btn-3d-orange hero-cta-primary">
+          <span class="material-symbols-outlined" aria-hidden="true" style="font-size: 24px;">play_circle</span>
           Khởi Động Trải Nghiệm Studio
         </a>
-        <a href="#innovations" class="btn-3d btn-3d-white" style="font-size: 1.05rem; padding: 0.95rem 2rem;">
-          <span class="material-symbols-outlined" style="font-size: 22px;">explore</span>
+        <a href="#innovations" class="btn-3d btn-3d-white hero-cta-secondary">
+          <span class="material-symbols-outlined" aria-hidden="true" style="font-size: 22px;">explore</span>
           Khám Phá Chi Tiết Kỹ Thuật
         </a>
       </div>
@@ -1272,7 +1550,7 @@
       <div class="stats-meter-grid">
         <div class="meter-card">
           <div class="meter-tag">
-            <span class="material-symbols-outlined" style="font-size:16px; color:#0284C7;">speed</span>
+            <span class="material-symbols-outlined" aria-hidden="true" style="font-size:16px; color:#0284C7;">speed</span>
             Tốc Độ Suy Luận
           </div>
           <div class="meter-val" style="color:#0284C7;">&lt; 10ms</div>
@@ -1281,7 +1559,7 @@
 
         <div class="meter-card">
           <div class="meter-tag">
-            <span class="material-symbols-outlined" style="font-size:16px; color:#16A34A;">precision_manufacturing</span>
+            <span class="material-symbols-outlined" aria-hidden="true" style="font-size:16px; color:#16A34A;">precision_manufacturing</span>
             Độ Chính Xác VSL
           </div>
           <div class="meter-val" style="color:#16A34A;">98.8%</div>
@@ -1290,7 +1568,7 @@
 
         <div class="meter-card">
           <div class="meter-tag">
-            <span class="material-symbols-outlined" style="font-size:16px; color:#FA3C00;">radar</span>
+            <span class="material-symbols-outlined" aria-hidden="true" style="font-size:16px; color:#FA3C00;">radar</span>
             Radar Hồng Ngoại
           </div>
           <div class="meter-val" style="color:#FA3C00;">100°</div>
@@ -1299,7 +1577,7 @@
 
         <div class="meter-card">
           <div class="meter-tag">
-            <span class="material-symbols-outlined" style="font-size:16px; color:#854D0E;">savings</span>
+            <span class="material-symbols-outlined" aria-hidden="true" style="font-size:16px; color:#854D0E;">savings</span>
             Chi Phí Vận Hành
           </div>
           <div class="meter-val" style="color:#854D0E;">0 VNĐ</div>
@@ -1322,23 +1600,23 @@
       <!-- Mobile Chips Horizontal Scroller (Chạm chọn nhanh phân hệ) -->
       <div class="mobile-chips-container" aria-label="Bộ lọc nhanh phân hệ công nghệ">
         <div class="mobile-chips-scroll" role="tablist">
-          <button class="mobile-chip active" data-mod="all" role="tab" aria-selected="true">
-            <span class="material-symbols-outlined chip-icon">grid_view</span> Tất Cả (5)
+          <button type="button" class="mobile-chip active" data-mod="all" role="tab" aria-selected="true">
+            <span class="material-symbols-outlined chip-icon" aria-hidden="true">grid_view</span> Tất Cả (5)
           </button>
-          <button class="mobile-chip" data-mod="mod-1" role="tab" aria-selected="false">
-            <span class="material-symbols-outlined chip-icon" style="color:#0284C7;">sign_language</span> 01. Dịch VSL
+          <button type="button" class="mobile-chip" data-mod="mod-1" role="tab" aria-selected="false">
+            <span class="material-symbols-outlined chip-icon chip-icon-cyan" aria-hidden="true">sign_language</span> 01. Dịch VSL
           </button>
-          <button class="mobile-chip" data-mod="mod-2" role="tab" aria-selected="false">
-            <span class="material-symbols-outlined chip-icon" style="color:#FA3C00;">radar</span> 02. Radar NoIR
+          <button type="button" class="mobile-chip" data-mod="mod-2" role="tab" aria-selected="false">
+            <span class="material-symbols-outlined chip-icon chip-icon-orange" aria-hidden="true">radar</span> 02. Radar NoIR
           </button>
-          <button class="mobile-chip" data-mod="mod-3" role="tab" aria-selected="false">
-            <span class="material-symbols-outlined chip-icon" style="color:#16A34A;">graphic_eq</span> 03. Luyện Âm
+          <button type="button" class="mobile-chip" data-mod="mod-3" role="tab" aria-selected="false">
+            <span class="material-symbols-outlined chip-icon chip-icon-green" aria-hidden="true">graphic_eq</span> 03. Luyện Âm
           </button>
-          <button class="mobile-chip" data-mod="mod-4" role="tab" aria-selected="false">
-            <span class="material-symbols-outlined chip-icon" style="color:#8B5CF6;">smart_toy</span> 04. Robot 3D
+          <button type="button" class="mobile-chip" data-mod="mod-4" role="tab" aria-selected="false">
+            <span class="material-symbols-outlined chip-icon chip-icon-purple" aria-hidden="true">smart_toy</span> 04. Robot 3D
           </button>
-          <button class="mobile-chip" data-mod="mod-5" role="tab" aria-selected="false">
-            <span class="material-symbols-outlined chip-icon" style="color:#F59E0B;">memory</span> 05. Mũ ESP32
+          <button type="button" class="mobile-chip" data-mod="mod-5" role="tab" aria-selected="false">
+            <span class="material-symbols-outlined chip-icon chip-icon-amber" aria-hidden="true">memory</span> 05. Mũ ESP32
           </button>
         </div>
       </div>
@@ -1348,7 +1626,7 @@
         <div class="module-item-card" id="mod-1">
           <div class="module-badge-num">MODULE 01</div>
           <div class="module-icon-wrap" style="background:#0284C7;">
-            <span class="material-symbols-outlined">sign_language</span>
+            <span class="material-symbols-outlined" aria-hidden="true">sign_language</span>
           </div>
           <h3 class="module-title">Dịch Thủ Ngữ VSL 2 Chiều (POV & Quan Sát)</h3>
           <p class="module-text">
@@ -1357,25 +1635,25 @@
           </p>
           <ul class="module-features-list">
             <li>
-              <span class="material-symbols-outlined bullet-icon">check_circle</span>
+              <span class="material-symbols-outlined bullet-icon" aria-hidden="true">check_circle</span>
               <div><strong>One-Euro Filter Adaptive:</strong> Khử rung lắc camera khi người dùng bước đi hoặc gật gù.</div>
             </li>
             <li>
-              <span class="material-symbols-outlined bullet-icon">check_circle</span>
+              <span class="material-symbols-outlined bullet-icon" aria-hidden="true">check_circle</span>
               <div><strong>Hierarchical Clustering DTW:</strong> Lọc nhanh dáng ngón tay tĩnh trước khi so khớp chuỗi thời gian, tăng tốc 10x.</div>
             </li>
             <li>
-              <span class="material-symbols-outlined bullet-icon">check_circle</span>
+              <span class="material-symbols-outlined bullet-icon" aria-hidden="true">check_circle</span>
               <div><strong>Pose Wrist-Face Affinity:</strong> Khóa 100% người nói chính, triệt tiêu nhiễu khi 5 người cùng vẫy tay hoặc 2 người đứng sát cạnh.</div>
             </li>
             <li>
-              <span class="material-symbols-outlined bullet-icon">check_circle</span>
+              <span class="material-symbols-outlined bullet-icon" aria-hidden="true">check_circle</span>
               <div><strong>Hỗ Trợ Thuận Tay Trái:</strong> Tự động lật đối xứng trục hoành qua AI Mirror Inversion.</div>
             </li>
           </ul>
           <div class="module-action-row">
             <span style="font-size:0.8rem; font-weight:700; color:#0369A1;">Chế Độ: POV Speak & Observer</span>
-            <a href="./app.html" class="btn-3d btn-3d-cyan" style="padding:0.45rem 1rem; font-size:0.82rem;">Thử Ngay</a>
+            <a href="./app.html" class="btn-3d btn-3d-cyan module-cta-btn">Thử Ngay</a>
           </div>
         </div>
 
@@ -1383,7 +1661,7 @@
         <div class="module-item-card" id="mod-2">
           <div class="module-badge-num">MODULE 02</div>
           <div class="module-icon-wrap" style="background:#C83000;">
-            <span class="material-symbols-outlined">radar</span>
+            <span class="material-symbols-outlined" aria-hidden="true">radar</span>
           </div>
           <h3 class="module-title">Dẫn Đường Radar & Tìm Đồ Vật Bằng Giọng Nói</h3>
           <p class="module-text">
@@ -1392,25 +1670,25 @@
           </p>
           <ul class="module-features-list">
             <li>
-              <span class="material-symbols-outlined bullet-icon">check_circle</span>
+              <span class="material-symbols-outlined bullet-icon" aria-hidden="true">check_circle</span>
               <div><strong>Radar Quét Cung 100°:</strong> Nhận diện vật cản từ 0.3m đến 5m, phân cấp 3 mức an toàn (Safe, Warning, Danger).</div>
             </li>
             <li>
-              <span class="material-symbols-outlined bullet-icon">check_circle</span>
+              <span class="material-symbols-outlined bullet-icon" aria-hidden="true">check_circle</span>
               <div><strong>VoiceObjectFinder:</strong> Đọc tên đồ vật (chai nước, điện thoại...), AI tự nhận diện và chỉ dẫn theo góc đồng hồ (1-12 giờ).</div>
             </li>
             <li>
-              <span class="material-symbols-outlined bullet-icon">check_circle</span>
+              <span class="material-symbols-outlined bullet-icon" aria-hidden="true">check_circle</span>
               <div><strong>3 Giai Đoạn Hướng Dẫn:</strong> Tiếp cận từ xa -> Bước chậm -> Báo chạm lấy ngay dưới tay.</div>
             </li>
             <li>
-              <span class="material-symbols-outlined bullet-icon">check_circle</span>
+              <span class="material-symbols-outlined bullet-icon" aria-hidden="true">check_circle</span>
               <div><strong>Rung Haptic Xúc Giác:</strong> Phản hồi xúc giác bằng rung của điện thoại kết nối Bluetooth BLE với hệ thống mũ SignCam (không có thiết bị vòng tay riêng).</div>
             </li>
           </ul>
           <div class="module-action-row">
             <span style="font-size:0.8rem; font-weight:700; color:#C83000;">Chế Độ: Dẫn Đường Khiếm Thị</span>
-            <a href="./app.html" class="btn-3d btn-3d-orange" style="padding:0.45rem 1rem; font-size:0.82rem;">Thử Ngay</a>
+            <a href="./app.html" class="btn-3d btn-3d-orange module-cta-btn">Thử Ngay</a>
           </div>
         </div>
 
@@ -1418,7 +1696,7 @@
         <div class="module-item-card" id="mod-3">
           <div class="module-badge-num">MODULE 03</div>
           <div class="module-icon-wrap" style="background:#15803D;">
-            <span class="material-symbols-outlined">graphic_eq</span>
+            <span class="material-symbols-outlined" aria-hidden="true">graphic_eq</span>
           </div>
           <h3 class="module-title">Gia Sư Luyện Phát Âm & Sóng Âm Trực Quan</h3>
           <p class="module-text">
@@ -1427,25 +1705,25 @@
           </p>
           <ul class="module-features-list">
             <li>
-              <span class="material-symbols-outlined bullet-icon">check_circle</span>
+              <span class="material-symbols-outlined bullet-icon" aria-hidden="true">check_circle</span>
               <div><strong>Dual-Channel Waveform Chart:</strong> So sánh trực tiếp sóng âm giọng nói (Cyan) với sóng âm mẫu chuẩn (Mint).</div>
             </li>
             <li>
-              <span class="material-symbols-outlined bullet-icon">check_circle</span>
+              <span class="material-symbols-outlined bullet-icon" aria-hidden="true">check_circle</span>
               <div><strong>AI Face Mesh 52 Blendshapes:</strong> Đo độ mở hàm (jawOpen), độ tròn môi (mouthPucker) và vị trí lưỡi.</div>
             </li>
             <li>
-              <span class="material-symbols-outlined bullet-icon">check_circle</span>
+              <span class="material-symbols-outlined bullet-icon" aria-hidden="true">check_circle</span>
               <div><strong>Đo Cao Độ Pitch YIN (Hz):</strong> Bắt đúng dải tần số F0 giúp học viên phát âm chuẩn xác, tròn vành rõ chữ.</div>
             </li>
             <li>
-              <span class="material-symbols-outlined bullet-icon">check_circle</span>
+              <span class="material-symbols-outlined bullet-icon" aria-hidden="true">check_circle</span>
               <div><strong>Chấm Điểm Thời Gian Thực:</strong> Phản hồi tức thì độ khớp % và nhắc nhở phát âm dài hơi hơn.</div>
             </li>
           </ul>
           <div class="module-action-row">
             <span style="font-size:0.8rem; font-weight:700; color:#15803D;">Chế Độ: Luyện Phát Âm</span>
-            <a href="./app.html" class="btn-3d" style="background:#15803D; box-shadow:0 5px 0 #14532D; padding:0.45rem 1rem; font-size:0.82rem;">Thử Ngay</a>
+            <a href="./app.html" class="btn-3d btn-3d-green module-cta-btn">Thử Ngay</a>
           </div>
         </div>
 
@@ -1453,7 +1731,7 @@
         <div class="module-item-card" id="mod-4">
           <div class="module-badge-num">MODULE 04</div>
           <div class="module-icon-wrap" style="background:#8B5CF6;">
-            <span class="material-symbols-outlined">smart_toy</span>
+            <span class="material-symbols-outlined" aria-hidden="true">smart_toy</span>
           </div>
           <h3 class="module-title">Robot Avatar 3D Mô Phỏng Ký Hiệu Động</h3>
           <p class="module-text">
@@ -1462,36 +1740,36 @@
           </p>
           <ul class="module-features-list">
             <li>
-              <span class="material-symbols-outlined bullet-icon">check_circle</span>
+              <span class="material-symbols-outlined bullet-icon" aria-hidden="true">check_circle</span>
               <div><strong>Web Speech STT Tiếng Việt:</strong> Nhận dạng giọng nói tự nhiên, tức thì biến lời nói thành ký hiệu.</div>
             </li>
             <li>
-              <span class="material-symbols-outlined bullet-icon">check_circle</span>
+              <span class="material-symbols-outlined bullet-icon" aria-hidden="true">check_circle</span>
               <div><strong>Khung Hình Chuyển Động Mượt Mà:</strong> Avatar 3D cử động mượt mà với 35 timesteps chuẩn hóa.</div>
             </li>
             <li>
-              <span class="material-symbols-outlined bullet-icon">check_circle</span>
+              <span class="material-symbols-outlined bullet-icon" aria-hidden="true">check_circle</span>
               <div><strong>Học Tập Từng Bước:</strong> Chế độ xem chậm (0.5x, 0.75x, 1x), tạm dừng và lặp lại để học viên dễ nắm bắt.</div>
             </li>
           </ul>
           <div class="module-action-row">
             <span style="font-size:0.8rem; font-weight:700; color:#6D28D9;">Chế Độ: Robot Avatar VSL</span>
-            <a href="./app.html" class="btn-3d" style="background:#6D28D9; box-shadow:0 5px 0 #4C1D95; padding:0.45rem 1rem; font-size:0.82rem;">Thử Ngay</a>
+            <a href="./app.html" class="btn-3d btn-3d-purple module-cta-btn">Thử Ngay</a>
           </div>
         </div>
 
         <!-- Module 5 -->
-        <div class="module-item-card" id="mod-5" style="grid-column: span 2;">
+        <div class="module-item-card module-card-wide" id="mod-5">
           <div class="module-badge-num">MODULE 05</div>
           <div class="module-icon-wrap" style="background:#B45309;">
-            <span class="material-symbols-outlined">memory</span>
+            <span class="material-symbols-outlined" aria-hidden="true">memory</span>
           </div>
           <h3 class="module-title">Phần Cứng Mũ Thông Minh ESP32-S3 Smart Hat</h3>
           <p class="module-text">
             Thiết kế phần cứng hoàn chỉnh dưới dạng Mũ Lưỡi Trai (POV Smart Hat) có thể đội đầu thoải mái, 
             trọng lượng chỉ 135 gram, tích hợp đầy đủ camera hồng ngoại, vi xử lý, loa và micro không dây.
           </p>
-          <div style="display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:1rem; margin-bottom:1.5rem;">
+          <div class="mod-hw-subgrid">
             <div style="background:var(--landing-tray); padding:1rem; border-radius:14px; border:2px solid rgba(38,61,91,0.3);">
               <div style="font-weight:800; font-size:0.85rem; color:#0369A1; margin-bottom:0.25rem;">BO MẠCH CHÍNH</div>
               <div style="font-size:0.8rem; color:#526581;">ESP32-S3 N16R8 CAM Dual-Core 240MHz, 8MB PSRAM, Wi-Fi & BLE 5.0</div>
@@ -1511,7 +1789,7 @@
           </div>
           <div class="module-action-row">
             <span style="font-size:0.8rem; font-weight:700; color:#92400E;">Firmware C++ ESP-IDF Sẵn Sàng</span>
-            <a href="#hardware" class="btn-3d btn-3d-white" style="padding:0.45rem 1rem; font-size:0.82rem;">Xem Sơ Đồ Bóc Tách</a>
+            <a href="#hardware" class="btn-3d btn-3d-white module-cta-btn">Xem Sơ Đồ Bóc Tách</a>
           </div>
         </div>
       </div>
@@ -1529,10 +1807,10 @@
 
       <div class="hardware-section-card">
         <div class="hw-grid">
-          <div class="hw-img-wrap" id="hwImgWrap" title="Chạm để phóng to xem chi tiết mạch">
+          <div class="hw-img-wrap" id="hwImgWrap" role="button" tabindex="0" aria-label="Chạm phóng to sơ đồ phần cứng" title="Chạm để phóng to xem chi tiết mạch">
             <img src="/reports/figures/signcam_hardware_schematic_1791087338539.jpg" alt="Sơ đồ phần cứng Mũ SignCam Hat ESP32-S3" id="schematicThumbImg" />
             <div class="hw-img-hint">
-              <span class="material-symbols-outlined" style="font-size:16px;">zoom_in</span> Chạm phóng to
+              <span class="material-symbols-outlined" aria-hidden="true" style="font-size:16px;">zoom_in</span> Chạm phóng to
             </div>
           </div>
 
@@ -1547,7 +1825,7 @@
 
             <div class="hw-spec-list">
               <div class="hw-spec-item">
-                <div class="hw-spec-icon"><span class="material-symbols-outlined">wifi</span></div>
+                <div class="hw-spec-icon"><span class="material-symbols-outlined" aria-hidden="true">wifi</span></div>
                 <div>
                   <div style="font-weight:800; font-size:0.9rem;">WebSocket Stream Không Dây</div>
                   <div style="font-size:0.8rem; color:#526581;">Truyền khung hình JPEG qua Wi-Fi nội bộ SoftAP (192.168.4.1), độ trễ dưới 15ms</div>
@@ -1555,7 +1833,7 @@
               </div>
 
               <div class="hw-spec-item">
-                <div class="hw-spec-icon" style="background:#8B5CF6;"><span class="material-symbols-outlined">bluetooth</span></div>
+                <div class="hw-spec-icon" style="background:#8B5CF6;"><span class="material-symbols-outlined" aria-hidden="true">bluetooth</span></div>
                 <div>
                   <div style="font-weight:800; font-size:0.9rem;">Bluetooth BLE Telemetry</div>
                   <div style="font-size:0.8rem; color:#526581;">Gửi % pin, điều khiển độ sáng LED hồng ngoại và gửi lệnh rung haptic</div>
@@ -1563,7 +1841,7 @@
               </div>
 
               <div class="hw-spec-item">
-                <div class="hw-spec-icon" style="background:#16A34A;"><span class="material-symbols-outlined">battery_charging_full</span></div>
+                <div class="hw-spec-icon" style="background:#16A34A;"><span class="material-symbols-outlined" aria-hidden="true">battery_charging_full</span></div>
                 <div>
                   <div style="font-weight:800; font-size:0.9rem;">Thời Lượng Pin Thực Tế</div>
                   <div style="font-size:0.8rem; color:#526581;">Hoạt động liên tục 4.5 - 6 giờ với chế độ tiết kiệm năng lượng Deep Sleep</div>
@@ -1587,10 +1865,10 @@
 
       <div class="table-scroll-wrapper">
         <div class="mobile-scroll-hint">
-          <span class="material-symbols-outlined" style="font-size:17px; color:#0284C7;">swipe</span>
+          <span class="material-symbols-outlined" aria-hidden="true" style="font-size:17px; color:#0284C7;">swipe</span>
           <span>Vuốt ngang bảng để so sánh trọn vẹn 3 giải pháp</span>
         </div>
-        <div class="compare-card">
+        <div class="compare-card" tabindex="0" role="region" aria-label="Bảng so sánh chi phí và tính năng SignCam">
           <table class="compare-table">
             <thead>
               <tr>
@@ -1646,32 +1924,32 @@
     <!-- SECTION: FINAL CTA -->
     <section class="cta-banner">
       <div class="badge-stamp" style="background:#FFFFFF; transform:rotate(1deg);">
-        <span class="material-symbols-outlined" style="font-size:18px; color:#16A34A;">verified_user</span>
+        <span class="material-symbols-outlined" aria-hidden="true" style="font-size:18px; color:#16A34A;">verified_user</span>
         SẴN SÀNG ĐÁNH GIÁ TRỰC TIẾP
       </div>
-      <h2 style="font-family:'Space Grotesk',sans-serif; font-size:2.5rem; font-weight:800; margin:0 0 1rem; color:var(--landing-ink);">
+      <h2 class="cta-banner-heading">
         Mời Ban Giám Khảo Khởi Động Trải Nghiệm Studio
       </h2>
       <p style="color:#526581; font-size:1.05rem; max-width:680px; margin:0 auto 2.5rem; line-height:1.65;">
         Hệ thống đã sẵn sàng với đầy đủ camera trực tiếp, bộ lọc chống nhiễu đám đông, 
         dẫn đường radar khiếm thị và gia sư luyện phát âm trực quan.
       </p>
-      <a href="./app.html" class="btn-3d btn-3d-orange" style="font-size:1.15rem; padding:1.1rem 2.8rem;">
-        <span class="material-symbols-outlined" style="font-size:26px;">rocket_launch</span>
+      <a href="./app.html" class="btn-3d btn-3d-orange cta-banner-btn">
+        <span class="material-symbols-outlined" aria-hidden="true" style="font-size:26px;">rocket_launch</span>
         VÀO STUDIO NGAY
       </a>
     </section>
 
     <!-- SECTION: HỒ SƠ TÁC GIẢ & CHỦ NHIỆM ĐỀ TÀI -->
-    <section class="tactile-card" id="author-section" style="margin-top:4rem; margin-bottom:2rem; padding:2.5rem 2rem; background:linear-gradient(135deg, #ffffff 0%, #f8fafc 100%); border:2px solid var(--landing-ink); border-radius:24px; box-shadow:6px 6px 0 var(--landing-ink);">
+    <section class="tactile-card author-section-card" id="author-section">
       <div style="display:flex; flex-direction:row; align-items:center; justify-content:center; gap:2.5rem; flex-wrap:wrap;">
         <!-- Khung ảnh tác giả -->
         <div style="position:relative; flex-shrink:0;">
           <div style="position:absolute; -top:8px; -left:8px; width:40px; height:18px; background:rgba(251,191,36,0.85); transform:rotate(-12deg); z-index:2; border-radius:2px;"></div>
-          <div style="width:160px; height:160px; border-radius:24px; border:3px solid var(--landing-ink); overflow:hidden; box-shadow:4px 4px 0 var(--landing-ink); background:#e2e8f0; display:flex; align-items:center; justify-content:center;">
+          <div class="author-avatar-box">
             <img src="./profile.png" alt="Tác giả KhoaPhan" onerror="this.onerror=null; this.src='./profiile.png';" style="width:100%; height:100%; object-fit:cover; display:block;" />
           </div>
-          <div style="position:absolute; -bottom:10px; right:-10px; background:#065F46; color:#ffffff !important; font-size:0.75rem; font-weight:800; padding:0.25rem 0.65rem; border-radius:99px; border:2px solid var(--landing-ink); box-shadow:2px 2px 0 var(--landing-ink);">
+          <div class="author-badge">
             Tác Giả Đề Tài
           </div>
         </div>
@@ -1681,9 +1959,9 @@
           <div style="display:inline-block; font-family:'Space Grotesk',sans-serif; font-size:0.75rem; font-weight:800; color:#1D4ED8; text-transform:uppercase; letter-spacing:0.06em; margin-bottom:0.35rem; background:#eff6ff; padding:0.2rem 0.6rem; border-radius:6px; border:1px solid #bfdbfe;">
             CHỦ NHIỆM & NGHIÊN CỨU PHÁT TRIỂN
           </div>
-          <h3 style="font-family:'Space Grotesk',sans-serif; font-size:1.85rem; font-weight:800; color:var(--landing-ink); margin:0 0 0.5rem;">
+          <h2 class="author-name-h3">
             KhoaPhan
-          </h3>
+          </h2>
           <p style="color:#475569; font-size:0.95rem; line-height:1.6; margin:0 0 1rem;">
             Tác giả nghiên cứu và xây dựng toàn diện hệ thống <strong>SignCam AI v2.9</strong> — 
             Hệ sinh thái giao tiếp đa phương thức kết hợp Thị giác máy tính On-Device, Radar định vị hồng ngoại NoIR, 
@@ -1715,24 +1993,24 @@
 
   <!-- MOBILE FLOATING BOTTOM DOCK -->
   <aside class="mobile-bottom-dock" id="mobileBottomDock" aria-label="Thanh tác vụ nhanh di động">
-    <button class="dock-btn-secondary" id="dockJumpBtn" aria-label="Đột Phá - Khám phá tính năng">
-      <span class="material-symbols-outlined">explore</span>
+    <button type="button" class="dock-btn-secondary" id="dockJumpBtn" aria-label="Đột Phá - Khám phá tính năng">
+      <span class="material-symbols-outlined" aria-hidden="true">explore</span>
       <span>Đột Phá</span>
     </button>
-    <a href="./app.html" class="btn-3d btn-3d-orange dock-btn-main">
-      <span class="material-symbols-outlined" style="font-size:22px;">rocket_launch</span>
+    <a href="./app.html" id="dockStudioBtn" class="btn-3d btn-3d-orange dock-btn-main">
+      <span class="material-symbols-outlined" aria-hidden="true" style="font-size:22px;">rocket_launch</span>
       <span>VÀO STUDIO NGAY</span>
     </a>
-    <button class="dock-btn-secondary" id="dockA11yBtn" aria-label="Trợ Năng - Tùy chọn trợ năng">
-      <span class="material-symbols-outlined">accessibility_new</span>
+    <button type="button" class="dock-btn-secondary" id="dockA11yBtn" aria-label="Trợ Năng - Tùy chọn trợ năng">
+      <span class="material-symbols-outlined" aria-hidden="true">accessibility_new</span>
       <span>Trợ Năng</span>
     </button>
   </aside>
 
   <!-- LIGHTBOX MODAL FOR HARDWARE SCHEMATIC -->
-  <div class="lightbox-modal" id="schematicLightbox" role="dialog" aria-modal="true" aria-label="Xem phóng to sơ đồ phần cứng">
-    <button class="lightbox-close-btn" id="lightboxCloseBtn" aria-label="Đóng xem ảnh">
-      <span class="material-symbols-outlined">close</span>
+  <div class="lightbox-modal" id="schematicLightbox" role="dialog" aria-modal="true" aria-label="Xem phóng to sơ đồ phần cứng" aria-hidden="true" inert>
+    <button type="button" class="lightbox-close-btn" id="lightboxCloseBtn" aria-label="Đóng xem ảnh">
+      <span class="material-symbols-outlined" aria-hidden="true">close</span>
     </button>
     <img src="/reports/figures/signcam_hardware_schematic_1791087338539.jpg" alt="Phóng to sơ đồ phần cứng Mũ SignCam Hat" class="lightbox-img" />
     <div class="lightbox-caption">Sơ đồ bóc tách Mũ Thông Minh SignCam Hat ESP32-S3 — Chạm ngoài để đóng</div>
@@ -1769,9 +2047,35 @@
         });
       });
 
+      // Focus Trap Helper for Dialogs (WCAG 2.2)
+      var FOCUSABLE_SEL = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+      function getFocusable(container) {
+        if (!container) return [];
+        return Array.prototype.slice.call(container.querySelectorAll(FOCUSABLE_SEL)).filter(function(el) {
+          return !el.hasAttribute('disabled') && el.offsetParent !== null;
+        });
+      }
+      function handleFocusTrap(container, e) {
+        if (e.key !== 'Tab' || !container) return;
+        var items = getFocusable(container);
+        if (items.length === 0) return;
+        var first = items[0];
+        var last = items[items.length - 1];
+        if (e.shiftKey) {
+          if (document.activeElement === first || !container.contains(document.activeElement)) {
+            e.preventDefault();
+            last.focus();
+          }
+        } else if (document.activeElement === last || !container.contains(document.activeElement)) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+
       // Mobile Drawer Navigation Controller
       var menuBtn = document.getElementById('mobileMenuBtn');
       var drawerOverlay = document.getElementById('mobileDrawerOverlay');
+      var navDrawer = document.getElementById('mobileNavDrawer');
       var closeBtn = document.getElementById('drawerCloseBtn');
       var drawerLinks = document.querySelectorAll('[data-drawer-nav]');
 
@@ -1783,15 +2087,25 @@
         if (menuBtn) menuBtn.setAttribute('aria-expanded', 'true');
         document.body.style.overflow = 'hidden';
         triggerHaptic(15);
+        void drawerOverlay.offsetWidth;
+        if (closeBtn) {
+          closeBtn.focus();
+          requestAnimationFrame(function() {
+            if (drawerOverlay.classList.contains('active') && !navDrawer.contains(document.activeElement)) {
+              closeBtn.focus();
+            }
+          });
+        }
       }
 
       function closeDrawer() {
-        if (!drawerOverlay) return;
+        if (!drawerOverlay || !drawerOverlay.classList.contains('active')) return;
         drawerOverlay.setAttribute('inert', '');
         drawerOverlay.classList.remove('active');
         drawerOverlay.setAttribute('aria-hidden', 'true');
         if (menuBtn) menuBtn.setAttribute('aria-expanded', 'false');
         document.body.style.overflow = '';
+        if (menuBtn && menuBtn.offsetParent !== null) menuBtn.focus();
       }
 
       if (menuBtn) menuBtn.addEventListener('click', openDrawer);
@@ -1811,8 +2125,19 @@
 
       document.addEventListener('keydown', function(e) {
         if (e.key === 'Escape') {
-          closeDrawer();
-          closeLightbox();
+          if (lightbox && lightbox.classList.contains('active')) {
+            closeLightbox();
+          } else if (drawerOverlay && drawerOverlay.classList.contains('active')) {
+            closeDrawer();
+          }
+          return;
+        }
+        if (e.key === 'Tab') {
+          if (lightbox && lightbox.classList.contains('active')) {
+            handleFocusTrap(lightbox, e);
+          } else if (drawerOverlay && drawerOverlay.classList.contains('active')) {
+            handleFocusTrap(navDrawer, e);
+          }
         }
       });
 
@@ -1877,18 +2202,32 @@
 
       function openLightbox() {
         if (!lightbox) return;
+        lightbox.removeAttribute('inert');
+        lightbox.setAttribute('aria-hidden', 'false');
         lightbox.classList.add('active');
         document.body.style.overflow = 'hidden';
         triggerHaptic(15);
+        if (lightboxClose) lightboxClose.focus();
       }
 
       function closeLightbox() {
-        if (!lightbox) return;
+        if (!lightbox || !lightbox.classList.contains('active')) return;
+        lightbox.setAttribute('inert', '');
+        lightbox.setAttribute('aria-hidden', 'true');
         lightbox.classList.remove('active');
         document.body.style.overflow = '';
+        if (hwWrap) hwWrap.focus();
       }
 
-      if (hwWrap) hwWrap.addEventListener('click', openLightbox);
+      if (hwWrap) {
+        hwWrap.addEventListener('click', openLightbox);
+        hwWrap.addEventListener('keydown', function(e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openLightbox();
+          }
+        });
+      }
       if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
       if (lightbox) {
         lightbox.addEventListener('click', function(e) {
@@ -1905,8 +2244,15 @@
       function setFontSize(sizeClass, activeBtn) {
         document.documentElement.classList.remove('font-sm', 'font-md', 'font-lg');
         document.documentElement.classList.add(sizeClass);
-        fontBtns.forEach(function(b) { if (b) b.classList.remove('active'); });
-        if (activeBtn) activeBtn.classList.add('active');
+        fontBtns.forEach(function(b) {
+          if (!b) return;
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        if (activeBtn) {
+          activeBtn.classList.add('active');
+          activeBtn.setAttribute('aria-pressed', 'true');
+        }
         triggerHaptic(10);
       }
 

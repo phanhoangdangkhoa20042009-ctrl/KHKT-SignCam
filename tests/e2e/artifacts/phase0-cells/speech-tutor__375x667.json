@@ -1,0 +1,329 @@
+{
+  "pageSlug": "speech-tutor",
+  "pagePath": "/app/luyen-phat-am",
+  "pageLabel": "speech-tutor",
+  "viewportId": "375x667",
+  "width": 375,
+  "height": 667,
+  "isMobile": true,
+  "overflow": {
+    "hasOverflow": false,
+    "scrollWidth": 375,
+    "innerWidth": 375,
+    "overflowPx": 0,
+    "bodyScrollWidth": 375,
+    "offenders": []
+  },
+  "overlap": {
+    "count": 0,
+    "items": [],
+    "overlayIntendedElements": []
+  },
+  "occluded": {
+    "count": 0,
+    "items": []
+  },
+  "smallTouch": {
+    "applicable": true,
+    "count": 10,
+    "items": [
+      {
+        "selector": "a#speechLinkDirectYoutube",
+        "width": 114.2,
+        "height": 32,
+        "text": "Mở YouTube open_in_new"
+      },
+      {
+        "selector": "a#speechLinkExternalCourse",
+        "width": 84.1,
+        "height": 32,
+        "text": "Tài liệu open_in_new"
+      },
+      {
+        "selector": "button#btnMobileMenuToggle",
+        "width": 34,
+        "height": 34,
+        "text": "menu"
+      },
+      {
+        "selector": "button#btnMouthViewFront",
+        "width": 103.8,
+        "height": 34,
+        "text": "👤 Chính diện"
+      },
+      {
+        "selector": "button#btnMouthViewSide35",
+        "width": 111.3,
+        "height": 34,
+        "text": "📐 Nghiêng 35°"
+      },
+      {
+        "selector": "button#btnSpeechWatchSlow",
+        "width": 167.2,
+        "height": 34,
+        "text": "👄 Xem miệng chậm 0.5x"
+      },
+      {
+        "selector": "button#btnOpenSettings",
+        "width": 36,
+        "height": 36,
+        "text": "settings"
+      },
+      {
+        "selector": "#speechLessonChipsList > button.curriculum-chip-btn.active:nth-of-type(1)",
+        "width": 213.9,
+        "height": 36,
+        "text": "[A] Chữ A (Há rộng miệng) · Dễ"
+      },
+      {
+        "selector": "#speechLessonChipsList > button.curriculum-chip-btn:nth-of-type(2)",
+        "width": 266.8,
+        "height": 36,
+        "text": "[Ă] Chữ Ă (Há miệng ngắt âm ngắn) · Dễ"
+      },
+      {
+        "selector": "button#btnEditSpeechLessonLink",
+        "width": 206.2,
+        "height": 38,
+        "text": "link Gắn Link Video / Khóa Học"
+      }
+    ],
+    "blindPrimaryUnder56": [],
+    "tightSpacingCount": 12,
+    "tightSpacingSamples": [
+      {
+        "selectorA": "#speechLessonChipsList > button.curriculum-chip-btn.active:nth-of-type(1)",
+        "selectorB": "#speechLessonChipsList > button.curriculum-chip-btn:nth-of-type(2)",
+        "gapPx": 7.2,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "button#btnMouthViewFront",
+        "selectorB": "button#btnMouthViewSide35",
+        "gapPx": 6,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "button#btnMouthViewFront",
+        "selectorB": "button#btnSpeechWatchSlow",
+        "gapPx": 6,
+        "axis": "vertical"
+      },
+      {
+        "selectorA": "button#btnMouthViewSide35",
+        "selectorB": "button#btnSpeechWatchSlow",
+        "gapPx": 6,
+        "axis": "vertical"
+      },
+      {
+        "selectorA": "select#selectSpeechPacerPreset",
+        "selectorB": "button#btnSpeechPacerToggle",
+        "gapPx": 7.2,
+        "axis": "vertical"
+      },
+      {
+        "selectorA": "a#speechLinkDirectYoutube",
+        "selectorB": "a#speechLinkExternalCourse",
+        "gapPx": 7.2,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "#speechMicroStepsList > button.speech-micro-step-btn.active[role=\"listitem\"]:nth-of-type(1)",
+        "selectorB": "#speechMicroStepsList > button.speech-micro-step-btn[role=\"listitem\"]:nth-of-type(2)",
+        "gapPx": 7.2,
+        "axis": "vertical"
+      },
+      {
+        "selectorA": "#speechMicroStepsList > button.speech-micro-step-btn[role=\"listitem\"]:nth-of-type(2)",
+        "selectorB": "#speechMicroStepsList > button.speech-micro-step-btn[role=\"listitem\"]:nth-of-type(3)",
+        "gapPx": 7.2,
+        "axis": "vertical"
+      },
+      {
+        "selectorA": "#mobileBottomNav > button.mobile-nav-btn[data-mode=\"pov-speak\"]:nth-of-type(1)",
+        "selectorB": "#mobileBottomNav > button.mobile-nav-btn[data-mode=\"pov-avatar\"]:nth-of-type(2)",
+        "gapPx": 0,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "#mobileBottomNav > button.mobile-nav-btn[data-mode=\"pov-avatar\"]:nth-of-type(2)",
+        "selectorB": "#mobileBottomNav > button.mobile-nav-btn[data-mode=\"observer\"]:nth-of-type(3)",
+        "gapPx": 0,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "#mobileBottomNav > button.mobile-nav-btn[data-mode=\"observer\"]:nth-of-type(3)",
+        "selectorB": "#mobileBottomNav > button.mobile-nav-btn.active[data-mode=\"speech-tutor\"]:nth-of-type(4)",
+        "gapPx": 0,
+        "axis": "horizontal"
+      },
+      {
+        "selectorA": "#mobileBottomNav > button.mobile-nav-btn.active[data-mode=\"speech-tutor\"]:nth-of-type(4)",
+        "selectorB": "button#btnMobileMenuMore",
+        "gapPx": 0,
+        "axis": "horizontal"
+      }
+    ]
+  },
+  "smallFont": {
+    "count": 28,
+    "items": [
+      {
+        "selector": "#speechCatAlphabet > span.candy-badge:nth-of-type(1)",
+        "fontSizePx": 8.96,
+        "text": "CƠ BẢN"
+      },
+      {
+        "selector": "#speechCatTones > span.candy-badge:nth-of-type(1)",
+        "fontSizePx": 8.96,
+        "text": "THANH ĐIỆU"
+      },
+      {
+        "selector": "span.mobile-nav-label",
+        "fontSizePx": 9.28,
+        "text": "Dịch POV"
+      },
+      {
+        "selector": "#btnMobileMenuMore > span.mobile-nav-label",
+        "fontSizePx": 9.28,
+        "text": "Thêm"
+      },
+      {
+        "selector": "span.mobile-nav-badge-hot:nth-of-type(2)",
+        "fontSizePx": 10.4,
+        "text": "🔥"
+      },
+      {
+        "selector": "span",
+        "fontSizePx": 10.56,
+        "text": "Vùng đặt môi"
+      },
+      {
+        "selector": "span.hud-badge:nth-of-type(2)",
+        "fontSizePx": 10.88,
+        "text": "Gương Sống 60FPS"
+      },
+      {
+        "selector": "span#speechMicStatusBadge",
+        "fontSizePx": 10.88,
+        "text": "Sẵn Sàng"
+      },
+      {
+        "selector": "div.speech-pacer-kicker:nth-of-type(1)",
+        "fontSizePx": 11.2,
+        "text": "Nhịp Thở & Luồng Hơi Trực Quan"
+      },
+      {
+        "selector": "span#fpsMeter",
+        "fontSizePx": 11.52,
+        "text": "10 FPS"
+      },
+      {
+        "selector": "span#speechLevelBadge",
+        "fontSizePx": 11.52,
+        "text": "Lv.1 Hạt Mầm Âm Thanh · 0 XP"
+      },
+      {
+        "selector": "span#speechStreakBadge",
+        "fontSizePx": 11.52,
+        "text": "🔥 0 ngày"
+      },
+      {
+        "selector": "span#speechDailyGoalBadge",
+        "fontSizePx": 11.52,
+        "text": "🎯 Hôm nay: 0/3 bài"
+      },
+      {
+        "selector": "span#speechBadgesCount",
+        "fontSizePx": 11.52,
+        "text": "🏅 0/8 huy hiệu"
+      },
+      {
+        "selector": "div.speech-sub-caption:nth-of-type(3)",
+        "fontSizePx": 11.52,
+        "text": "Giữ miệng trong khung bầu dục để so khớp"
+      },
+      {
+        "selector": "div.score-tray-label:nth-of-type(1)",
+        "fontSizePx": 11.52,
+        "text": "Độ Chuẩn Xác Âm Vị"
+      },
+      {
+        "selector": "span.doodle-stat-pill.stat-pill-xp.compact",
+        "fontSizePx": 11.52,
+        "text": "Nhẹ nhàng · Không áp lực"
+      },
+      {
+        "selector": "div.micro-step-desc:nth-of-type(2)",
+        "fontSizePx": 11.52,
+        "text": "Khởi động hơi: Hít nhẹ bằng mũi xuống bụng 2 "
+      },
+      {
+        "selector": "div.speech-anatomy-head:nth-of-type(1)",
+        "fontSizePx": 11.68,
+        "text": "1. Khẩu hình miệng"
+      },
+      {
+        "selector": "span.legend-target:nth-of-type(1)",
+        "fontSizePx": 11.68,
+        "text": "● Đường xanh lục: Sóng âm mẫu chuẩn"
+      },
+      {
+        "selector": "span.legend-live:nth-of-type(2)",
+        "fontSizePx": 11.68,
+        "text": "● Đường xanh lam: Giọng nói trực tiếp của bạn"
+      },
+      {
+        "selector": "a#speechLinkDirectYoutube",
+        "fontSizePx": 11.68,
+        "text": "Mở YouTube"
+      },
+      {
+        "selector": "a#speechLinkExternalCourse",
+        "fontSizePx": 11.68,
+        "text": "Tài liệu"
+      },
+      {
+        "selector": "span.doodle-mini-pill:nth-of-type(2)",
+        "fontSizePx": 11.84,
+        "text": "🎵 Cao độ mục tiêu:"
+      },
+      {
+        "selector": "strong#speechTargetPitchHz",
+        "fontSizePx": 11.84,
+        "text": "185 Hz"
+      },
+      {
+        "selector": "span#waveformMatchStatus",
+        "fontSizePx": 11.84,
+        "text": "Dải sóng mục tiêu"
+      },
+      {
+        "selector": "div.studio-card-sub",
+        "fontSizePx": 11.84,
+        "text": "Phân tích cao độ (Pitch), luồng hơi & độ chuẩ"
+      },
+      {
+        "selector": "div.speech-cue-head:nth-of-type(1)",
+        "fontSizePx": 11.84,
+        "text": "🌬️ Hơi thở"
+      }
+    ],
+    "bodyFontSizePx": 16,
+    "bodyBelow14": false,
+    "subtitlesBelow18": [
+      {
+        "selector": "div.speech-sub-caption:nth-of-type(3)",
+        "fontSizePx": 11.52,
+        "text": "Giữ miệng trong khung bầu dục để so khớp"
+      },
+      {
+        "selector": "div#speechVideoTitleCaption",
+        "fontSizePx": 12.16,
+        "text": "🎬 Làm quen với nhóm chữ a, ă, â - Tiếng Việt mẫu "
+      }
+    ]
+  },
+  "consoleErrors": [],
+  "pageErrors": []
+}

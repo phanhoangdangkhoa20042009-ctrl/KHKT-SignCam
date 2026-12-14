@@ -1,0 +1,87 @@
+{
+  "protocol": "strict_signer_and_video_disjoint",
+  "vid33_feature_source": "vid33_3d(33)",
+  "zero_video_leakage_verified": true,
+  "zero_signer_leakage_verified": true,
+  "fake_voya_modulo_signers_used": false,
+  "vid33_dumped_100pct_to_train": false,
+  "benchmark_classes": 36,
+  "gallery_only_classes": 281,
+  "gallery_only_samples": 363,
+  "splits": {
+    "train": {
+      "total": 44,
+      "qipedc": 28,
+      "vid33": 16,
+      "classes": 36,
+      "signers": 3,
+      "videos": 33
+    },
+    "val": {
+      "total": 30,
+      "qipedc": 27,
+      "vid33": 3,
+      "classes": 27,
+      "signers": 4,
+      "videos": 29
+    },
+    "test": {
+      "total": 39,
+      "qipedc": 26,
+      "vid33": 13,
+      "classes": 35,
+      "signers": 3,
+      "videos": 29
+    }
+  },
+  "signers_by_split": {
+    "train": [
+      "local_signer_01",
+      "local_signer_07",
+      "qipedc_T"
+    ],
+    "val": [
+      "local_signer_03",
+      "local_signer_04",
+      "local_signer_08",
+      "qipedc_N"
+    ],
+    "test": [
+      "local_signer_05",
+      "local_signer_10",
+      "qipedc_B"
+    ]
+  },
+  "nearest_neighbor_audit": {
+    "train_count": 44,
+    "near_dup_threshold": 0.001,
+    "splits": {
+      "val": {
+        "count": 30,
+        "min_any_class_l2": 0.344133,
+        "median_any_class_l2": 11.131468,
+        "min_same_class_l2": 0.344133,
+        "median_same_class_l2": 11.131468,
+        "near_duplicate_count": 0
+      },
+      "test": {
+        "count": 39,
+        "min_any_class_l2": 0.780539,
+        "median_any_class_l2": 30.298637,
+        "min_same_class_l2": 0.780539,
+        "median_same_class_l2": 39.786293,
+        "near_duplicate_count": 0
+      }
+    }
+  },
+  "files": {
+    "benchmark": {
+      "train": "data\\processed\\online_vsl_train.npz",
+      "val": "data\\processed\\online_vsl_val.npz",
+      "test": "data\\processed\\online_vsl_test.npz"
+    },
+    "metadata": "data\\processed\\online_vsl_metadata.json",
+    "gallery_npz": "data\\processed\\online_vsl_gallery.npz",
+    "gallery_metadata": "data\\processed\\online_vsl_gallery_metadata.json"
+  }
+}

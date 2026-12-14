@@ -89,6 +89,28 @@ describe('GestureSpamGuard - State Machine Chống Spam Phát Âm', () => {
     expect(guard.getState().state).toBe('IDLE');
     expect(guard.getState().currentGesture).toBeNull();
   });
+
+  it('mặc định cho phép chuyển đổi nhanh giữa 2 ký hiệu KHÁC nhau (~300ms) nhưng vẫn chặn spam cùng 1 từ (1800ms)', () => {
+    const fastGuard = new GestureSpamGuard();
+    expect(fastGuard.globalCooldownMs).toBe(700);
+    expect(fastGuard.transitionCooldownMs).toBe(300);
+    expect(fastGuard.sameWordCooldownMs).toBe(1800);
+
+    // Ký hiệu 1 tại t = 1000
+    expect(fastGuard.evaluate('chao_ban', true, 1000)).toBe(true);
+
+    // Đổi sang ký hiệu 2 tại t = 1350 (sau 350ms >= 300ms, 3 frame liên tiếp xác nhận)
+    expect(fastGuard.evaluate('dong_y', true, 1320)).toBe(false);
+    expect(fastGuard.evaluate('dong_y', true, 1336)).toBe(false);
+    expect(fastGuard.evaluate('dong_y', true, 1352)).toBe(true);
+
+    // Hạ tay > 1000ms rồi lặp lại CÙNG ký hiệu 'dong_y' lúc t = 2500 (mới qua 1148ms < 1800ms) -> bị chặn spam
+    expect(fastGuard.evaluate(null, false, 2400)).toBe(false);
+    expect(fastGuard.evaluate('dong_y', true, 2500)).toBe(false);
+
+    // Sau 1800ms kể từ lần nói 'dong_y' (t = 3200) -> được phép nói lại
+    expect(fastGuard.evaluate('dong_y', true, 3200)).toBe(true);
+  });
 });
 
 describe('Task 3.4 (Ý tưởng 14): Ước tính cảm xúc và sắc thái cử chỉ (Sign Prosody)', () => {

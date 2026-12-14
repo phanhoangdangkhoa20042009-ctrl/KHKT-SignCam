@@ -10,21 +10,114 @@
 import { getBaselineDataset } from './defaultDataset.js';
 import { getSequenceCluster } from '../recognition/clusters/handShapeCluster.js';
 
+export const CLEAN_VSL_TEMPLATES_URL = '/models/vsl_clean_templates.json';
+
+function inferModeFromStorageKey(storageKey = '') {
+  return /observer/i.test(String(storageKey)) ? 'observer' : 'pov';
+}
+
+function isCorruptedLegacyVoyaPayload(payload) {
+  if (!payload || typeof payload !== 'object') return false;
+  const meta = payload.metadata;
+  if (meta && meta.total_classes === 161 && /DBA|Barycenter/i.test(String(meta.algorithm || ''))) {
+    return true;
+  }
+  return false;
+}
+
+/**
+ * Parse clean real VSL templates JSON payload.
+ * Supports both `{ observer: [...], pov: [...] }` (vsl_clean_templates.json)
+ * and flat `{ templates: [...] }` / array schemas.
+ * Refuses corrupted legacy 161-class FaceMesh `real_vsl_templates.json`.
+ */
+export function parseCleanVslTemplatesPayload(payload, mode = 'observer') {
+  if (!payload || isCorruptedLegacyVoyaPayload(payload)) {
+    return [];
+  }
+  const normalizedMode = mode === 'observer' ? 'observer' : 'pov';
+  let rawList = [];
+
+  if (Array.isArray(payload)) {
+    rawList = payload;
+  } else if (Array.isArray(payload[normalizedMode])) {
+    rawList = payload[normalizedMode];
+  } else if (Array.isArray(payload.templates)) {
+    rawList = payload.templates.filter((t) => {
+      if (!t || typeof t !== 'object') return false;
+      const view = String(t.camera_view || t.cameraView || t.featureLayout || '').toLowerCase();
+      if (!view) return true;
+      return normalizedMode === 'observer' ? view.includes('observer') : view.includes('pov');
+    });
+  } else {
+    return [];
+  }
+
+  const featureLayout = normalizedMode === 'observer' ? 'observer' : 'pov';
+  const out = [];
+  for (let i = 0; i < rawList.length; i++) {
+    const item = rawList[i];
+    if (!item || typeof item !== 'object') continue;
+    const seq = item.sequence || item.centroid;
+    if (!Array.isArray(seq) || seq.length === 0 || !Array.isArray(seq[0]) || seq[0].length < 20) {
+      continue;
+    }
+    const label = item.label || item.name || item.class_id;
+    if (!label) continue;
+    const title = item.label_vi || item.title || label;
+    out.push({
+      id: item.id || `real_vsl_${normalizedMode}_${label}_${i}`,
+      label,
+      title,
+      spokenVi: item.spokenVi || item.label_vi || title,
+      cameraView: normalizedMode,
+      featureLayout,
+      cluster: item.cluster || getSequenceCluster(seq),
+      isBaseline: true,
+      isRealVsl: true,
+      isSynthetic: false,
+      sequence: seq
+    });
+  }
+  return out;
+}
+
 export class DatasetStore {
   constructor(storageKey = 'dataset_pov') {
     this.storageKey = storageKey;
+    this.mode = inferModeFromStorageKey(storageKey);
     this.samples = [];
+    this.realVslTemplates = [];
+    this.hasRealVslTemplates = false;
+    this._realTemplatesPromise = null;
     this.load();
   }
 
   setStorageKey(key) {
     this.storageKey = key;
+    this.mode = inferModeFromStorageKey(key);
+    this.realVslTemplates = [];
+    this.hasRealVslTemplates = false;
+    this._realTemplatesPromise = null;
     this.load();
+  }
+
+  hasRealTemplates() {
+    return Boolean(this.hasRealVslTemplates && this.realVslTemplates.length > 0);
+  }
+
+  _mergeSamples(baseline, customSamples) {
+    return [...this.realVslTemplates, ...baseline, ...customSamples];
   }
 
   load() {
     try {
-      const baseline = (getBaselineDataset(this.storageKey) || []).map(s => ({ ...s, isBaseline: true }));
+      const baseline = (getBaselineDataset(this.storageKey) || []).map(s => ({
+        ...s,
+        isBaseline: true,
+        isSynthetic: true,
+        isRealVsl: false
+      }));
       let customSamples = [];
       const raw = typeof localStorage !== 'undefined' ? localStorage.getItem(this.storageKey) : null;
       if (raw) {
@@ -37,7 +130,7 @@ export class DatasetStore {
           console.warn('Lỗi phân tích cú pháp dataset:', pe);
         }
       }
-      this.samples = [...baseline, ...customSamples];
+      this.samples = this._mergeSamples(baseline, customSamples);
 
       // Đảm bảo mọi mẫu đều có trường cluster
       for (const s of this.samples) {
@@ -47,13 +140,90 @@ export class DatasetStore {
       }
     } catch (e) {
       console.warn('Lỗi đọc dataset từ localStorage:', e);
-      this.samples = (getBaselineDataset(this.storageKey) || []).map(s => ({ ...s, isBaseline: true }));
+      const baseline = (getBaselineDataset(this.storageKey) || []).map(s => ({
+        ...s,
+        isBaseline: true,
+        isSynthetic: true,
+        isRealVsl: false
+      }));
+      this.samples = this._mergeSamples(baseline, []);
     }
     return this.samples;
   }
 
+  setRealVslTemplates(templates, mode = this.mode) {
+    const normalizedMode = mode === 'observer' ? 'observer' : 'pov';
+    const parsed = Array.isArray(templates)
+      ? parseCleanVslTemplatesPayload(templates, normalizedMode)
+      : parseCleanVslTemplatesPayload(templates, normalizedMode);
+    this.realVslTemplates = parsed;
+    this.hasRealVslTemplates = parsed.length > 0;
+
+    const syntheticAndCustom = this.samples.filter(s => !s?.isRealVsl);
+    this.samples = [...this.realVslTemplates, ...syntheticAndCustom];
+    return parsed.length;
+  }
+
+  /**
+   * Lazy-load clean MediaPipe real VSL templates from `/models/vsl_clean_templates.json`.
+   * NEVER loads corrupted FaceMesh `/models/real_vsl_templates.json`.
+   */
+  async loadRealVslTemplates(mode = this.mode, options = {}) {
+    const targetMode = mode === 'observer' || mode === 'pov' ? mode : this.mode;
+    const url = options.url || CLEAN_VSL_TEMPLATES_URL;
+    if (/real_vsl_templates\.json/i.test(String(url))) {
+      console.warn('[DatasetStore] Refusing to load corrupted legacy real_vsl_templates.json.');
+      return { loaded: false, count: 0, mode: targetMode };
+    }
+
+    if (options.payload) {
+      const count = this.setRealVslTemplates(options.payload, targetMode);
+      return { loaded: count > 0, count, mode: targetMode };
+    }
+
+    if (!options.force && this.hasRealVslTemplates && this.mode === targetMode) {
+      return { loaded: true, count: this.realVslTemplates.length, mode: targetMode };
+    }
+
+    if (this._realTemplatesPromise && !options.force) {
+      return this._realTemplatesPromise;
+    }
+
+    this._realTemplatesPromise = (async () => {
+      try {
+        let payload = null;
+        if (typeof options.loader === 'function') {
+          payload = await options.loader(url, targetMode);
+        } else if (typeof fetch === 'function') {
+          const res = await fetch(url);
+          if (!res || !res.ok) {
+            return { loaded: false, count: 0, mode: targetMode };
+          }
+          payload = await res.json();
+        } else {
+          return { loaded: false, count: 0, mode: targetMode };
+        }
+        const count = this.setRealVslTemplates(payload, targetMode);
+        return { loaded: count > 0, count, mode: targetMode };
+      } catch (err) {
+        console.warn('[DatasetStore] Failed to lazy-load clean VSL templates:', err);
+        return { loaded: false, count: 0, mode: targetMode };
+      } finally {
+        this._realTemplatesPromise = null;
+      }
+    })();
+
+    return this._realTemplatesPromise;
+  }
+
   resetToDefault() {
-    this.samples = (getBaselineDataset(this.storageKey) || []).map(s => ({ ...s, isBaseline: true }));
+    const baseline = (getBaselineDataset(this.storageKey) || []).map(s => ({
+      ...s,
+      isBaseline: true,
+      isSynthetic: true,
+      isRealVsl: false
+    }));
+    this.samples = this._mergeSamples(baseline, []);
     this.save();
     return this.samples;
   }

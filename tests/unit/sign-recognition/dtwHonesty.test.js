@@ -37,4 +37,47 @@ describe('DTW honesty - Phase 1 Task 3', () => {
     expect(pov.takeCompletedSequence()).toBe(seq);
     expect(pov.takeCompletedSequence()).toBeNull();
   });
+
+  it('replay chuoi landmark dong (xin_loi) qua PovPipeline phai bat duoc dynamic gesture', () => {
+    const base = getBaselineDataset('pov');
+    const store = { getSamples: () => base };
+    const pov = new PovPipeline(store);
+
+    const makeFist = (wx, wy) => {
+      const pts = [{ x: wx, y: wy, z: 0 }];
+      const angles = [-0.55, -0.22, 0, 0.22, 0.45];
+      const tips = [1.1, 0.85, 0.85, 0.85, 0.85];
+      const palm = 0.10;
+      for (let f = 0; f < 5; f++) {
+        const a = angles[f];
+        const tipR = tips[f] * palm;
+        const mcpR = f === 0 ? 0.035 : 0.095;
+        for (let j = 1; j <= 4; j++) {
+          const r = mcpR + (tipR - mcpR) * ((j - 1) / 3);
+          pts.push({ x: wx + Math.sin(a) * r, y: wy - Math.cos(a) * r, z: -0.005 * j });
+        }
+      }
+      return pts;
+    };
+
+    let ts = 1000;
+    const dynamicDetections = [];
+    for (let i = 0; i < 25; i++) {
+      const p = i / 24;
+      const wx = 0.5 + Math.cos(p * Math.PI * 2) * 0.08;
+      const wy = 0.55 + Math.sin(p * Math.PI * 2) * 0.08;
+      const d = pov.processFrame(null, makeFist(wx, wy), ts, { isWebcamMode: true });
+      if (d && d.type === 'dynamic') dynamicDetections.push(d);
+      ts += 33;
+    }
+    for (let i = 0; i < 8; i++) {
+      const d = pov.processFrame(null, makeFist(0.58, 0.55), ts, { isWebcamMode: true });
+      if (d && d.type === 'dynamic') dynamicDetections.push(d);
+      ts += 33;
+    }
+
+    expect(dynamicDetections.length).toBeGreaterThanOrEqual(1);
+    expect(dynamicDetections[0].label).toBe('xin_loi');
+    expect(dynamicDetections[0].confidence).toBeGreaterThanOrEqual(0.65);
+  });
 });

@@ -6,6 +6,7 @@
  */
 
 import { HapticFeedback } from './hapticFeedback.js';
+import { SpeechPriority } from './speechQueue.js';
 
 // Danh sách bài học thủ ngữ bằng âm thanh dành riêng cho người khiếm thị
 export const BLIND_LESSONS = [
@@ -47,16 +48,29 @@ export const BLIND_LESSONS = [
 ];
 
 export class AudioDescriptionEngine {
-  constructor(ttsSpeaker) {
+  constructor(ttsSpeaker, options = {}) {
     this.speaker = ttsSpeaker;
+    this.detectorScheduler = options.detectorScheduler || null;
     this.currentLessonIndex = 0;
     this.isLessonActive = false;
+  }
+
+  setDetectorScheduler(scheduler) {
+    this.detectorScheduler = scheduler || null;
   }
 
   /**
    * Đọc miêu tả cử chỉ đối diện cho người khiếm thị nghe
    */
-  describeOppositeGesture(gestureName, fullSentence = null) {
+  describeOppositeGesture(gestureName, fullSentence = null, timestamp = Date.now()) {
+    if (
+      this.detectorScheduler &&
+      typeof this.detectorScheduler.shouldRunDetector === 'function' &&
+      !this.detectorScheduler.shouldRunDetector('audioDescription', timestamp)
+    ) {
+      return false;
+    }
+
     const textToSpeak = fullSentence
       ? `Người đối diện ra hiệu: ${fullSentence}`
       : `Người đối diện vừa làm ký hiệu: ${gestureName}`;
@@ -64,10 +78,15 @@ export class AudioDescriptionEngine {
     // Kích hoạt rung xúc giác trên máy
     HapticFeedback.triggerForGesture(gestureName);
 
-    // Phát giọng nói miêu tả
+    // Phát giọng nói miêu tả qua BlindSpeechQueue với mức SCENE_INFO
     if (this.speaker && typeof this.speaker.speak === 'function') {
-      this.speaker.speak(textToSpeak, { priority: true, lang: 'vi-VN' });
+      return this.speaker.speak(textToSpeak, {
+        priority: SpeechPriority.SCENE_INFO,
+        categoryKey: `audio_desc:gesture:${gestureName || 'unknown'}`,
+        lang: 'vi-VN'
+      });
     }
+    return false;
   }
 
   /**
@@ -81,9 +100,29 @@ export class AudioDescriptionEngine {
 
     const message = `Bắt đầu bài học: ${lesson.title}. Hướng dẫn: ${lesson.instruction}`;
     if (this.speaker && typeof this.speaker.speak === 'function') {
-      this.speaker.speak(message, { priority: true, lang: 'vi-VN' });
+      this.speaker.speak(message, {
+        priority: SpeechPriority.SYSTEM_FEEDBACK,
+        categoryKey: `audio_desc:lesson:${lesson.id}`,
+        lang: 'vi-VN'
+      });
     }
     return lesson;
+  }
+
+  /**
+   * Đọc lại hướng dẫn bài học hiện tại qua hàng đợi giọng nói duy nhất
+   */
+  speakCurrentLesson() {
+    const lesson = this.getCurrentLesson();
+    if (!lesson) return false;
+    if (this.speaker && typeof this.speaker.speak === 'function') {
+      return this.speaker.speak(`${lesson.title}. ${lesson.instruction}`, {
+        priority: SpeechPriority.SYSTEM_FEEDBACK,
+        categoryKey: `audio_desc:lesson_repeat:${lesson.id}`,
+        lang: 'vi-VN'
+      });
+    }
+    return false;
   }
 
   /**
@@ -99,7 +138,11 @@ export class AudioDescriptionEngine {
       HapticFeedback.trigger('success');
       const congrats = `Rất chính xác! Bạn đã hoàn thành xuất sắc ký hiệu ${lesson.title}.`;
       if (this.speaker && typeof this.speaker.speak === 'function') {
-        this.speaker.speak(congrats, { priority: true, lang: 'vi-VN' });
+        this.speaker.speak(congrats, {
+          priority: SpeechPriority.SYSTEM_FEEDBACK,
+          categoryKey: `audio_desc:lesson_done:${lesson.id}`,
+          lang: 'vi-VN'
+        });
       }
       return true;
     }
