@@ -1,4 +1,3 @@
-++ b/docs/USER_GUIDE.md
 # User Guide — KHKT-SignCam
 
 ## 8 Modes Overview

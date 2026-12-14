@@ -1,4 +1,3 @@
-++ b/.cline/hooks/post_tool_use.sh
 #!/bin/bash
 # Post-tool use hook for Cline
 FILE="$1"

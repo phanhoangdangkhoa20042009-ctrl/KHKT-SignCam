@@ -1,4 +1,3 @@
-++ b/docs/SECURITY.md
 # Security Protocol — KHKT-SignCam
 
 ## Supply Chain Security (Skills)

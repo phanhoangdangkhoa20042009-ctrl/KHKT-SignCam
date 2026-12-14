@@ -1,4 +1,3 @@
-++ b/docs/LEARN_GUIDE.md
 # Learning Guide — Sign Tutor (LEARN Mode)
 
 ## 4-Tab Unified Flow

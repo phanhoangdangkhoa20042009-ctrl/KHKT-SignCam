@@ -1,4 +1,3 @@
-++ b/.cline/hooks/stop.sh
 #!/bin/bash
 # Stop hook - verify all gates before task ends
 echo "=== VERIFICATION GATES ==="

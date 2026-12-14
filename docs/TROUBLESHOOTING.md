@@ -1,4 +1,3 @@
-++ b/docs/TROUBLESHOOTING.md
 # Troubleshooting — KHKT-SignCam
 
 ## Common Issues & Fixes

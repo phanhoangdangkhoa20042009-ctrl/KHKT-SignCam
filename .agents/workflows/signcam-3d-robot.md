@@ -1,4 +1,3 @@
-++ b/.agents/workflows/signcam-3d-robot.md
 # Workflow: SignCam 3D Robot Pipeline
 # URDF -> Blender -> GLB -> Three.js r186 / SceneView / Unity
 

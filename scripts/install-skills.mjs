@@ -1,4 +1,3 @@
-++ b/scripts/install-skills.mjs
 #!/usr/bin/env node
 // Curated Skill Installer for KHKT-SignCam
 // Run: node scripts/install-skills.mjs

@@ -1,4 +1,3 @@
-++ b/docs/WORKFLOW.md
 # Workflow Guide — KHKT-SignCam AI Development
 
 ## Standard Loop (8 Phases)

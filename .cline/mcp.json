@@ -1,4 +1,3 @@
-++ b/.cline/mcp.json
 {
   "mcpServers": {
     "playwright": { "command": "npx", "args": ["-y", "@playwright/mcp"] },

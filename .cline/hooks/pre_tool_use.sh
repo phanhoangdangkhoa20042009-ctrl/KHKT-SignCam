@@ -1,4 +1,3 @@
-++ b/.cline/hooks/pre_tool_use.sh
 #!/bin/bash
 # Pre-tool use hook for Cline
 FILE="$1"

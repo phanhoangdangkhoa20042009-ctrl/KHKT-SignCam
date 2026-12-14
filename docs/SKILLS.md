@@ -1,4 +1,3 @@
-++ b/docs/SKILLS.md
 # Skills Registry — KHKT-SignCam
 
 ## Global Core (5 skills — installed globally)

@@ -1,4 +1,3 @@
-++ b/.cline/settings.json
 {
   "context": {
     "files": ["AGENTS.md", "GEMINI.md", "CLAUDE.md"],

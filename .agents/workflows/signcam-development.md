@@ -1,4 +1,3 @@
-++ b/.agents/workflows/signcam-development.md
 # Workflow: SignCam Development (SDD + Harness)
 # Main loop: DISCUSS → PLAN → SPEC → TICKETS → TDD → EXECUTE → REVIEW → VERIFY → SHIP
 
