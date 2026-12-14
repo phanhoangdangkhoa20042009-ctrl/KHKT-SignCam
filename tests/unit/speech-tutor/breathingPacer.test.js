@@ -3,7 +3,7 @@ import {
   PACER_PHASES,
   PACER_PRESETS,
   VisualBreathingPacer
-} from '../src/speechTutor/pedagogy/index.js';
+} from '@/speechTutor/pedagogy/index.js';
 
 describe('VisualBreathingPacer (Bộ Dẫn Nhịp Thở & Thời Lượng Phát Âm Trực Quan)', () => {
   beforeEach(() => {

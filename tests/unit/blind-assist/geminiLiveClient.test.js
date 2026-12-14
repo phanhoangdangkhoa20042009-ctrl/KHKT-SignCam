@@ -5,14 +5,14 @@ import {
   DEFAULT_GEMINI_LIVE_MODEL,
   VERTEX_EXPRESS_UNSUPPORTED_FOR_LIVE_API,
   GeminiLiveClient
-} from '../src/blind/gemini-live/liveClient.js';
-import { buildBlindFinderSystemPrompt } from '../src/blind/gemini-live/promptBuilder.js';
+} from '@/blind/gemini-live/liveClient.js';
+import { buildBlindFinderSystemPrompt } from '@/blind/gemini-live/promptBuilder.js';
 import {
   GeminiLiveAudioBridge,
   downsampleFloat32ToInt16,
   int16ToBase64,
   base64ToInt16
-} from '../src/blind/gemini-live/audioBridge.js';
+} from '@/blind/gemini-live/audioBridge.js';
 
 function createMockWebSocketClass() {
   const instances = [];

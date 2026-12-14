@@ -4,13 +4,13 @@ import {
   STOP_KEYWORDS,
   isStopCommand,
   GeminiLiveVoiceFlow
-} from '../src/blind/gemini-live/voiceFlow.js';
+} from '@/blind/gemini-live/voiceFlow.js';
 import {
   GEMINI_API_KEY_STORAGE_KEY,
   getSavedGeminiApiKey,
   saveGeminiApiKey,
   GeminiLiveObjectFinder
-} from '../src/blind/gemini-live/index.js';
+} from '@/blind/gemini-live/index.js';
 
 function createMockSpeechRecognitionClass() {
   const instances = [];

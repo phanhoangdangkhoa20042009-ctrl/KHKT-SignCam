@@ -17,16 +17,16 @@ import {
   setLessonTemplates,
   clearLessonTemplates,
   loadLessonTemplates
-} from '../src/speechTutor/gestureEvaluator.js';
+} from '@/speechTutor/gestureEvaluator.js';
 import {
   DEFAULT_CAMERA_ASPECT_RATIO,
   extractHandKinematics,
   buildTrajectoryFeatureVector
-} from '../src/speechTutor/scoring/handKinematics.js';
-import { resolveLessonGestureProfile } from '../src/speechTutor/scoring/lessonGestureProfiles.js';
-import { DEFAULT_CURRICULUM } from '../src/data/signCurriculum.js';
-import { VSL_CORPUS_LESSONS } from '../src/data/curriculum/vslCorpusLessons.js';
-import { VSL_MASTER_DICTIONARY } from '../src/data/curriculum/vslCurriculumMaster.js';
+} from '@/speechTutor/scoring/handKinematics.js';
+import { resolveLessonGestureProfile } from '@/speechTutor/scoring/lessonGestureProfiles.js';
+import { DEFAULT_CURRICULUM } from '@/data/signCurriculum.js';
+import { VSL_CORPUS_LESSONS } from '@/data/curriculum/vslCorpusLessons.js';
+import { VSL_MASTER_DICTIONARY } from '@/data/curriculum/vslCurriculumMaster.js';
 
 function createSeededRng(seed = 42) {
   let state = seed >>> 0;

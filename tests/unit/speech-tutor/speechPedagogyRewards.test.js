@@ -4,13 +4,13 @@ import {
   MICRO_STEPS,
   DEFAULT_PASS_SCORE,
   SCAFFOLD_PASS_SCORE
-} from '../src/speechTutor/pedagogy/index.js';
+} from '@/speechTutor/pedagogy/index.js';
 import {
   SpeechRewardSystem,
   SPEECH_PROGRESS_STORAGE_KEY,
   SPEECH_LEVELS,
   SPEECH_BADGES
-} from '../src/speechTutor/gamification/index.js';
+} from '@/speechTutor/gamification/index.js';
 
 function createMemoryStorage() {
   const store = new Map();

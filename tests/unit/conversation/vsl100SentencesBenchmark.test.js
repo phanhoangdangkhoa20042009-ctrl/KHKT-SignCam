@@ -12,7 +12,7 @@ import {
   BENCHMARK_CATEGORIES,
   BENCHMARK_100_SENTENCES,
   run100SentenceBenchmark
-} from '../../../scripts/benchmark-100-sentences.mjs';
+} from '../../../scripts/bench/benchmark-100-sentences.mjs';
 
 describe('VSL 100-Sentence Translation & Pose Resolution Benchmark', () => {
   it('có đúng 100 câu tiếng Việt không trùng lặp chia đều cho 10 nhóm chủ đề (10 câu/nhóm)', () => {

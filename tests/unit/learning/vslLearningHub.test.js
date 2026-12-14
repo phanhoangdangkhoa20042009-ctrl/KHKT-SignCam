@@ -9,15 +9,15 @@ import {
   UnifiedDailyGoal,
   findMatchingSpeechLesson,
   findMatchingVslLesson
-} from '../src/learning/progress/index.js';
+} from '@/learning/progress/index.js';
 import {
   AVATAR_SPEED_OPTIONS,
   VSL_MICRO_STEPS,
   VslGestureCoach
-} from '../src/learning/coach/index.js';
-import { DEFAULT_CURRICULUM } from '../src/data/signCurriculum.js';
-import { SPEECH_LESSONS } from '../src/speechTutor/speechCurriculum.js';
-import { EXTENDED_SPEECH_LESSONS } from '../src/speechTutor/curriculum/extendedLessons.js';
+} from '@/learning/coach/index.js';
+import { DEFAULT_CURRICULUM } from '@/data/signCurriculum.js';
+import { SPEECH_LESSONS } from '@/speechTutor/speechCurriculum.js';
+import { EXTENDED_SPEECH_LESSONS } from '@/speechTutor/curriculum/extendedLessons.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 

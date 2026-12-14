@@ -12,7 +12,7 @@ import {
   updateFaceShellGeometry,
   createTongueGeometry,
   updateTongueGeometry
-} from '../src/speechTutor/mouth3d/mouth3dRenderer.js';
+} from '@/speechTutor/mouth3d/mouth3dRenderer.js';
 
 const CANONICAL_POSES = {
   A: { jawOpen: 0.85, lipRound: 0.08, lipStretch: 0.2, lipClose: 0, teethOnLip: 0, tongueTipUp: 0, tongueBackUp: 0 },

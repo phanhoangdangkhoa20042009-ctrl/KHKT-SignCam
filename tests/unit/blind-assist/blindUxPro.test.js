@@ -5,7 +5,7 @@ import {
   HAPTIC_PATTERNS,
   NIGHT_VISION_HINT_TEXT,
   CLEAR_PATH_REASSURANCE_TEXT,
-} from '../src/blind/ux/index.js';
+} from '@/blind/ux/index.js';
 
 function countWords(text) {
   return String(text || '')

@@ -6,7 +6,7 @@ import {
   DEFAULT_ESP32_IP,
   DEFAULT_ESP32_WS_URL,
   normalizeEsp32WsUrl
-} from '../src/camera/cameraManager.js';
+} from '@/camera/cameraManager.js';
 
 function createMemoryStorage() {
   const store = new Map();
