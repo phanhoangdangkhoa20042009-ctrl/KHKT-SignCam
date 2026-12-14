@@ -124,10 +124,10 @@ của tab cũ **vẫn chạy ngầm 100%** → tab mới mở bị gián đoạn
 - **Hành động cần làm:** Thu thập thêm tối thiểu ≥3 người ký độc lập cho mỗi lớp `vid33`, chạy lại pipeline Gate 1–2–3 và tái xuất ONNX.
 - **Trạng thái:** ⏳ CHỜ THU THẬP DỮ LIỆU
 
-### B3 — Xử lý `src/data/realVslTemplates.js` (17MB) & Dọn Repo Pack (245MB) bằng Git LFS
-- **Mô tả:** `src/data/realVslTemplates.js` (161 VOYA DBA centroids, ~17MB) hiện chưa được nối vào `DatasetStore`, đồng thời repo pack đang nặng 245MB do các blob dataset lớn.
-- **Hành động cần làm:** Đấu nối `src/data/realVslTemplates.js` vào `DatasetStore` (nếu dùng) hoặc dọn bỏ file không sử dụng + áp dụng Git LFS cleanup cho các file >10MB để thu gọn repo pack 245MB.
-- **Trạng thái:** ⏳ CHỜ XỬ LÝ
+### B3 — Xử lý `src/data/realVslTemplates.js` (17MB) & Áp Dụng Git LFS Cho Binary Lớn (Repo Pack 245MB)
+- **Mô tả:** `src/data/realVslTemplates.js` (161 VOYA DBA centroids, ~17.4 MB) và các binary/dataset lớn (`vsl_real_templates.json` 27 MB, `real_vsl_train.npz` 27.9 MB, `.onnx`/`.task`/`.tflite`) làm repo pack nặng ~245 MB. *(Lưu ý: `public/models/real_vsl_templates.json` 16.42 MB đang được assert bởi `test_vsl_v4_phase3.py` và `realVslTemplates.test.js` — KHÔNG xóa khi chưa cập nhật cả 2 test suite.)*
+- **Hành động cần làm:** Chủ dự án quyết định chiến lược Git LFS cho các tệp binary/dataset `> 10 MB` + phương án đấu nối hoặc tách `realVslTemplates.js` khỏi bundle/repo chính.
+- **Trạng thái:** ⏳ CHỜ QUYẾT ĐỊNH CHỦ DỰ ÁN
 
 ### B4 — Đồng bộ token `VslQuizEngine` (`QUIZ_QUESTIONS`) với `activeLesson.signKey`
 - **Mô tả:** Một số token trong `VslQuizEngine` `QUIZ_QUESTIONS` (`'chao'`, `'cuu'`, `'kham_benh'`) chưa khớp chính xác với khóa chuẩn `activeLesson.signKey`.
@@ -142,9 +142,49 @@ của tab cũ **vẫn chạy ngầm 100%** → tab mới mở bị gián đoạn
 - **Mô tả:** Phase 0/3 phát hiện 58 khóa alias `key !== slug` (đã loại khỏi parser Chiều B nhưng vẫn nằm trong JSON) và `real_vsl_templates.json` (16.4 MB, FaceMesh lỗi M3) + trùng lặp `ort-wasm`/`base.vrm` làm `assets/public/` nặng 222 MB (APK 111.19 MB).
 - **Trạng thái:** ⏳ BACKLOG TỐI ƯU
 
-### B7 — Gán nhãn phân đoạn từ 168 nguồn YouTube (`data/manifests/vsl_youtube_sources.json`) & Dọn `DomRegistry.js` / `dsp.js:66`
-- **Mô tả:** Mở rộng số signer/lớp (≥3) từ 168 video YouTube VSL đã xác minh để thu hẹp khoảng cách Gate 2 overfitting; đồng thời dọn 12 duplicate keys ở `DomRegistry.js` và bỏ gọi `fetch('http://127.0.0.1:5000/status')` vô điều kiện ở `src/audio/dsp.js:66`.
+### B7 — Gán nhãn phân đoạn từ 168 nguồn YouTube (`data/manifests/vsl_youtube_sources.json`) & Kiểm Soát Gọi Bridge Ở `src/audio/dsp.js:66`
+- **Mô tả:** Mở rộng số signer/lớp (≥3) từ 168 video YouTube VSL đã xác minh để thu hẹp khoảng cách Gate 2 overfitting; đồng thời đánh giá bỏ gọi `fetch('http://127.0.0.1:5000/status')` vô điều kiện ở `src/audio/dsp.js:66`. *(12 duplicate keys ở `DomRegistry.js` đã được xử lý trong Phase 1 commit `f18d15d`.)*
 - **Trạng thái:** ⏳ BACKLOG
+
+---
+
+## 🧭 HẠNG MỤC CHỜ QUYẾT ĐỊNH TỪ CHỦ DỰ ÁN (Repo Audit & Restructure 2026-12-14)
+*(Ghi nhận theo Scope Lock sau đợt tái cấu trúc nhánh `chore/repo-restructure-2026-12` — KHÔNG tự ý xóa vĩnh viễn, sửa firmware chưa test mạch thật hay thay đổi dependency/kiến trúc ngoài phê duyệt)*
+
+### B8 — Duyệt Xóa Vĩnh Viễn Khu Cách Ly `archive/cleanup-2026-12/` (`130` tệp / `26.98 MB`)
+- **Mô tả:** Phase 2 đã cách ly an toàn 130 tệp cũ/rác (46 tệp root, 8 thư mục thử nghiệm root, 32 script rác gồm `install-agent-ecosystem.mjs`, 10 cụm báo cáo dump tổng hợp, 1 sidecar `signnet.onnx.data`) vào `archive/cleanup-2026-12/` (theo dõi trong [`archive/cleanup-2026-12/CLEANUP_MANIFEST.md`](archive/cleanup-2026-12/CLEANUP_MANIFEST.md) và `MOVE_LOG.csv`).
+- **Hành động cần làm:** Sau khi chủ dự án rà soát manifest xác nhận không cần khôi phục (`powershell -ExecutionPolicy Bypass -File archive/cleanup-2026-12/restore.ps1`), duyệt xóa vĩnh viễn các tệp cách ly để thu hồi 26.98 MB dung lượng đĩa cục bộ.
+- **Trạng thái:** ⏳ CHỜ QUYẾT ĐỊNH CHỦ DỰ ÁN
+
+### B9 — Tách Mô-đun Firmware ESP32-S3 Theo `FIRMWARE_SPLIT_PLAN.md` (Q3 — Sau Test Phần Cứng COM8 Thật)
+- **Mô tả:** `firmware/src/main.cpp` (`1,904` dòng, `FW_VERSION = "2026-12-14-VSL-V4-TFTBOT"`) build PlatformIO PASS nhưng **chưa được nạp/đo trên mạch ESP32-S3 thật qua COM8** nên bị khóa chỉ đọc (Q3-Deferred).
+- **Hành động cần làm:** (1) Nạp & xác nhận thực tế đủ 4 thiết bị + TFT robot streaming trên mạch thật (kèm kiểm tra `camera_config_t config = {};` ghi tại `_redteam/rt_fw_and.md`); (2) Chỉ sau khi pass phần cứng mới thực thi tách 7 mô-đun theo [`reports/repo-audit/FIRMWARE_SPLIT_PLAN.md`](reports/repo-audit/FIRMWARE_SPLIT_PLAN.md).
+- **Trạng thái:** ⏳ CHỜ XÁC THỰC PHẦN CỨNG COM8
+
+### B10 — Chống Trùng Lặp ORT WASM `86.94–100.93 MB` Trong `dist/` & APK (Q5)
+- **Mô tả:** `public/ort-wasm/` + gói Vite `dist/` và APK hiện sao chép dư thừa nhiều biến thể runtime `onnxruntime-web` WASM (tổng `115.14 MB`; có thể thu hồi **`86.94 MB`** bằng dọn biến thể + `copy-wasm.mjs` cleanup và lên tới **`100.93 MB`** khi chuyển sang entrypoint `onnxruntime-web/wasm` kèm `optimizeDeps.exclude` + kiểm tra `wasmPaths` trong Worker — chi tiết tại `reports/repo-audit/_redteam/rt_dead_models.md`).
+- **Hành động cần làm:** Thực hiện trong PR tối ưu riêng kèm cổng kiểm chứng E2E trên đủ 3 đích: Web Dev, Firebase Hosting Prod, và Android WebView APK.
+- **Trạng thái:** ⏳ CHỜ QUYẾT ĐỊNH & CỔNG E2E 3 ĐÍCH
+
+### B11 — Dọn Gói npm Không Dùng (`@wokwi/elements`, `kalidokit`) & Sắp Xếp `dependencies`
+- **Mô tả:** Audit Phase 0 xác nhận 0 tham chiếu mã nguồn tới `@wokwi/elements` (`devDependencies`) và `kalidokit` (`dependencies` — code chỉ dùng bộ giải thuần toán cục bộ `src/avatar/humanoid/kalidokitSolver.js`); đồng thời `@pixiv/three-vrm` (chỉ dùng trong `scripts/data/create-vrm-model.mjs`) và `@capacitor/cli` đang đặt nhầm ở `dependencies` thay vì `devDependencies`.
+- **Hành động cần làm:** Gỡ `@wokwi/elements`, `kalidokit`, chuyển `@pixiv/three-vrm` & `@capacitor/cli` sang `devDependencies`, và đồng bộ lại văn bản hồ sơ dự thi (`docs/khkt-submission/HO_SO_KHKT_DOT_1.md` & `DOT_2`) để khớp 100% mã nguồn thực tế.
+- **Trạng thái:** ⏳ CHỜ QUYẾT ĐỊNH CHỦ DỰ ÁN
+
+### B12 — Thu Hồi ~9.87 MB Mô Hình Không Chạy Runtime (`base.glb`, `base.vrm`, `signnet2_fp32`)
+- **Mô tả:** Trong `public/models/` (`72.55 MB`), 4 tệp xác nhận an toàn không dùng runtime và không bị test đọc từ đĩa: `public/models/avatar/base.glb` (3.60 MB), `public/models/avatar/base.vrm` (3.60 MB — trùng byte 100% với `base.glb`), và cặp gắn kết `public/models/signnet2_fp32.onnx` + `public/models/signnet2_fp32.onnx.data` (`2.63 MB`, bắt buộc xử lý cùng nhau vì `external_data`). *(Giữ nguyên bảo vệ `real_vsl_templates.json`, `signnet_vsl_fp32.onnx`, `signnet_int8.onnx` vì đang được Vitest/pytest/E2E assert.)*
+- **Hành động cần làm:** Chủ dự án duyệt di chuyển/loại khỏi `public/models/` (và cập nhật `vsl_onnx_exporter.py` + hồ sơ KHKT nếu bỏ `base.vrm`).
+- **Trạng thái:** ⏳ CHỜ QUYẾT ĐỊNH CHỦ DỰ ÁN
+
+### B13 — Android `H-02`: Kiến Trúc Loopback Relay `127.0.0.1` Thay Cho Cleartext Toàn Cục & `MIXED_CONTENT_ALWAYS_ALLOW`
+- **Mô tả:** `android/app/src/main/res/xml/network_security_config.xml` (`cleartextTrafficPermitted="true"` ở `<base-config>`) và `MainActivity.java:128` (`MIXED_CONTENT_ALWAYS_ALLOW`) hiện mở HTTP cleartext cho mọi domain ngoài để kết nối được ESP32 SoftAP (`ws://192.168.4.1:81`) và IP LAN động. Red-team (`_redteam/rt_fw_and.md`) xác nhận tắt trực tiếp sẽ làm đứt kết nối ESP32.
+- **Hành động cần làm:** Triển khai local loopback relay (`127.0.0.1`) trong Android native cho phép chỉ chuyển tiếp RFC1918/ESP32, sau đó khóa `<base-config cleartextTrafficPermitted="false">` và bỏ `MIXED_CONTENT_ALWAYS_ALLOW`, kiểm thử thực tế với ESP32 AP + STA.
+- **Trạng thái:** ⏳ CHỜ PR ANDROID CHUYÊN BIỆT
+
+### B14 — Sửa Lỗi Đảo Thứ Tự Chunk CSS Bản Build Production (`RT-CSS-04`)
+- **Mô tả:** Lỗi có sẵn từ trước tái cấu trúc: trong `npm run dev`, `app.html` nạp đúng thứ tự `index → bright → doodle → responsive`, nhưng trong `npm run build`, Rollup gom chunk dùng chung khiến `dist/app.html` nạp `main-*.css` (`brightTheme` + `responsive`) **TRƯỚC** `skeuomorphicDoodleTheme-*.css` (`index` + `doodle`), đảo cascade của **39** selector `responsive ∩ doodle` và **47** selector `responsive ∩ index` (Playwright mặc định chạy dev server nên không bắt được).
+- **Hành động cần làm:** Cấu hình thứ tự phát hành CSS chunk trong `vite.config.js` (hoặc đồng bộ entrypoint CSS) sao cho `responsive.css` luôn đứng cuối trong `dist/app.html` & `dist/spa.html`, kèm cổng kiểm chứng Playwright chạy trên `vite preview` / `dist/`.
+- **Trạng thái:** ⏳ CHỜ QUYẾT ĐỊNH & KIỂM CHỨNG TRÊN `dist/`
 
 ---
 
@@ -174,4 +214,4 @@ Khi bắt đầu task mới từ backlog:
 
 ---
 
-*Cập nhật lần cuối: 2026-12-14 — Đã hoàn thành 4 nâng cấp cốt lõi (Phase 1–4), R1/V1 ✅, ghi nhận 5 hạng mục backlog ngoài phạm vi (B1–B5).*
+*Cập nhật lần cuối: 2026-12-14 — Đã đồng bộ sau Repo Audit & Restructure (`chore/repo-restructure-2026-12`), bổ sung 7 hạng mục chờ quyết định từ chủ dự án (B8–B14) và cập nhật B3/B7.*

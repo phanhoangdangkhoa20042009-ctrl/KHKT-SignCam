@@ -25,7 +25,8 @@
   - Vite Dev Server: `http://localhost:5173/` (`app/dich-pov`, `app.html`)
   - Hardware Bridge Daemon (`scripts/web_viewer.py`): Port 5000 (`http://127.0.0.1:5000/`) kết nối qua USB COM8 (921600 baud).
   - ESP32 Standalone: SoftAP `SignCam-AI` (Pass: `12345678`), Web Port 80 (`http://192.168.4.1/`), WebSocket Port 81 (`ws://192.168.4.1:81`).
-- **Bộ kiểm thử tự động:** Vitest (84 test files, 618 tests PASS 100%) + pytest (45 tests PASS) + TypeScript type-check gate (`npm run typecheck` — phủ **toàn bộ** `src/**/*.ts`, 0 lỗi).
+- **Bộ kiểm thử tự động (2026-12-14, nhánh `chore/repo-restructure-2026-12`):** Vitest (**137 test files, 1,154/1,154 tests PASS**) + pytest (**218 passed, 3 skipped**) + Playwright Mobile+A11y+E2E (**89/89 PASS**, desktop 1280×800 diffs `0.00–0.61%`) + TypeScript type-check gate (`npm run typecheck` — phủ **toàn bộ** `src/**/*.ts`, 0 lỗi).
+- **Cấu trúc chuẩn hóa (2026-12-14):** Bản đồ chi tiết tại [`docs/architecture/DIRECTORY_MAP.md`](file:///c:/Users/ADMIN/Downloads/KHKT-SignCam/docs/architecture/DIRECTORY_MAP.md) & [`CHI_MUC_KIEN_TRUC.md`](file:///c:/Users/ADMIN/Downloads/KHKT-SignCam/CHI_MUC_KIEN_TRUC.md). Root `93 → 40` tệp; `src/` `25 → 23` thư mục cấp 1 (`src/iot/` → `src/hardware/`, `src/styles/` → `src/ui/styles/`); `scripts/{build,bench,esp32_bridge,hardware,ops,data}`; `tests/{unit/<domain>,integration,e2e,e2e_vsl_pipeline,fixtures}`; `docs/{architecture,hardware/camera-reference,khkt-submission,plans,poster}`; `archive/cleanup-2026-12/` cách ly `130` tệp (`26.98 MB`, hoàn tác qua `restore.ps1`); **19** tệp khổng lồ đã tách `<= 400L` (6 JS lõi, 6 UI JS, 4 CSS/39 partials, 3 Python ML, 0 circular imports); Q4 đồng bộ byte-for-byte `app.html` ↔ `spa.html` qua `scripts/build/sync-spa-html.mjs`.
 - **Quality Gates Framework** (`src/recognition/evaluation/`): Gate 1 Signer-Independent · Gate 2 Loss/Overfitting · Gate 3 MediaPipe Quality Control · Gate 4 Robot 3D · `qualityGateRunner.ts` điều phối, dừng tuần tự tại gate fail đầu tiên.
 - **MediaPipe Quality Control** (`src/vision/filters/`): `frameQualityChecker.ts` (edge proximity, cloth confusion, stability, missing frames) + `oneEuroFilter.ts` (lọc tay mềm + ngón nhanh). Quality Gate 3 CHẶN frame nhiễu khỏi pipeline nhận diện tại `src/main.js:_isFrameQualityBlocked()`.
 - **Avatar live retargeting** (`src/avatar/landmarkAvatarMapper.js`): landmark MediaPipe 21 khớp → góc xoay avatar 3D; Robot Avatar (`pov-avatar`) bám theo tay thật khi không phát ký hiệu.
@@ -84,15 +85,17 @@ Bo mạch: **ESP32-S3-WROOM-1 CAM (N16R8 — 16MB Flash / 8MB Octal PSRAM OPI)**
 
 ---
 
-## 📱 L4: KẾT NỐI ỨNG DỤNG ANDROID NATIVE (APK)
-- **Tập tin APK:** [SignCamAI-debug.apk](file:///c:/Users/ADMIN/Downloads/KHKT-SignCam/apk/SignCamAI-debug.apk) (~98MB).
+## 📱 L4: KẾT NỐI ỨNG DỤNG ANDROID NATIVE (APK) & BẢO MẬT WEBVIEW (Cập nhật 2026-12-14)
+- **Tập tin APK:** `android/app/build/outputs/apk/debug/app-debug.apk` (`v2.9.1`, `111.19 MB`, Android Gradle lint 0 errors; bản release cũ `apk/SignCamAI-debug.apk` ~98 MB).
 - **Giao tiếp hai chiều:**
   - **Chiều ESP32 -> Điện thoại:** Truyền MJPEG Stream (`/stream.mjpg` hoặc `http://192.168.4.1/stream`) và âm thanh mic vào điện thoại để xử lý AI.
   - **Chiều Điện thoại -> ESP32:** Gửi kết quả dịch hiển thị lên màn hình (`/display?text=...` hoặc `DISP:<text>`) và gửi giọng nói ra loa (`/play_pcm` hoặc `AUDIO:<samples>`).
+- **Bảo mật WebView (Phase 1 — 2026-12-14):** Đã vá `H-03` (origin allowlist cho `onPermissionRequest`, bỏ nhánh catch-all cấp quyền lạ) và `M-11` (sửa hàng đợi `activePermissionRequest` + `allowBackup="false"`). Mục `H-02` (chuyển sang loopback relay `127.0.0.1` để tắt global cleartext HTTP/`MIXED_CONTENT_ALWAYS_ALLOW` mà không làm hỏng ESP32 SoftAP `192.168.4.1`) được ghi vào `BACKLOG.md` chờ thực hiện riêng.
+- **Tài liệu & Script đồng hành:** `scripts/build/build-apk.{bat,sh}`, `docs/capacitor.md`.
 
 ---
 
-## 🔧 L5: FIRMWARE KNOWLEDGE — ĐÃ XÁC THỰC 100% (Cập nhật 2026-11-19)
+## 🔧 L5: FIRMWARE KNOWLEDGE — BASELINE XÁC THỰC & TRẠNG THÁI V4 (Cập nhật 2026-12-14)
 
 > **Ảnh xác thực thực tế:** Màn hình hiển thị "SIGNCAM / AI IOT HAT V2.0 / Man ST7735: OK / Loa MAX98: OK / Mic INMP44: OK / AP: SignCam-AI / IP: 192.168.4.1"
 > **Mic live log:** `>>>MIC_RMS:9617-13278:29184-32768` — Mic INMP441 đang đọc tín hiệu chính xác.
@@ -158,10 +161,11 @@ extern "C" void esp_brownout_init(void) {}
 WRITE_PERI_REG(RTC_CNTL_BROWN_OUT_REG, 0);
 ```
 
-### File Firmware Chính Thức:
-- **main.cpp:** [`firmware/src/main.cpp`](file:///c:/Users/ADMIN/Downloads/KHKT-SignCam/firmware/src/main.cpp) (`FW_VERSION="2026-12-14-VSL-V4-TFTBOT"`, backup tại `firmware/backups/main_pre_tftbot_20261214.cpp`)
-- **platformio.ini:** Có `-DBOARD_HAS_PSRAM`, `-DCONFIG_ESP_SYSTEM_BROWNOUT_INTR=0`, board `lolin_s3`
-- **Nạp firmware:** PlatformIO env `esp32s3_cam`, COM8, 921600 baud (Build PASS 2026-12-14: RAM 20.8%, Flash 16.9%; chưa nạp lên mạch thật)
+### File Firmware Chính Thức & Kế Hoạch Tách Module (Q3 Hoãn):
+- **main.cpp:** [`firmware/src/main.cpp`](file:///c:/Users/ADMIN/Downloads/KHKT-SignCam/firmware/src/main.cpp) (`1,904L`, `FW_VERSION="2026-12-14-VSL-V4-TFTBOT"`, **Build PlatformIO PASS — VẪN ĐANG CHỜ TEST VẬT LÝ TRÊN COM8**; backup pre-V4 tại `firmware/backups/main_pre_tftbot_20261214.cpp`; known-good 4 thiết bị tại tag `firmware-working-20261119` / `firmware/backups/main_working_20261119_all4devices.cpp`).
+- **platformio.ini:** Có `-DBOARD_HAS_PSRAM`, `-DCONFIG_ESP_SYSTEM_BROWNOUT_INTR=0`, board `lolin_s3`.
+- **Nạp firmware:** PlatformIO env `esp32s3_cam`, COM8, 921600 baud (Build PASS 2026-12-14: RAM 20.8%, Flash 16.9%; **chưa nạp/đo trên mạch thật**).
+- **Tách file firmware (Q3-Deferred):** Giữ nguyên chỉ đọc trong đợt tái cấu trúc 2026-12; bản thiết kế tách 7 mô-đun lưu tại [`reports/repo-audit/FIRMWARE_SPLIT_PLAN.md`](file:///c:/Users/ADMIN/Downloads/KHKT-SignCam/reports/repo-audit/FIRMWARE_SPLIT_PLAN.md) (chỉ thực hiện SAU khi xác nhận v4 chạy ổn định trên phần cứng COM8 thật).
 
 ---
 
@@ -176,11 +180,12 @@ WRITE_PERI_REG(RTC_CNTL_BROWN_OUT_REG, 0);
 
 ## 🧠 L6: VẤN ĐỀ HIỆN TẠI & BACKLOG (Cập nhật 2026-12-14)
 
-> **Baseline kiểm chứng tổng hợp (2026-12-14 — Mobile UX + VSL v4):** `Vitest: 1104/1104 PASS (131 files)` · `TypeScript typecheck: 0 errors` · `Python pytest: 186 passed, 3 skipped` · `npm run build: PASS` · `Playwright E2E: 89/89 PASS` · `PlatformIO: SUCCESS (RAM 20.8%, Flash 16.9%)` · `Android Gradle: lint 0 errors, APK 111.19 MB`.
+> **Baseline kiểm chứng tổng hợp (2026-12-14 — Repo Audit & Restructure `chore/repo-restructure-2026-12`):** `Vitest: 1,154/1,154 PASS (137 files)` · `TypeScript typecheck: 0 errors` · `Python pytest: 218 passed, 3 skipped` · `npm run build: PASS` · `Playwright E2E: 89/89 PASS (desktop 1280×800 diffs 0.00–0.61%)` · `PlatformIO: SUCCESS (RAM 20.8%, Flash 16.9% — v4 FW chờ test COM8 thật)` · `Android Gradle: lint 0 errors, APK 111.19 MB`.
 
 ### 🟢 VẤN ĐỀ ĐÃ HOÀN THÀNH & NÂNG CẤP CỐT LÕI (VERIFIED PASS)
 | ID | Vấn đề / Hạng mục | Kết quả & Số liệu đã kiểm chứng | File/Module chính | Trạng thái |
 |---|---|---|---|---|
+| RR | **Repo Audit, Security Hardening & Modular Restructure (`chore/repo-restructure-2026-12`)** | Vá bảo mật Phase 1 (`C-01..C-04`, `H-01/H-03..H-07/H-12`, 21 tệp lỗi `++ b/`, XSS, bridge loopback+CORS/CSRF, UART sanitize, `DomRegistry` 12 duplicate keys); Root `93→40` tệp; cách ly 130 tệp (`26.98 MB`) vào `archive/cleanup-2026-12/`; Q1 hợp nhất `src/iot/`→`src/hardware/` & `src/styles/`→`src/ui/styles/` (`25→23` thư mục); Q4 đồng bộ `app.html`↔`spa.html`; tách **19** tệp khổng lồ `<= 400L` (6 JS lõi + 6 UI JS + 4 CSS/39 partials + 3 Python ML, 0 circular imports). **1,154/1,154 Vitest · 218 pytest · 89/89 Playwright PASS** | `docs/architecture/DIRECTORY_MAP.md`, `reports/repo-audit/`, `src/`, `scripts/`, `tests/`, `android/` | ✅ **HOÀN THÀNH (Local branch — chờ duyệt push/deploy)** |
 | MOB | **Mobile-First UX/UI & WCAG 2.2 (9 trang × 7 viewport)** | 0 tràn ngang, 0 chồng lấn, 0 bị che, 0 nút `<44px`, 0 `blind<56px`, 0 chữ `<12px`, desktop diff `0.00–0.35%`; `!important` `1628→1208` (`index.html` `39→0`); focus trap + 151 icons `aria-hidden`; **89/89 Playwright PASS** | `index.html`, `app.html`, `spa.html`, `src/ui/themes/`, `src/ui/a11y/focusTrap.js` | ✅ **HOÀN THÀNH** |
 | V4 | **VSL v4 Phases 0–6 (2-Chiều Câu + POV/Obs + 168 YT + Latency + TFT Bot + Android APK)** | Chiều B unintended `letter_*`: `75.42%→0.00%`, phủ `377/379`; Chiều A N=69 Obs `0%→49.28%`, POV45 `0%→47.83%`, Beam WER `73.7%→0.0%`; 168 YT nguồn thật (`vsl_youtube_sources.json`), `vsl_clean_templates.json`, SignNet v4 INT8 (POV45 `0%→41.03%` test); E8 `0/12→12/12`; Firmware `2026-12-14-VSL-V4-TFTBOT` + `TftAvatarStreamer` + `app-debug.apk` `111.19 MB` (0 lint errors). *(Chưa đo trực tiếp trên ESP32/Android thật)* | `reports/vsl-v4/FINAL.md`, `src/conversation/`, `src/recognition/`, `src/hardware/tftAvatarStreamer.js`, `firmware/src/main.cpp`, `android/` | ✅ **CODE & BUILD PASS (Chờ test thiết bị thật)** |
 | W1 | Quy trình PRE-TASK PROTOCOL | Đã tích hợp Bước 0–3 bắt buộc vào `GEMINI.md` | `GEMINI.md`, `.agents/PROJECT_MEMORY.md` | ✅ **HOÀN THÀNH** |
@@ -200,7 +205,8 @@ WRITE_PERI_REG(RTC_CNTL_BROWN_OUT_REG, 0);
 | B2 | Thu thập ≥3 người ký độc lập / lớp cho nhóm `vid33` | Giảm khoảng cách few-shot overfitting ở Gate 2 (hiện train có 1 signer/class) | ⏳ BACKLOG |
 | B3 | Dọn dẹp `realVslTemplates.js` (17MB) & repo pack 245MB | Nối 161 VOYA DBA centroids vào `DatasetStore` hoặc gỡ file thừa + dọn Git LFS | ⏳ BACKLOG |
 | B4 | Đồng bộ token `VslQuizEngine` (`'chao'`, `'cuu'`, `'kham_benh'`) với `activeLesson.signKey` | Phát hiện khi audit curriculum/quiz; ghi backlog giữ nguyên Scope Lock | ⏳ BACKLOG |
-| B5 | Tinh chỉnh nhẹ `yeu_thuong` (ILY) & test cầu nối ESP32 thật | Mở rộng nhẹ góc dang ngón cái trên `yeu_thuong` và kiểm thử end-to-end với phần cứng ESP32 thật | ⏳ BACKLOG (Tùy chọn) |
+| B5 | Tinh chỉnh nhẹ `yeu_thuong` (ILY) & test phần cứng thật ESP32 COM8 + Android ADB | Nạp/đo v4 FW `2026-12-14-VSL-V4-TFTBOT` trên COM8 thật & APK `v2.9.1` trên máy Android thật | ⏳ CHỜ THIẾT BỊ VẬT LÝ |
+| B8–B14 | **7 hạng mục chờ quyết định sau Repo Audit 2026-12** | Xóa vĩnh viễn `archive/cleanup-2026-12/` (26.98 MB); tách firmware theo `FIRMWARE_SPLIT_PLAN.md` sau test COM8; Q5 ORT WASM dedup (`86.94–100.93 MB`); dọn npm thừa (`@wokwi/elements`, `kalidokit`); dọn model thừa (`base.glb`, `base.vrm`, `signnet2_fp32`); Android `H-02` loopback relay; sửa pre-existing prod CSS chunk order flip (`RT-CSS-04`) | ⏳ CHỜ QUYẾT ĐỊNH CHỦ DỰ ÁN |
 
 ---
 
