@@ -1159,6 +1159,66 @@ export async function captureMobileScreenshot(page: Page, viewportId: string, pa
   return shotPath;
 }
 
+const RETRYABLE_RENAME_CODES = new Set(['EBUSY', 'EPERM', 'UNKNOWN']);
+
+function sleepSyncMs(ms: number): void {
+  if (ms <= 0) return;
+  if (typeof SharedArrayBuffer === 'function' && typeof Atomics?.wait === 'function') {
+    Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+    return;
+  }
+  const end = Date.now() + ms;
+  while (Date.now() < end) {
+    // Fallback busy-wait when SharedArrayBuffer is unavailable
+  }
+}
+
+export interface AtomicWriteOptions {
+  maxRetries?: number;
+  backoffMs?: number;
+  writeFileSync?: typeof fs.writeFileSync;
+  renameSync?: typeof fs.renameSync;
+  rmSync?: typeof fs.rmSync;
+}
+
+export function atomicWriteFileSync(
+  targetPath: string,
+  content: string,
+  options: AtomicWriteOptions = {},
+): void {
+  const maxRetries = options.maxRetries ?? 5;
+  const backoffMs = options.backoffMs ?? 20;
+  const writeFn = options.writeFileSync ?? fs.writeFileSync;
+  const renameFn = options.renameSync ?? fs.renameSync;
+  const rmFn = options.rmSync ?? fs.rmSync;
+  const tmpPath = `${targetPath}.tmp.${process.pid}`;
+
+  writeFn(tmpPath, content, 'utf8');
+
+  try {
+    for (let attempt = 0; attempt <= maxRetries; attempt++) {
+      try {
+        renameFn(tmpPath, targetPath);
+        return;
+      } catch (err) {
+        const code = (err as NodeJS.ErrnoException)?.code;
+        const canRetry = Boolean(code && RETRYABLE_RENAME_CODES.has(code)) && attempt < maxRetries;
+        if (!canRetry) {
+          throw err;
+        }
+        sleepSyncMs(backoffMs);
+      }
+    }
+  } catch (err) {
+    try {
+      rmFn(tmpPath, { force: true });
+    } catch {
+      // ignore cleanup error
+    }
+    throw err;
+  }
+}
+
 export function writeCellAndFlushReport(cell: AuditCellResult): void {
   ensureAuditDirs();
   const cellFile = path.join(CELLS_DIR, `${cell.pageSlug}__${cell.viewportId}.json`);
@@ -1205,7 +1265,7 @@ export function writeCellAndFlushReport(cell: AuditCellResult): void {
     },
     cells: allCells,
   };
-  fs.writeFileSync(REPORT_JSON_PATH, JSON.stringify(payload, null, 2), 'utf8');
+  atomicWriteFileSync(REPORT_JSON_PATH, JSON.stringify(payload, null, 2));
 }
 
 export function formatAuditSummaryLine(cell: AuditCellResult): string {

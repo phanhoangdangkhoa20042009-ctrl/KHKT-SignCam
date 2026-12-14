@@ -11,6 +11,63 @@ export const ESP32Status = {
   ERROR: 'error'
 };
 
+const SCAN_MAX_CONCURRENCY = 16;
+
+function _isValidIpv4Octets(parts) {
+  if (parts.length !== 4) return false;
+  return parts.every((part) => {
+    if (!/^\d{1,3}$/.test(part)) return false;
+    if (part.length > 1 && part.startsWith('0')) return false;
+    const num = Number(part);
+    return num >= 0 && num <= 255;
+  });
+}
+
+/**
+ * Kiểm tra host/IP ESP32 có thuộc mạng cục bộ hợp lệ hay không:
+ * - Loopback: localhost, 127.0.0.0/8, ::1
+ * - RFC1918 private IPv4: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16
+ * - mDNS cục bộ: *.local
+ * @param {string} rawHost
+ * @returns {boolean}
+ */
+export function isAllowedEsp32Host(rawHost) {
+  if (typeof rawHost !== 'string') return false;
+  const host = rawHost.trim().toLowerCase();
+  if (!host || host.length > 253 || /[\s/@?#\\]/.test(host)) return false;
+
+  if (host === 'localhost' || host === '::1' || host === '[::1]') {
+    return true;
+  }
+
+  if (/^[\d.]+$/.test(host)) {
+    const parts = host.split('.');
+    if (!_isValidIpv4Octets(parts)) return false;
+    const [a, b] = parts.map(Number);
+    if (a === 127) return true;
+    if (a === 10) return true;
+    if (a === 192 && b === 168) return true;
+    if (a === 172 && b >= 16 && b <= 31) return true;
+    return false;
+  }
+
+  if (host.endsWith('.local')) {
+    const labels = host.split('.');
+    if (labels.length < 2) return false;
+    return labels.every((label) => /^[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?$/.test(label));
+  }
+
+  return false;
+}
+
+function _isAllowedScanBaseIp(baseIp) {
+  if (typeof baseIp !== 'string') return false;
+  const trimmed = baseIp.trim();
+  const parts = trimmed.split('.');
+  if (parts.length !== 3) return false;
+  return isAllowedEsp32Host(`${trimmed}.1`);
+}
+
 export class ESP32Controller {
   constructor() {
     this.ws = null;
@@ -20,6 +77,8 @@ export class ESP32Controller {
     this._listeners = {};
     this._reconnectTimer = null;
     this._pingTimer = null;
+    this._connectTimer = null;
+    this._intentionalDisconnect = false;
   }
 
   // ===================== KẾT NỐI =====================
@@ -29,55 +88,104 @@ export class ESP32Controller {
    * @param {string} ip - Ví dụ: "192.168.1.105"
    */
   async connect(ip) {
-    this.deviceIp = ip;
-    this.cameraStreamUrl = `http://${ip}/stream`;
+    const normalizedIp = typeof ip === 'string' ? ip.trim() : '';
+    if (!isAllowedEsp32Host(normalizedIp)) {
+      this._setStatus(ESP32Status.ERROR);
+      throw new Error(`Địa chỉ IP/host ESP32 không hợp lệ hoặc không phải mạng cục bộ: ${ip}`);
+    }
+
+    this._intentionalDisconnect = false;
+    clearTimeout(this._reconnectTimer);
+    this._reconnectTimer = null;
+    this._clearConnectTimer();
+    this._stopPing();
+
+    if (this.ws) {
+      this._detachSocket(this.ws);
+      try {
+        this.ws.close();
+      } catch (_) {}
+      this.ws = null;
+    }
+
+    this.deviceIp = normalizedIp;
+    this.cameraStreamUrl = `http://${normalizedIp}/stream`;
     this._setStatus(ESP32Status.CONNECTING);
 
     return new Promise((resolve, reject) => {
-      try {
-        this.ws = new WebSocket(`ws://${ip}/ws`);
+      let settled = false;
+      const settle = (fn, value) => {
+        if (settled) return;
+        settled = true;
+        this._clearConnectTimer();
+        fn(value);
+      };
 
-        this.ws.onopen = () => {
+      try {
+        const ws = new WebSocket(`ws://${normalizedIp}/ws`);
+        this.ws = ws;
+
+        ws.onopen = () => {
           this._setStatus(ESP32Status.CONNECTED);
           this._startPing();
-          this._emit('connected', { ip });
-          resolve({ ip, streamUrl: this.cameraStreamUrl });
+          this._emit('connected', { ip: normalizedIp });
+          settle(resolve, { ip: normalizedIp, streamUrl: this.cameraStreamUrl });
         };
 
-        this.ws.onmessage = (e) => this._handleMessage(e.data);
+        ws.onmessage = (e) => this._handleMessage(e.data);
 
-        this.ws.onerror = () => {
+        ws.onerror = () => {
           this._setStatus(ESP32Status.ERROR);
-          reject(new Error(`Không kết nối được ESP32 tại ${ip}`));
+          settle(reject, new Error(`Không kết nối được ESP32 tại ${normalizedIp}`));
         };
 
-        this.ws.onclose = () => {
-          this._setStatus(ESP32Status.DISCONNECTED);
+        ws.onclose = () => {
+          this._clearConnectTimer();
           this._stopPing();
+          this._setStatus(ESP32Status.DISCONNECTED);
           this._emit('disconnected', {});
-          this._scheduleReconnect();
+          if (!settled) {
+            settle(reject, new Error(`Kết nối ESP32 đã đóng tại ${normalizedIp}`));
+          }
+          if (!this._intentionalDisconnect) {
+            this._scheduleReconnect();
+          }
         };
 
         // Timeout 5 giây
-        setTimeout(() => {
-          if (this.status === ESP32Status.CONNECTING) {
-            this.ws?.close();
-            reject(new Error('Timeout kết nối ESP32'));
+        this._connectTimer = setTimeout(() => {
+          this._connectTimer = null;
+          if (!settled && this.status === ESP32Status.CONNECTING) {
+            this._detachSocket(ws);
+            try {
+              ws.close();
+            } catch (_) {}
+            if (this.ws === ws) this.ws = null;
+            this._setStatus(ESP32Status.ERROR);
+            settle(reject, new Error('Timeout kết nối ESP32'));
           }
         }, 5000);
 
       } catch (err) {
         this._setStatus(ESP32Status.ERROR);
-        reject(err);
+        settle(reject, err);
       }
     });
   }
 
   disconnect() {
+    this._intentionalDisconnect = true;
     clearTimeout(this._reconnectTimer);
+    this._reconnectTimer = null;
+    this._clearConnectTimer();
     this._stopPing();
-    this.ws?.close();
-    this.ws = null;
+    if (this.ws) {
+      this._detachSocket(this.ws);
+      try {
+        this.ws.close();
+      } catch (_) {}
+      this.ws = null;
+    }
     this._setStatus(ESP32Status.DISCONNECTED);
   }
 
@@ -130,25 +238,40 @@ export class ESP32Controller {
    * Tự động scan mạng LAN để tìm ESP32 SignCam
    * Thử range 192.168.x.1 - 192.168.x.254
    */
-  static async scanNetwork(baseIp = '192.168.1') {
-    const found = [];
-    const promises = [];
-
-    for (let i = 1; i <= 254; i++) {
-      const ip = `${baseIp}.${i}`;
-      promises.push(
-        fetch(`http://${ip}/signcam_id`, { signal: AbortSignal.timeout(500) })
-          .then(r => r.json())
-          .then(data => {
-            if (data?.device === 'SignCam') {
-              found.push({ ip, name: data.name, version: data.version });
-            }
-          })
-          .catch(() => {}) // Bỏ qua lỗi timeout
-      );
+  static async scanNetwork(baseIp = '192.168.1', options = {}) {
+    if (!_isAllowedScanBaseIp(baseIp)) {
+      throw new Error(`Dải IP quét mạng cục bộ không hợp lệ: ${baseIp}`);
     }
 
-    await Promise.allSettled(promises);
+    const found = [];
+    const maxConcurrency = Math.max(
+      1,
+      Math.min(SCAN_MAX_CONCURRENCY, Number(options.concurrency) || SCAN_MAX_CONCURRENCY)
+    );
+    const totalHosts = 254;
+    let nextHost = 1;
+
+    const worker = async () => {
+      while (nextHost <= totalHosts) {
+        const hostId = nextHost++;
+        const ip = `${baseIp.trim()}.${hostId}`;
+        try {
+          const r = await fetch(`http://${ip}/signcam_id`, { signal: AbortSignal.timeout(500) });
+          const data = await r.json();
+          if (data?.device === 'SignCam') {
+            found.push({ ip, name: data.name, version: data.version });
+          }
+        } catch {
+          // Bỏ qua lỗi timeout hoặc host không phản hồi
+        }
+      }
+    };
+
+    const workers = [];
+    for (let i = 0; i < Math.min(maxConcurrency, totalHosts); i++) {
+      workers.push(worker());
+    }
+    await Promise.allSettled(workers);
     return found;
   }
 
@@ -194,22 +317,43 @@ export class ESP32Controller {
     this._emit('status_change', { status: s });
   }
 
+  _detachSocket(ws) {
+    if (!ws) return;
+    ws.onopen = null;
+    ws.onmessage = null;
+    ws.onerror = null;
+    ws.onclose = null;
+  }
+
+  _clearConnectTimer() {
+    if (this._connectTimer !== null) {
+      clearTimeout(this._connectTimer);
+      this._connectTimer = null;
+    }
+  }
+
   _startPing() {
+    this._stopPing();
     this._pingTimer = setInterval(() => {
       this._send({ cmd: 'ping' });
     }, 5000);
   }
 
   _stopPing() {
-    clearInterval(this._pingTimer);
+    if (this._pingTimer !== null) {
+      clearInterval(this._pingTimer);
+      this._pingTimer = null;
+    }
   }
 
   _scheduleReconnect() {
-    if (this.deviceIp) {
-      this._reconnectTimer = setTimeout(() => {
-        this.connect(this.deviceIp).catch(() => {});
-      }, 3000);
-    }
+    if (this._intentionalDisconnect || !this.deviceIp) return;
+    clearTimeout(this._reconnectTimer);
+    this._reconnectTimer = setTimeout(() => {
+      this._reconnectTimer = null;
+      if (this._intentionalDisconnect || !this.deviceIp) return;
+      this.connect(this.deviceIp).catch(() => {});
+    }, 3000);
   }
 }
 

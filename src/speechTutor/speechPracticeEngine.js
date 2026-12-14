@@ -53,6 +53,7 @@ export class SpeechPracticeEngine {
     this._lastProgressEmitMs = -Infinity;
     this._lastSuccessMs = -Infinity;
     this._waveformBuffer = null;
+    this._autocorrBuffer = null;
     this.latestBreakdown = { mouth: null, breath: 0, pitch: 0, holdProgress: 0 };
 
     this.onProgress = options.onProgress || null;
@@ -150,7 +151,6 @@ export class SpeechPracticeEngine {
     }
 
     try {
-      this.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
       this.micStream = await navigator.mediaDevices.getUserMedia({
         audio: {
           echoCancellation: true,
@@ -158,6 +158,7 @@ export class SpeechPracticeEngine {
           autoGainControl: true
         }
       });
+      this.audioCtx = new (window.AudioContext || window.webkitAudioContext)();
 
       const source = this.audioCtx.createMediaStreamSource(this.micStream);
       this.analyser = this.audioCtx.createAnalyser();
@@ -168,6 +169,19 @@ export class SpeechPracticeEngine {
       this._analyzeLoop(activeLesson);
       return true;
     } catch (err) {
+      if (this.micStream) {
+        this.micStream.getTracks().forEach(t => t.stop());
+        this.micStream = null;
+      }
+      if (this.audioCtx && this.audioCtx.state !== 'closed') {
+        try {
+          const closeResult = this.audioCtx.close();
+          if (closeResult && typeof closeResult.catch === 'function') {
+            closeResult.catch(() => {});
+          }
+        } catch (_) {}
+        this.audioCtx = null;
+      }
       console.warn('[SpeechPracticeEngine] Không thể truy cập micro:', err);
       this.feedbackText = 'Không tìm thấy microphone hoặc chưa được cấp quyền.';
       if (this.onProgress) this.onProgress({ score: 0, pitch: 0, feedback: this.feedbackText });
@@ -179,18 +193,23 @@ export class SpeechPracticeEngine {
     if (!this.isListening || !this._canPollLocalHttpBridge()) return;
     const poll = async () => {
       if (!this.isListening) return;
+      let timeoutId = null;
       try {
-        const res = await fetch('http://127.0.0.1:5000/status');
+        let signal;
+        if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function') {
+          signal = AbortSignal.timeout(500);
+        } else if (typeof AbortController !== 'undefined') {
+          const controller = new AbortController();
+          signal = controller.signal;
+          timeoutId = setTimeout(() => controller.abort(), 500);
+        }
+
+        const res = await fetch('http://127.0.0.1:5000/status', signal ? { signal } : undefined);
         const data = await res.json();
         const rms = data.mic_rms || 0;
-        const peak = data.mic_peak || 0;
         this.currentVolume = Math.min(100, Math.round((rms / 5000) * 100));
-
-        if (this.currentVolume > 10) {
-          this.currentPitch = Math.round(140 + (peak % 120));
-        } else {
-          this.currentPitch = 0;
-        }
+        // ESP32 bridge chỉ gửi RMS/peak, không có dữ liệu cao độ F0
+        this.currentPitch = null;
 
         const now = this._now();
         if (activeLesson) {
@@ -207,7 +226,10 @@ export class SpeechPracticeEngine {
             breakdown: { ...this.latestBreakdown }
           });
         }
-      } catch (_) {}
+      } catch (_) {
+      } finally {
+        if (timeoutId !== null) clearTimeout(timeoutId);
+      }
 
       if (this.isListening && this.useEsp32Mic) {
         this.espMicTimer = setTimeout(poll, 70);
@@ -253,11 +275,13 @@ export class SpeechPracticeEngine {
     const mouthTip = this.latestMouthEval && this.latestMouthEval.eval ? this.latestMouthEval.eval.tip : null;
     const mouthMatched = Boolean(this.latestMouthEval && this.latestMouthEval.eval && this.latestMouthEval.eval.matched);
 
+    const hasPitchData = !this.useEsp32Mic && this.currentPitch !== null;
     const result = this.scorer.evaluateFrame({
       mouthScore,
       hasMouthData,
       volume: this.currentVolume,
       pitchHz: this.currentPitch,
+      hasPitchData,
       targetPitchHz: target,
       passThreshold: this.passThreshold,
       now
@@ -275,11 +299,13 @@ export class SpeechPracticeEngine {
       this.feedbackText = '✓ Rất tốt! Khẩu hình chuẩn xác, luồng hơi và cao độ đều giữ rất ổn định.';
     } else if (result.total >= this.passThreshold && result.holdProgress > 0) {
       this.feedbackText = '✨ Rất tốt! Giữ đều hơi thêm một chút nữa nhé...';
-    } else if (this.currentVolume > 8 && this.currentPitch > 60) {
+    } else if (this.currentVolume > 8 && (!hasPitchData || this.currentPitch > 60)) {
       if (mouthTip && !mouthMatched) {
         this.feedbackText = mouthTip;
       } else if (result.total >= this.passThreshold) {
         this.feedbackText = '✓ Rất tốt! Khẩu hình chuẩn xác và vành âm tròn rõ.';
+      } else if (!hasPitchData) {
+        this.feedbackText = 'Hãy giữ khẩu hình chuẩn và đẩy hơi đều vào micro...';
       } else if (this.currentPitch < target) {
         this.feedbackText = 'Giọng hơi trầm, hãy đẩy hơi vút cao lên một chút.';
       } else {
@@ -377,19 +403,26 @@ export class SpeechPracticeEngine {
   }
 
   /**
-   * Thuật toán Autocorrelation tìm chu kỳ tần số cơ bản
+   * Thuật toán Autocorrelation tìm chu kỳ tần số cơ bản (giới hạn dải F0 giọng người 65–600 Hz)
    */
   _autoCorrelate(buf, sampleRate) {
+    if (!buf || !buf.length || typeof sampleRate !== 'number' || !Number.isFinite(sampleRate) || sampleRate <= 0) {
+      return -1;
+    }
+
     const SIZE = buf.length;
     let rms = 0;
     for (let i = 0; i < SIZE; i++) {
       const val = buf[i];
+      if (!Number.isFinite(val)) return -1;
       rms += val * val;
     }
     rms = Math.sqrt(rms / SIZE);
     if (rms < 0.01) return -1; // Tín hiệu quá yếu
 
-    let r1 = 0, r2 = SIZE - 1, thres = 0.2;
+    let r1 = 0;
+    let r2 = SIZE - 1;
+    const thres = 0.2;
     for (let i = 0; i < SIZE / 2; i++) {
       if (Math.abs(buf[i]) < thres) { r1 = i; break; }
     }
@@ -397,27 +430,64 @@ export class SpeechPracticeEngine {
       if (Math.abs(buf[SIZE - i]) < thres) { r2 = SIZE - i; break; }
     }
 
-    buf = buf.slice(r1, r2);
-    const c = new Array(buf.length).fill(0);
-    for (let i = 0; i < buf.length; i++) {
-      for (let j = 0; j < buf.length - i; j++) {
-        c[i] = c[i] + buf[j] * buf[j + i];
+    const len = r2 - r1;
+    if (len < 4) return -1;
+
+    // Chỉ quét độ trễ trong dải tần số giọng người (65 Hz – 600 Hz) để tránh O(N^2) toàn buffer
+    const minLag = Math.max(1, Math.floor(sampleRate / 600));
+    const maxLag = Math.min(len - 1, Math.ceil(sampleRate / 65));
+    if (maxLag <= minLag) return -1;
+
+    if (!this._autocorrBuffer || this._autocorrBuffer.length <= maxLag) {
+      this._autocorrBuffer = new Float32Array(maxLag + 1);
+    }
+    const c = this._autocorrBuffer;
+
+    for (let lag = minLag; lag <= maxLag; lag++) {
+      let sum = 0;
+      const limit = len - lag;
+      for (let j = 0; j < limit; j++) {
+        sum += buf[r1 + j] * buf[r1 + j + lag];
+      }
+      c[lag] = sum;
+    }
+
+    let d = minLag;
+    while (d < maxLag && c[d] > c[d + 1]) {
+      d++;
+    }
+    if (d >= maxLag) return -1;
+
+    let maxval = 0;
+    let maxpos = -1;
+    for (let lag = d; lag <= maxLag; lag++) {
+      if (c[lag] > maxval) {
+        maxval = c[lag];
+        maxpos = lag;
       }
     }
 
-    let d = 0;
-    while (c[d] > c[d + 1]) d++;
-    let maxval = -1, maxpos = -1;
-    for (let i = d; i < buf.length; i++) {
-      if (c[i] > maxval) {
-        maxval = c[i];
-        maxpos = i;
-      }
-    }
+    if (maxpos <= 0 || maxval <= 0) return -1;
+
+    // Nội suy parabol quanh đỉnh để nâng độ chính xác F0
     let T0 = maxpos;
-    if (T0 === -1) return -1;
+    if (maxpos > minLag && maxpos < maxLag) {
+      const x1 = c[maxpos - 1];
+      const x2 = c[maxpos];
+      const x3 = c[maxpos + 1];
+      const a = (x1 + x3 - 2 * x2) / 2;
+      const b = (x3 - x1) / 2;
+      if (a < 0) {
+        const shift = -b / (2 * a);
+        if (Number.isFinite(shift) && Math.abs(shift) <= 1) {
+          T0 = maxpos + shift;
+        }
+      }
+    }
 
-    return sampleRate / T0;
+    if (!Number.isFinite(T0) || T0 <= 0) return -1;
+    const freq = sampleRate / T0;
+    return Number.isFinite(freq) ? freq : -1;
   }
 
   /**

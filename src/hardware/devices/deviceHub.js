@@ -90,7 +90,8 @@ export class DeviceHub {
   _handleBleMessage(msg) {
     if (msg.startsWith('bat:')) {
       const parts = msg.slice(4).split(',');
-      this.state.batteryPercent = parseInt(parts[0], 10) || 85;
+      const parsed = parseInt(parts[0], 10);
+      this.state.batteryPercent = Number.isFinite(parsed) ? parsed : 85;
       this.state.isCharging = (parts[1] === '1');
       this.state.lastTelemetryTime = Date.now();
       this._notify();
@@ -139,7 +140,17 @@ export class DeviceHub {
       this.wsTransport = new WebSocketTransport(wsUrl);
       const connected = await new Promise((resolve) => {
         let settled = false;
-        const done = (ok) => { if (!settled) { settled = true; resolve(ok); } };
+        let timeoutId = null;
+        const done = (ok) => {
+          if (!settled) {
+            settled = true;
+            if (timeoutId !== null) {
+              clearTimeout(timeoutId);
+              timeoutId = null;
+            }
+            resolve(ok);
+          }
+        };
         this.wsTransport.connect(onFrame, (status) => {
           if (status === 'connected') {
             this.state.espConnected = true;
@@ -153,7 +164,15 @@ export class DeviceHub {
             this._handleEspTextMessage(status);
           }
         });
-        setTimeout(() => done(false), 5000);
+        timeoutId = setTimeout(() => {
+          timeoutId = null;
+          if (!settled) {
+            this.wsTransport?.close();
+            this.state.espConnected = false;
+            this._notify();
+            done(false);
+          }
+        }, 5000);
       });
       return connected;
     } catch (err) {

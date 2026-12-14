@@ -625,21 +625,19 @@ export class TftAvatarStreamer {
 
     const ackFrameId = parseBotAckMessage(trimmed);
     if (ackFrameId !== null) {
-      let rttMs = 0;
-      if (this._inFlightFrameId !== null) {
-        rttMs = Math.max(0, this._now() - this._inFlightSentAt);
+      if (this._inFlightFrameId !== null && ackFrameId === this._inFlightFrameId) {
+        const rttMs = Math.max(0, this._now() - this._inFlightSentAt);
         this._stats.lastRttMs = rttMs;
         this._stats.avgRttMs =
           this._stats.acksReceived === 0
             ? rttMs
             : this._stats.avgRttMs * 0.7 + rttMs * 0.3;
-        if (ackFrameId === this._inFlightFrameId || this._inFlightFrameId !== null) {
-          this._clearInFlight();
-        }
+        this._clearInFlight();
+        this._stats.acksReceived++;
+        this._emitStats();
+        return { handled: true, type: 'ack', frameId: ackFrameId, rttMs };
       }
-      this._stats.acksReceived++;
-      this._emitStats();
-      return { handled: true, type: 'ack', frameId: ackFrameId, rttMs };
+      return { handled: true, type: 'stale_ack', frameId: ackFrameId, rttMs: 0 };
     }
 
     if (trimmed === 'status:botmode_on') {

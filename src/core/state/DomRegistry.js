@@ -325,10 +325,7 @@ export class DomRegistry {
       btnConnectEspWs: document.getElementById('btnConnectEspWs'),
       espWsInput: document.getElementById('espWsInput'),
       selectVoice: document.getElementById('selectVoice'),
-      selectVoiceSettings: document.getElementById('selectVoiceSettings'),
       speechRateSlider: document.getElementById('speechRateSlider'),
-      speechRateSettingsSlider: document.getElementById('speechRateSettingsSlider'),
-      speechRateSettingsVal: document.getElementById('speechRateSettingsVal'),
       speakerVolumeSettingsSlider: document.getElementById('speakerVolumeSettingsSlider'),
       speakerVolumeSettingsVal: document.getElementById('speakerVolumeSettingsVal'),
       speakerVolIcon: document.getElementById('speakerVolIcon'),
@@ -394,17 +391,6 @@ export class DomRegistry {
 
       // APK Download & Install
       btnInstallApk: document.getElementById('btnInstallApk'),
-
-      // Speaker Volume Controls
-      quickSpeakerVolSlider: document.getElementById('quickSpeakerVolSlider'),
-      quickSpeakerVolBadge: document.getElementById('quickSpeakerVolBadge'),
-      speakerVolumeSettingsSlider: document.getElementById('speakerVolumeSettingsSlider'),
-      speakerVolumeSettingsVal: document.getElementById('speakerVolumeSettingsVal'),
-      btnVolPreset0: document.getElementById('btnVolPreset0'),
-      btnVolPreset30: document.getElementById('btnVolPreset30'),
-      btnVolPreset70: document.getElementById('btnVolPreset70'),
-      btnVolPreset100: document.getElementById('btnVolPreset100'),
-      btnTestSpeakerVol: document.getElementById('btnTestSpeakerVol'),
 
       // App Toast
       appToast: document.getElementById('appToast'),

@@ -148,6 +148,7 @@ export class MultiFactorSpeechScorer {
     hasMouthData,
     volume = 0,
     pitchHz = 0,
+    hasPitchData,
     targetPitchHz = 180,
     passThreshold,
     now
@@ -157,15 +158,33 @@ export class MultiFactorSpeechScorer {
         ? hasMouthData
         : typeof mouthScore === 'number' && Number.isFinite(mouthScore);
 
+    const pitchAvailable =
+      typeof hasPitchData === 'boolean'
+        ? hasPitchData
+        : pitchHz !== null;
+
     const mouth = mouthAvailable ? Math.round(clampScore(mouthScore, 0, 100)) : null;
     const breath = this._scoreBreath(volume);
-    const pitch = this._scorePitch(pitchHz, targetPitchHz, volume);
+    const pitch = pitchAvailable ? this._scorePitch(pitchHz, targetPitchHz, volume) : null;
 
-    const rawTotalFloat = mouthAvailable
-      ? mouth * this.weightsWithCamera.mouth +
+    let rawTotalFloat;
+    if (mouthAvailable && pitchAvailable) {
+      rawTotalFloat =
+        mouth * this.weightsWithCamera.mouth +
         breath * this.weightsWithCamera.breath +
-        pitch * this.weightsWithCamera.pitch
-      : breath * this.weightsAudioOnly.breath + pitch * this.weightsAudioOnly.pitch;
+        pitch * this.weightsWithCamera.pitch;
+    } else if (!mouthAvailable && pitchAvailable) {
+      rawTotalFloat =
+        breath * this.weightsAudioOnly.breath +
+        pitch * this.weightsAudioOnly.pitch;
+    } else if (mouthAvailable && !pitchAvailable) {
+      const denom = this.weightsWithCamera.mouth + this.weightsWithCamera.breath;
+      rawTotalFloat = denom > 0
+        ? (mouth * this.weightsWithCamera.mouth + breath * this.weightsWithCamera.breath) / denom
+        : breath;
+    } else {
+      rawTotalFloat = breath;
+    }
 
     if (this._emaTotal === null) {
       this._emaTotal = rawTotalFloat;

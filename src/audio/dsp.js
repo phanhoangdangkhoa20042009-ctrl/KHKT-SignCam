@@ -27,6 +27,8 @@ export class HearingDspEngine {
     this.compressor = null;
     this.gainNode = null;
     this.analyser = null;
+    this.recordDestination = null;
+    this.useEsp32Mic = false;
     this.isActive = false;
 
     // Bộ thu âm và phát lại âm thanh sạch đã qua lọc
@@ -76,11 +78,8 @@ export class HearingDspEngine {
       } catch (_) {}
     }
 
-    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-    this.audioCtx = new AudioContextClass();
-
-    // Thu nhận âm thanh với cấu hình chống dội âm và tập trung micro
-    this.micStream = await navigator.mediaDevices.getUserMedia({
+    // Thu nhận âm thanh trước khi tạo AudioContext để tránh rò rỉ tài nguyên nếu từ chối quyền mic
+    const micStream = await navigator.mediaDevices.getUserMedia({
       audio: {
         echoCancellation: true,
         noiseSuppression: true,
@@ -89,55 +88,81 @@ export class HearingDspEngine {
       }
     });
 
-    this.sourceNode = this.audioCtx.createMediaStreamSource(this.micStream);
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    let audioCtx = null;
+    try {
+      audioCtx = new AudioContextClass();
+      this.micStream = micStream;
+      this.audioCtx = audioCtx;
 
-    // 1. High-pass filter (> 220Hz): Loại bỏ tiếng gió, tiếng rung cơ học, ù nền xe cộ
-    this.highpassFilter = this.audioCtx.createBiquadFilter();
-    this.highpassFilter.type = 'highpass';
-    this.highpassFilter.frequency.setValueAtTime(220, this.audioCtx.currentTime);
-    this.highpassFilter.Q.setValueAtTime(0.7, this.audioCtx.currentTime);
+      this.sourceNode = this.audioCtx.createMediaStreamSource(this.micStream);
 
-    // 2. Low-pass filter (< 3600Hz): Loại bỏ tiếng rít kim loại và tạp âm tần số cao ngoài dải giọng người
-    this.lowpassFilter = this.audioCtx.createBiquadFilter();
-    this.lowpassFilter.type = 'lowpass';
-    this.lowpassFilter.frequency.setValueAtTime(3600, this.audioCtx.currentTime);
-    this.lowpassFilter.Q.setValueAtTime(0.7, this.audioCtx.currentTime);
+      // 1. High-pass filter (> 220Hz): Loại bỏ tiếng gió, tiếng rung cơ học, ù nền xe cộ
+      this.highpassFilter = this.audioCtx.createBiquadFilter();
+      this.highpassFilter.type = 'highpass';
+      this.highpassFilter.frequency.setValueAtTime(220, this.audioCtx.currentTime);
+      this.highpassFilter.Q.setValueAtTime(0.7, this.audioCtx.currentTime);
 
-    // 3. Speech Clarity Peaking Filter (2800Hz, +5dB): Tăng cường độ rõ của Formant F2/F3 và phụ âm tiếng Việt
-    this.speechClarityFilter = this.audioCtx.createBiquadFilter();
-    this.speechClarityFilter.type = 'peaking';
-    this.speechClarityFilter.frequency.setValueAtTime(2800, this.audioCtx.currentTime);
-    this.speechClarityFilter.Q.setValueAtTime(1.2, this.audioCtx.currentTime);
-    this.speechClarityFilter.gain.setValueAtTime(5.0, this.audioCtx.currentTime);
+      // 2. Low-pass filter (< 3600Hz): Loại bỏ tiếng rít kim loại và tạp âm tần số cao ngoài dải giọng người
+      this.lowpassFilter = this.audioCtx.createBiquadFilter();
+      this.lowpassFilter.type = 'lowpass';
+      this.lowpassFilter.frequency.setValueAtTime(3600, this.audioCtx.currentTime);
+      this.lowpassFilter.Q.setValueAtTime(0.7, this.audioCtx.currentTime);
 
-    // 4. Dynamics Compressor (Tăng rõ âm lượng người nói đối diện, nén tiếng ồn đột ngột)
-    this.compressor = this.audioCtx.createDynamicsCompressor();
-    this.compressor.threshold.setValueAtTime(-28, this.audioCtx.currentTime);
-    this.compressor.knee.setValueAtTime(30, this.audioCtx.currentTime);
-    this.compressor.ratio.setValueAtTime(10, this.audioCtx.currentTime);
-    this.compressor.attack.setValueAtTime(0.003, this.audioCtx.currentTime);
-    this.compressor.release.setValueAtTime(0.20, this.audioCtx.currentTime);
+      // 3. Speech Clarity Peaking Filter (2800Hz, +5dB): Tăng cường độ rõ của Formant F2/F3 và phụ âm tiếng Việt
+      this.speechClarityFilter = this.audioCtx.createBiquadFilter();
+      this.speechClarityFilter.type = 'peaking';
+      this.speechClarityFilter.frequency.setValueAtTime(2800, this.audioCtx.currentTime);
+      this.speechClarityFilter.Q.setValueAtTime(1.2, this.audioCtx.currentTime);
+      this.speechClarityFilter.gain.setValueAtTime(5.0, this.audioCtx.currentTime);
 
-    // 5. Gain Node khuếch đại tín hiệu ra tai nghe
-    this.gainNode = this.audioCtx.createGain();
-    this.gainNode.gain.setValueAtTime(2.2, this.audioCtx.currentTime);
+      // 4. Dynamics Compressor (Tăng rõ âm lượng người nói đối diện, nén tiếng ồn đột ngột)
+      this.compressor = this.audioCtx.createDynamicsCompressor();
+      this.compressor.threshold.setValueAtTime(-28, this.audioCtx.currentTime);
+      this.compressor.knee.setValueAtTime(30, this.audioCtx.currentTime);
+      this.compressor.ratio.setValueAtTime(10, this.audioCtx.currentTime);
+      this.compressor.attack.setValueAtTime(0.003, this.audioCtx.currentTime);
+      this.compressor.release.setValueAtTime(0.20, this.audioCtx.currentTime);
 
-    // 6. Analyser Node để đo lường phổ âm thanh thời gian thực
-    this.analyser = this.audioCtx.createAnalyser();
-    this.analyser.fftSize = 512;
-    this.analyser.smoothingTimeConstant = 0.8;
+      // 5. Gain Node khuếch đại tín hiệu ra tai nghe
+      this.gainNode = this.audioCtx.createGain();
+      this.gainNode.gain.setValueAtTime(2.2, this.audioCtx.currentTime);
 
-    // Nối chuỗi pipeline: Source -> Highpass -> Lowpass -> Speech Clarity -> Compressor -> Gain -> Analyser -> Destination
-    this.sourceNode.connect(this.highpassFilter);
-    this.highpassFilter.connect(this.lowpassFilter);
-    this.lowpassFilter.connect(this.speechClarityFilter);
-    this.speechClarityFilter.connect(this.compressor);
-    this.compressor.connect(this.gainNode);
-    this.gainNode.connect(this.analyser);
-    this.analyser.connect(this.audioCtx.destination);
+      // 6. Analyser Node để đo lường phổ âm thanh thời gian thực
+      this.analyser = this.audioCtx.createAnalyser();
+      this.analyser.fftSize = 512;
+      this.analyser.smoothingTimeConstant = 0.8;
 
-    this.isActive = true;
-    console.log('✓ [HearingDspEngine] Đã kích hoạt bộ lọc âm thanh tập trung giọng nói người đối diện');
+      // Nối chuỗi pipeline: Source -> Highpass -> Lowpass -> Speech Clarity -> Compressor -> Gain -> Analyser -> Destination
+      this.sourceNode.connect(this.highpassFilter);
+      this.highpassFilter.connect(this.lowpassFilter);
+      this.lowpassFilter.connect(this.speechClarityFilter);
+      this.speechClarityFilter.connect(this.compressor);
+      this.compressor.connect(this.gainNode);
+      this.gainNode.connect(this.analyser);
+      this.analyser.connect(this.audioCtx.destination);
+
+      if (typeof this.audioCtx.createMediaStreamDestination === 'function') {
+        this.recordDestination = this.audioCtx.createMediaStreamDestination();
+        this.gainNode.connect(this.recordDestination);
+      }
+
+      this.isActive = true;
+      console.log('✓ [HearingDspEngine] Đã kích hoạt bộ lọc âm thanh tập trung giọng nói người đối diện');
+    } catch (err) {
+      micStream.getTracks?.().forEach(t => t.stop());
+      this.micStream = null;
+      if (audioCtx) {
+        try {
+          const closeResult = audioCtx.close?.();
+          if (closeResult && typeof closeResult.catch === 'function') {
+            closeResult.catch(() => {});
+          }
+        } catch (_) {}
+      }
+      this.audioCtx = null;
+      throw err;
+    }
   }
 
   /**
@@ -154,11 +179,19 @@ export class HearingDspEngine {
    * Bắt đầu thu âm giọng nói người đối diện sau khi đã lọc sạch tạp âm
    */
   startRecordingCleanVoice() {
-    if (!this.micStream) return false;
+    const recordStream = this.recordDestination?.stream || this.micStream;
+    if (!recordStream) return false;
     try {
       this.recordedChunks = [];
-      const options = { mimeType: 'audio/webm' };
-      this.mediaRecorder = new MediaRecorder(this.micStream, options);
+      const candidates = ['audio/webm;codecs=opus', 'audio/webm', 'audio/mp4'];
+      let supportedMimeType = '';
+      if (typeof MediaRecorder !== 'undefined' && typeof MediaRecorder.isTypeSupported === 'function') {
+        supportedMimeType = candidates.find((type) => MediaRecorder.isTypeSupported(type)) || '';
+      }
+      const options = supportedMimeType ? { mimeType: supportedMimeType } : undefined;
+      this.mediaRecorder = options
+        ? new MediaRecorder(recordStream, options)
+        : new MediaRecorder(recordStream);
 
       this.mediaRecorder.ondataavailable = (e) => {
         if (e.data && e.data.size > 0) {
@@ -167,7 +200,13 @@ export class HearingDspEngine {
       };
 
       this.mediaRecorder.onstop = () => {
-        this.cleanAudioBlob = new Blob(this.recordedChunks, { type: 'audio/webm' });
+        const blobType = supportedMimeType || this.mediaRecorder?.mimeType || 'audio/webm';
+        this.cleanAudioBlob = new Blob(this.recordedChunks, { type: blobType });
+        if (this.cleanAudioUrl) {
+          try {
+            URL.revokeObjectURL(this.cleanAudioUrl);
+          } catch (_) {}
+        }
         this.cleanAudioUrl = URL.createObjectURL(this.cleanAudioBlob);
         console.log('✓ [HearingDspEngine] Đã hoàn thành ghi âm giọng nói đối diện sau lọc nhiễu');
       };
@@ -211,11 +250,52 @@ export class HearingDspEngine {
    * Dừng toàn bộ hệ thống DSP và giải phóng tài nguyên
    */
   stop() {
-    if (!this.isActive) return;
+    if (!this.isActive && !this.useEsp32Mic && !this.audioCtx && !this.micStream && !this.cleanAudioUrl && !this.audioPlayer) {
+      return;
+    }
 
     if (this.isRecording) {
       this.stopRecordingCleanVoice();
     }
+
+    if (this.audioPlayer) {
+      try {
+        this.audioPlayer.pause();
+        this.audioPlayer.currentTime = 0;
+      } catch (_) {}
+      this.audioPlayer = null;
+    }
+
+    if (this.cleanAudioUrl) {
+      try {
+        URL.revokeObjectURL(this.cleanAudioUrl);
+      } catch (_) {}
+      this.cleanAudioUrl = null;
+    }
+
+    const nodes = [
+      this.sourceNode,
+      this.highpassFilter,
+      this.lowpassFilter,
+      this.speechClarityFilter,
+      this.compressor,
+      this.gainNode,
+      this.analyser,
+      this.recordDestination
+    ];
+    for (const node of nodes) {
+      try {
+        node?.disconnect?.();
+      } catch (_) {}
+    }
+    this.sourceNode = null;
+    this.highpassFilter = null;
+    this.lowpassFilter = null;
+    this.speechClarityFilter = null;
+    this.compressor = null;
+    this.gainNode = null;
+    this.analyser = null;
+    this.recordDestination = null;
 
     if (this.micStream) {
       this.micStream.getTracks().forEach(t => t.stop());
@@ -223,10 +303,16 @@ export class HearingDspEngine {
     }
 
     if (this.audioCtx) {
-      this.audioCtx.close().catch(() => {});
+      try {
+        const closeResult = this.audioCtx.close();
+        if (closeResult && typeof closeResult.catch === 'function') {
+          closeResult.catch(() => {});
+        }
+      } catch (_) {}
       this.audioCtx = null;
     }
 
+    this.useEsp32Mic = false;
     this.isActive = false;
   }
 }

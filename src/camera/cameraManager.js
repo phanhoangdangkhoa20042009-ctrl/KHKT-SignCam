@@ -533,7 +533,6 @@ export class CameraManager {
           if (controller) fetchOpts.signal = controller.signal;
 
           const res = await fetch('http://127.0.0.1:5000/snapshot?t=' + Date.now(), fetchOpts);
-          if (timeoutId) clearTimeout(timeoutId);
 
           if (res.ok) {
             const blob = await res.blob();
@@ -563,6 +562,9 @@ export class CameraManager {
                   this._bumpCanvasFrameSeq();
                   URL.revokeObjectURL(url);
                 };
+                tempImg.onerror = () => {
+                  URL.revokeObjectURL(url);
+                };
                 tempImg.src = url;
               }
               this.tickFps();
@@ -571,6 +573,7 @@ export class CameraManager {
         } catch (e) {
           // Timeout hoặc abort: tự động bỏ qua để kéo frame mới nhất ngay lập tức
         } finally {
+          if (timeoutId) clearTimeout(timeoutId);
           isFetching = false;
           if (this._isStreaming && this.sourceType === CameraSourceType.ESP32_USB) {
             requestAnimationFrame(fetchNextUsbFrame);
@@ -663,25 +666,61 @@ export class CameraManager {
     const allowAndroidMixed = CameraManager.isAndroidMixedContentAllowed();
     return new Promise((resolve, reject) => {
       let settled = false;
-      try {
-        this.ws = new WebSocket(this.espUrl);
-        this.ws.binaryType = 'blob';
+      let connectTimeoutId = null;
+      const clearConnectTimeout = () => {
+        if (connectTimeoutId !== null) {
+          clearTimeout(connectTimeoutId);
+          connectTimeoutId = null;
+        }
+      };
+      const settleResolve = (val) => {
+        if (settled) return;
+        settled = true;
+        clearConnectTimeout();
+        resolve(val);
+      };
+      const settleReject = (err) => {
+        if (settled) return;
+        settled = true;
+        clearConnectTimeout();
+        reject(err);
+      };
 
-        this.ws.onopen = () => {
+      try {
+        const ws = new WebSocket(this.espUrl);
+        this.ws = ws;
+        ws.binaryType = 'blob';
+
+        connectTimeoutId = setTimeout(() => {
+          connectTimeoutId = null;
+          if (!settled) {
+            this._clearEsp32Watchdog();
+            this.isEspConnected = false;
+            this._isStreaming = false;
+            ws.onopen = null;
+            ws.onmessage = null;
+            ws.onerror = null;
+            ws.onclose = null;
+            try {
+              ws.close();
+            } catch {}
+            if (this.ws === ws) this.ws = null;
+            settleReject(new Error(`Timeout kết nối WebSocket ESP32 tại ${this.espUrl}`));
+          }
+        }, 6000);
+
+        ws.onopen = () => {
           this.isEspConnected = true;
           this._isStreaming = true;
           this._lastEsp32FrameAt = Date.now();
           if (this.canvas) this.canvas.style.display = 'block';
           if (this.video) this.video.style.display = 'none';
           this._startEsp32Watchdog();
-          this.ws.send('f');
-          if (!settled) {
-            settled = true;
-            resolve(true);
-          }
+          ws.send('f');
+          settleResolve(true);
         };
 
-        this.ws.onmessage = async (ev) => {
+        ws.onmessage = async (ev) => {
           // Phản hồi văn bản (bot:ack:*, status:*, bat:*, PONG, OK...) chỉ đẩy cho listener, TUYỆT ĐỐI không gửi 'f'
           if (typeof ev.data === 'string') {
             this._wsTextListeners.forEach((fn) => {
@@ -725,32 +764,39 @@ export class CameraManager {
           }
         };
 
-        this.ws.onerror = () => {
+        ws.onerror = () => {
           this._clearEsp32Watchdog();
           this.isEspConnected = false;
           this._isStreaming = false;
           if (!settled) {
-            settled = true;
             if (!allowAndroidMixed && CameraManager.isSecureContext() && this.espUrl.startsWith('ws://')) {
-              reject(new Error('MIXED_CONTENT_BLOCKED'));
+              settleReject(new Error('MIXED_CONTENT_BLOCKED'));
               return;
             }
-            reject(new Error(`Không thể kết nối WebSocket ESP32 tại ${this.espUrl}`));
+            settleReject(new Error(`Không thể kết nối WebSocket ESP32 tại ${this.espUrl}`));
           }
         };
 
-        this.ws.onclose = () => {
+        ws.onclose = () => {
+          clearConnectTimeout();
           this._clearEsp32Watchdog();
           this.isEspConnected = false;
           this._isStreaming = false;
+          if (!settled) {
+            if (!allowAndroidMixed && CameraManager.isSecureContext() && this.espUrl.startsWith('ws://')) {
+              settleReject(new Error('MIXED_CONTENT_BLOCKED'));
+              return;
+            }
+            settleReject(new Error(`WebSocket ESP32 đóng kết nối trước khi sẵn sàng tại ${this.espUrl}`));
+          }
         };
       } catch (err) {
         this._clearEsp32Watchdog();
         if (!allowAndroidMixed && CameraManager.isSecureContext() && this.espUrl.startsWith('ws://')) {
-          reject(new Error('MIXED_CONTENT_BLOCKED'));
+          settleReject(new Error('MIXED_CONTENT_BLOCKED'));
           return;
         }
-        reject(err);
+        settleReject(err);
       }
     });
   }
