@@ -151,7 +151,8 @@ Directory map:
   src/conversation/   - Predictor, conversation flow
   src/blind/          - Voice object finder, haptic feedback
   src/vision/         - Smoothing, skeleton renderer
-  src/ui/             - Render layer, UI components
+  src/ui/             - Render layer, UI components, styles/ (merged src/styles/), themes/
+  src/hardware/       - DeviceHub, IoTTester, ESP32Controller (merged src/iot/) — local only
   src/khkt_signcam/   - Python pipeline (config, features, models)
   models/             - model_registry.json + weights
   tests/              - All vitest test files

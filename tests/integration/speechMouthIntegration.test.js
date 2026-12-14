@@ -296,10 +296,10 @@ describe('SpeechTutor 3D Mouth & Lip-Sync Integration', () => {
     expect(dom.speechVisemeSvg.innerHTML).toContain('rm-upper-lip');
   });
 
-  it('app.html, DomRegistry.js, and src/styles/index.css declare all 3D mouth controls and styles', () => {
+  it('app.html, DomRegistry.js, and src/ui/styles/index.css declare all 3D mouth controls and styles', () => {
     const html = readFileSync('app.html', 'utf8');
     const registry = readFileSync('src/core/state/DomRegistry.js', 'utf8');
-    const css = readFileSync('src/styles/index.css', 'utf8');
+    const css = readFileSync('src/ui/styles/index.css', 'utf8');
 
     const ids = [
       'speechMouth3dHost',

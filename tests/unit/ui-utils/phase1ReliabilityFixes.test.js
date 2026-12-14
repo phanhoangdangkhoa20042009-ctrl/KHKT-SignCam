@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-import { ESP32Controller, ESP32Status, isAllowedEsp32Host } from '@/iot/esp32Controller.js';
+import { ESP32Controller, ESP32Status, isAllowedEsp32Host } from '@/hardware/esp32Controller.js';
 import { SpeechPracticeEngine } from '@/speechTutor/speechPracticeEngine.js';
 import { MultiFactorSpeechScorer } from '@/speechTutor/scoring/index.js';
 import { HearingDspEngine } from '@/audio/dsp.js';

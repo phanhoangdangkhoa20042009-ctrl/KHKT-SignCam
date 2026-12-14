@@ -6,7 +6,7 @@
  *   - Cùng màn hình web desktop
  */
 
-import { esp32, ESP32Status, ESP32Controller } from '../iot/esp32Controller.js';
+import { esp32, ESP32Status, ESP32Controller } from '../hardware/esp32Controller.js';
 
 export class MobileControllerUI {
   constructor(container) {

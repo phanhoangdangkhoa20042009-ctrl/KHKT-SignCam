@@ -285,9 +285,9 @@ describe('realisticMouthRenderer — Mô hình miệng giải phẫu chuẩn ng�
       expect(svgEl.innerHTML).toContain('rm-labiodental-contact');
     });
 
-    it('app.html và src/styles/index.css đồng bộ viewBox 400×260 và chiều cao 245px cho hai khung đối chiếu', () => {
+    it('app.html và src/ui/styles/index.css đồng bộ viewBox 400×260 và chiều cao 245px cho hai khung đối chiếu', () => {
       const html = readFileSync('app.html', 'utf8');
-      const css = readFileSync('src/styles/index.css', 'utf8');
+      const css = readFileSync('src/ui/styles/index.css', 'utf8');
 
       expect(html).toContain('id="speechVisemeSvg" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid meet"');
       expect(css).toMatch(/\.viseme-mouth-container\s*\{[^}]*height:\s*245px;/s);

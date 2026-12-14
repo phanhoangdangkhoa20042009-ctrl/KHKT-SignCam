@@ -7,6 +7,7 @@ Quản lý giao tiếp cục bộ giữa ứng dụng Web/Android và phần c�
 | Tệp / Thư mục | Vai trò đơn nhiệm |
 |---|---|
 | `protocol.js` | Định nghĩa giao thức và mã lệnh (`CmdType`) trao đổi gói tin giữa Web/Mobile và ESP32-S3. |
+| `esp32Controller.js` | `ESP32Controller` (gộp từ `src/iot/`): kết nối WebSocket tới ESP32-S3, gửi lệnh điều khiển đèn/màn hình/âm thanh và nhận trạng thái phản hồi từ phần cứng. |
 | `mediaPermissionManager.js` | Quản lý tập trung 5 trạng thái quyền Camera & Micro (`prompt`, `granted`, `denied`, `no-device`, `unsupported`) trên Desktop và Android WebView/PWA. |
 | `iotTester.js` | Bộ chẩn đoán tự động các phân hệ phần cứng ESP32-S3 (WebSocket WiFi, BLE NUS, PWM IR LED, pin, I2S Audio). |
 | `devices/deviceHub.js` | Trung tâm theo dõi trạng thái thiết bị ngoại vi và mức pin từ nguồn Powerbank USB-C. |

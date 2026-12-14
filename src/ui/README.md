@@ -11,4 +11,5 @@ Tập hợp toàn bộ lớp giao diện trình bày của SignCam: các Control
 | [`controllers/`](./controllers/README.md) | **[MẸ]** 6 Controller không gian làm việc chuyên trách (`AvatarHeroController`, `BlindModeController`, `SettingsController`, `SpeechTutorController`, `StudioRecordingController`, `TutorModeController`) và `index.js`. |
 | [`render/`](./render/README.md) | **[MẸ]** Các bộ kết xuất đồ họa 2D/SVG (`skeletonRenderer`, `signAvatar`, facade `realisticMouthRenderer`, `speechWaveformChart`, `pitchChart`, `velocityChart`, `airflowVisualizer`). |
 | `effects/` | Hiệu ứng chúc mừng pháo hoa hạt giấy (`confettiCelebration.js`) cho bài học/gamification. |
+| `styles/` | Bảng định kiểu CSS nền tảng (`index.css`, gộp từ `src/styles/`): biến thiết kế (Design Tokens), bề mặt, thanh điều hướng và quy tắc bố cục cơ sở. |
 | `themes/` | Bộ định kiểu chủ đề giao diện (`brightTheme.css`, `responsive.css`, `skeuomorphicDoodleTheme.css`). |

@@ -20,9 +20,9 @@ src/
   recognition/     # POV/Observer pipelines, DTW, SignNet ONNX
   conversation/    # SentenceBuilder, Predictor, Vietnamese parser
   blind/           # Mobility, object finder, haptic, audio description
-  ui/              # Renderers (Three.js, Canvas), controllers, effects
+  ui/              # Renderers (Three.js, Canvas), controllers, effects, styles/ (merged src/styles/), themes/
   camera/          # CameraManager (Webcam, ESP32 USB, WebSocket)
-  hardware/        # DeviceHub, IoTTester — local only
+  hardware/        # DeviceHub, IoTTester, ESP32Controller (merged src/iot/) — local only
   domains/         # ONNX inference engines (sign, audio, vision, speech)
   config/          # modes.js — 8 modes config
   data/            # Vocabulary, curriculum, visemes, dataset store

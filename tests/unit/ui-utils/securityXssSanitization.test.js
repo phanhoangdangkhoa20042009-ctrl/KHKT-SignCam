@@ -11,7 +11,7 @@ import {
   isAllowedLocalHardwareHost
 } from '@/utils/securitySanitizer.js';
 import { MobileControllerUI } from '@/ui/mobileControllerUI.js';
-import { ESP32Controller } from '@/iot/esp32Controller.js';
+import { ESP32Controller } from '@/hardware/esp32Controller.js';
 import { SettingsController } from '@/ui/controllers/SettingsController.js';
 import { ConversationHudService } from '@/app/ui/conversationHudService.js';
 import { VocabExplorer } from '@/ui/vocabExplorer.js';
