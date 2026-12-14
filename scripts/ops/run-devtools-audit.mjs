@@ -170,7 +170,16 @@ suiteC.test('TC-UI-009', 'Bảng từ đồng nghĩa phương ngữ Bắc - Trun
 
 // 14. Kiểm tra phản hồi âm thanh khi đổi chế độ xem khiếm thị
 const blindCtrlCode = fs.readFileSync(path.join(ROOT_DIR, 'src', 'ui', 'controllers', 'BlindModeController.js'), 'utf-8');
-const blindCombined = mainJs + '\n' + blindCtrlCode;
+const blindSubDir = path.join(ROOT_DIR, 'src', 'ui', 'controllers', 'blind');
+const blindSubCode = fs.existsSync(blindSubDir)
+  ? fs
+      .readdirSync(blindSubDir)
+      .filter((f) => f.endsWith('.js'))
+      .sort()
+      .map((f) => fs.readFileSync(path.join(blindSubDir, f), 'utf-8'))
+      .join('\n')
+  : '';
+const blindCombined = mainJs + '\n' + blindCtrlCode + '\n' + blindSubCode;
 
 const hasBlindAudioFeedback = blindCombined.includes('Đã bật Camera nhận diện vật thể trực tiếp') && 
                               blindCombined.includes('Đã bật Radar quét một trăm tám mươi độ') && 

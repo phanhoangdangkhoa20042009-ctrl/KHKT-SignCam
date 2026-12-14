@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach, vi } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readFileSync, readdirSync } from 'node:fs';
 
 import { BlindMobilityAssistant } from '@/blind/mobilityAssistant.js';
 import { BlindSpeechQueue, SpeechPriority } from '@/blind/speechQueue.js';
@@ -504,7 +504,16 @@ describe('Blind Mode Integration: EnvironmentScheduler + EgoMotionGuard + Focus 
     it('app.html và DomRegistry.js khai báo đầy đủ thanh trạng thái A11y mới', () => {
       const html = readFileSync('app.html', 'utf8');
       const registry = readFileSync('src/core/state/DomRegistry.js', 'utf8');
-      const ctrlSrc = readFileSync('src/ui/controllers/BlindModeController.js', 'utf8');
+      const blindSubmoduleDir = 'src/ui/controllers/blind';
+      const blindSubmoduleSrc = readdirSync(blindSubmoduleDir)
+        .filter((f) => f.endsWith('.js'))
+        .sort()
+        .map((f) => readFileSync(`${blindSubmoduleDir}/${f}`, 'utf8'))
+        .join('\n');
+      const ctrlSrc =
+        readFileSync('src/ui/controllers/BlindModeController.js', 'utf8') +
+        '\n' +
+        blindSubmoduleSrc;
 
       expect(html).toContain('id="blindActiveModulesBar"');
       expect(html).toContain('aria-live="polite"');
@@ -518,6 +527,7 @@ describe('Blind Mode Integration: EnvironmentScheduler + EgoMotionGuard + Focus 
       expect(registry).toContain('blindVoiceSyncBadge');
 
       expect(ctrlSrc).not.toContain('this.app.tts.speak(');
+      expect(ctrlSrc).not.toContain('.app.tts.speak(');
     });
   });
 });
