@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 720" width="960" height="720" role="img" aria-labelledby="anh01-title anh01-desc">
   <title id="anh01-title">Bản vẽ kỹ thuật lắp ráp Mũ Thông Minh SignCam</title>
-  <desc id="anh01-desc">Bản vẽ mặt bên mô tả vị trí gắn Camera OV2640, màn hình TFT ST7735 1.44 inch, micro INMP441, loa MAX98357A, bo mạch ESP32-S3 N16R8 và khối nguồn USB-C 5V trên mũ lưỡi trai.</desc>
+  <desc id="anh01-desc">Bản vẽ mặt bên bố trí các thiết bị gắn trực tiếp trên mũ thông minh SignCam Hat gồm Raspberry Pi 4 Model B, Camera OV5647, màn hình ST7735, micro INMP441, loa MAX98357A và nguồn cấp, kết nối không dây với điện thoại.</desc>
   
   <defs>
     <style>
@@ -46,7 +46,7 @@
   <text x="794" y="45.5" text-anchor="middle" class="t-muted" font-size="16">Mặt cắt lắp ráp · Minh họa</text>
 
   <text x="24" y="84" class="t-title" font-size="24">Mũ Thông Minh SignCam — Bản Vẽ Lắp Ráp Tổng Thể</text>
-  <text x="24" y="110" class="t-sub" font-size="16">Phân bổ linh kiện cân bằng trước – sau · Hỗ trợ góc nhìn POV &amp; quan sát đối diện</text>
+  <text x="24" y="110" class="t-sub" font-size="16">Bố trí trực tiếp Raspberry Pi 4 Model B + Camera OV5647 &amp; các ngoại vi trên mũ · Kết nối không dây</text>
 
   <!-- Main Technical Drawing Panel -->
   <rect x="24" y="122" width="912" height="492" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5" />
@@ -97,8 +97,8 @@
     <!-- Rear Adjustment Strap -->
     <path d="M 608 342 L 628 342 C 633 342, 635 356, 628 358 L 604 358 Z" fill="#E2E8F0" stroke="#1F3A5F" stroke-width="2" />
 
-    <!-- [1] OV2640 Camera Module under Visor Tip -->
-    <g id="mod-ov2640">
+    <!-- [1] OV5647 Camera Module under Visor Tip (MIPI CSI-2) -->
+    <g id="mod-ov5647">
       <path d="M 350 368 L 362 368 L 362 380 L 350 380 Z" fill="#1F3A5F" />
       <g transform="translate(354, 388) rotate(32)">
         <rect x="-13" y="-10" width="26" height="20" rx="3" fill="#ECFEFF" stroke="#0E7490" stroke-width="2" />
@@ -108,7 +108,7 @@
       <!-- POV Field of View Cone -->
       <path d="M 344 398 L 316 492 L 424 504 Z" fill="#0E7490" fill-opacity="0.10" stroke="#0E7490" stroke-width="1.4" stroke-dasharray="5 3" />
       <rect x="330" y="510" width="224" height="24" rx="4" fill="#FFFFFF" fill-opacity="0.92" />
-      <text x="442" y="527" text-anchor="middle" class="t-pin" font-size="16" fill="#0E7490">Vùng POV (VGA 640×480)</text>
+      <text x="442" y="527" text-anchor="middle" class="t-pin" font-size="16" fill="#0E7490">OV5647 Full FoV 4:3 (58.9fps)</text>
       <!-- Marker badge -->
       <circle cx="378" cy="392" r="12" fill="#0E7490" />
       <text x="378" y="397.5" text-anchor="middle" class="t-badge" font-size="16">1</text>
@@ -143,8 +143,8 @@
       <text x="523" y="273.5" text-anchor="middle" class="t-badge" font-size="16">4</text>
     </g>
 
-    <!-- [5] ESP32-S3-WROOM-1 CAM N16R8 Enclosure (Rear Crown) -->
-    <g id="mod-mcu">
+    <!-- [5] Raspberry Pi 4 Model B (4GB) Belt/Pocket Enclosure (Split-Wearable) -->
+    <g id="mod-sbc">
       <rect x="598" y="270" width="34" height="58" rx="5" fill="#F1F5F9" stroke="#1F3A5F" stroke-width="2.2" />
       <rect x="604" y="278" width="22" height="20" rx="2" fill="#CBD5E1" stroke="#1F3A5F" stroke-width="1.2" />
       <line x1="604" y1="306" x2="626" y2="306" stroke="#1F3A5F" stroke-width="1.5" />
@@ -188,9 +188,9 @@
     <rect x="36" y="140" width="6" height="102" rx="3" fill="#0E7490" />
     <circle cx="62" cy="166" r="13" fill="#0E7490" />
     <text x="62" y="171.5" text-anchor="middle" class="t-badge" font-size="16">1</text>
-    <text x="83" y="171.5" class="t-card-h" font-size="16">Camera OV2640</text>
-    <text x="51" y="199" class="t-body" font-size="16">VGA 640×480 · DVP 8-bit</text>
-    <text x="51" y="224" class="t-muted" font-size="16">Gắn vành · POV / Thẳng</text>
+    <text x="83" y="171.5" class="t-card-h" font-size="16">Camera OV5647</text>
+    <text x="51" y="199" class="t-body" font-size="16">5MP góc rộng 3.6mm</text>
+    <text x="51" y="224" class="t-muted" font-size="16">Gắn mép trước vành mũ</text>
   </g>
 
   <g>
@@ -199,8 +199,8 @@
     <circle cx="62" cy="292" r="13" fill="#0E7490" />
     <text x="62" y="297.5" text-anchor="middle" class="t-badge" font-size="16">2</text>
     <text x="83" y="297.5" class="t-card-h" font-size="16">Màn hình ST7735</text>
-    <text x="51" y="325" class="t-body" font-size="16">1.44&quot; · 128×128 px · SPI</text>
-    <text x="51" y="350" class="t-muted" font-size="16">Mặt trước · Nguồn 3.3V</text>
+    <text x="51" y="325" class="t-body" font-size="16">1.44&quot; · Chữ tiếng Việt</text>
+    <text x="51" y="350" class="t-muted" font-size="16">Gắn mặt trước mũ</text>
   </g>
 
   <g>
@@ -209,8 +209,8 @@
     <circle cx="62" cy="418" r="13" fill="#15803D" />
     <text x="62" y="423.5" text-anchor="middle" class="t-badge" font-size="16">3</text>
     <text x="83" y="423.5" class="t-card-h" font-size="16">Micro INMP441</text>
-    <text x="51" y="451" class="t-body" font-size="16">I2S1 · Thu định hướng</text>
-    <text x="51" y="476" class="t-muted" font-size="16">Vành trước · Nguồn 3.3V</text>
+    <text x="51" y="451" class="t-body" font-size="16">Thu lời nói rõ nét</text>
+    <text x="51" y="476" class="t-muted" font-size="16">Gắn vành trước mũ</text>
   </g>
   
   <g>
@@ -219,8 +219,8 @@
     <circle cx="676" cy="166" r="13" fill="#C2410C" />
     <text x="676" y="171.5" text-anchor="middle" class="t-badge" font-size="16">4</text>
     <text x="697" y="171.5" class="t-card-h" font-size="16">Loa MAX98357A</text>
-    <text x="665" y="199" class="t-body" font-size="16">I2S0 · Class-D công suất 3W</text>
-    <text x="665" y="224" class="t-muted" font-size="16">Bên hông · Nguồn 5V riêng</text>
+    <text x="665" y="199" class="t-body" font-size="16">Phát giọng nói tiếng Việt</text>
+    <text x="665" y="224" class="t-muted" font-size="16">Gắn bên hông mũ</text>
   </g>
 
   <g>
@@ -228,9 +228,9 @@
     <rect x="650" y="266" width="6" height="102" rx="3" fill="#1F3A5F" />
     <circle cx="676" cy="292" r="13" fill="#1F3A5F" />
     <text x="676" y="297.5" text-anchor="middle" class="t-badge" font-size="16">5</text>
-    <text x="697" y="297.5" class="t-card-h" font-size="16">ESP32-S3 N16R8</text>
-    <text x="665" y="325" class="t-body" font-size="16">16MB Flash · 8MB PSRAM</text>
-    <text x="665" y="350" class="t-muted" font-size="16">Hộp sau gáy · WiFi / BLE</text>
+    <text x="697" y="297.5" class="t-card-h" font-size="16">Raspberry Pi 4B</text>
+    <text x="665" y="325" class="t-body" font-size="16">Gắn trực tiếp trên mũ</text>
+    <text x="665" y="350" class="t-muted" font-size="16">Truyền không dây Wi-Fi</text>
   </g>
 
   <g>
@@ -238,20 +238,20 @@
     <rect x="650" y="392" width="6" height="102" rx="3" fill="#C2410C" />
     <circle cx="676" cy="418" r="13" fill="#C2410C" />
     <text x="676" y="423.5" text-anchor="middle" class="t-badge" font-size="16">6</text>
-    <text x="697" y="423.5" class="t-card-h" font-size="16">Nguồn USB-C 5V</text>
-    <text x="665" y="451" class="t-body" font-size="16">Ngõ vào 5V ổn áp kép</text>
-    <text x="665" y="476" class="t-muted" font-size="16">Tách ray 5V (Loa) &amp; 3.3V</text>
+    <text x="697" y="423.5" class="t-card-h" font-size="16">Nguồn cấp trên mũ</text>
+    <text x="665" y="451" class="t-body" font-size="16">Cấp nguồn ổn định</text>
+    <text x="665" y="476" class="t-muted" font-size="16">Gắn gọn trên mũ</text>
   </g>
 
   <!-- Footer Summary Strips -->
   <g id="footer-specs">
     <rect x="24" y="630" width="294" height="66" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" />
     <text x="38" y="655" class="t-card-h" font-size="16" fill="#0E7490">Ghi hình POV &amp; Đối diện</text>
-    <text x="38" y="680" class="t-muted" font-size="16">OV2640 VGA 640×480 (RGB565)</text>
+    <text x="38" y="680" class="t-muted" font-size="16">OV5647 CSI-2 640×480 @ 58.9fps</text>
 
     <rect x="333" y="630" width="294" height="66" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" />
-    <text x="347" y="655" class="t-card-h" font-size="16" fill="#15803D">Âm thanh 2 chiều độc lập</text>
-    <text x="347" y="680" class="t-muted" font-size="16">Mic I2S1 (3.3V) &amp; Loa I2S0 (5V)</text>
+    <text x="347" y="655" class="t-card-h" font-size="16" fill="#15803D">Âm thanh I2S Full-Duplex</text>
+    <text x="347" y="680" class="t-muted" font-size="16">INMP441 (3.3V) &amp; MAX98357A (5V)</text>
 
     <rect x="642" y="630" width="294" height="66" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.4" />
     <text x="656" y="655" class="t-card-h" font-size="16" fill="#C2410C">An toàn nguồn &amp; Riêng tư</text>

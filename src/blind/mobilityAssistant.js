@@ -110,6 +110,7 @@ export class BlindMobilityAssistant {
     this.safetyStatus = 'UNKNOWN';
     this.isSimulated = true;
     this.lastSpokenTime = 0;
+    this._lastSpokenByLabel = {};
     this.sweepAngle = 0;
     this.radarTimer = null;
     this.isIrLampOn = false;

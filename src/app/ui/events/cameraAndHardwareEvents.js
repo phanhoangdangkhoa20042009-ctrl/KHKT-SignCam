@@ -7,6 +7,7 @@
  */
 
 import { UserModes } from '../../../config/modes.js';
+import { CameraSourceType } from '../../../camera/cameraManager.js';
 
 export function bindCameraAndAudioControls(app) {
   // Quick Camera Toggle (Sidebar & Standby Overlay)
@@ -36,6 +37,9 @@ export function bindCameraAndAudioControls(app) {
       try {
         const camLabel = await app.cameraMgr.switchCamera();
         app._lastVideoTime = -1;
+        if (app.dom.btnUseEsp32Camera) {
+          app.dom.btnUseEsp32Camera.classList.remove('active');
+        }
         if (app.dom.cameraSourceLabel) {
           app.dom.cameraSourceLabel.textContent = `LIVE · ${camLabel}`;
         }
@@ -49,6 +53,45 @@ export function bindCameraAndAudioControls(app) {
         if (app.dom.activeHandLabel) {
           app.dom.activeHandLabel.textContent = flipped ? 'Đã lật gương (Selfie)' : 'Không lật gương (POV)';
         }
+      }
+    });
+  }
+
+  // Toggle ESP32-S3 Wi-Fi Camera (ws://192.168.4.1:81)
+  if (app.dom.btnUseEsp32Camera) {
+    app.dom.btnUseEsp32Camera.addEventListener('click', async () => {
+      if (!app.cameraMgr) return;
+      const usingEsp = app.cameraMgr.sourceType === CameraSourceType.ESP32_IOT && app.cameraMgr.isEspConnected;
+      if (usingEsp) {
+        try {
+          await app.cameraMgr.start(CameraSourceType.WEBCAM_USER);
+          app._lastVideoTime = -1;
+          app.dom.btnUseEsp32Camera.classList.remove('active');
+          if (app.dom.cameraSourceLabel) {
+            app.dom.cameraSourceLabel.textContent = 'LIVE · Camera điện thoại (1080p 60fps)';
+          }
+          app.showToast('Đã chuyển về Camera điện thoại.');
+        } catch (err) {
+          app.showToast(`Không mở được camera điện thoại: ${err?.message || err}`, 4000);
+        }
+        return;
+      }
+
+      app.showToast(`Đang kết nối Camera OV5647 · RPi4B (${app.cameraMgr.getEsp32Ip()})...`, 2500);
+      try {
+        await app.cameraMgr.start(CameraSourceType.ESP32_IOT);
+        app._lastVideoTime = -1;
+        app.dom.btnUseEsp32Camera.classList.add('active');
+        if (app.dom.cameraSourceLabel) {
+          app.dom.cameraSourceLabel.textContent = `LIVE · RPi4B OV5647 (${app.cameraMgr.getEsp32Ip()})`;
+        }
+        app.showToast('✓ Đã kết nối Camera OV5647 (Raspberry Pi 4B Wi-Fi)!', 3000);
+      } catch (err) {
+        app.dom.btnUseEsp32Camera.classList.remove('active');
+        app.showToast(
+          `⚠️ Không kết nối được RPi4B OV5647 (${err?.message || 'Timeout'}). Hãy tắt 4G/5G và bắt Wi-Fi SignCam-AI.`,
+          5500
+        );
       }
     });
   }

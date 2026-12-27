@@ -77,7 +77,12 @@ export function writeSessionGeminiApiKey(ctrl, key) {
 export function getEffectiveGeminiApiKey(ctrl) {
   const inputVal = ctrl.dom.inputBlindGeminiApiKey?.value?.trim() || '';
   if (inputVal) return inputVal;
-  return ctrl._readSessionGeminiApiKey();
+  const sessionKey = ctrl._readSessionGeminiApiKey();
+  if (sessionKey) return sessionKey;
+  const envKey = typeof import.meta !== 'undefined' && import.meta.env?.VITE_GEMINI_API_KEY
+    ? String(import.meta.env.VITE_GEMINI_API_KEY).trim()
+    : '';
+  return envKey;
 }
 
 export function bindGeminiLiveFallback(ctrl, finder) {
@@ -135,14 +140,6 @@ export async function startGeminiLiveSession(ctrl, { directTarget = '' } = {}) {
 
   const cleanTarget = typeof directTarget === 'string' ? directTarget.trim() : '';
   const apiKey = ctrl._getEffectiveGeminiApiKey();
-
-  if (apiKey && /^AQ\./i.test(apiKey)) {
-    ctrl.handleGeminiLiveFallbackOffline({
-      reason: 'vertex_express_unsupported',
-      targetObject: cleanTarget
-    });
-    return { started: false, error: 'vertex_express_unsupported' };
-  }
 
   ctrl._lastGeminiRequestedTarget = cleanTarget;
   ctrl._lastFallbackStatusText = '';
@@ -244,10 +241,6 @@ export function initGeminiLivePanel(ctrl) {
 
   const saveApiKey = () => {
     const raw = ctrl.dom.inputBlindGeminiApiKey?.value?.trim() || '';
-    if (raw && /^AQ\./i.test(raw)) {
-      ctrl.app.showToast('⚠️ Key Vertex AI Express (AQ.) không hỗ trợ Gemini Live. Hãy dùng AI Studio Key (AIza...) hoặc để trống để dùng Proxy.');
-      return;
-    }
     const saved = ctrl._writeSessionGeminiApiKey(raw);
     if (!saved) {
       ctrl.app.showToast('Đã xóa Gemini API Key của phiên hiện tại (mặc định sẽ dùng Proxy).');

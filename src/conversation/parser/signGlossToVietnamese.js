@@ -5,6 +5,8 @@
  */
 
 import { VSL_PHRASE_DICTIONARY } from './motionVocabRegistry.js';
+import { VSL_LABEL_MAP } from '../../data/vslLabelMap.js';
+import { COMPACT_CLAUSE_LEXICON, TOKEN_VIETNAMESE_MAP } from '../sentence/tokenVietnameseMap.js';
 
 /**
  * @param {Array<string>} tokens - Danh sách token VSL
@@ -153,11 +155,22 @@ export function parseSignGlossToVietnamese(tokens = [], options = {}) {
   }
 
   // Fallback FST synthesis
-  const words = tks.map((t, idx) => {
-    const w = wordMap[t]?.text || t.replace(/_/g, ' ');
-    return idx === 0 ? (w.charAt(0).toUpperCase() + w.slice(1)) : w.toLowerCase();
-  });
-  let finalText = words.join(' ');
+  const dedupedWords = [];
+  for (let idx = 0; idx < tks.length; idx++) {
+    const t = tks[idx];
+    const dictHit = VSL_PHRASE_DICTIONARY.find(entry => entry.token === t)?.phrases?.[0];
+    const w = wordMap[t]?.text
+      || COMPACT_CLAUSE_LEXICON[t]
+      || TOKEN_VIETNAMESE_MAP[t]
+      || dictHit
+      || VSL_LABEL_MAP[t]
+      || t.replace(/_/g, ' ');
+    const normalized = String(w).trim();
+    if (normalized && dedupedWords[dedupedWords.length - 1]?.toLowerCase() !== normalized.toLowerCase()) {
+      dedupedWords.push(dedupedWords.length === 0 ? (normalized.charAt(0).toUpperCase() + normalized.slice(1)) : normalized.toLowerCase());
+    }
+  }
+  let finalText = dedupedWords.join(' ');
   if (polite && !finalText.endsWith('ạ')) {
     finalText += ' ạ';
   }

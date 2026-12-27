@@ -50,12 +50,13 @@
 
 ---
 
-## 📡 4. Tích Hợp Phần Cứng IoT ESP32-S3 & Đóng Gói Thành App Di Động
+## 📡 4. Tích Hợp Phần Cứng Raspberry Pi 4 Model B (4GB) + Camera OV5647 & Đóng Gói App Di Động
 
-- **Mũ SignCam ESP32-S3:** Thư mục `firmware/` cung cấp mã nguồn C++ đầy đủ cho ESP32-S3 N16R8 CAM:
-  - Stream ảnh JPEG qua WiFi SoftAP WebSocket (`ws://192.168.4.1:81`).
-  - Giao tiếp Bluetooth Low Energy (BLE Nordic UART Service) truyền telemetry nguồn Powerbank USB-C (không có Li-Po/TP4056) và điều khiển độ sáng đèn hồng ngoại (IR LED).
-  - Kết nối Loa I2S DAC MAX98357A và Micro I2S INMP441.
+- **Mũ SignCam Raspberry Pi 4B + OV5647 (Kiến trúc Split-Wearable):** Thư mục `scripts/rpi4_edge/` cung cấp dịch vụ Edge Daemon Python đầy đủ cho **Raspberry Pi 4 Model B (4GB RAM)** chạy Raspberry Pi OS Bookworm 64-bit:
+  - Camera **OV5647 (5MP, 3.6mm, MIPI CSI-2 15-pin, 0 chân GPIO)** khóa mode sensor binning 4:3 `640×480 @ 58.9 FPS` (Full FoV 100%, không bị crop 16:9), truyền WebSocket PULL (`ws://192.168.4.1:81`) và HTTP MJPEG (`http://192.168.4.1/stream` / `signcam.local`).
+  - Màn hình phụ đề **TFT ST7735 1.44"** qua Hardware SPI0 (`GPIO 11/10/8/25/27`) hiển thị Tiếng Việt Unicode có dấu.
+  - Âm thanh **I2S Full-Duplex** (`GPIO 18/19/20/21`) nối Micro INMP441 (`3.3V`) và Loa MAX98357A (`5V`), hỗ trợ dự phòng Jack 3.5mm / Bluetooth 5.0.
+  - Kiến trúc AI Biên Kép: vừa phát Companion Streamer tới điện thoại/APK, vừa hỗ trợ chạy độc lập PWA + `onnxruntime` ARM64 trên 4GB RAM. *(Lưu trữ tham chiếu MCU cũ giữ tại `firmware/` và `archive/esp32s3-baseline-2026-12/`.)*
 - **Đóng gói App Android Native (Capacitor):** Đọc hướng dẫn chi tiết tại `docs/capacitor.md` để đóng gói web app thành file `.apk` cài đặt trực tiếp lên điện thoại Android.
 
 ---
@@ -166,7 +167,7 @@ src/
 ### 6.3 Luồng Dữ Liệu (Data Flow)
 
 ```
-Camera/ESP32 → FrameSource (256x192) → HandEngine → OneEuroFilter
+Camera/RPi4-OV5647 → FrameSource (256x192) → HandEngine → OneEuroFilter
                                     ↓
                             PrimarySignerTracker (lock signer)
                                     ↓
@@ -410,7 +411,7 @@ src/
 ### 6.3 Luá»“ng Dá»¯ Liá»‡u (Data Flow)
 
 ```
-Camera/ESP32 â†’ FrameSource (256x192) â†’ HandEngine â†’ OneEuroFilter
+Camera/RPi4-OV5647 → FrameSource (256x192) → HandEngine → OneEuroFilter
                                     â†“
                             PrimarySignerTracker (lock signer)
                                     â†“
@@ -655,7 +656,7 @@ src/
 ### 6.3 Luồng Dữ Liệu (Data Flow)
 
 ```
-Camera/ESP32 → FrameSource (256x192) → HandEngine → OneEuroFilter
+Camera/RPi4-OV5647 → FrameSource (256x192) → HandEngine → OneEuroFilter
                                     ↓
                             PrimarySignerTracker (lock signer)
                                     ↓
@@ -899,7 +900,7 @@ src/
 ### 6.3 Luồng Dữ Liệu (Data Flow)
 
 ```
-Camera/ESP32 → FrameSource (256x192) → HandEngine → OneEuroFilter
+Camera/RPi4-OV5647 → FrameSource (256x192) → HandEngine → OneEuroFilter
                                     ↓
                             PrimarySignerTracker (lock signer)
                                     ↓
@@ -1143,7 +1144,7 @@ src/
 ### 6.3 Luồng Dữ Liệu (Data Flow)
 
 ```
-Camera/ESP32 → FrameSource (256x192) → HandEngine → OneEuroFilter
+Camera/RPi4-OV5647 → FrameSource (256x192) → HandEngine → OneEuroFilter
                                     ↓
                             PrimarySignerTracker (lock signer)
                                     ↓
@@ -1387,7 +1388,7 @@ src/
 ### 6.3 Luồng Dữ Liệu (Data Flow)
 
 ```
-Camera/ESP32 → FrameSource (256x192) → HandEngine → OneEuroFilter
+Camera/RPi4-OV5647 → FrameSource (256x192) → HandEngine → OneEuroFilter
                                     ↓
                             PrimarySignerTracker (lock signer)
                                     ↓

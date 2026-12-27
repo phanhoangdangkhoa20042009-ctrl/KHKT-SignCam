@@ -67,7 +67,7 @@ KHKT-SignCam/
 │   │   ├── sign-recognition/             # Suy luận SignNet VSL ONNX (signNetInference.js)
 │   │   └── speech-tutor/                 # Suy luận khẩu hình MouthNet ONNX (mouthShapeInference.js)
 │   ├── environment/                      # Giám sát bối cảnh môi trường runtime (environmentMonitor.js)
-│   ├── hardware/                         # Hợp nhất src/iot/ (Q1): protocol, esp32Controller, tftAvatarStreamer, mediaPermissionManager, iotTester
+│   ├── hardware/                         # Hợp nhất src/iot/ (Q1): protocol, rpi4Controller (façade RPi 4B + OV5647), esp32Controller (tương thích ngược), tftAvatarStreamer, mediaPermissionManager, iotTester
 │   │   ├── devices/                      # Trung tâm quản lý thiết bị kết nối cục bộ (deviceHub.js)
 │   │   └── transports/                   # Tầng truyền tải WebSocket (wsTransport.js) & Web Bluetooth (bleTransport.js)
 │   ├── i18n/                             # Từ điển đa ngôn ngữ giao diện Tiếng Việt / Tiếng Anh (index.js, vi.js, en.js)
@@ -133,7 +133,8 @@ KHKT-SignCam/
 │   ├── decode_mp3_to_pcm.cjs             # Bộ giải mã âm thanh MP3 sang PCM 16kHz phục vụ phát qua loa ESP32
 │   ├── build/                            # Script build & kiểm chứng: copy-wasm.mjs, sync-spa-html.mjs (Q4), verify-release-packages.mjs, build-apk.{bat,sh}
 │   ├── bench/                            # 8 script đo độ trễ 3 tầng, 100 câu VSL, ma trận phủ & đối chuẩn Dir A/Dir B/COCO
-│   ├── esp32_bridge/                     # Gói cầu nối ESP32-S3 + proxy token Gemini Live cục bộ (loopback, CORS/CSRF, UART sanitize)
+│   ├── esp32_bridge/                     # Gói cầu nối ESP32-S3 (archive) + proxy token Gemini Live cục bộ (loopback, CORS/CSRF, UART sanitize)
+│   ├── rpi4_edge/                        # Dịch vụ Edge Daemon Python trên Raspberry Pi 4 Model B (4GB) + Camera OV5647 CSI-2 (HTTP :80, WS :81, SPI0 ST7735, I2S ALSA, systemd)
 │   ├── hardware/                         # Công cụ phần cứng: capture_boot_log, generate_vietnamese_font, health_check, play_pcm_to_esp32, test_iot_hardware
 │   ├── ops/                              # Vận hành & kiểm toán: install-skills.mjs, run-devtools-audit.mjs, stitch_helper.js, verify-setup.ps1
 │   └── data/                             # Tiện ích tạo/tải tài sản VRM & đổi cỡ icon PWA (create-vrm-model, download-vrm-model, resize_pwa_icons)
@@ -144,7 +145,8 @@ KHKT-SignCam/
 │   ├── e2e/                              # Kiểm thử E2E & Mobile/A11y Playwright (89/89 PASS), helpers/ & baselines desktop 1280x800
 │   ├── e2e_vsl_pipeline/                 # Kiểm thử hồi quy Python 4 tầng cho pipeline VSL (test_tier1..4)
 │   ├── fixtures/                         # Dữ liệu mẫu kiểm thử cố định (vsl_sentences_50.json)
-│   └── test_esp32_bridge_token_proxy.py  # Kiểm thử bảo mật loopback/CORS/CSRF cho cầu nối ESP32 & Gemini token proxy
+│   ├── test_esp32_bridge_token_proxy.py  # Kiểm thử bảo mật loopback/CORS/CSRF cho cầu nối & Gemini token proxy
+│   └── test_rpi4_edge_daemon.py          # Kiểm thử đơn vị & tích hợp cho dịch vụ Raspberry Pi 4B + OV5647 Edge Daemon
 │
 ├── docs/                                 # Tài liệu kỹ thuật, hồ sơ KHKT, kế hoạch & hướng dẫn sử dụng
 │   ├── architecture/                     # Tài liệu bản đồ kiến trúc chuẩn (DIRECTORY_MAP.md — file này)

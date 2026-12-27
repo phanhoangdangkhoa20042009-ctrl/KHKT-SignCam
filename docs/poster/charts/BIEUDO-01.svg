@@ -80,14 +80,14 @@
     <!-- Row 3: Bộ kiểm thử tự động (Vitest) -->
     <g>
       <text x="20" y="256" font-size="18.5" font-weight="700" fill="#1F3A5F">Bộ kiểm thử tự động (Vitest)</text>
-      <text x="20" y="280" font-size="18" font-weight="400" fill="#475569">Kiểm thử đơn vị &amp; tích hợp</text>
+      <text x="20" y="280" font-size="18" font-weight="400" fill="#475569">Kiểm thử đơn vị &amp; tích hợp (137 tệp)</text>
 
       <rect x="406" y="246" width="240" height="28" rx="6" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1" />
       <rect x="406" y="246" width="240.0" height="28" rx="6" fill="#0E7490" />
 
       <rect x="660" y="243" width="240" height="34" rx="6" fill="#E0F2FE" stroke="#0E7490" stroke-width="1" />
       <text x="670" y="266" font-size="18" font-weight="800" fill="#0E7490">100%</text>
-      <text x="890" y="266" text-anchor="end" font-size="18" font-weight="600" fill="#1F3A5F">1.039/1.039 đạt</text>
+      <text x="890" y="266" text-anchor="end" font-size="18" font-weight="600" fill="#1F3A5F">1.154/1.154 đạt</text>
     </g>
 
     <!-- Row 4: Độ phủ vật thể hỗ trợ khiếm thị -->

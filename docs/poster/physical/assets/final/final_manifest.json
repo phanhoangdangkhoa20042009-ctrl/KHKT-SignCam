@@ -1,0 +1,92 @@
+{
+  "robot_sentence.jpg": {
+    "file": "robot_sentence.jpg",
+    "w": 2600,
+    "h": 2467,
+    "kb": 679
+  },
+  "pose_xinchao.jpg": {
+    "file": "pose_xinchao.jpg",
+    "w": 988,
+    "h": 1035,
+    "kb": 57
+  },
+  "pose_camon.jpg": {
+    "file": "pose_camon.jpg",
+    "w": 988,
+    "h": 1035,
+    "kb": 56
+  },
+  "speech_mouth.jpg": {
+    "file": "speech_mouth.jpg",
+    "w": 675,
+    "h": 993,
+    "kb": 103
+  },
+  "speech_categories.jpg": {
+    "file": "speech_categories.jpg",
+    "w": 2600,
+    "h": 437,
+    "kb": 213
+  },
+  "learn_robot.jpg": {
+    "file": "learn_robot.jpg",
+    "w": 1233,
+    "h": 2600,
+    "kb": 488
+  },
+  "radar_night.jpg": {
+    "file": "radar_night.jpg",
+    "w": 1530,
+    "h": 853,
+    "kb": 89
+  },
+  "hat_design.jpg": {
+    "file": "hat_design.jpg",
+    "w": 3600,
+    "h": 2200,
+    "kb": 881
+  },
+  "mp_hand.jpg": {
+    "file": "mp_hand.jpg",
+    "w": 2146,
+    "h": 744,
+    "kb": 196
+  },
+  "wm_sign.jpg": {
+    "file": "wm_sign.jpg",
+    "w": 2400,
+    "h": 2105,
+    "kb": 372
+  },
+  "wm_cane.jpg": {
+    "file": "wm_cane.jpg",
+    "w": 1050,
+    "h": 1649,
+    "kb": 515
+  },
+  "wm_paving.jpg": {
+    "file": "wm_paving.jpg",
+    "w": 2400,
+    "h": 2048,
+    "kb": 1003
+  },
+  "news_ttxvn.jpg": {
+    "file": "news_ttxvn.jpg",
+    "w": 630,
+    "h": 250,
+    "kb": 48
+  },
+  "news_nhandan.jpg": {
+    "file": "news_nhandan.jpg",
+    "w": 800,
+    "h": 440,
+    "kb": 105
+  },
+  "news_qdnd.jpg": {
+    "file": "news_qdnd.jpg",
+    "w": 640,
+    "h": 165,
+    "kb": 36
+  }
+}

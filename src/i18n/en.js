@@ -37,7 +37,7 @@ export default {
   // Camera Controls
   camPovBack: 'LIVE · Rear Camera (POV)',
   camFront: 'LIVE · Front Camera (User)',
-  camEsp: 'LIVE · ESP32 NoIR Hat',
+  camEsp: 'LIVE · RPi4 OV5647 Hat',
   flipCam: 'Flip Camera',
   toggleAudio: 'Audio',
   startTrans: 'Start Translate',
@@ -65,12 +65,12 @@ export default {
 
   // Settings & Devices
   settings: 'Settings',
-  hardwareIo: 'Hardware & Connectivity (ESP32/BLE)',
+  hardwareIo: 'Hardware & Connectivity (Raspberry Pi 4B / BLE)',
   voiceSelect: 'AI Voice',
   speechRate: 'Speech Rate',
   speechPitch: 'Speech Pitch',
   connectBle: 'Connect Bluetooth (BLE)',
-  connectEspWs: 'Connect WiFi ESP32',
+  connectEspWs: 'Connect WiFi Raspberry Pi 4B',
   bleStatus: 'BLE Status',
   bleConnected: 'BLE Connected',
   bleDisconnected: 'BLE Disconnected'

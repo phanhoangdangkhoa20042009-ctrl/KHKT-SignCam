@@ -1,0 +1,51 @@
+{
+  "ui_speech_mouth": {
+    "forbiddenHits": [],
+    "heightPx": 993,
+    "file": "ui_speech_mouth.png",
+    "widthPx": 1378,
+    "note": "captured run 1"
+  },
+  "ui_speech_categories": {
+    "forbiddenHits": [],
+    "heightPx": 468,
+    "file": "ui_speech_categories.png",
+    "widthPx": 2785,
+    "note": "captured run 1"
+  },
+  "ui_robot_pose_xinchao": {
+    "forbiddenHits": [],
+    "heightPx": 1263,
+    "file": "ui_robot_pose_xinchao.png",
+    "widthPx": 2745,
+    "note": "captured run 1"
+  },
+  "ui_learn_robot": {
+    "forbiddenHits": [],
+    "heightPx": 2983,
+    "file": "ui_learn_robot.png",
+    "widthPx": 1415,
+    "note": "captured run 1"
+  },
+  "ui_robot_pose_camon": {
+    "forbiddenHits": [],
+    "heightPx": 1263,
+    "file": "ui_robot_pose_camon.png",
+    "widthPx": 2745,
+    "note": "captured run 1"
+  },
+  "ui_robot_sentence": {
+    "forbiddenHits": [],
+    "heightPx": 2728,
+    "file": "ui_robot_sentence.png",
+    "widthPx": 2875,
+    "note": "captured run 1"
+  },
+  "ui_blind_radar_night": {
+    "forbiddenHits": [],
+    "heightPx": 853,
+    "file": "ui_blind_radar_night.png",
+    "widthPx": 1530,
+    "note": "captured run 1"
+  }
+}

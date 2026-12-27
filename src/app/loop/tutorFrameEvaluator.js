@@ -6,6 +6,7 @@
  */
 
 import { getLanguage } from '../../i18n/index.js';
+import { pushTutorHandFrame } from '../../speechTutor/learnToTranslateBridge.js';
 import { isFrameQualityBlocked } from './frameInputPrep.js';
 
 export const TUTOR_HAND_CONNECTIONS = [
@@ -196,6 +197,13 @@ export function runTutorFrameEvaluation(controller, leftSmoothed, rightSmoothed,
     app.gestureEvaluator &&
     typeof app.gestureEvaluator.evaluate === 'function'
   ) {
+    pushTutorHandFrame(app, {
+      leftHand: handedness === 'Left' ? activeHand : secondaryHand,
+      rightHand: handedness === 'Left' ? secondaryHand : activeHand,
+      poseLandmarks: frameMeta.poseLandmarks || null,
+      timestampMs: nowMs,
+      qualityBlocked: false
+    });
     app._cachedTutorEvalRes = app.gestureEvaluator.evaluate(activeHand, app.activeLesson, evalOptions);
   }
 

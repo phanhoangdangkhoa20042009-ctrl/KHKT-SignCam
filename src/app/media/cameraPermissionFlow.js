@@ -337,19 +337,21 @@ export class CameraPermissionFlow {
     // 3. Kiểm tra trạng thái quyền thực tế cho tất cả các tab camera (bao gồm cả /app/hoc-ky-hieu)
     const permStatus = await app.mediaPermissionMgr.checkPermissions();
 
-    // Hiển thị banner rõ ràng ngay trong khung video nếu chưa có stream
+    // QUAN TRỌNG: CHỈ RENDER BANNER, KHÔNG TỰ ĐỘNG GỌI requestCameraAndMic
+    // HTTPS yêu cầu user gesture (click nút) trước khi gọi getUserMedia
     this.renderMediaPermissionBanner(config.id);
 
+    // CHỈ LOG TRẠNG THÁI, KHÔNG AUTO-REQUEST
     if (permStatus.camera === MediaPermissionState.GRANTED) {
-      await this.requestCameraAndMic(config, { includeAudio: true, fromUserGesture: false });
-      return;
-    }
-
-    if (permStatus.camera === MediaPermissionState.PROMPT && !app._autoPromptAttempted) {
+      // Đã có quyền - sẽ tự attach khi user click nút "Bật Camera & Micro" trên banner
+      console.log('[CameraPermissionFlow] Camera permission GRANTED - waiting for user gesture');
+    } else if (permStatus.camera === MediaPermissionState.PROMPT && !app._autoPromptAttempted) {
       app._autoPromptAttempted = true;
-      await this.requestCameraAndMic(config, { includeAudio: true, fromUserGesture: false });
-      return;
+      console.log('[CameraPermissionFlow] Camera permission PROMPT - waiting for user gesture');
+    } else if (permStatus.camera === MediaPermissionState.DENIED) {
+      console.log('[CameraPermissionFlow] Camera permission DENIED - banner will show settings link');
     }
+    // KHÔNG GỌI requestCameraAndMic TỰ ĐỘNG - CHỜ USER CLICK NÚT TRÊN BANNER
   }
 
   // Phase 3 E6: camera fail thì hiện overlay trong khung video thay vì chỉ toast, không để khung đen trơn.

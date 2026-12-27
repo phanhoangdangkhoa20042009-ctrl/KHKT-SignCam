@@ -83,11 +83,12 @@ LỆNH SERIAL HỮU ÍCH:
 - **Phase 4 — Hybrid Continuous Gesture Evaluator 0–100%:** Exact `98–100%`, noise ±5–8% `99–100%`, left-hand/scale/tilt invariance `98–100%`, single-error `79–82%` with actionable Vietnamese feedback, wrong/static `10–44%` rejected, 222/222 entries (`0` fallthroughs). Verified: 58/58 Vitest PASS.
 - `docs/architecture/DIRECTORY_MAP.md`, `CHI_MUC_KIEN_TRUC.md`, `PROJECT_MEMORY.md`, & `BACKLOG.md` synced (2026-12-14).
 
-=== TEST STATUS (2026-12-14 — Post Phase 3D/4) ===
-- Vitest: 1,154/1,154 PASS (137 files)
+=== TEST STATUS (2026-12-27 — RPi4B + OV5647 Full-Stack SQLite/IndexedDB + Web Lecture VSL Sync) ===
+- Hardware Edge Stack: Raspberry Pi 4 Model B (4GB) + Camera OV5647 (MIPI CSI-2 4:3 640x480@58.9fps) + SQLite WAL (`scripts/rpi4_edge/database.py`, `server.py`) <-> Frontend IndexedDB + 2-way Sync (`src/data/edgeDatabaseClient.js`, `src/data/datasetStore.js`, `src/hardware/rpi4Controller.js`)
+- Web Lecture VSL Pipeline: 16 new YouTube VSL videos extracted (`16,679` frames MediaPipe 3D), **24/24 (100%)** core Web lectures compiled in `public/models/lesson_templates.json` (`384` templates) & `data/processed/web_curriculum_db_seed.json`, `public/models/vsl_clean_templates.json` (`61` Observer + `61` OV5647 POV45 = `122` leak-free templates, `3.48 MB <= 4.0 MB`), SignNet ONNX (`43.59%` Test Obs Top-1 / `41.03%` Test POV45 Top-1, fail-closed verified)
+- Vitest: 1,166/1,166 PASS (140 files)
 - TypeScript typecheck: 0 errors
-- Python pytest: 218 passed, 3 skipped
-- Playwright Mobile+A11y+E2E: 89/89 PASS (desktop 1280x800 diffs 0.00–0.61%)
+- Python pytest: 228 passed, 3 skipped (including 10/10 RPi4B Edge Daemon & SQLite tests)
 - Production build (`npm run build`): PASS (`prebuild`: `copy-wasm.mjs` + `sync-spa-html.mjs --check`; `dist/{index,spa,app}.html`) | Deep secret scan: 0 hits
 
-=== [END ANCHOR v2.7] ===
+=== [END ANCHOR v2.8] ===

@@ -8,14 +8,14 @@
 export const GEMINI_PROXY_URL_STORAGE_KEY = 'signcam_gemini_proxy_url';
 export const DEFAULT_LOCAL_TOKEN_PROXY_URL = 'http://127.0.0.1:5000/api/gemini-live/token';
 export const DEFAULT_TOKEN_TIMEOUT_MS = 8000;
-export const VERTEX_EXPRESS_UNSUPPORTED_CODE = 'VERTEX_EXPRESS_UNSUPPORTED_FOR_LIVE_API';
+// VERTEX_EXPRESS_UNSUPPORTED_CODE removed - Google AI Studio AQ. keys are now valid for Gemini Live API
 
 const LOCAL_HOSTNAMES = new Set(['localhost', '127.0.0.1', '[::1]', '::1']);
 
 /**
  * Phan loai dinh dang key/token Gemini.
  * @param {string} key
- * @returns {'ephemeral' | 'ai_studio' | 'vertex_express' | 'unknown'}
+ * @returns {'ephemeral' | 'ai_studio' | 'ai_studio_auth' | 'unknown'}
  */
 export function detectKeyType(key) {
   if (typeof key !== 'string') return 'unknown';
@@ -23,7 +23,7 @@ export function detectKeyType(key) {
   if (!clean) return 'unknown';
   if (/^auth_tokens\//.test(clean)) return 'ephemeral';
   if (/^AIza/.test(clean)) return 'ai_studio';
-  if (/^AQ\./.test(clean)) return 'vertex_express';
+  if (/^AQ\./.test(clean)) return 'ai_studio_auth';
   return 'unknown';
 }
 
@@ -259,13 +259,8 @@ export async function fetchGeminiLiveToken(params = {}) {
         message: payload?.message || 'Đã vượt quá giới hạn tần suất yêu cầu Gemini Live. Vui lòng thử lại sau.'
       };
     }
-    if (errorCode === VERTEX_EXPRESS_UNSUPPORTED_CODE) {
-      return {
-        ok: false,
-        code: 'vertex_express_unsupported',
-        message: payload?.message || 'Vertex AI Express key (AQ.) không hỗ trợ Gemini Live API. Cần dùng Google AI Studio key (AIza...).'
-      };
-    }
+    // Google AI Studio now issues AQ. (Auth Key) keys which ARE valid for Gemini Live API
+    // No longer reject AQ. keys - accept both AIza... and AQ... formats
     if (status === 503 && errorCode === 'PROXY_KEY_NOT_CONFIGURED') {
       return {
         ok: false,

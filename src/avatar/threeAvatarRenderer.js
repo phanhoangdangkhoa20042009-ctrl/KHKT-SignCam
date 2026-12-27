@@ -337,6 +337,7 @@ export class ThreeAvatarRenderer {
     const usedVideo3d = applyVslMotionClip(this, poseKey, t, {
       duration: cycleDur,
       skipConstraints,
+      includeCoreVideoOverride: this.preferVideoMotion !== false,
       curlFinger: (f, curl) => this._curlFinger(f, curl),
       resetLeftArm: () => this._resetArmToRest('left'),
       enforceArmConstraints: (arm, side) => this._enforceArmConstraints(arm, side)

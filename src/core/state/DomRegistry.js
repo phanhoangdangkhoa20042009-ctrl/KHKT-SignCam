@@ -18,7 +18,7 @@ export class DomRegistry {
       // Sidebar & Navigation Controls
       appSidebar: document.getElementById('appSidebar'),
       sidebarNav: document.getElementById('sidebarNav'),
-      sidebarNavItems: document.querySelectorAll('.sidebar-nav-item'),
+      sidebarNavItems: document.querySelectorAll('.sidebar-nav-item[data-mode]'),
       modeTabs: document.querySelectorAll('.mode-tab-btn'),
       pageTitle: document.getElementById('pageTitle'),
       pageSubtitle: document.getElementById('pageSubtitle'),
@@ -65,6 +65,7 @@ export class DomRegistry {
       learnPanel: document.getElementById('learnPanel'),
       hearingPanel: document.getElementById('hearingPanel'),
       btnFlipCamera: document.getElementById('btnFlipCamera'),
+      btnUseEsp32Camera: document.getElementById('btnUseEsp32Camera'),
       btnToggleAudio: document.getElementById('btnToggleAudio'),
       audioIcon: document.getElementById('audioIcon'),
       btnToggleTranslating: document.getElementById('btnToggleTranslating'),

@@ -80,15 +80,17 @@ export function runPostTutorFrameTasks(app, ctx) {
       const pendingSeq = activePipeline && typeof activePipeline.takeCompletedSequence === 'function' ? activePipeline.takeCompletedSequence() : null;
       if (pendingSeq) {
         app._trySignNetFallback(pendingSeq, activePipeline, timestamp);
-      } else if (!leftSmoothed && !rightSmoothed) {
-        if (app.gestureSpamGuard) {
+      } else {
+        if (!leftSmoothed && !rightSmoothed && app.gestureSpamGuard) {
           app.gestureSpamGuard.evaluate(null, false);
         }
-        if (app.sentenceBuilder && typeof app.sentenceBuilder.checkSilenceTimeout === 'function') {
+        // Chỉ chốt câu khi tay KHÔNG đang thực hiện cử chỉ mới (tránh xóa dở câu khi đang ký từ tiếp theo)
+        const isCurrentlyGesturing = Boolean(activePipeline?.segmenter?.isGesturing?.());
+        if (isCurrentlyGesturing) {
+          app.sentenceBuilder?.touchActivity?.(timestamp || performance.now());
+        } else if (app.sentenceBuilder && typeof app.sentenceBuilder.checkSilenceTimeout === 'function') {
           app.sentenceBuilder.checkSilenceTimeout(timestamp || performance.now());
         }
-      } else if (app.sentenceBuilder && typeof app.sentenceBuilder.checkSilenceTimeout === 'function') {
-        app.sentenceBuilder.checkSilenceTimeout(timestamp || performance.now());
       }
     }
   }
@@ -145,7 +147,7 @@ export async function trySignNetFallback(controller, seq, pipeline, timestamp, p
       source: 'signnet-real',
       ...(nmmState ? { nmmState } : {})
     };
-    const signNetPass = res.confidence >= 0.65 && (res.margin === undefined || res.margin >= 0.10);
+    const signNetPass = res.confidence >= 0.24 && (res.margin === undefined || res.margin >= 0.02);
     const gateRes = (signNetPass && pipeline && pipeline.gate) ? pipeline.gate.evaluate(pred, timestamp || performance.now()) : { pass: false, prediction: pred };
     if (gateRes.pass) {
       controller.handleSignDetected({
@@ -191,36 +193,35 @@ export function handleSignDetected(controller, detection) {
   if (app.dom.confidenceGauge) app.dom.confidenceGauge.textContent = `${confPercent}%`;
   if (app.dom.marginVal) app.dom.marginVal.textContent = margin !== undefined ? margin.toFixed(2) : '0.45';
 
-  // Kiểm soát phát âm chống spam: Chỉ phát âm ĐÚNG 1 LẦN khi bắt đầu giơ cử chỉ (Rising Edge)
+  // Mọi token đã vượt qua DecisionGate đều phải được nạp vào bộ ghép câu (không bị GestureSpamGuard chặn mất từ trong câu)
   const token = matchedVocab?.label || label;
-  const shouldSpeak = app.gestureSpamGuard ? app.gestureSpamGuard.evaluate(token, true) : true;
+  const nowMs = typeof detection?.timestamp === 'number' && Number.isFinite(detection.timestamp)
+    ? detection.timestamp
+    : performance.now();
+  const grammaticalMarker = detection?.nmmState?.marker || detection?.grammaticalMarker || detection?.nmm || null;
+  const directionalAgreement = detection?.directionalAgreement || null;
+  const beamCandidates = controller._extractBeamCandidates(detection, token);
 
-  if (shouldSpeak) {
-    const nowMs = typeof detection?.timestamp === 'number' && Number.isFinite(detection.timestamp)
-      ? detection.timestamp
-      : performance.now();
-    const grammaticalMarker = detection?.nmmState?.marker || detection?.grammaticalMarker || detection?.nmm || null;
-    const directionalAgreement = detection?.directionalAgreement || null;
-    const beamCandidates = controller._extractBeamCandidates(detection, token);
-
-    if (app.sentenceBuilder && typeof app.sentenceBuilder.addBeamStep === 'function') {
-      app.sentenceBuilder.addBeamStep(beamCandidates, {
-        nmm: grammaticalMarker,
-        grammaticalMarker,
-        directionalAgreement,
-        timestamp: nowMs
-      });
-    } else if (app.sentenceBuilder && typeof app.sentenceBuilder.addToken === 'function') {
-      app.sentenceBuilder.addToken(
-        token,
-        nowMs,
-        grammaticalMarker ? { grammaticalMarker } : {}
-      );
-    }
-    if (typeof app._updatePredictions === 'function') {
-      app._updatePredictions(token);
-    }
+  if (app.sentenceBuilder && typeof app.sentenceBuilder.addBeamStep === 'function') {
+    app.sentenceBuilder.addBeamStep(beamCandidates, {
+      nmm: grammaticalMarker,
+      grammaticalMarker,
+      directionalAgreement,
+      timestamp: nowMs
+    });
+  } else if (app.sentenceBuilder && typeof app.sentenceBuilder.addToken === 'function') {
+    app.sentenceBuilder.addToken(
+      token,
+      nowMs,
+      grammaticalMarker ? { grammaticalMarker } : {}
+    );
   }
+  if (typeof app._updatePredictions === 'function') {
+    app._updatePredictions(token);
+  }
+
+  // Kiểm soát phát âm chống spam: Chỉ phát âm ĐÚNG 1 LẦN khi bắt đầu giơ cử chỉ (Rising Edge)
+  const shouldSpeak = app.gestureSpamGuard ? app.gestureSpamGuard.evaluate(token, true) : true;
 
   if (app.currentMode === UserModes.POV_SPEAK || app.currentMode === UserModes.OBSERVER) {
     if (shouldSpeak) {

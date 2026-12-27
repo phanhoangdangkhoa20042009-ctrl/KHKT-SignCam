@@ -8,7 +8,6 @@ import {
   GEMINI_LIVE_WS_BASE,
   EPHEMERAL_WS_URL_V1ALPHA,
   DEFAULT_GEMINI_LIVE_MODEL,
-  VERTEX_EXPRESS_UNSUPPORTED_FOR_LIVE_API,
   DEFAULT_SETUP_TIMEOUT_MS,
   GeminiLiveClient
 } from './liveClient.js';
@@ -44,7 +43,6 @@ export {
   GEMINI_LIVE_WS_BASE,
   EPHEMERAL_WS_URL_V1ALPHA,
   DEFAULT_GEMINI_LIVE_MODEL,
-  VERTEX_EXPRESS_UNSUPPORTED_FOR_LIVE_API,
   DEFAULT_SETUP_TIMEOUT_MS,
   GeminiLiveClient,
   GEMINI_PROXY_URL_STORAGE_KEY,
@@ -124,8 +122,6 @@ function buildOfflineFallbackMessage(reason) {
   switch (reason) {
     case 'offline':
       return 'Thiết bị đang ngoại tuyến. Đang chuyển sang dẫn đường ngoại tuyến bằng Sonar và phát hiện vật cản.';
-    case 'vertex_express_unsupported':
-      return 'Vertex AI Express key (AQ.) không hỗ trợ Gemini Live API. Đang chuyển sang dẫn đường ngoại tuyến.';
     case 'rate_limited':
     case 'quota_or_server_error':
       return 'Gemini Live tạm hết hạn mức hoặc quá tải. Đang chuyển sang dẫn đường ngoại tuyến bằng Sonar.';
@@ -313,20 +309,6 @@ export class GeminiLiveObjectFinder {
       ? params.apiKey.trim()
       : getSavedGeminiApiKey(this._storage);
 
-    if (candidateKey && detectKeyType(candidateKey) === 'vertex_express') {
-      const err = new Error(
-        'VERTEX_EXPRESS_UNSUPPORTED_FOR_LIVE_API: Vertex AI Express key (AQ.) không hỗ trợ Gemini Live API. Hãy dùng Google AI Studio key (AIza...) hoặc Ephemeral Token proxy.'
-      );
-      err.code = VERTEX_EXPRESS_UNSUPPORTED_FOR_LIVE_API;
-      this._abortToIdleWithFallback('vertex_express_unsupported', directTarget, err);
-      return {
-        started: false,
-        error: 'vertex_express_unsupported',
-        code: VERTEX_EXPRESS_UNSUPPORTED_FOR_LIVE_API,
-        fallbackOffline: true
-      };
-    }
-
     const nav = this._navigatorImpl !== undefined ? this._navigatorImpl : globalThis.navigator;
     if (nav && nav.onLine === false) {
       this._abortToIdleWithFallback('offline', directTarget, null);
@@ -375,6 +357,19 @@ export class GeminiLiveObjectFinder {
       state: this._state,
       targetObject: this._targetObject
     };
+  }
+
+  /**
+   * Tìm đồ bằng văn bản thuần túy: gửi tên đồ trực tiếp tới Gemini Live API,
+   * KHÔNG đọc TTS "Bạn muốn tìm gì?", KHÔNG bật micro (tránh tạp âm và các yếu tố ngoài).
+   * @param {string} targetObject - Tên đồ vật cần tìm (ví dụ: "chai nước", "điện thoại")
+   */
+  async startTextSearch(targetObject) {
+    const clean = typeof targetObject === 'string' ? targetObject.trim() : '';
+    if (!clean) {
+      return { started: false, error: 'empty_target', fallbackOffline: false };
+    }
+    return this.start({ directTarget: clean });
   }
 
   /**
@@ -435,8 +430,7 @@ export class GeminiLiveObjectFinder {
       } else {
         const failCode = tokenResult?.code || 'proxy_unavailable';
         const canFallbackByok = failCode !== 'offline' &&
-          Boolean(this._apiKey) &&
-          detectKeyType(this._apiKey) !== 'vertex_express';
+          Boolean(this._apiKey);
 
         if (canFallbackByok) {
           connectParams = {
@@ -542,9 +536,7 @@ export class GeminiLiveObjectFinder {
     } catch (err) {
       if (sessionGen === this._sessionGen) {
         let reason = 'connect_failed';
-        if (err?.code === VERTEX_EXPRESS_UNSUPPORTED_FOR_LIVE_API) {
-          reason = 'vertex_express_unsupported';
-        } else if (err?.code === 'SETUP_TIMEOUT') {
+        if (err?.code === 'SETUP_TIMEOUT') {
           reason = 'timeout';
         } else if (err?.closeCode !== undefined) {
           reason = classifyCloseReason(err.closeCode);

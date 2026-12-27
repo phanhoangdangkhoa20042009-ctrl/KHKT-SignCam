@@ -7,10 +7,14 @@
  * - Lưu trữ LocalStorage và Xuất / Nhập JSON.
  */
 
-import { getBaselineDataset } from './defaultDataset.js';
+import { getBaselineDataset, lessonTemplateToSequence } from './defaultDataset.js';
+import { SIGN_AVATAR_POSES } from './signLibrary.js';
+import { VSL_LABEL_MAP } from './vslLabelMap.js';
 import { getSequenceCluster } from '../recognition/clusters/handShapeCluster.js';
+import { defaultEdgeDbClient } from './edgeDatabaseClient.js';
 
 export const CLEAN_VSL_TEMPLATES_URL = '/models/vsl_clean_templates.json';
+export const LESSON_TEMPLATES_URL = '/models/lesson_templates.json';
 
 function inferModeFromStorageKey(storageKey = '') {
   return /observer/i.test(String(storageKey)) ? 'observer' : 'pov';
@@ -82,6 +86,51 @@ export function parseCleanVslTemplatesPayload(payload, mode = 'observer') {
   return out;
 }
 
+function resolveDisplayVi(poseKey) {
+  if (SIGN_AVATAR_POSES[poseKey]?.name) return SIGN_AVATAR_POSES[poseKey].name;
+  if (VSL_LABEL_MAP[poseKey]) return VSL_LABEL_MAP[poseKey];
+  return poseKey.replace(/_/g, ' ');
+}
+
+/**
+ * Parse Robot VSL lesson templates (`public/models/lesson_templates.json`)
+ * thành các mẫu chuẩn 35x162 đồng bộ với bài giảng Robot VSL.
+ */
+export function parseLessonTemplatesPayload(payload, mode = 'pov', existingLabels = new Set()) {
+  if (!payload || typeof payload !== 'object' || !payload.templates || typeof payload.templates !== 'object') {
+    return [];
+  }
+  const normalizedMode = mode === 'observer' ? 'observer' : 'pov';
+  const featureLayout = normalizedMode === 'observer' ? 'observer' : 'pov';
+  const out = [];
+
+  for (const [key, entry] of Object.entries(payload.templates)) {
+    if (!entry || typeof entry !== 'object') continue;
+    const label = entry.poseKey || key;
+    if (!label || existingLabels.has(label)) continue;
+    const seq = lessonTemplateToSequence(entry, normalizedMode);
+    if (!Array.isArray(seq) || seq.length === 0) continue;
+
+    const title = resolveDisplayVi(label);
+    out.push({
+      id: `lesson_vsl_${normalizedMode}_${label}`,
+      label,
+      title,
+      spokenVi: title,
+      cameraView: normalizedMode,
+      featureLayout,
+      cluster: getSequenceCluster(seq),
+      isBaseline: true,
+      isRealVsl: true,
+      isRobotLessonTemplate: true,
+      isSynthetic: false,
+      sequence: seq
+    });
+    existingLabels.add(label);
+  }
+  return out;
+}
+
 export class DatasetStore {
   constructor(storageKey = 'dataset_pov') {
     this.storageKey = storageKey;
@@ -90,7 +139,15 @@ export class DatasetStore {
     this.realVslTemplates = [];
     this.hasRealVslTemplates = false;
     this._realTemplatesPromise = null;
+    this._edgeClient = defaultEdgeDbClient;
     this.load();
+  }
+
+  attachEdgeClient(edgeClient) {
+    if (edgeClient) {
+      this._edgeClient = edgeClient;
+    }
+    return this;
   }
 
   setStorageKey(key) {
@@ -203,7 +260,27 @@ export class DatasetStore {
         } else {
           return { loaded: false, count: 0, mode: targetMode };
         }
-        const count = this.setRealVslTemplates(payload, targetMode);
+        let count = this.setRealVslTemplates(payload, targetMode);
+        // Bổ sung thêm các bài giảng Robot VSL từ `/models/lesson_templates.json` cho các nhãn chưa có trong clean templates
+        if (!options.url && typeof fetch === 'function') {
+          try {
+            const lessonRes = await fetch(LESSON_TEMPLATES_URL);
+            if (lessonRes && lessonRes.ok) {
+              const lessonPayload = await lessonRes.json();
+              const existingLabels = new Set(this.realVslTemplates.map(t => t.label));
+              const extraLessons = parseLessonTemplatesPayload(lessonPayload, targetMode, existingLabels);
+              if (extraLessons.length > 0) {
+                this.realVslTemplates = [...this.realVslTemplates, ...extraLessons];
+                this.hasRealVslTemplates = this.realVslTemplates.length > 0;
+                const syntheticAndCustom = this.samples.filter(s => !s?.isRealVsl);
+                this.samples = [...this.realVslTemplates, ...syntheticAndCustom];
+                count = this.realVslTemplates.length;
+              }
+            }
+          } catch (lessonErr) {
+            console.warn('[DatasetStore] Optional lesson_templates sync skipped:', lessonErr);
+          }
+        }
         return { loaded: count > 0, count, mode: targetMode };
       } catch (err) {
         console.warn('[DatasetStore] Failed to lazy-load clean VSL templates:', err);
@@ -254,99 +331,84 @@ export class DatasetStore {
   addSampleWithAugmentation(label, title, sequence, extra = {}) {
     if (!sequence || sequence.length === 0) return;
 
-    const baseId = `${label}_${Date.now()}`;
+    const nowMs = Date.now();
+    const baseId = `${label}_${nowMs}`;
     const cluster = extra.cluster || getSequenceCluster(sequence);
-
-    // 1. Mẫu gốc
-    this.samples.push({
-      id: `${baseId}_orig`,
+    const commonMeta = {
       label,
       title,
       cluster,
+      cameraView: this.mode,
+      featureLayout: this.mode,
       spokenVi: extra.spokenVi,
       spokenEn: extra.spokenEn,
-      tag: 'original',
       isCustom: true,
-      sequence: sequence.map(f => [...f])
-    });
+      updated_at_ms: nowMs,
+    };
 
-    // 2. Mẫu Nhanh (Time warp fast +25%)
-    const fastSeq = this._timeWarp(sequence, 1.25);
-    this.samples.push({
-      id: `${baseId}_fast`,
-      label,
-      title,
-      cluster,
-      spokenVi: extra.spokenVi,
-      spokenEn: extra.spokenEn,
-      tag: 'fast',
-      isCustom: true,
-      sequence: fastSeq
-    });
+    const newBatch = [
+      { id: `${baseId}_orig`, ...commonMeta, tag: 'original', sequence: sequence.map(f => [...f]) },
+      { id: `${baseId}_fast`, ...commonMeta, tag: 'fast', sequence: this._timeWarp(sequence, 1.25) },
+      { id: `${baseId}_slow`, ...commonMeta, tag: 'slow', sequence: this._timeWarp(sequence, 0.75) },
+      {
+        id: `${baseId}_jitter`,
+        ...commonMeta,
+        tag: 'jitter',
+        sequence: sequence.map(frame => frame.map(val => val + (Math.random() - 0.5) * 0.015)),
+      },
+      {
+        id: `${baseId}_scale_up`,
+        ...commonMeta,
+        tag: 'scale_up',
+        sequence: sequence.map(frame => frame.map(val => val * 1.08)),
+      },
+      {
+        id: `${baseId}_scale_down`,
+        ...commonMeta,
+        tag: 'scale_down',
+        sequence: sequence.map(frame => frame.map(val => val * 0.92)),
+      },
+    ];
 
-    // 3. Mẫu Chậm (Time warp slow -25%)
-    const slowSeq = this._timeWarp(sequence, 0.75);
-    this.samples.push({
-      id: `${baseId}_slow`,
-      label,
-      title,
-      cluster,
-      spokenVi: extra.spokenVi,
-      spokenEn: extra.spokenEn,
-      tag: 'slow',
-      isCustom: true,
-      sequence: slowSeq
-    });
-
-    // 4. Mẫu Nhiễu rung nhẹ (Gaussian-like spatial jitter)
-    const jitterSeq = sequence.map(frame => 
-      frame.map(val => val + (Math.random() - 0.5) * 0.015)
-    );
-    this.samples.push({
-      id: `${baseId}_jitter`,
-      label,
-      title,
-      cluster,
-      spokenVi: extra.spokenVi,
-      spokenEn: extra.spokenEn,
-      tag: 'jitter',
-      isCustom: true,
-      sequence: jitterSeq
-    });
-
-    // 5. Mẫu tỷ lệ lớn hơn (+10% spatial scale)
-    const scaleUpSeq = sequence.map(frame => 
-      frame.map(val => val * 1.08)
-    );
-    this.samples.push({
-      id: `${baseId}_scale_up`,
-      label,
-      title,
-      cluster,
-      spokenVi: extra.spokenVi,
-      spokenEn: extra.spokenEn,
-      tag: 'scale_up',
-      isCustom: true,
-      sequence: scaleUpSeq
-    });
-
-    // 6. Mẫu tỷ lệ nhỏ hơn (-10% spatial scale)
-    const scaleDownSeq = sequence.map(frame => 
-      frame.map(val => val * 0.92)
-    );
-    this.samples.push({
-      id: `${baseId}_scale_down`,
-      label,
-      title,
-      cluster,
-      spokenVi: extra.spokenVi,
-      spokenEn: extra.spokenEn,
-      tag: 'scale_down',
-      isCustom: true,
-      sequence: scaleDownSeq
-    });
-
+    this.samples.push(...newBatch);
     this.save();
+    if (this._edgeClient?.localDb) {
+      void this._edgeClient.localDb.putSignSamplesBulk(newBatch).catch(() => {});
+    }
+  }
+
+  /**
+   * Đồng bộ 2 chiều kho mẫu tùy chỉnh (custom VSL samples) giữa trình duyệt (IndexedDB + DatasetStore)
+   * và CSDL SQLite trên mạch Raspberry Pi 4 Model B + Camera OV5647.
+   */
+  async syncWithEdgeBackend(host = '192.168.4.1', options = {}) {
+    if (!this._edgeClient) {
+      throw new Error('DatasetStore chưa được gắn EdgeDatabaseClient.');
+    }
+    const customLocal = this.samples.filter(s => s && (s.isCustom || !s.isBaseline));
+    const report = await this._edgeClient.syncSignSamples(host, {
+      mode: this.mode,
+      localSamples: customLocal,
+      sinceMs: options.sinceMs || 0,
+    });
+
+    const nonCustom = this.samples.filter(s => s && s.isBaseline && !s.isCustom);
+    const mergedCustomMap = new Map();
+    for (const s of customLocal) {
+      if (s?.id) mergedCustomMap.set(s.id, s);
+    }
+    for (const srv of report.serverSamples) {
+      if (!srv?.id || !Array.isArray(srv.sequence)) continue;
+      mergedCustomMap.set(srv.id, {
+        ...srv,
+        cluster: srv.cluster || getSequenceCluster(srv.sequence),
+        isCustom: true,
+        isBaseline: false,
+      });
+    }
+    this.samples = [...nonCustom, ...Array.from(mergedCustomMap.values())];
+    this.save();
+    return report;
   }
 
   _timeWarp(seq, speedFactor) {

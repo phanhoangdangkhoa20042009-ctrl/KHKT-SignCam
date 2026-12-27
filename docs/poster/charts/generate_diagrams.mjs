@@ -187,7 +187,7 @@ function buildSodo01() {
     <text x="66" y="122" class="sec-title" fill="${PALETTE.ink}">LUỒNG 1: NGƯỜI KÝ HIỆU SANG NGƯỜI NGHE (ĐƯỜNG ỐNG 6 BƯỚC)</text>
 
     <rect x="42" y="138" width="504" height="34" rx="8" fill="${PALETTE.primarySoft}" stroke="${PALETTE.primaryBorder}" stroke-width="1.2" />
-    <text x="294" y="162" text-anchor="middle" class="badge" fill="${PALETTE.primary}">ĐẦU VÀO: Mũ OV2640 / Camera điện thoại</text>
+    <text x="294" y="162" text-anchor="middle" class="badge" fill="${PALETTE.primary}">ĐẦU VÀO: Camera OV5647 CSI-2 / Điện thoại</text>
 
     <rect x="572" y="138" width="504" height="34" rx="8" fill="${PALETTE.passSoft}" stroke="${PALETTE.passBorder}" stroke-width="1.2" />
     <text x="824" y="162" text-anchor="middle" class="badge" fill="${PALETTE.pass}">ĐẦU RA: Loa mũ · TFT ST7735 · Phụ đề lớn</text>
@@ -276,7 +276,7 @@ function buildSodo02() {
     <rect x="24" y="120" width="514" height="14" fill="${PALETTE.primarySoft}" />
     <text x="42" y="118" class="sec-title" fill="${PALETTE.primary}">1. GÓC NHÌN THỨ NHẤT (POV)</text>
     <rect x="390" y="96" width="134" height="30" rx="15" fill="${PALETTE.primary}" />
-    <text x="457" y="118" text-anchor="middle" class="badge" fill="#FFFFFF">MŨ OV2640</text>
+    <text x="457" y="118" text-anchor="middle" class="badge" fill="#FFFFFF">MŨ OV5647</text>
 
     <!-- POV Illustration Box -->
     <rect x="42" y="146" width="478" height="156" rx="8" fill="${PALETTE.bg}" stroke="${PALETTE.border}" stroke-width="1" />
@@ -284,7 +284,7 @@ function buildSodo02() {
     <path d="M 68 176 C 82 158, 120 158, 134 176 L 158 186 L 64 184 Z" fill="${PALETTE.ink}" />
     <rect x="142" y="180" width="16" height="12" rx="2" fill="${PALETTE.primary}" />
     <circle cx="150" cy="186" r="3" fill="#FFFFFF" />
-    <text x="112" y="212" text-anchor="middle" class="muted" fill="${PALETTE.muted}">Mũ OV2640</text>
+    <text x="112" y="212" text-anchor="middle" class="muted" fill="${PALETTE.muted}">OV5647 CSI-2</text>
     <!-- FOV cone looking down -->
     <polygon points="158,186 254,160 254,248" fill="${PALETTE.primary}" opacity="0.12" />
     <line x1="158" y1="186" x2="254" y2="160" stroke="${PALETTE.primary}" stroke-width="1.5" stroke-dasharray="4 3" />
@@ -420,32 +420,32 @@ function buildSodo03() {
       .pin { font-size: 15px; font-weight: 700; }
       .pin-sub { font-size: 15px; font-weight: 500; }`;
 
-  const ovPins = [
-    ['SIOD (SDA)', 'GPIO 4'],
-    ['SIOC (SCL)', 'GPIO 5'],
-    ['VSYNC / HREF', 'GPIO 6 / 7'],
-    ['PCLK / XCLK', 'GPIO 13 / 15'],
-    ['D0 / D1', 'GPIO 11 / 9'],
-    ['D2 / D3', 'GPIO 8 / 10'],
-    ['D4 / D5', 'GPIO 12 / 18'],
-    ['D6 / D7', 'GPIO 17 / 16'],
+  const ovSpecs = [
+    ['Cảm biến', '5MP CMOS'],
+    ['Ống kính', '3.6mm 130°–160°'],
+    ['Giao tiếp', 'MIPI CSI-2 15-pin'],
+    ['Chân GPIO', '0 chân (độc lập)'],
+    ['Overlay OS', 'dtoverlay=ov5647'],
+    ['Mode POV', '640×480@58.9fps'],
+    ['Tỷ lệ FoV', '4:3 Full (0 crop)'],
+    ['Đường dẫn', 'Picamera2 DMA'],
   ];
 
-  const ovRows = ovPins
-    .map(([sig, gpio], i) => {
+  const ovRows = ovSpecs
+    .map(([sig, val], i) => {
       const ry = 172 + i * 27;
       const bg = i % 2 === 0 ? '#F8FAFC' : '#FFFFFF';
       return `
       <rect x="560" y="${ry - 18}" width="230" height="25" rx="4" fill="${bg}" />
       <text x="568" y="${ry}" class="pin" fill="${PALETTE.ink}">${esc(sig)}</text>
-      <text x="782" y="${ry}" text-anchor="end" class="pin" fill="${PALETTE.primary}">${esc(gpio)}</text>`;
+      <text x="782" y="${ry}" text-anchor="end" class="pin" fill="${PALETTE.primary}">${esc(val)}</text>`;
     })
     .join('\n');
 
   const body = `
     <!-- Header -->
-    <text x="20" y="34" class="title" fill="${PALETTE.ink}">MA TRẬN KẾT NỐI GPIO &amp; PHÂN TÁCH NGUỒN PHẦN CỨNG</text>
-    <text x="20" y="58" class="subtitle" fill="${PALETTE.muted}">Bo ESP32-S3-WROOM-1 CAM N16R8 · 4/4 ngoại vi hoạt động đồng thời</text>
+    <text x="20" y="34" class="title" fill="${PALETTE.ink}">MA TRẬN 40-PIN BCM, MIPI CSI-2 &amp; PHÂN TÁCH NGUỒN</text>
+    <text x="20" y="58" class="subtitle" fill="${PALETTE.muted}">Raspberry Pi 4 Model B (4GB RAM) · Camera OV5647 + SPI0 + I2S Full-Duplex</text>
 
     <!-- LEFT COLUMN: TFT + MIC + SPEAKER -->
     <!-- 1. TFT ST7735 -->
@@ -455,14 +455,14 @@ function buildSodo03() {
     <text x="32" y="99" class="card-title" fill="${PALETTE.primary}">TFT ST7735 1.44"</text>
     <rect x="202" y="81" width="56" height="24" rx="12" fill="${PALETTE.primary}" />
     <text x="230" y="98" text-anchor="middle" class="badge" fill="#FFFFFF">3,3V</text>
-    <text x="32" y="130" class="pin-sub" fill="${PALETTE.muted}">Software SPI · 128×128 px</text>
-    <text x="32" y="154" class="pin" fill="${PALETTE.ink}">SCLK: 21</text>
-    <text x="142" y="154" class="pin" fill="${PALETTE.ink}">MOSI: 47</text>
-    <text x="32" y="178" class="pin" fill="${PALETTE.ink}">DC: 38</text>
-    <text x="142" y="178" class="pin" fill="${PALETTE.ink}">RST: 14</text>
-    <text x="32" y="202" class="pin" fill="${PALETTE.ink}">CS: GND (-1)</text>
+    <text x="32" y="130" class="pin-sub" fill="${PALETTE.muted}">Hardware SPI0 · 128×128 px</text>
+    <text x="32" y="154" class="pin" fill="${PALETTE.ink}">SCLK: 11</text>
+    <text x="142" y="154" class="pin" fill="${PALETTE.ink}">MOSI: 10</text>
+    <text x="32" y="178" class="pin" fill="${PALETTE.ink}">CE0: 8</text>
+    <text x="142" y="178" class="pin" fill="${PALETTE.ink}">DC: 25</text>
+    <text x="32" y="202" class="pin" fill="${PALETTE.ink}">RST: 27</text>
     <text x="142" y="202" class="pin-sub" fill="${PALETTE.muted}">BLK: 3,3V</text>
-    <text x="32" y="230" class="pin-sub" fill="${PALETTE.muted}">Độc lập bus Camera</text>
+    <text x="32" y="230" class="pin-sub" fill="${PALETTE.muted}">spidev + Pillow Unicode</text>
     <line x1="268" y1="162" x2="290" y2="162" stroke="${PALETTE.primary}" stroke-width="2.4" marker-end="url(#arrow-primary)" />
 
     <!-- 2. INMP441 MIC -->
@@ -472,10 +472,10 @@ function buildSodo03() {
     <text x="32" y="285" class="card-title" fill="${PALETTE.pass}">Micro I2S INMP441</text>
     <rect x="202" y="267" width="56" height="24" rx="12" fill="${PALETTE.pass}" />
     <text x="230" y="284" text-anchor="middle" class="badge" fill="#FFFFFF">3,3V</text>
-    <text x="32" y="316" class="pin-sub" fill="${PALETTE.muted}">Bus I2S1 · Chân L/R nối GND</text>
-    <text x="32" y="340" class="pin" fill="${PALETTE.ink}">SCK: 40</text>
-    <text x="142" y="340" class="pin" fill="${PALETTE.ink}">WS: 41</text>
-    <text x="32" y="364" class="pin" fill="${PALETTE.ink}">SD: 42</text>
+    <text x="32" y="316" class="pin-sub" fill="${PALETTE.muted}">I2S Full-Duplex · L/R = GND</text>
+    <text x="32" y="340" class="pin" fill="${PALETTE.ink}">BCLK: 18</text>
+    <text x="142" y="340" class="pin" fill="${PALETTE.ink}">WS: 19</text>
+    <text x="32" y="364" class="pin" fill="${PALETTE.ink}">DIN: 20</text>
     <text x="142" y="364" class="badge" fill="${PALETTE.danger}">Cấm cắm 5V!</text>
     <line x1="268" y1="319" x2="290" y2="319" stroke="${PALETTE.pass}" stroke-width="2.4" marker-end="url(#arrow-pass)" />
 
@@ -486,72 +486,72 @@ function buildSodo03() {
     <text x="32" y="413" class="card-title" fill="${PALETTE.accent}">Loa MAX98357A</text>
     <rect x="184" y="395" width="76" height="24" rx="12" fill="${PALETTE.accent}" />
     <text x="222" y="412" text-anchor="middle" class="badge" fill="#FFFFFF">5V RIÊNG</text>
-    <text x="32" y="444" class="pin-sub" fill="${PALETTE.muted}">Bus I2S0 · Công suất 3W</text>
-    <text x="32" y="468" class="pin" fill="${PALETTE.ink}">DIN: 1</text>
-    <text x="142" y="468" class="pin" fill="${PALETTE.ink}">BCLK: 2</text>
-    <text x="32" y="492" class="pin" fill="${PALETTE.ink}">LRC: 39</text>
-    <text x="142" y="492" class="pin-sub" fill="${PALETTE.muted}">VIN nối 5V</text>
+    <text x="32" y="444" class="pin-sub" fill="${PALETTE.muted}">I2S Full-Duplex · 4Ω 3W</text>
+    <text x="32" y="468" class="pin" fill="${PALETTE.ink}">BCLK: 18</text>
+    <text x="142" y="468" class="pin" fill="${PALETTE.ink}">LRC: 19</text>
+    <text x="32" y="492" class="pin" fill="${PALETTE.ink}">DOUT: 21</text>
+    <text x="142" y="492" class="pin-sub" fill="${PALETTE.muted}">VIN 5V · 30%</text>
     <line x1="268" y1="447" x2="290" y2="447" stroke="${PALETTE.accent}" stroke-width="2.4" marker-end="url(#arrow-accent)" />
 
-    <!-- CENTER HUB: ESP32-S3 -->
+    <!-- CENTER HUB: RASPBERRY PI 4 MODEL B -->
     <rect x="294" y="76" width="232" height="428" rx="12" fill="${PALETTE.card}" stroke="${PALETTE.ink}" stroke-width="2.2" />
     <rect x="294" y="76" width="232" height="62" rx="12" fill="${PALETTE.ink}" />
     <rect x="294" y="124" width="232" height="14" fill="${PALETTE.ink}" />
-    <text x="410" y="102" text-anchor="middle" class="sec-title" fill="#FFFFFF">ESP32-S3</text>
-    <text x="410" y="124" text-anchor="middle" class="badge" fill="#E0F2FE">WROOM-1 CAM N16R8</text>
-    <text x="410" y="160" text-anchor="middle" class="pin-sub" fill="${PALETTE.muted}">LX7 Dual-Core 240 MHz</text>
-    <text x="410" y="180" text-anchor="middle" class="pin-sub" fill="${PALETTE.muted}">16MB Flash · 8MB PSRAM</text>
+    <text x="410" y="102" text-anchor="middle" class="sec-title" fill="#FFFFFF">RASPBERRY PI 4</text>
+    <text x="410" y="124" text-anchor="middle" class="badge" fill="#E0F2FE">MODEL B · 4GB RAM</text>
+    <text x="410" y="160" text-anchor="middle" class="pin-sub" fill="${PALETTE.muted}">BCM2711 Cortex-A72 1.5GHz</text>
+    <text x="410" y="180" text-anchor="middle" class="pin-sub" fill="${PALETTE.muted}">4GB LPDDR4 · Bookworm 64</text>
 
-    <!-- Power Rail Blocks inside MCU -->
+    <!-- Power Rail Blocks inside SBC -->
     <rect x="308" y="196" width="204" height="50" rx="8" fill="${PALETTE.primarySoft}" stroke="${PALETTE.primary}" stroke-width="1.2" />
-    <text x="410" y="218" text-anchor="middle" class="badge" fill="${PALETTE.primary}">NGUỒN 3,3V</text>
+    <text x="410" y="218" text-anchor="middle" class="badge" fill="${PALETTE.primary}">NGUỒN 3,3V (Pin 1/17)</text>
     <text x="410" y="238" text-anchor="middle" class="pin-sub" fill="${PALETTE.muted}">TFT + Mic INMP441</text>
 
     <rect x="308" y="256" width="204" height="50" rx="8" fill="${PALETTE.accentSoft}" stroke="${PALETTE.accent}" stroke-width="1.2" />
-    <text x="410" y="278" text-anchor="middle" class="badge" fill="${PALETTE.accent}">NGUỒN 5V RIÊNG</text>
-    <text x="410" y="298" text-anchor="middle" class="pin-sub" fill="${PALETTE.muted}">Loa MAX98357A</text>
+    <text x="410" y="278" text-anchor="middle" class="badge" fill="${PALETTE.accent}">NGUỒN 5V/3A USB-C</text>
+    <text x="410" y="298" text-anchor="middle" class="pin-sub" fill="${PALETTE.muted}">Pi 4B + Loa MAX98357A</text>
 
-    <!-- LED RGB Badge -->
-    <rect x="308" y="316" width="204" height="38" rx="8" fill="${PALETTE.slateSoft}" stroke="${PALETTE.border}" stroke-width="1.2" />
-    <text x="410" y="340" text-anchor="middle" class="pin" fill="${PALETTE.ink}">LED RGB: GPIO 48</text>
+    <!-- Network Badge -->
+    <rect x="308" y="316" width="204" height="38" rx="8" fill="${PALETTE.passSoft}" stroke="${PALETTE.pass}" stroke-width="1.2" />
+    <text x="410" y="340" text-anchor="middle" class="pin" fill="${PALETTE.pass}">Wi-Fi 5GHz: 192.168.4.1</text>
 
-    <!-- Protected Pins Warning inside MCU -->
+    <!-- Logic Safety Warning inside SBC -->
     <rect x="308" y="364" width="204" height="128" rx="8" fill="${PALETTE.dangerSoft}" stroke="${PALETTE.danger}" stroke-width="1.4" />
-    <text x="410" y="388" text-anchor="middle" class="badge" fill="${PALETTE.danger}">CHÂN KHÓA BẢO VỆ</text>
-    <text x="410" y="412" text-anchor="middle" class="pin" fill="${PALETTE.danger}">GPIO 33–37</text>
-    <text x="410" y="432" text-anchor="middle" class="pin-sub" fill="${PALETTE.muted}">OPI PSRAM (Cấm nối)</text>
-    <text x="410" y="458" text-anchor="middle" class="pin" fill="${PALETTE.ink}">GPIO 19–20</text>
-    <text x="410" y="478" text-anchor="middle" class="pin-sub" fill="${PALETTE.muted}">USB Native (D- / D+)</text>
+    <text x="410" y="388" text-anchor="middle" class="badge" fill="${PALETTE.danger}">AN TOÀN LOGIC &amp; ĐEO</text>
+    <text x="410" y="412" text-anchor="middle" class="pin" fill="${PALETTE.danger}">GPIO chuẩn 3,3V</text>
+    <text x="410" y="432" text-anchor="middle" class="pin-sub" fill="${PALETTE.muted}">Cấm đưa 5V vào GPIO</text>
+    <text x="410" y="458" text-anchor="middle" class="pin" fill="${PALETTE.ink}">Split-Wearable</text>
+    <text x="410" y="478" text-anchor="middle" class="pin-sub" fill="${PALETTE.muted}">Pi 4B đeo hông (&lt;35g mũ)</text>
 
-    <!-- RIGHT COLUMN: CAMERA OV2640 -->
+    <!-- RIGHT COLUMN: CAMERA OV5647 -->
     <rect x="550" y="76" width="250" height="428" rx="10" fill="${PALETTE.card}" stroke="${PALETTE.primary}" stroke-width="1.6" />
     <rect x="550" y="76" width="250" height="58" rx="10" fill="${PALETTE.primarySoft}" />
     <rect x="550" y="120" width="250" height="14" fill="${PALETTE.primarySoft}" />
-    <text x="562" y="100" class="card-title" fill="${PALETTE.primary}">Camera OV2640 (DVP)</text>
-    <text x="562" y="122" class="pin-sub" fill="${PALETTE.muted}">640×480 · RGB565 sang JPEG</text>
+    <text x="562" y="100" class="card-title" fill="${PALETTE.primary}">Camera OV5647 (CSI-2)</text>
+    <text x="562" y="122" class="pin-sub" fill="${PALETTE.muted}">5MP 3.6mm · Cáp FFC 15-pin</text>
     ${ovRows}
 
-    <!-- Camera status & note at bottom of OV2640 card -->
+    <!-- Camera status & note -->
     <rect x="560" y="386" width="230" height="104" rx="8" fill="${PALETTE.passSoft}" stroke="${PALETTE.passBorder}" stroke-width="1.2" />
-    ${linesText(570, 412, ['Đệm 2 khung DMA PSRAM', 'Tách riêng chân SPI TFT', '(tránh xung đột 9–12)'], { lineHeight: 24, className: 'pin-sub', fill: PALETTE.ink })}
+    ${linesText(570, 412, ['Tránh crop 1080p (16:9)', 'Khóa binning 4:3 Full FoV', '0 chân GPIO · 0 xung đột'], { lineHeight: 24, className: 'pin-sub', fill: PALETTE.ink })}
 
-    <!-- Wire MCU <-> OV2640 -->
+    <!-- Wire SBC <-> OV5647 -->
     <line x1="526" y1="224" x2="546" y2="224" stroke="${PALETTE.ink}" stroke-width="2.4" marker-end="url(#arrow-ink)" />
     <line x1="546" y1="258" x2="526" y2="258" stroke="${PALETTE.primary}" stroke-width="2.4" marker-end="url(#arrow-primary)" />
 
     <!-- Bottom Safety & Power Summary Strip -->
     <rect x="20" y="518" width="780" height="106" rx="10" fill="${PALETTE.card}" stroke="${PALETTE.border}" stroke-width="1.5" />
     <rect x="34" y="532" width="10" height="78" rx="4" fill="${PALETTE.accent}" />
-    <text x="56" y="552" class="sec-title" fill="${PALETTE.ink}">QUY TẮC AN TOÀN NGUỒN &amp; BUS TÍN HIỆU</text>
-    <text x="56" y="579" class="body" fill="${PALETTE.ink}">• Tách nguồn: USB 5V cấp riêng Loa MAX98357A; thanh 3,3V cấp TFT và Mic.</text>
-    <text x="56" y="605" class="body" fill="${PALETTE.ink}">• Không dùng GPIO 33–37 (PSRAM) và không nối chung GPIO 9–12 với TFT.</text>
+    <text x="56" y="552" class="sec-title" fill="${PALETTE.ink}">QUY TẮC AN TOÀN NGUỒN 5V/3A &amp; ĐEO TÁCH KHỐI</text>
+    <text x="56" y="579" class="body" fill="${PALETTE.ink}">• Nguồn Powerbank USB-C 5V/3A (15W) đeo hông; gắn tụ 1000µF sát Loa MAX98357A.</text>
+    <text x="56" y="605" class="body" fill="${PALETTE.ink}">• Camera OV5647 đi cổng CSI-2 riêng (0 GPIO); SPI0 và I2S Full-Duplex tách bạch 100%.</text>
   `;
 
   return svgShell(
     width,
     height,
-    'Ma trận kết nối GPIO và phân tách nguồn SignCam',
-    'Sơ đồ phân bổ chân GPIO giữa ESP32-S3-WROOM-1 CAM N16R8 và các ngoại vi TFT ST7735, INMP441, MAX98357A, OV2640 và LED RGB.',
+    'Ma trận kết nối 40-pin BCM, MIPI CSI-2 và phân tách nguồn SignCam',
+    'Sơ đồ phân bổ chân giữa Raspberry Pi 4 Model B (4GB RAM) và các ngoại vi Camera OV5647 MIPI CSI-2, TFT ST7735 SPI0, INMP441 và MAX98357A I2S.',
     styleRules,
     body
   );

@@ -43,6 +43,7 @@ export class SentenceBuilder {
     this.recentTokens = [];
     this.committedClauses = [];
     this._lastBeamTimestamp = 0;
+    this._lastActivityTimestamp = 0;
     this.politeMode = options.politeMode !== undefined ? options.politeMode : true;
     this.onSentenceReady = options.onSentenceReady || null;
     this.onClauseCommitted = options.onClauseCommitted || null;
@@ -95,12 +96,26 @@ export class SentenceBuilder {
   }
 
   /**
+   * Gia hạn đồng hồ im lặng khi người dùng vẫn đang chủ động thực hiện cử chỉ tiếp theo,
+   * tránh ngắt dở câu nhiều từ khi một cử chỉ động kéo dài.
+   * @param {number} [nowTimestamp=performance.now()]
+   */
+  touchActivity(nowTimestamp = getNowTimestamp()) {
+    if (this.recentTokens.length > 0 && typeof nowTimestamp === 'number' && Number.isFinite(nowTimestamp)) {
+      if (nowTimestamp > this._lastActivityTimestamp) {
+        this._lastActivityTimestamp = nowTimestamp;
+      }
+    }
+  }
+
+  /**
    * Kiểm tra khoảng lặng giữa các câu để tự động chốt mệnh đề trước và sẵn sàng cho câu mới liền mạch.
    * @param {number} [nowTimestamp=performance.now()]
    */
   checkSilenceTimeout(nowTimestamp = getNowTimestamp()) {
     if (this.recentTokens.length === 0 || this._lastBeamTimestamp <= 0) return null;
-    if ((nowTimestamp - this._lastBeamTimestamp) > this.clauseSilenceMs) {
+    const lastActive = Math.max(this._lastBeamTimestamp, this._lastActivityTimestamp || 0);
+    if ((nowTimestamp - lastActive) > this.clauseSilenceMs) {
       return this.commitClause({ timestamp: nowTimestamp });
     }
     return null;
@@ -157,7 +172,8 @@ export class SentenceBuilder {
 
     // Chốt mệnh đề trước một cách mượt mà nếu người dùng ngừng tay vượt quá ngưỡng khoảng lặng
     let committedPrevious = null;
-    if (this.recentTokens.length > 0 && this._lastBeamTimestamp > 0 && (timestamp - this._lastBeamTimestamp) > this.clauseSilenceMs) {
+    const lastActive = Math.max(this._lastBeamTimestamp, this._lastActivityTimestamp || 0);
+    if (this.recentTokens.length > 0 && this._lastBeamTimestamp > 0 && (timestamp - lastActive) > this.clauseSilenceMs) {
       committedPrevious = this.commitClause({ timestamp: this._lastBeamTimestamp });
     }
 
@@ -175,6 +191,7 @@ export class SentenceBuilder {
       directionalAgreement
     });
     this._lastBeamTimestamp = timestamp;
+    this._lastActivityTimestamp = timestamp;
 
     const sentenceResult = this.synthesizeSentence({
       ...options,
@@ -240,7 +257,22 @@ export class SentenceBuilder {
   synthesizeSentence(options = {}) {
     if (this.recentTokens.length === 0) return null;
 
-    const currentTokenList = this.recentTokens.map(t => t.token);
+    const rawTokenList = this.recentTokens.map(t => t.token);
+    // Gộp các chữ cái đánh vần đơn lẻ liên tiếp (ví dụ n, a, m -> nam) trước khi phân tích ngữ pháp
+    const currentTokenList = [];
+    for (let i = 0; i < rawTokenList.length; i++) {
+      const tk = rawTokenList[i];
+      if (/^[a-z]$/i.test(tk)) {
+        let spelled = tk.toLowerCase();
+        while (i + 1 < rawTokenList.length && /^[a-z]$/i.test(rawTokenList[i + 1])) {
+          i++;
+          spelled += rawTokenList[i].toLowerCase();
+        }
+        currentTokenList.push(spelled);
+      } else {
+        currentTokenList.push(tk);
+      }
+    }
     const lastEntry = this.recentTokens[this.recentTokens.length - 1];
     const marker = options.grammaticalMarker || (lastEntry ? lastEntry.marker : null);
     const agreement = options.directionalAgreement || (lastEntry ? lastEntry.directionalAgreement : null);
@@ -346,6 +378,7 @@ export class SentenceBuilder {
     this.recentTokens = [];
     this.committedClauses = [];
     this._lastBeamTimestamp = 0;
+    this._lastActivityTimestamp = 0;
     if (this.beamDecoder) {
       this.beamDecoder.reset();
     }

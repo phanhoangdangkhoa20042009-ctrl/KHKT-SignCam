@@ -37,7 +37,7 @@ export default {
   // Camera Controls
   camPovBack: 'LIVE · Cam sau (POV)',
   camFront: 'LIVE · Cam trước (Chính diện)',
-  camEsp: 'LIVE · Mũ ESP32 NoIR',
+  camEsp: 'LIVE · Mũ RPi4 OV5647',
   flipCam: 'Lật camera',
   toggleAudio: 'Âm thanh',
   startTrans: 'Bắt đầu Dịch',
@@ -65,12 +65,12 @@ export default {
 
   // Settings & Devices
   settings: 'Cài đặt',
-  hardwareIo: 'Thiết bị & Kết nối (ESP32/BLE)',
+  hardwareIo: 'Thiết bị & Kết nối (Raspberry Pi 4B / BLE)',
   voiceSelect: 'Giọng đọc AI',
   speechRate: 'Tốc độ đọc',
   speechPitch: 'Cao độ giọng',
   connectBle: 'Kết nối Bluetooth (BLE)',
-  connectEspWs: 'Kết nối WiFi ESP32',
+  connectEspWs: 'Kết nối WiFi Raspberry Pi 4B',
   bleStatus: 'Trạng thái BLE',
   bleConnected: 'Đã kết nối BLE',
   bleDisconnected: 'Chưa kết nối BLE'

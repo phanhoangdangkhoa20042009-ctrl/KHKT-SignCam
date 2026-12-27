@@ -195,7 +195,14 @@ export function processDetectionsFramePipeline(
 
     // Phát các cảnh báo đã qua EnvironmentDetectorScheduler + BlindVoiceGovernor
     const emergencyDist = activeModules.emergencyDistanceM ?? 0.85;
+    const nowSpeak = Date.now();
+    const debounceMs = 3000; // chống spam: cùng loại chướng ngại vật chỉ báo 1 lần / 3s
     for (const item of filtered.spoken || []) {
+      const speakKey = `${item.label}:${item.sector || 'CENTER'}`;
+      const lastSpoken = assistant._lastSpokenByLabel[speakKey] || 0;
+      if (nowSpeak - lastSpoken < debounceMs) continue;
+      assistant._lastSpokenByLabel[speakKey] = nowSpeak;
+
       const isEmergency = Boolean(item.isEmergency || item.distanceMeters <= emergencyDist);
       if (isEmergency) {
         assistant.safetyStatus = 'DANGER';

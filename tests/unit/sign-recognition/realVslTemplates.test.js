@@ -12,11 +12,13 @@ describe('Real VSL Templates (Huấn luyện từ dữ liệu người Điếc V
     expect(REAL_VSL_METADATA.algorithm).toContain('DBA');
   });
 
-  it('vslLabelMap nhẹ chứa đầy đủ 161 nhãn khớp 1-1 với payload lazy JSON', async () => {
+  it('vslLabelMap chứa đầy đủ 161 nhãn payload lazy JSON + các nhãn avatar mới thêm', async () => {
     const templates = await loadRealVslTemplates();
     const keys = Object.keys(templates);
     expect(keys).toHaveLength(161);
-    expect(Object.keys(VSL_LABEL_MAP)).toHaveLength(161);
+    // VSL_LABEL_MAP đã mở rộng thêm các nhãn avatar (bottle, phone, book, ...) nên tổng > 161
+    expect(Object.keys(VSL_LABEL_MAP).length).toBeGreaterThanOrEqual(161);
+    // Chỉ kiểm tra khớp 1-1 cho các key có trong payload JSON
     for (const key of keys) {
       expect(getVslLabelVi(key)).toBe(templates[key].label_vi);
     }

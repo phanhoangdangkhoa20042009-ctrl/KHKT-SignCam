@@ -17,8 +17,11 @@ export function predictRealTemplatePool(
   queryLayout,
   options = {}
 ) {
-  const customSamples = classifier.syntheticDataset.filter(s => s.isCustom);
-  const pool = customSamples.length > 0 ? [...classifier.realDataset, ...customSamples] : classifier.realDataset;
+  const realLabels = new Set(classifier.realDataset.map(s => s.label));
+  const extraSamples = classifier.syntheticDataset.filter(
+    s => s && (s.isCustom || !realLabels.has(s.label))
+  );
+  const pool = extraSamples.length > 0 ? [...classifier.realDataset, ...extraSamples] : classifier.realDataset;
   if (pool.length === 0) return null;
 
   const armW2 = classifier.armWeight * classifier.armWeight;

@@ -155,7 +155,7 @@ export class CameraManager {
     this._wsTextListeners = new Set();
     this._esp32WatchdogTimer = null;
     this._lastEsp32FrameAt = 0;
-    this.esp32StallTimeoutMs = 600;
+    this.esp32StallTimeoutMs = 250;
 
     // FPS Meter
     this.fps = 0;
@@ -424,9 +424,9 @@ export class CameraManager {
     const constraints = {
       audio: false,
       video: {
-        width: { ideal: 1280, max: 1280 },
-        height: { ideal: 720, max: 720 },
-        frameRate: { ideal: 60, min: 24 }
+        width: { ideal: 1920, max: 1920 },
+        height: { ideal: 1080, max: 1080 },
+        frameRate: { ideal: 60, min: 30 }
       }
     };
 

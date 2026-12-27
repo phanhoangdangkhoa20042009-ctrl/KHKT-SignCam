@@ -6,6 +6,7 @@
 
 import { HapticFeedback } from './hapticFeedback.js';
 import { SpatialSonarRadar } from './spatialSonarRadar.js';
+import { SpeechPriority } from './speechQueue.js';
 
 /**
  * Bảng từ đồng nghĩa đa phương ngữ (Bắc - Trung - Nam) cho 20 đồ vật đời thực thiết yếu
@@ -30,7 +31,58 @@ export const OBJECT_SYNONYMS = {
   stairs: ['cau thang', 'bac thang', 'bac cau thang', 'nac thang', 'bac len xuong'],
   watch: ['dong ho', 'dong ho deo tay', 'dong ho thong minh', 'smartwatch'],
   remote: ['dieu khien', 'remote', 'bam tivi', 'remote tivi', 'remote may lanh', 'cuc dieu khien'],
-  medicine: ['thuoc', 'hop thuoc', 'lo thuoc', 'vi thuoc', 'thuoc uong', 'toa thuoc', 'chai thuoc']
+  medicine: ['thuoc', 'hop thuoc', 'lo thuoc', 'vi thuoc', 'thuoc uong', 'toa thuoc', 'chai thuoc'],
+  fork: ['nua', 'cai nua', 'nua an'],
+  knife: ['dao', 'cai dao', 'dao an'],
+  cake: ['banh', 'banh keo'],
+  pizza: ['pizza'],
+  sandwich: ['banh mi', 'banh kep'],
+  banana: ['chuoi', 'chuoi tay'],
+  apple: ['tao', 'qua tao'],
+  orange: ['cam', 'qua cam'],
+  clock: ['dong ho', 'dong ho tuong'],
+  vase: ['vang', 'cai vang'],
+  scissors: ['keo', 'cai keo'],
+  umbrella: ['ao mua', 'cum', 'cai ao mua'],
+  handbag: ['tui xach', 'tui', 'ba lo xach tay'],
+  suitcase: ['valy', 'tu xach'],
+  tie: ['cavat', 'kravat'],
+  tv: ['tivi', 'television', 'may tinh bang'],
+  couch: ['ghe sofa', 'sofa'],
+  'potted plant': ['cay trong hoa', 'cay canh'],
+  bed: ['giuong', 'giuung'],
+  toilet: ['nha ve sinh', 've sinh'],
+  roof_tile: ['ghe ngoi', 'ngoi', 'ghe o', 'ngoi nha', 'o ghe', 'ghe bep', 'ghe tuong'],
+  chicken_wing: ['canh cua', 'cua ga', 'mi cua', 'canh ga', 'cua chan ga'],
+  shoe: ['giay', 'dep', 'giay dep', 'giay the thao', 'dep le'],
+  book: ['sach', 'cai sach', 'sach giao khoa', 'sach van hoc'],
+  pen: ['but', 'but bi', 'but muc', 'cai but'],
+  pencil: ['but xoa', 'but than', 'cai but xoa'],
+  notebook: ['giay dep', 'sach ghi', 'sach chep', 'tu sach'],
+  bag: ['tui', 'ba lo', 'tui xach', 'tui tay'],
+  key: ['chua', 'khoa', 'chia khoa', 'chum chua'],
+  headphone: ['tai nghe', 'tai nghe tai', 'tai nghe thinh'],
+  charger: ['sac', 'bo sac', 'sac dien thoai', 'sac pin'],
+  cable: ['day', 'day sac', 'day dien', 'day usb'],
+  mirror: ['guong', 'cai guong', 'guong soi'],
+  coat: ['ao khoac', 'cai ao khoac'],
+  hat: ['non', 'cai non', 'non bai', 'non ngua'],
+  sunglasses: ['kinh mat', 'kinh nhan', 'cai kinh mat'],
+  belt: ['day eo', 'cai day eo'],
+  ring: ['vac', 'cai vac'],
+  necklace: ['day chuyen', 'cai day chuyen'],
+  earring: ['vac tai', 'cai vac tai'],
+  plate: ['dia', 'dia an', 'cai dia', 'cai dia an', 'dia dung do'],
+  bowl: ['bat', 'chen', 'cai bat', 'cai chen', 'bat an com', 'to', 'cai to'],
+  spoon: ['thia', 'muong', 'cai thia', 'cai muong', 'muong canh', 'thia an'],
+  fork: ['nua', 'cai nua', 'nua an'],
+  knife: ['dao', 'cai dao', 'dao an'],
+  chopsticks: ['dua', 'cai dua', 'dua an com'],
+  tissue: ['giay ve sinh', 'khua dien', 'cai khua dien', 'tissue'],
+  soap: ['xua', 'cai xua', 'xua tay', 'xua that'],
+  towel: ['khan rang', 'cai khan', 'khan mat', 'khan tam'],
+  toothbrush: ['choi', 'cai choi', 'choi rang'],
+  toothpaste: ['kem', 'cai kem', 'kem rang']
 };
 
 export class VoiceObjectFinder {
@@ -68,7 +120,14 @@ export class VoiceObjectFinder {
     this.targetQuery = objectName.trim();
     this.targetNorm = this._normalizeStr(objectName);
     const targetKey = this._resolveTargetKey(this.targetNorm);
-    const supported = new Set(['bottle', 'cup', 'phone', 'chair', 'table', 'person', 'backpack', 'laptop', 'spoon', 'bowl', 'remote', 'wallet', 'glasses']);
+    const supported = new Set(['bottle', 'cup', 'phone', 'chair', 'table', 'person', 'backpack', 'laptop', 'spoon', 'bowl', 'remote', 'wallet', 'glasses',
+    'fork', 'knife', 'cake', 'pizza', 'sandwich', 'banana', 'apple', 'orange',
+    'clock', 'vase', 'scissors', 'umbrella', 'handbag', 'suitcase', 'tie',
+    'tv', 'couch', 'potted plant', 'bed', 'toilet',
+    'roof_tile', 'chicken_wing', 'shoe', 'book', 'pen', 'pencil', 'notebook', 'bag',
+    'key', 'headphone', 'charger', 'cable', 'mirror', 'coat', 'hat', 'sunglasses',
+    'belt', 'ring', 'necklace', 'earring', 'plate', 'bowl', 'spoon', 'fork', 'knife',
+    'chopsticks', 'tissue', 'soap', 'towel', 'toothbrush', 'toothpaste']);
     if (!targetKey || !supported.has(targetKey)) {
       this.isSearching = false;
       this.targetKey = targetKey || null;
@@ -266,7 +325,13 @@ export class VoiceObjectFinder {
 
   _speak(text, interrupt = false) {
     if (this.speaker && typeof this.speaker.speak === 'function') {
-      this.speaker.speak(text, 'vi', interrupt);
+      // Luôn dùng FIND_OBJECT priority (3) để không bị BlindVoiceGovernor chặn
+      // khi focusMode = 'object_finding' (chỉ cho phép SYSTEM_FEEDBACK/FIND_OBJECT/EMERGENCY)
+      this.speaker.speak(text, {
+        priority: SpeechPriority.FIND_OBJECT,
+        categoryKey: 'finder',
+        force: interrupt
+      }, interrupt);
     }
   }
 }

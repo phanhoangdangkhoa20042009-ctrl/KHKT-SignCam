@@ -1,7 +1,7 @@
 # 🏛️ SignCam v2 - Kiến Trúc Hệ Thống (System Architecture)
 
 ## 1. Tổng quan
-SignCam v2 là hệ sinh thái giao tiếp đa phương thức thời gian thực dành cho người câm và người khiếm thính. Hệ thống kết hợp thị giác máy tính biên (Edge Vision), chuẩn hóa động học, đối sánh chuỗi phi tuyến (DTW), tổng hợp/nhận diện giọng nói (TTS/STT), xử lý tín hiệu âm thanh số (DSP) và thiết bị đeo mũ IoT (ESP32-S3 NoIR).
+SignCam v2 là hệ sinh thái giao tiếp đa phương thức thời gian thực dành cho người khiếm thính, khiếm thanh và khiếm thị. Hệ thống kết hợp thị giác máy tính biên (Edge Vision), chuẩn hóa động học, đối sánh chuỗi phi tuyến (DTW), tổng hợp/nhận diện giọng nói (TTS/STT), xử lý tín hiệu âm thanh số (DSP) và nền tảng máy tính nhúng đeo tách khối **Raspberry Pi 4 Model B (4GB RAM) + Camera OV5647 (5MP MIPI CSI-2)**.
 
 ## 2. Kiến trúc 8 Chế Độ (User Modes)
 Để triệt tiêu hiện tượng nhận diện nhầm và nói sai ý, hệ thống tách thành 8 chế độ hoạt động độc lập:
@@ -49,5 +49,5 @@ Sakoe-Chiba DTW Classifier (kNN với dải Sakoe-Chiba)
 Decision Gate (Kiểm tra Confidence >= 0.65, Margin >= 0.08, Debounce)
       │
       ▼
-Phát âm thanh TTS / Hiển thị Subtitle / Gửi lệnh Loa ESP32
+Phát âm thanh TTS / Hiển thị Subtitle / Gửi lệnh Loa MAX98357A & TFT ST7735 (Raspberry Pi 4B)
 ```

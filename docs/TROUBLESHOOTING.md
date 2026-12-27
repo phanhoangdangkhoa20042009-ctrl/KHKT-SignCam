@@ -1,65 +1,39 @@
-# Troubleshooting — KHKT-SignCam
+# Troubleshooting — KHKT-SignCam (Raspberry Pi 4 Model B + OV5647)
 
-## Common Issues & Fixes
+## Các Sự Cố Thường Gặp & Cách Khắc Phục
 
-### 1. Không có tiếng phát ra (TTS)
-**Nguyên nhân:** `muteComputerSpeaker` mặc định true, ESP32 không kết nối
+### 1. Không có tiếng phát ra (TTS / Loa trên mũ)
+**Nguyên nhân:** Loa máy tính bị tắt tiếng hoặc thiết bị Raspberry Pi 4B chưa kết nối.
 **Cách khắc phục:**
-- Nhấn nút âm lượng (volume_up) trên toolbar
-- Kiểm tra kết nối ESP32 (WebSocket ws://192.168.4.1:81)
-- Trình duyệt: Chrome/Edge, cấp quyền micro
+- Nhấn nút âm lượng trên thanh công cụ ứng dụng.
+- Kiểm tra kết nối tới Raspberry Pi 4 Model B (`ws://192.168.4.1:81` hoặc `ws://signcam.local:81`).
+- Trên Pi 4B, kiểm tra thiết bị âm thanh ALSA bằng lệnh `aplay -l` và xác nhận `dtoverlay=googlevoicehat-soundcard` đã bật.
 
-### 2. Không nhận diện ký hiệu (MediaPipe)
-**Nguyên nhân:** Tay sát mép khung hình, frame quality thấp
+### 2. Không nhận diện ký hiệu (MediaPipe) hoặc góc nhìn bị hẹp
+**Nguyên nhân:** Tay sát mép khung hình, ánh sáng yếu, hoặc camera OV5647 đang chạy sai mode 16:9 crop.
 **Cách khắc phục:**
-- Đưa tay vào giữa khung hình (tránh mép)
-- Đảm bảo ánh sáng đủ, không bị ch rét
-- Kiểm tra toast notification: "Tín hiệu tay bị nhiễu"
+- Đưa tay vào vùng trung tâm khung hình và đảm bảo đủ ánh sáng.
+- Xác nhận `scripts/rpi4_edge/config.py` đang khóa mode sensor binning 4:3 **`640×480 @ 58.9fps`** (Full FoV 4:3) thay vì `1080p`.
 
-### 3. Camera không mở
-**Nguyên nhân:** Không có quyền camera, HTTPS + ESP32 USB (Mixed Content)
+### 3. Camera không mở trên trình duyệt
+**Nguyên nhân:** Chưa cấp quyền camera trình duyệt hoặc truy cập trang HTTPS gọi luồng HTTP nội bộ (Mixed Content).
 **Cách khắc phục:**
-- Cấp quyền camera trong cài đặt trình duyệt
-- Tải lại trang
-- Trên HTTPS: hệ thống tự động fallback sang webcam user
+- Cấp quyền Camera/Micro trong trình duyệt rồi tải lại trang.
+- Kết nối trực tiếp qua ứng dụng Android APK hoặc truy cập giao diện PWA phục vụ cục bộ từ Raspberry Pi 4B (`http://192.168.4.1` / `http://signcam.local`).
 
-### 4. Avatar 3D không hiển thị
-**Nguyên nhân:** VRM model chưa load xong, WebGL không hỗ trợ
+### 4. Không kết nối được Raspberry Pi 4 Model B (`SignCam-AI`)
+**Nguyên nhân:** Điện thoại chưa vào đúng Hotspot `SignCam-AI`, dịch vụ `signcam-edge.service` chưa chạy hoặc sụt áp nguồn.
 **Cách khắc phục:**
-- Chờ 2-3 giây cho VRM engine load
-- Thử trình duyệt khác (Chrome khuyến khích)
-- Kiểm tra console để xem lỗi Three.js
+- Kiểm tra Wi-Fi `SignCam-AI` (IP tĩnh `192.168.4.1`), mở thử `http://192.168.4.1/status`.
+- Chạy `sudo systemctl status signcam-edge.service` và `vcgencmd get_throttled` (phải bằng `0x0`, dùng nguồn chuẩn USB-C `5V/3A`).
 
-### 5. TTS phát âm sai tiếng Việt
-**Nguyên nhân:** Không có giọng tiếng Việt cục bộ
+### 5. Lỗi hiển thị màn hình phụ đề TFT ST7735 1.44"
+**Nguyên nhân:** Chưa bật Hardware SPI0 hoặc nối nhầm chân DC/RST.
 **Cách khắc phục:**
-- Cài đặt gói ngôn ngữ tiếng Việt cho Windows
-- Sử dụng Chrome (có Google TTS tiếng Việt)
-- Hệ thống tự động fallback qua Audio Stream (Google TTS online)
+- Kiểm tra `/boot/firmware/config.txt` có `dtparam=spi=on` và hệ thống nhận `/dev/spidev0.0`.
+- Đối chiếu đúng pinout 40-pin BCM: `SCLK=GPIO11`, `MOSI=GPIO10`, `CE0=GPIO8`, `DC=GPIO25`, `RST=GPIO27`, `VCC/BLK=3.3V`.
 
-### 6. Build lỗi (Vite)
-**Nguyên nhân:** Thiếu WASM/ORT files, module không tương thích
-**Cách khắc phục:**
-- Chạy `npm run postinstall` (copy WASM/ORT)
-- Chạy `npm run build` lại
-- Kiểm tra `public/ort-wasm/` có 8 file
-
-### 7. Playwright test lỗi
-**Nguyên nhân:** Dev server không chạy, trình duyệt chưa cài
-**Cách khắc phục:**
-- Chạy `npm run dev` trước khi test
-- Chạy `npx playwright install chromium`
-- Kiểm tra `http://localhost:5173` có truy cập được
-
-### 8. ESP32 không kết nối
-**Nguyên nhân:** WiFi không đúng, cổng 81 bị chặn
-**Cách khắc phục:**
-- Kiểm tra ESP32-S3 đang phát WiFi AP "SignCam-AI"
-- Kết nối WiFi, truy cập http://192.168.4.1:81
-- Kiểm tra firmware đã upload (tag: firmware-working-20261119)
-
-## Where to Get Help
-- Console log (F12 → Console): xem lỗi JavaScript
-- Network tab (F12 → Network): xem API call thất bại
-- Performance tab (F12 → Performance): xem FPS
-- Test results: `test-results/` thư mục
+### 6. Build lỗi (Vite / WASM) hoặc Playwright test lỗi
+- Chạy `node scripts/build/sync-spa-html.mjs --write` rồi `npm run build`.
+- Kiểm tra thư mục `public/ort-wasm/` đã có đủ tệp WASM (`node scripts/build/copy-wasm.mjs`).
+- Chạy `npm run dev` trước khi chạy E2E Playwright.

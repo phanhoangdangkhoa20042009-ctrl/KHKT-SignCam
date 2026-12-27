@@ -5,6 +5,7 @@
 import { setLanguage, getLanguage } from '../../core/i18n/index.js';
 import { MODE_CONFIGS } from '../../config/modes.js';
 import { MobileControllerUI } from '../mobileControllerUI.js';
+import { CameraSourceType } from '../../camera/cameraManager.js';
 
 /**
  * Link tai APK Android.
@@ -587,10 +588,25 @@ export class SettingsController {
         }
       });
     }
+    const connectEspAndSwitchCamera = async (rawUrl) => {
+      this.app.deviceHub.connectEsp32(rawUrl);
+      if (!this.app.cameraMgr) return;
+      try {
+        this.app.cameraMgr.setEsp32Ip(rawUrl);
+        await this.app.cameraMgr.start(CameraSourceType.ESP32_IOT);
+        if (this.dom.btnUseEsp32Camera) this.dom.btnUseEsp32Camera.classList.add('active');
+        if (this.dom.cameraSourceLabel) {
+          this.dom.cameraSourceLabel.textContent = `LIVE · ESP32-S3 (${this.app.cameraMgr.getEsp32Ip()})`;
+        }
+      } catch (err) {
+        this.app.showToast(`⚠️ Chưa kết nối được cam ESP32: ${err?.message || 'Timeout'}`, 4500);
+      }
+    };
+
     if (this.dom.btnSettingConnectEsp && this.app.deviceHub) {
       this.dom.btnSettingConnectEsp.addEventListener('click', () => {
         if (this.dom.espWsInput) {
-          this.app.deviceHub.connectEsp32(this.dom.espWsInput.value);
+          void connectEspAndSwitchCamera(this.dom.espWsInput.value);
         }
       });
     }
@@ -627,8 +643,8 @@ export class SettingsController {
     if (this.dom.btnConnectEspWs && this.app.deviceHub) {
       this.dom.btnConnectEspWs.addEventListener('click', () => {
         const url = (this.dom.espWsInput && this.dom.espWsInput.value) ? this.dom.espWsInput.value : 'ws://192.168.4.1:81';
-        this.app.deviceHub.connectEsp32(url);
         this.app.showToast(`Đang kết nối ESP32 WebSocket: ${url}`);
+        void connectEspAndSwitchCamera(url);
       });
     }
     const btnInstallPwa = this.dom.btnInstallPwa || (typeof document !== 'undefined' ? document.getElementById('btnInstallPwa') : null);

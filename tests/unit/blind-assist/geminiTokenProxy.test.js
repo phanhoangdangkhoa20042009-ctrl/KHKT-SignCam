@@ -8,7 +8,6 @@ import {
 } from '../../../src/blind/gemini-live/tokenProvider.js';
 import {
   EPHEMERAL_WS_URL_V1ALPHA,
-  VERTEX_EXPRESS_UNSUPPORTED_FOR_LIVE_API,
   GeminiLiveClient
 } from '../../../src/blind/gemini-live/liveClient.js';
 import {
@@ -82,7 +81,7 @@ describe('detectKeyType', () => {
     expect(detectKeyType('auth_tokens/abc-123')).toBe('ephemeral');
     expect(detectKeyType('  auth_tokens/trimmed  ')).toBe('ephemeral');
     expect(detectKeyType('AIzaSyFakeTestKey12345')).toBe('ai_studio');
-    expect(detectKeyType('AQ.Ab8RN6FakeExpress')).toBe('vertex_express');
+    expect(detectKeyType('AQ.Ab8RN6FakeExpress')).toBe('ai_studio_auth');
     expect(detectKeyType('')).toBe('unknown');
     expect(detectKeyType('random-string')).toBe('unknown');
     expect(detectKeyType(null)).toBe('unknown');
@@ -244,6 +243,9 @@ describe('fetchGeminiLiveToken', () => {
     expect(res429.ok).toBe(false);
     expect(res429.code).toBe('rate_limited');
 
+    // Google AI Studio now issues AQ. (Auth Key) keys which ARE valid for Gemini Live API
+    // Proxy should no longer return VERTEX_EXPRESS_UNSUPPORTED_FOR_LIVE_API error
+    // If proxy returns any error, it falls through to generic proxy_unavailable
     const resAQ = await fetchGeminiLiveToken({
       targetObject: 'ví tiền',
       proxyUrl: 'https://proxy.example.com/api/gemini-live/token',
@@ -251,11 +253,11 @@ describe('fetchGeminiLiveToken', () => {
       fetchImpl: vi.fn().mockResolvedValue({
         ok: false,
         status: 400,
-        json: async () => ({ error: VERTEX_EXPRESS_UNSUPPORTED_FOR_LIVE_API, message: 'AQ not supported' })
+        json: async () => ({ error: 'SOME_OTHER_ERROR', message: 'Some error' })
       })
     });
     expect(resAQ.ok).toBe(false);
-    expect(resAQ.code).toBe('vertex_express_unsupported');
+    expect(resAQ.code).toBe('proxy_unavailable');
 
     // Misconfigured proxy attempting to return a raw AIza key must be rejected
     const resRawKey = await fetchGeminiLiveToken({

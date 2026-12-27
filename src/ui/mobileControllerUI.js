@@ -29,10 +29,10 @@ export class MobileControllerUI {
 
         <!-- KẾT NỐI -->
         <div class="mc-card">
-          <label for="mc-ip-input" class="mc-label">ĐỊA CHỈ ESP32 (IP)</label>
+          <label for="mc-ip-input" class="mc-label">ĐỊA CHỈ RASPBERRY PI 4B / EDGE (IP)</label>
           <div class="mc-input-row">
-            <input id="mc-ip-input" class="mc-input" type="text" value="192.168.1." placeholder="192.168.1.xxx" aria-label="Địa chỉ IP thiết bị ESP32" />
-            <button type="button" id="mc-scan-btn" class="mc-scan-btn" aria-label="Quét thiết bị ESP32 trong mạng" aria-busy="false">🔍 Scan</button>
+            <input id="mc-ip-input" class="mc-input" type="text" value="192.168.4.1" placeholder="192.168.4.1 hoặc signcam.local" aria-label="Địa chỉ IP thiết bị Raspberry Pi 4B" />
+            <button type="button" id="mc-scan-btn" class="mc-scan-btn" aria-label="Quét thiết bị SignCam trong mạng" aria-busy="false">🔍 Scan</button>
           </div>
           <button type="button" id="mc-connect-btn" class="mc-connect-btn">Kết Nối</button>
           <div id="mc-scan-results" class="mc-scan-results" style="display:none;"></div>
@@ -41,7 +41,7 @@ export class MobileControllerUI {
         <!-- CAMERA STREAM -->
         <div class="mc-card mc-stream-panel" id="mc-stream-panel" style="display:none;">
           <div class="mc-stream-header">
-            <span>📷 CAMERA LIVE</span>
+            <span>📷 OV5647 4:3 LIVE</span>
             <span id="mc-stream-res" class="mc-stream-res">VGA</span>
           </div>
           <img id="mc-stream-img" class="mc-stream-img" alt="Camera stream" />
@@ -51,9 +51,9 @@ export class MobileControllerUI {
         <div id="mc-controls" style="display:none;">
           <!-- Camera Resolution -->
           <div class="mc-card">
-            <div class="mc-label">ĐỘ PHÂN GIẢI CAMERA</div>
+            <div class="mc-label">CHẾ ĐỘ FULL FOV 4:3 (OV5647)</div>
             <div class="mc-res-grid">
-              ${['QVGA','VGA','SVGA','XGA'].map(r => `
+              ${['QVGA','VGA','SXGA_43'].map(r => `
                 <button type="button" class="mc-res-btn${r==='VGA'?' active':''}" data-res="${r}">${r}</button>
               `).join('')}
             </div>
@@ -61,8 +61,15 @@ export class MobileControllerUI {
 
           <!-- Camera Quality -->
           <div class="mc-card">
-            <label class="mc-label" for="mc-quality-slider">CHẤT LƯỢNG JPEG <span id="mc-quality-val">12</span>/63</label>
-            <input id="mc-quality-slider" class="dsp-range-control" type="range" min="4" max="63" value="12" aria-label="Chất lượng ảnh JPEG" style="width:100%;" />
+            <label class="mc-label" for="mc-quality-slider">CHẤT LƯỢNG JPEG <span id="mc-quality-val">75</span>%</label>
+            <input id="mc-quality-slider" class="dsp-range-control" type="range" min="30" max="95" value="75" aria-label="Chất lượng ảnh JPEG" style="width:100%;" />
+          </div>
+
+          <!-- SQLite <-> IndexedDB Sync -->
+          <div class="mc-card">
+            <div class="mc-label">CSDL MẪU VSL (SQLITE ↔ WEB)</div>
+            <button type="button" id="mc-sync-db-btn" class="mc-connect-btn">🔄 Đồng bộ CSDL Mẫu Ký Hiệu</button>
+            <div id="mc-sync-status" class="mc-status-text" style="margin-top:0.4rem;">Sẵn sàng đồng bộ cục bộ</div>
           </div>
 
           <!-- LED + Actions -->
@@ -177,6 +184,43 @@ export class MobileControllerUI {
       esp32.disconnect();
       this._onDisconnected();
     };
+
+    // Optional SQLite <-> Web IndexedDB Sync trigger
+    const syncBtn = $('mc-sync-db-btn');
+    if (syncBtn) {
+      syncBtn.onclick = async () => {
+        const statusLabel = $('mc-sync-status');
+        const host = ($('mc-ip-input')?.value || esp32.deviceIp || '192.168.4.1').trim();
+        syncBtn.disabled = true;
+        if (statusLabel) statusLabel.textContent = 'Đang đồng bộ CSDL với RPi4B...';
+        try {
+          const appRef = typeof window !== 'undefined' ? window.signCamApp : null;
+          let totalAccepted = 0;
+          let totalServer = 0;
+          if (appRef?.povDatasetStore?.syncWithEdgeBackend) {
+            const r1 = await appRef.povDatasetStore.syncWithEdgeBackend(host);
+            totalAccepted += r1.accepted;
+            totalServer += r1.serverSamples.length;
+            appRef.povPipeline?.refresh?.();
+          }
+          if (appRef?.obsDatasetStore?.syncWithEdgeBackend) {
+            const r2 = await appRef.obsDatasetStore.syncWithEdgeBackend(host);
+            totalAccepted += r2.accepted;
+            totalServer += r2.serverSamples.length;
+            appRef.observerPipeline?.refresh?.();
+          }
+          if (statusLabel) {
+            statusLabel.textContent = `✓ Đã đồng bộ (${totalAccepted} mẫu đẩy, ${totalServer} mẫu trên mạch)`;
+          }
+        } catch (err) {
+          if (statusLabel) {
+            statusLabel.textContent = `Lỗi đồng bộ: ${err?.message || err}`;
+          }
+        } finally {
+          syncBtn.disabled = false;
+        }
+      };
+    }
 
     // ESP32 events
     this._unsubscribers.push(

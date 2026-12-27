@@ -116,11 +116,26 @@ export function assembleMultiWordClause(tokenList, fstRes = null, { politeMode =
   const parts = [];
   for (let i = 0; i < tokenList.length; i++) {
     const tk = tokenList[i];
+    // Ghép các chữ cái đánh vần đơn lẻ liên tiếp (a, n, h -> anh) thành một từ hoàn chỉnh
+    if (/^[a-z]$/i.test(tk) && !COMPACT_CLAUSE_LEXICON[tk] && !TOKEN_VIETNAMESE_MAP[tk]) {
+      let spelled = tk.toLowerCase();
+      while (
+        i + 1 < tokenList.length &&
+        /^[a-z]$/i.test(tokenList[i + 1]) &&
+        !COMPACT_CLAUSE_LEXICON[tokenList[i + 1]] &&
+        !TOKEN_VIETNAMESE_MAP[tokenList[i + 1]]
+      ) {
+        i++;
+        spelled += tokenList[i].toLowerCase();
+      }
+      parts.push(spelled);
+      continue;
+    }
     let word = COMPACT_CLAUSE_LEXICON[tk] || TOKEN_VIETNAMESE_MAP[tk] || tk.replace(/_/g, ' ');
     if (i > 0 && word.startsWith('tôi ') && parts.some(p => p === 'tôi' || p.startsWith('tôi '))) {
       word = word.slice(4);
     }
-    if (word) parts.push(word);
+    if (word && parts[parts.length - 1] !== word) parts.push(word);
   }
   if (parts.length === 0) return null;
 

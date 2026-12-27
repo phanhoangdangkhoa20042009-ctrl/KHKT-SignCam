@@ -10,6 +10,8 @@
 import { HandShapeClusters } from '../recognition/clusters/handShapeCluster.js';
 import { resampleSequence } from '../recognition/resampler.js';
 import { extractPovFrameVector } from '../recognition/features/povFeatures.js';
+import { povToObserverFrameVector162 } from '../recognition/features/viewpointTransform.js';
+import { SIGN_AVATAR_POSES } from './signLibrary.js';
 
 export const TIME_STEPS = 35;
 export const FEATURE_DIM = 162;
@@ -219,11 +221,139 @@ export const VOCABULARY_DEFINITIONS = [
 ];
 
 /**
- * Tổng hợp toàn bộ định nghĩa từ vựng
+ * Map HandShapes từ signLibrary.js sang customTips (5 ngón) dùng trong createSyntheticFrame
+ */
+const HAND_SHAPE_TO_TIPS = {
+  REST: [1.3, 1.6, 1.7, 1.5, 1.4],        // OPEN_PALM
+  OPEN: [1.3, 1.6, 1.7, 1.5, 1.4],        // OPEN_PALM
+  FIST: [1.1, 0.85, 0.85, 0.85, 0.85],    // FIST
+  THUMB_UP: [1.3, 0.85, 0.85, 0.85, 0.85], // ngón cái đứng
+  POINTING: [0.9, 1.65, 0.85, 0.85, 0.85], // chỉ trỏ
+  OK: [0.95, 1.0, 1.1, 1.1, 1.1],         // PINCH_TOUCH
+  PEACE: [0.9, 1.6, 1.65, 0.85, 0.85],    // V_SHAPE
+  CUP: [1.1, 1.15, 1.15, 1.15, 1.1],      // khum tay
+  FLAT: [1.3, 1.6, 1.7, 1.5, 1.4],        // OPEN_PALM
+  WAVE: [1.3, 1.6, 1.7, 1.5, 1.4],        // OPEN_PALM
+  PALM_UP: [1.3, 1.6, 1.7, 1.5, 1.4],     // OPEN_PALM
+  ILY: [1.4, 0.85, 0.85, 0.85, 1.5],      // SPECIAL_GESTURE (I-L-Y)
+};
+
+/**
+ * Chuyển đổi mảng frames từ SIGN_AVATAR_POSES thành chuỗi 35 timesteps x 162 chiều
+ * đồng nhất với createSyntheticFrame (MediaPipe 21 landmarks x 2 tay).
+ * @param {Array} frames - mảng { lHand, rHand, duration } từ signLibrary
+ * @returns {Array<Array<number>>} sequence 35x162
+ */
+export function avatarPoseFramesToSequence(frames) {
+  if (!Array.isArray(frames) || frames.length === 0) return [];
+  const TIME_STEPS = 35;
+  const sequence = [];
+  const totalDuration = frames.reduce((sum, f) => sum + (f.duration || 400), 0);
+  for (let t = 0; t < TIME_STEPS; t++) {
+    const p = t / (TIME_STEPS - 1);
+    const timeMs = p * totalDuration;
+    // Tìm frame hiện tại theo accumulated duration
+    let acc = 0;
+    let curFrame = frames[0];
+    for (const f of frames) {
+      acc += f.duration || 400;
+      if (timeMs <= acc) { curFrame = f; break; }
+    }
+    const lh = curFrame.lHand || { x: -0.3, y: 0.45, shape: 'REST', angle: 0 };
+    const rh = curFrame.rHand || { x: 0.3, y: -0.15, shape: 'REST', angle: 0 };
+    const ltips = HAND_SHAPE_TO_TIPS[lh.shape] || [1.3, 1.6, 1.7, 1.5, 1.4];
+    const rtips = HAND_SHAPE_TO_TIPS[rh.shape] || [1.3, 1.6, 1.7, 1.5, 1.4];
+    // Quy đổi tọa độ avatar [-0.5..0.5] sang không gian MediaPipe [0..1] và dựng đủ 21 khớp tay
+    const lActive = lh.shape && lh.shape !== 'REST';
+    const rActive = rh.shape && rh.shape !== 'REST';
+    const lx = 0.5 + (lh.x ?? -0.3) * 0.5 + (lh.angle || 0) * 0.03;
+    const ly = 0.5 + (lh.y ?? 0.45) * 0.5;
+    const rx = 0.5 + (rh.x ?? 0.3) * 0.5 + (rh.angle || 0) * 0.03;
+    const ry = 0.5 + (rh.y ?? -0.15) * 0.5;
+    const leftHand = lActive ? _buildHandLandmarks(lx, ly, ltips, true) : null;
+    const rightHand = (rActive || !lActive) ? _buildHandLandmarks(rx, ry, rtips, false) : null;
+    const frame = extractPovFrameVector(leftHand, rightHand, { isWebcamMode: true });
+    sequence.push(Array.from(frame));
+  }
+  return sequence;
+}
+
+/**
+ * Chuyển đổi một mẫu bài giảng Robot VSL từ `public/models/lesson_templates.json`
+ * sang chuỗi 35 timesteps x 162 chiều (POV hoặc Observer) để nhận diện DTW đồng bộ 1-1 với bài Robot dạy.
+ * @param {Object} entry - { poseKey, twoHanded, targetCurls, trajectory }
+ * @param {'pov'|'observer'} [mode='pov']
+ * @returns {Array<Array<number>>} sequence 35x162
+ */
+export function lessonTemplateToSequence(entry, mode = 'pov') {
+  if (!entry || typeof entry !== 'object') return [];
+  const traj = Array.isArray(entry.trajectory) ? entry.trajectory : [];
+  const fallbackCurls = Array.isArray(entry.targetCurls) && entry.targetCurls.length >= 5
+    ? entry.targetCurls
+    : [0.25, 0.25, 0.25, 0.25, 0.25];
+
+  const outSequence = [];
+  const trajLen = traj.length;
+  for (let t = 0; t < TIME_STEPS; t++) {
+    const p = t / (TIME_STEPS - 1);
+    const srcIdx = trajLen > 1 ? Math.min(trajLen - 1, Math.round(p * (trajLen - 1))) : 0;
+    const pt = trajLen > 0 && Array.isArray(traj[srcIdx]) ? traj[srcIdx] : [0, 0, 0, ...fallbackCurls];
+
+    const dx = Number.isFinite(pt[0]) ? pt[0] : 0;
+    const dy = Number.isFinite(pt[1]) ? pt[1] : 0;
+    const c0 = Number.isFinite(pt[3]) ? pt[3] : fallbackCurls[0];
+    const c1 = Number.isFinite(pt[4]) ? pt[4] : fallbackCurls[1];
+    const c2 = Number.isFinite(pt[5]) ? pt[5] : fallbackCurls[2];
+    const c3 = Number.isFinite(pt[6]) ? pt[6] : fallbackCurls[3];
+    const c4 = Number.isFinite(pt[7]) ? pt[7] : fallbackCurls[4];
+
+    const tips = [
+      1.35 - Math.max(0, Math.min(1, c0)) * 0.45,
+      1.65 - Math.max(0, Math.min(1, c1)) * 0.80,
+      1.70 - Math.max(0, Math.min(1, c2)) * 0.85,
+      1.55 - Math.max(0, Math.min(1, c3)) * 0.70,
+      1.45 - Math.max(0, Math.min(1, c4)) * 0.60,
+    ];
+
+    const wx = Math.max(0.18, Math.min(0.82, 0.5 + dx * 0.12));
+    const wy = Math.max(0.18, Math.min(0.85, 0.55 - dy * 0.12));
+    const rightHand = _buildHandLandmarks(wx, wy, tips, false);
+    const leftHand = entry.twoHanded ? _buildHandLandmarks(1 - wx, wy, tips, true) : null;
+    const frame = mode === 'observer'
+      ? povToObserverFrameVector162(leftHand, rightHand)
+      : extractPovFrameVector(leftHand, rightHand, { isWebcamMode: true });
+    outSequence.push(Array.from(frame));
+  }
+
+  return outSequence;
+}
+
+/**
+ * Định nghĩa các ký hiệu từ Robot Avatar VSL (signLibrary.js)
+ * để tích hợp vào hệ thống nhận diện camera (POV/Observer).
+ */
+export const AVATAR_POSE_DEFINITIONS = Object.entries(SIGN_AVATAR_POSES).map(([key, pose]) => {
+  const seq = avatarPoseFramesToSequence(pose.frames || []);
+  return {
+    label: key,
+    title: pose.name || key,
+    spokenVi: pose.name || key,
+    cluster: HandShapeClusters.OPEN_PALM,
+    handShape: (pose.frames && pose.frames[0] && pose.frames[0].rHand && pose.frames[0].rHand.shape) || 'OPEN_PALM',
+    wristX: 0.5,
+    wristY: 0.5,
+    sequence: seq.length > 0 ? seq : null,
+    isAvatarPose: true,
+  };
+});
+
+/**
+ * Tổng hợp toàn bộ định nghĩa từ vựng (baseline + robot avatar poses)
  */
 export const ALL_GESTURE_DEFINITIONS = [
   ...VOCABULARY_DEFINITIONS,
-  ...FINGERSPELLING_DEFINITIONS
+  ...FINGERSPELLING_DEFINITIONS,
+  ...AVATAR_POSE_DEFINITIONS
 ];
 
 const DEFINITIONS_MAP = new Map(ALL_GESTURE_DEFINITIONS.map(d => [d.label, d]));
@@ -381,7 +511,7 @@ export function getBaselineDataset(targetMode = 'pov') {
   const samples = [];
 
   ALL_GESTURE_DEFINITIONS.forEach((def, index) => {
-    const seq = generateGestureSequence(def);
+    const seq = def.sequence || generateGestureSequence(def);
     const baseId = `baseline_${targetMode}_${def.label}_${index + 1}`;
 
     // 1. Mẫu gốc

@@ -238,6 +238,7 @@ def train_signnet_v4(
     pov_prob: float = 0.50,
     seed: int = 42,
     deploy_if_improved: bool = True,
+    extra_train_npz: Optional[Path] = None,
 ) -> Dict[str, Any]:
     torch.manual_seed(seed)
     np.random.seed(seed)
@@ -257,12 +258,33 @@ def train_signnet_v4(
         x_tr = tr["sequences"].astype(np.float32)
         y_tr = tr["labels"].astype(np.int64)
         s_tr = tr["signer_ids"]
+        v_tr = set(str(v) for v in tr["video_ids"].tolist())
         x_va = va["sequences"].astype(np.float32)
         y_va = va["labels"].astype(np.int64)
         s_va = va["signer_ids"]
+        v_va = set(str(v) for v in va["video_ids"].tolist())
         x_te = te["sequences"].astype(np.float32)
         y_te = te["labels"].astype(np.int64)
         s_te = te["signer_ids"]
+        v_te = set(str(v) for v in te["video_ids"].tolist())
+
+    extra_added = 0
+    if extra_train_npz is not None and Path(extra_train_npz).exists():
+        holdout_s = set(str(x) for x in s_va.tolist()) | set(str(x) for x in s_te.tolist())
+        holdout_v = v_va | v_te
+        with np.load(extra_train_npz, allow_pickle=False) as ex:
+            ex_x = ex["sequences"].astype(np.float32)
+            ex_y = ex["labels"].astype(np.int64)
+            ex_s = [str(x) for x in ex["signer_ids"].tolist()]
+            ex_v = [str(x) for x in ex["video_ids"].tolist()]
+        if set(ex_s) & holdout_s or set(ex_v) & holdout_v:
+            raise RuntimeError("Leakage detected in extra_train_npz against val/test holdout!")
+        if len(ex_x) > 0:
+            x_tr = np.concatenate([x_tr, ex_x], axis=0)
+            y_tr = np.concatenate([y_tr, ex_y], axis=0)
+            s_tr = np.concatenate([s_tr, np.asarray(ex_s)], axis=0)
+            extra_added = int(len(ex_x))
+            print(f"[WEB LECTURE AUG] Added {extra_added} leak-free web curriculum lecture samples to train set (N={len(x_tr)})")
 
     # Deterministic POV-45 hold-out arrays (plus 30 & 60 deg extra audit)
     x_tr_pov45 = build_pov_eval_array(x_tr, pitch_deg=45.0)
@@ -304,7 +326,13 @@ def train_signnet_v4(
     )
     train_loader = DataLoader(train_ds, batch_size=batch_size, shuffle=True, drop_last=False)
 
-    criterion = nn.CrossEntropyLoss(label_smoothing=label_smoothing)
+    if extra_added > 0:
+        counts = np.bincount(y_tr, minlength=num_classes).astype(np.float32)
+        inv_sqrt = 1.0 / np.sqrt(np.maximum(counts, 1.0))
+        cls_weights = torch.from_numpy(inv_sqrt / np.mean(inv_sqrt)).float().to(device)
+        criterion = nn.CrossEntropyLoss(weight=cls_weights, label_smoothing=label_smoothing)
+    else:
+        criterion = nn.CrossEntropyLoss(label_smoothing=label_smoothing)
     optimizer = torch.optim.AdamW(model.parameters(), lr=lr, weight_decay=weight_decay)
     scheduler = torch.optim.lr_scheduler.CosineAnnealingLR(optimizer, T_max=epochs, eta_min=lr * 0.02)
 
@@ -675,6 +703,7 @@ def main() -> None:
     parser.add_argument("--label-smoothing", type=float, default=0.12)
     parser.add_argument("--pov-prob", type=float, default=0.50)
     parser.add_argument("--seed", type=int, default=42)
+    parser.add_argument("--extra-train-npz", type=str, default="data/processed/web_lecture_extra_train.npz")
     parser.add_argument("--no-deploy", action="store_true")
     parser.add_argument("--eval-only", action="store_true")
     args = parser.parse_args()
@@ -682,6 +711,7 @@ def main() -> None:
     if args.eval_only:
         res = evaluate_and_deploy_candidate(deploy_if_improved=not args.no_deploy)
     else:
+        extra_path = Path(args.extra_train_npz) if args.extra_train_npz else None
         res = train_signnet_v4(
             epochs=args.epochs,
             batch_size=args.batch_size,
@@ -692,6 +722,7 @@ def main() -> None:
             pov_prob=args.pov_prob,
             seed=args.seed,
             deploy_if_improved=not args.no_deploy,
+            extra_train_npz=extra_path,
         )
     print("=== DEPLOYMENT DECISION ===")
     print(json.dumps(res["deployment_decision"], indent=2))

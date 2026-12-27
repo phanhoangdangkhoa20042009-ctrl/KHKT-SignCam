@@ -12,7 +12,7 @@ export const EPHEMERAL_WS_URL_V1ALPHA =
   'wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1alpha.GenerativeService.BidiGenerateContentConstrained';
 
 export const DEFAULT_GEMINI_LIVE_MODEL = 'models/gemini-2.5-flash-native-audio-preview-12-2025';
-export const VERTEX_EXPRESS_UNSUPPORTED_FOR_LIVE_API = 'VERTEX_EXPRESS_UNSUPPORTED_FOR_LIVE_API';
+// VERTEX_EXPRESS_UNSUPPORTED_FOR_LIVE_API removed - Google AI Studio AQ. keys are now valid for Gemini Live API
 export const DEFAULT_SETUP_TIMEOUT_MS = 8000;
 
 const WS_OPEN_STATE = 1;
@@ -31,13 +31,6 @@ function buildLiveWebSocketUrl({ wsUrl, token, apiKey, defaultWsBase }) {
 
   const tokenType = detectKeyType(cleanToken);
   const keyType = detectKeyType(cleanKey);
-
-  if (tokenType === 'vertex_express' || keyType === 'vertex_express') {
-    throw createCodedError(
-      'VERTEX_EXPRESS_UNSUPPORTED_FOR_LIVE_API: Vertex AI Express key (AQ.) không hỗ trợ Gemini Live API. Vui lòng dùng Google AI Studio key (AIza...) hoặc Ephemeral Token proxy.',
-      VERTEX_EXPRESS_UNSUPPORTED_FOR_LIVE_API
-    );
-  }
 
   // Luong 1: Ephemeral Token (`auth_tokens/...`) -> luon dung BidiGenerateContentConstrained?access_token=...
   const ephemeralToken = tokenType === 'ephemeral'

@@ -476,6 +476,97 @@ export const DEFAULT_CURRICULUM = [
     tips: 'Kết hợp lòng bàn tay trái mở ngửa để tăng ý xin chờ lịch sự.',
     handShape: 'POINT',
     targetRule: { type: 'OPEN_WAVE', minScore: 77 }
+  }
+];
+
+export const OBJECT_FINDER_LESSONS = [
+  {
+    id: 'lesson_tim_chai_nuoc',
+    title: 'Tìm chai nước',
+    signKey: 'bottle',
+    category: 'Tìm đồ cục bộ',
+    level: 'Cơ bản',
+    badge: 'Bài 25',
+    description: 'Ký hiệu tìm kiếm chai nước trong khung hình camera.',
+    youtubeUrl: '',
+    youtubeWatchUrl: '',
+    videoStatus: 'CHUA_CO_VIDEO',
+    courseUrl: 'https://ced.org.vn/giao-trinh-thu-ngu-vsl',
+    instruction: 'Ký hiệu chai nước: bàn tay khum thành hình chữ C đỡ chai, tìm trong khung hình.',
+    steps: [
+      { step: 1, text: 'Ký hiệu chai nước bằng tay.' },
+      { step: 2, text: 'Hướng camera quét xung quanh để tìm chai nước.' },
+      { step: 3, text: 'Khi thấy, báo vị trí và khoảng cách.' }
+    ],
+    tips: 'Sử dụng chế độ tìm đồ cục bộ để quét và nhận diện chai nước.',
+    handShape: 'CUP_HAND',
+    targetRule: { type: 'OBJECT_FIND', minScore: 80 }
+  },
+  {
+    id: 'lesson_tim_dien_thoai',
+    title: 'Tìm điện thoại',
+    signKey: 'phone',
+    category: 'Tìm đồ cục bộ',
+    level: 'Cơ bản',
+    badge: 'Bài 26',
+    description: 'Ký hiệu tìm kiếm điện thoại trong khung hình camera.',
+    youtubeUrl: '',
+    youtubeWatchUrl: '',
+    videoStatus: 'CHUA_CO_VIDEO',
+    courseUrl: 'https://ced.org.vn/giao-trinh-thu-ngu-vsl',
+    instruction: 'Ký hiệu điện thoại: ngón tay tạo hình gọi điện, tìm trong khung hình.',
+    steps: [
+      { step: 1, text: 'Ký hiệu điện thoại bằng tay.' },
+      { step: 2, text: 'Hướng camera quét xung quanh để tìm điện thoại.' },
+      { step: 3, text: 'Khi thấy, báo vị trí và khoảng cách.' }
+    ],
+    tips: 'Sử dụng chế độ tìm đồ cục bộ để quét và nhận diện điện thoại.',
+    handShape: 'Y',
+    targetRule: { type: 'OBJECT_FIND', minScore: 80 }
+  },
+  {
+    id: 'lesson_tim_sach',
+    title: 'Tìm sách',
+    signKey: 'book',
+    category: 'Tìm đồ cục bộ',
+    level: 'Cơ bản',
+    badge: 'Bài 27',
+    description: 'Ký hiệu tìm kiếm sách trong khung hình camera.',
+    youtubeUrl: '',
+    youtubeWatchUrl: '',
+    videoStatus: 'CHUA_CO_VIDEO',
+    courseUrl: 'https://ced.org.vn/giao-trinh-thu-ngu-vsl',
+    instruction: 'Ký hiệu sách: bàn tay mở như cuốn sách, tìm trong khung hình.',
+    steps: [
+      { step: 1, text: 'Ký hiệu sách bằng tay.' },
+      { step: 2, text: 'Hướng camera quét xung quanh để tìm sách.' },
+      { step: 3, text: 'Khi thấy, báo vị trí và khoảng cách.' }
+    ],
+    tips: 'Sử dụng chế độ tìm đồ cục bộ để quét và nhận diện sách.',
+    handShape: 'OPEN_PALM',
+    targetRule: { type: 'OBJECT_FIND', minScore: 80 }
+  },
+  {
+    id: 'lesson_tim_but',
+    title: 'Tìm bút',
+    signKey: 'pen',
+    category: 'Tìm đồ cục bộ',
+    level: 'Cơ bản',
+    badge: 'Bài 28',
+    description: 'Ký hiệu tìm kiếm bút trong khung hình camera.',
+    youtubeUrl: '',
+    youtubeWatchUrl: '',
+    videoStatus: 'CHUA_CO_VIDEO',
+    courseUrl: 'https://ced.org.vn/giao-trinh-thu-ngu-vsl',
+    instruction: 'Ký hiệu bút: ngón tay cầm bút như đang viết, tìm trong khung hình.',
+    steps: [
+      { step: 1, text: 'Ký hiệu bút bằng tay.' },
+      { step: 2, text: 'Hướng camera quét xung quanh để tìm bút.' },
+      { step: 3, text: 'Khi thấy, báo vị trí và khoảng cách.' }
+    ],
+    tips: 'Sử dụng chế độ tìm đồ cục bộ để quét và nhận diện bút.',
+    handShape: 'POINTING',
+    targetRule: { type: 'OBJECT_FIND', minScore: 80 }
   },
 
 ];

@@ -16,6 +16,10 @@ import {
   parseYoutubeStartSeconds
 } from './tutorYoutubeUtils.js';
 import { applyLessonVideoUi } from './tutorVideoEmbed.js';
+import {
+  enrollLearnedSignToTranslation,
+  resetTutorHandCapture
+} from '../../../speechTutor/learnToTranslateBridge.js';
 
 export function initTutorWorkspace(ctrl) {
   ctrl.app.vslProgress = ctrl.vslProgress;
@@ -73,6 +77,10 @@ export function initTutorWorkspace(ctrl) {
 
   if (ctrl.app.gestureEvaluator) {
     ctrl.app.gestureEvaluator.onSuccess = (lesson, score, breakdown) => {
+      const syncRes = enrollLearnedSignToTranslation(ctrl.app, lesson);
+      if (syncRes && syncRes.enrolled && typeof ctrl.app.showToast === 'function') {
+        ctrl.app.showToast(`✓ Đã đồng bộ "${syncRes.titleVi}" sang Dịch Thủ Ngữ & Quan sát!`, 2500);
+      }
       ctrl._recordLessonCompletion(lesson, score, { speakTts: true, breakdown });
     };
   }
@@ -136,6 +144,7 @@ export function loadTutorLessonSession(ctrl, lesson) {
   if (ctrl.app.gestureEvaluator && typeof ctrl.app.gestureEvaluator.resetLesson === 'function') {
     ctrl.app.gestureEvaluator.resetLesson(lesson.id);
   }
+  resetTutorHandCapture(ctrl.app);
   ctrl._scaffoldToastLessonId = null;
   if (ctrl.app) {
     ctrl.app._tutorPracticeWindow = null;

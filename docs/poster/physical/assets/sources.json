@@ -1,0 +1,26 @@
+{
+  "note": "Moi so lieu thuc trang va hinh anh khoa hoc/bao chi tren bo poster v2 (Vat ly 3 tam & Dien tu 4 trang) deu lay tu nguon chinh thong duoi day, 0 khuon mat nguoi, 0 so do AI tu che. Ngay truy cap: 22/12/2026.",
+  "statistics": [
+    { "id": "who_hearing", "publisher": "WHO", "year": 2026, "url": "https://www.who.int/news-room/fact-sheets/detail/deafness-and-hearing-loss", "quote": "Over 5% of the world's population – or 430 million people – require rehabilitation to address their disabling hearing loss (including 34 million children)." },
+    { "id": "who_vision", "publisher": "WHO", "year": 2026, "url": "https://www.who.int/news-room/fact-sheets/detail/blindness-and-visual-impairment", "quote": "Globally, at least 2.2 billion people have a near or distance vision impairment." },
+    { "id": "unicef_vds2016", "publisher": "Tong cuc Thong ke & UNICEF Viet Nam", "year": 2019, "url": "https://www.unicef.org/vietnam/press-releases/launch-key-findings-viet-nams-first-large-scale-national-survey-people-disabilities", "quote": "over 7 per cent of the population aged 2 years and older, – around 6.2 million, have a disability" },
+    { "id": "cesti_vds2016", "publisher": "CESTI - So KH&CN TP.HCM (trich Dieu tra QG NKT)", "year": 2023, "url": "https://thongke.cesti.gov.vn/phan-tich-thong-ke/ket-qua-thong-ke/1138-ho-tro-tang-cuong-phuc-hoi-chuc-nang-khiem-thinh-khiem-thi-p1", "quote": "so khiem thinh la hon 1,03 trieu nguoi va so bi khiem thi hon 933 ngan nguoi." },
+    { "id": "ttxvn_nghe_noi", "publisher": "TTXVN - Chinh sach & Cuoc song", "year": 2024, "url": "https://chinhsachcuocsong.vnanet.vn/ho-tro-nguoi-khiem-thinh-tiep-can-cac-dich-vu-y-te/53466.html", "quote": "tai Viet Nam co khoang 2,5 trieu nguoi khuyet tat ve nghe noi." },
+    { "id": "ttxvn_y_te", "publisher": "TTXVN - Chinh sach & Cuoc song", "year": 2024, "url": "https://chinhsachcuocsong.vnanet.vn/ho-tro-nguoi-khiem-thinh-tiep-can-cac-dich-vu-y-te/53466.html", "quote": "Chi 7/100 nguoi khiem thinh tham gia khao sat cho biet ho tiep can day du cac dich vu y te." },
+    { "id": "nhandan_phien_dich", "publisher": "Bao Nhan Dan (Thoi Nay)", "year": 2025, "url": "https://nhandan.vn/dua-ngon-ngu-ky-hieu-vao-giang-duong-post905725.html", "quote": "O Viet Nam, phien dich vien ngon ngu ky hieu con rat it" },
+    { "id": "qdnd_via_he", "publisher": "Bao Quan doi nhan dan", "year": 2024, "url": "https://www.qdnd.vn/xa-hoi/cac-van-de/khi-via-he-danh-do-nguoi-khiem-thi-770838", "quote": "rat hiem thay nguoi khiem thi duoc su dung phan duong nay. Nguyen nhan do via he bi chiem dung" }
+  ],
+  "images": [
+    { "file": "final_v2/algo_mp_hand.jpg", "source": "Google AI Edge - MediaPipe Hand Landmarker docs", "url": "https://ai.google.dev/static/mediapipe/images/solutions/hand-landmarks.png", "license": "CC BY 4.0" },
+    { "file": "final_v2/algo_mp_pose.jpg", "source": "Google AI Edge - MediaPipe Pose Landmarker docs", "url": "https://ai.google.dev/static/mediapipe/images/solutions/pose_landmarks_index.png", "license": "CC BY 4.0" },
+    { "file": "parts/rpi4b_top_2k.jpg", "source": "Wikimedia Commons - Raspberry Pi 4 Model B Top", "url": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_4_Model_B_-_Top.jpg", "author": "Laserlicht", "license": "CC BY-SA 4.0" },
+    { "file": "parts/rpi_cam_ribbon_2k.jpg", "source": "Wikimedia Commons - Raspberry Pi Camera Module with FFC ribbon", "url": "https://commons.wikimedia.org/wiki/File:Raspberry_Pi_Camera_Module_v2_with_ribbon.jpg", "author": "Raspberry Pi Foundation", "license": "CC BY-SA 4.0" },
+    { "file": "final_v2/ev_paving_hanoi.jpg", "source": "Wikimedia Commons - Tactile paving with obstructions (Ha Noi, 2017, 0 khuon mat)", "url": "https://commons.wikimedia.org/wiki/File:Tactile_paving,_with_obstructions.jpg", "author": "Amenoc", "license": "CC0 1.0" },
+    { "file": "final_v2/news_nhandan.jpg", "source": "Anh chup tieu de & sapo Bao Nhan Dan (04/09/2025, 0 khuon mat)", "url": "https://nhandan.vn/dua-ngon-ngu-ky-hieu-vao-giang-duong-post905725.html" },
+    { "file": "final_v2/news_ttxvn.jpg", "source": "Anh chup tieu de & sapo TTXVN - Chinh sach & Cuoc song (25/12/2024, 0 khuon mat)", "url": "https://chinhsachcuocsong.vnanet.vn/ho-tro-nguoi-khiem-thinh-tiep-can-cac-dich-vu-y-te/53466.html" },
+    { "file": "final_v2/news_qdnd.jpg", "source": "Anh chup tieu de & sapo Bao Quan doi nhan dan (01/04/2024, 0 khuon mat)", "url": "https://www.qdnd.vn/xa-hoi/cac-van-de/khi-via-he-danh-do-nguoi-khiem-thi-770838" },
+    { "file": "parts/{st7735,inmp441,max98357a}.jpg", "source": "Anh linh kien phan cung that trong docs/hardware/" },
+    { "file": "final_v2/hat_tree.jpg", "source": "So do nhanh cay cau tao mu SignCam Hat 3600x2160 ghep anh linh kien that (build_hat_tree_2k.mjs)" },
+    { "file": "final_v2/ui_*.jpg & pose_*.jpg", "source": "Anh chup giao dien that 2K-4K cua ung dung SignCam (capture_2k_all.mjs, 0 khuon mat nguoi that)" }
+  ]
+}

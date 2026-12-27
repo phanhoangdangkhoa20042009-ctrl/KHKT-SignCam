@@ -119,17 +119,17 @@ describe('GeminiLiveClient', () => {
     expect(onError).toHaveBeenCalledTimes(1);
   });
 
-  it('rejects Vertex AI Express key (AQ.) immediately without opening WebSocket', async () => {
+  it('accepts Google AI Studio Auth key (AQ.) for BYOK WebSocket connection', async () => {
     const { MockWebSocket, instances } = createMockWebSocketClass();
-    const onError = vi.fn();
-    const client = new GeminiLiveClient({ WebSocketImpl: MockWebSocket, onError });
+    const client = new GeminiLiveClient({ WebSocketImpl: MockWebSocket });
 
-    await expect(client.connect({ apiKey: 'AQ.Ab8RN6FakeExpressKey' })).rejects.toMatchObject({
-      code: VERTEX_EXPRESS_UNSUPPORTED_FOR_LIVE_API
-    });
-    expect(instances).toHaveLength(0);
-    expect(onError).toHaveBeenCalledTimes(1);
-    expect(client.state).toBe('idle');
+    const connectPromise = client.connect({ apiKey: 'AQ.Ab8RN6FakeAuthKey' });
+    await vi.waitFor(() => expect(instances).toHaveLength(1));
+    expect(instances[0].url).toContain('key=AQ.Ab8RN6FakeAuthKey');
+    instances[0].simulateOpen();
+    instances[0].simulateMessage({ setupComplete: {} });
+    await expect(connectPromise).resolves.toBeUndefined();
+    expect(client.state).toBe('ready');
   });
 
   it('routes auth_tokens/ ephemeral token strictly to BidiGenerateContentConstrained?access_token= and never ?key=', async () => {

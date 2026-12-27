@@ -1,30 +1,20 @@
-# ⚙️ Thiết Kế Phần Cứng & Kết Nối Thiết Bị (Hardware Specification)
+# Thiết Kế Phần Cứng & Giao Thức Kết Nối (Hardware Specification)
 
-## 1. Danh sách Linh kiện (Bill of Materials - BOM)
-1. **Vi điều khiển chính:** ESP32-S3 N16R8 CAM (wmrx88.vn) — ESP32-S3 Dual-Core 240MHz, 8MB PSRAM, cổng kết nối camera FPC 24-pin, USB Type-C. Đây là board khóa cứng theo firmware/include/config.h:4 và firmware/platformio.ini (board=lolin_s3), không phải XIAO ESP32-S3 Sense.
-2. **Cảm biến Camera:** Module OV2640 **NoIR** (Không kính lọc IR, góc rộng 120°–160°) + Kính lọc dải thông hồng ngoại IR-Pass 850nm.
-3. **Đèn rọi hồng ngoại:** 6–8 bóng LED IR 850nm 5mm bố trí quanh ống kính.
-4. **Mạch công suất LED:** 1 MOSFET kênh N Logic-Level (AO3400 hoặc IRLZ44N) điều khiển độ sáng bằng PWM từ ESP32.
-5. **Mạch khuếch đại âm thanh:** Module DAC I2S MAX98357A 3W nối với Loa mini 4Ω 3W gắn trên vành mũ.
-6. **Mạch Micro I2S:** Cảm biến micro kỹ thuật số MEMS INMP441 độ nhạy cao.
-7. **Nguồn điện:** Sạc dự phòng (Powerbank) USB-C 5V cấp trực tiếp cho ESP32-S3, bố trí ở hộp sau gáy làm đối trọng. KHÔNG sử dụng pin Li-Po rời và KHÔNG có mạch sạc TP4056, theo firmware/include/config.h:41-44.
-8. **Đo pin / Trạng thái nguồn:** Không kết nối. GPIO 1 (ADC pin) và GPIO 3 (STAT sạc) để trống; telemetry `bat:` qua BLE chỉ báo nguồn USB (100%, đang cấp nguồn) do firmware/src/main.cpp readBatteryPercent()/isBatteryCharging() trả giá trị cố định cho nguồn Powerbank.
+## 1. Danh mục Linh kiện Cốt lõi (Raspberry Pi 4 Model B 4GB + OV5647)
+1. **Máy tính nhúng trung tâm:** **Raspberry Pi 4 Model B (4GB RAM)** — Broadcom BCM2711 Quad-core ARM Cortex-A72 64-bit @ 1.5 GHz, 4GB LPDDR4-3200, GPU VideoCore VI, Wi-Fi băng tần kép 2.4/5.0 GHz 802.11ac, BLE 5.0, thẻ MicroSD A2 chạy Raspberry Pi OS Bookworm 64-bit (`3.456.000đ`).
+2. **Cảm biến Camera POV:** **Mô-đun Camera OV5647 (5MP, tiêu cự 3.6mm)** góc rộng 130°–160° (tùy chọn NoIR ban đêm), kết nối cáp FFC **MIPI CSI-2 15-pin** vào cổng `CAMERA` (**chiếm 0 chân GPIO**), khóa cứng mode sensor binning 4:3 **`640×480 @ 58.9 FPS`** (hoặc `1296×972 @ 46 FPS`) để giữ 100% Full FoV 4:3 (`145.130đ`).
+3. **Màn hình phụ đề Tiếng Việt:** TFT ST7735 1.44" `128×128` giao tiếp **Hardware SPI0** (`GPIO 11/10/8/25/27`, nguồn `3.3V`), render chữ Tiếng Việt Unicode có dấu & Avatar mini bằng `spidev` + `Pillow`.
+4. **Âm thanh I2S Full-Duplex:** Micro MEMS **INMP441** (`3.3V` sạch, `GPIO 20` DIN) và mạch khuếch đại **MAX98357A** (`5V`, `GPIO 21` DOUT) dùng chung `BCLK=GPIO 18`, `LRCLK/WS=GPIO 19` + củ loa `4Ω 3W` (giới hạn mềm `30%`). Dự phòng Jack 3.5mm tích hợp trên Pi 4B / USB Audio.
+5. **Nguồn & Công thái học Split-Wearable:** Vành mũ chỉ mang cụm cảm biến siêu nhẹ (< 35g); **Raspberry Pi 4 Model B** (gắn tản nhiệt nhôm) và **Powerbank USB-C PD 5V/3A (15W)** đặt trong hộp đeo thắt lưng/túi áo.
 
-## 2. Sơ đồ nối dây (Pin Map - ESP32-S3 N16R8 CAM)
-
-| Chức năng | Chân ESP32 | Ghi chú |
+## 2. Bản đồ Chân 40-Pin BCM Tóm tắt
+| Ngoại vi | Chân BCM (Vật lý) | Cấu hình `/boot/firmware/config.txt` |
 |---|---|---|
-| Camera D0 - D7 | GPIO 11, 9, 8, 10, 12, 46, 17, 16 | Xe buýt dữ liệu song song 8-bit |
-| Camera XCLK / PCLK | GPIO 15 / GPIO 13 | Xung nhịp hệ thống camera |
-| Camera VSYNC / HREF | GPIO 6 / GPIO 7 | Xung đồng bộ khung hình |
-| Camera SIOD / SIOC | GPIO 4 / GPIO 5 | Giao tiếp điều khiển I2C camera |
-| Đèn LED IR 850nm | GPIO 2 | Điều khiển xung PWM (Channel 2) |
-| Loa MAX98357A I2S | BCLK: GPIO 7, LRC: GPIO 8, DIN: GPIO 9 | Giao tiếp âm thanh kỹ thuật số |
-| Micro INMP441 I2S | SCK: GPIO 4, WS: GPIO 5, SD: GPIO 6 | Giao tiếp thu âm kỹ thuật số |
-| Màn hình TFT ST7735 1.44 inch SPI | SCLK: GPIO 36, MOSI: GPIO 35, CS: GPIO 34, DC: GPIO 33, RST: GPIO 21, BL: 3.3V | Hiển thị trạng thái hệ thống, BL nối thẳng 3.3V |
-| Đo Pin ADC | GPIO 1 | Không kết nối (nguồn Powerbank USB-C) |
-| Trạng thái sạc TP4056 | GPIO 3 | Không kết nối (không có TP4056) |
+| Camera OV5647 | Cổng `CAMERA` MIPI CSI-2 (0 GPIO) | `camera_auto_detect=0` + `dtoverlay=ov5647` |
+| TFT ST7735 1.44" | `SCLK=11 (P23)`, `MOSI=10 (P19)`, `CE0=8 (P24)`, `DC=25 (P22)`, `RST=27 (P13)`, `VCC/BLK=3.3V` | `dtparam=spi=on` |
+| I2S Full-Duplex (Mic + Loa) | `BCLK=18 (P12)`, `WS=19 (P35)`, `Mic DIN=20 (P38, 3.3V)`, `Loa DOUT=21 (P40, 5V)` | `dtparam=i2s=on` + `dtoverlay=googlevoicehat-soundcard` |
 
-## 3. Giao thức Kết nối Không Dây
-- **WiFi SoftAP (ws://192.168.4.1:81):** ESP32 tự phát mạng WiFi `SignCam-AI-Hat` (mật khẩu `SignCam2026`). Ứng dụng kết nối WebSocket và kéo ảnh (Pull Model) tốc độ cao để đảm bảo độ trễ thấp nhất.
-- **Bluetooth Low Energy (BLE):** Sử dụng dịch vụ Nordic UART Service (NUS UUID: `6E400001-B5A3-F393-E0A9-E50E24DCCA9E`). ESP32 tự động phát sóng telemetry nguồn Powerbank (`bat:100,1` — 100%, đang cấp nguồn USB, không có Li-Po/TP4056), nhận lệnh điều chỉnh đèn IR (`ir:180`) và lệnh phát âm thanh.
+## 3. Mạng Cục Bộ & Kiến Trúc Edge-AI Kép
+- **Hotspot `SignCam-AI` (5GHz/2.4GHz):** Cấu hình qua `NetworkManager` với IP tĩnh **`192.168.4.1/24`** và mDNS **`signcam.local`**.
+- **Chế độ 1 — Companion Streamer:** Dịch vụ `scripts/rpi4_edge/` phát WebSocket **`ws://192.168.4.1:81`** (giao thức PULL `'f'`, `DISP:`, `VOL:`, `botmode`) và HTTP **`http://192.168.4.1`** (`/stream`, `/stream.mjpg`, `/status`, `/display`, `/play_pcm`), tương thích ngược 100% với WebApp & Android APK.
+- **Chế độ 2 — Standalone On-Board Edge-AI:** Chạy trực tiếp ứng dụng PWA và suy luận `onnxruntime` ARM64 ngay trên 4GB RAM của Raspberry Pi 4 Model B mà không phụ thuộc điện thoại cấu hình cao.

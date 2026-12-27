@@ -41,7 +41,7 @@
     <text x="66" y="122" class="sec-title" fill="#1F3A5F">LUỒNG 1: NGƯỜI KÝ HIỆU SANG NGƯỜI NGHE (ĐƯỜNG ỐNG 6 BƯỚC)</text>
 
     <rect x="42" y="138" width="504" height="34" rx="8" fill="#ECFEFF" stroke="#A5F3FC" stroke-width="1.2" />
-    <text x="294" y="162" text-anchor="middle" class="badge" fill="#0E7490">ĐẦU VÀO: Mũ OV2640 / Camera điện thoại</text>
+    <text x="294" y="162" text-anchor="middle" class="badge" fill="#0E7490">ĐẦU VÀO: Camera OV5647 CSI-2 / Điện thoại</text>
 
     <rect x="572" y="138" width="504" height="34" rx="8" fill="#F0FDF4" stroke="#BBF7D0" stroke-width="1.2" />
     <text x="824" y="162" text-anchor="middle" class="badge" fill="#15803D">ĐẦU RA: Loa mũ · TFT ST7735 · Phụ đề lớn</text>

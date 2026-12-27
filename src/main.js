@@ -70,8 +70,17 @@ class SignCamApp {
     this.deviceHub = new DeviceHub();
     this.mediaPermissionMgr = new MediaPermissionManager();
     this.sentenceBuilder = new SentenceBuilder({
-      bufferWindowMs: 3500,
-      onSentenceReady: (res) => this._onNaturalSentenceReady(res)
+      bufferWindowMs: 6500,
+      clauseSilenceMs: 6500,
+      onSentenceReady: (res) => this._onNaturalSentenceReady(res),
+      onClauseCommitted: (committed) => {
+        if (committed && committed.text && this._hudService) {
+          this._hudService.onNaturalSentenceReady(committed);
+          if (this.currentMode === UserModes.POV_SPEAK || this.currentMode === UserModes.OBSERVER) {
+            this._addDialogueItem('Người khiếm thính (Nguyên câu)', committed.text, true);
+          }
+        }
+      }
     });
     this.acousticGuardian = new AcousticGuardian({ onAlert: (alert) => this._handleAcousticAlert(alert) });
     audioContextManager.registerGuardian(this.acousticGuardian);
@@ -163,7 +172,19 @@ class SignCamApp {
     this.blindCtrl?.syncEsp32IpInput?.();
 
     this._initRouter();
-    if (!this.router.start()) this._switchMode(UserModes.POV_SPEAK, false);
+    const routerStarted = this.router.start();
+
+    // BUỘC QUAN TRỌNG: Luôn áp dụng mode từ URL ngay lập tức
+    // Tránh trường hợp router.start() không trigger navigation khi truy cập trực tiếp /app/dich-pov
+    const initialMode = this.currentMode || UserModes.POV_SPEAK;
+    await this._switchMode(initialMode, false);
+
+    // Sau khi đã áp dụng mode, ensure camera (chỉ render banner, KHÔNG auto-request)
+    const config = MODE_CONFIGS[initialMode];
+    if (config && this._cameraFlow && this._cameraFlow.isCameraMode(initialMode)) {
+      void this._cameraFlow.ensureCameraForMode(null, config);
+    }
+
     this._updateUiLanguage();
 
     this._loopStopped = false;

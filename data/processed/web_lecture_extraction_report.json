@@ -1,0 +1,24 @@
+{
+  "generated_at": "2026-12-27T15:15:22.011110+00:00",
+  "download_report": {
+    "skipped": true
+  },
+  "newly_extracted_youtube_videos": [],
+  "web_core_lectures_total": 24,
+  "web_core_lectures_with_template": 24,
+  "added_lesson_template_keys": [],
+  "extra_clean_templates_added": 17,
+  "extra_signnet_benchmark_samples": 4,
+  "clean_templates_summary": {
+    "output_path": "public/models/vsl_clean_templates.json",
+    "size_bytes": 3646530,
+    "size_mb": 3.478,
+    "num_classes": 36,
+    "observer_templates": 61,
+    "pov_templates": 61,
+    "split": "train_only",
+    "signer_disjoint": true,
+    "video_disjoint": true
+  },
+  "zero_holdout_leakage_verified": true
+}

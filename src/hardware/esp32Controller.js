@@ -357,5 +357,9 @@ export class ESP32Controller {
   }
 }
 
-// Singleton toàn app
+// Singleton toàn app (tương thích cả Raspberry Pi 4 Model B Edge Daemon & ESP32-S3 archive)
 export const esp32 = new ESP32Controller();
+export const Rpi4EdgeController = ESP32Controller;
+export const Rpi4EdgeStatus = ESP32Status;
+export const isAllowedRpi4Host = isAllowedEsp32Host;
+export const rpi4Edge = esp32;

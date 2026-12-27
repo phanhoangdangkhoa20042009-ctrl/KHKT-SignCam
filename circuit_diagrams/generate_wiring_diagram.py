@@ -1,191 +1,202 @@
+"""Generate clean, minimalist Light-Theme Hardware & Wireless Architecture Tree Diagram
+for SignCam Hat (Raspberry Pi 4 Model B + Camera OV5647 mounted on hat, wireless-only to Phone App + Web).
+
+Outputs:
+  - circuit_diagrams/so_do_dau_noi_rpi4_ov5647.png
+  - reports/figures/signcam_rpi4_ov5647_wiring.png
+"""
 import os
+import shutil
 from PIL import Image, ImageDraw, ImageFont
 
-# Tạo ảnh sơ đồ nối dây độ phân giải cao 2400 x 1400
-W, H = 2400, 1400
-img = Image.new("RGB", (W, H), "#0b0f19")
-draw = ImageDraw.Draw(img)
-
-# Load fonts
-try:
-    font_title = ImageFont.truetype("arialbd.ttf", 46)
-    font_sec = ImageFont.truetype("arialbd.ttf", 30)
-    font_bold = ImageFont.truetype("arialbd.ttf", 22)
-    font_med = ImageFont.truetype("arial.ttf", 20)
-    font_sm = ImageFont.truetype("arial.ttf", 17)
-    font_code = ImageFont.truetype("consola.ttf", 18)
-except:
-    font_title = font_sec = font_bold = font_med = font_sm = font_code = ImageFont.load_default()
-
-# Header
-draw.rectangle([(0, 0), (W, 110)], fill="#111827")
-draw.line([(0, 110), (W, 110)], fill="#374151", width=3)
-draw.text((60, 25), "SƠ ĐỒ NỐI DÂY: MICRO INMP441 + MÀN HÌNH TFT 1.44\" ST7735 + ESP32-S3", fill="#60a5fa", font=font_title)
-draw.text((60, 75), "Theo firmware config.h: TFT GPIO 21,33-36 + Mic GPIO 4-6, không trùng GPIO camera FPC (XCLK 10, D0-D7 11-18, VSYNC/HREF/PCLK 38/47/13, SIOD/SIOC 40/39)", fill="#9ca3af", font=font_med)
-
-# 3 KHỐI THIẾT BỊ:
-# 1. TFT 1.44" (Trái)
-# 2. ESP32-S3 CAM (Giữa)
-# 3. INMP441 Mic (Phải)
-
-# --- 1. MÀN HÌNH TFT 1.44" (X=80, Y=160, W=480, H=900) ---
-tx, ty, tw, th = 80, 160, 480, 1150
-draw.rounded_rectangle([(tx, ty), (tx+tw, ty+th)], radius=20, fill="#1e293b", outline="#3b82f6", width=3)
-draw.rectangle([(tx, ty), (tx+tw, ty+70)], fill="#1d4ed8")
-draw.text((tx+30, ty+20), "1. MÀN HÌNH TFT 1.44\" ST7735", fill="#ffffff", font=font_sec)
-
-# Vẽ màn hình LCD bên trong
-draw.rounded_rectangle([(tx+60, ty+100), (tx+tw-60, ty+420)], radius=10, fill="#0f172a", outline="#64748b", width=2)
-draw.text((tx+130, ty+240), "[ LCD 128x128 ]\n   MẶT TRƯỚC", fill="#38bdf8", font=font_bold)
-
-# 8 Chân TFT
-tft_pins = [
-    ("1. GND", "Nối GND (Dây Đen)", "#000000", "#94a3b8"),
-    ("2. VCC", "Nối 3.3V (Dây Đỏ)", "#ef4444", "#f87171"),
-    ("3. SCL", "Nối GPIO 36 - SPI CLK (Dây Cam)", "#f97316", "#fb923c"),
-    ("4. SDA", "Nối GPIO 35 - SPI MOSI (Dây Xanh Lá)", "#22c55e", "#4ade80"),
-    ("5. RES", "Nối GPIO 21 - Reset (Dây Vàng)", "#eab308", "#facc15"),
-    ("6. DC",  "Nối GPIO 33 - Data/Cmd (Dây Lam)", "#06b6d4", "#22d3ee"),
-    ("7. CS",  "Nối GPIO 34 - Chip Select (Dây Tím)", "#a855f7", "#c084fc"),
-    ("8. BLK", "Nối 3.3V - Đèn nền sáng (Dây Đỏ)", "#ef4444", "#f87171")
-]
-
-py = ty + 460
-for name, desc, col, text_col in tft_pins:
-    draw.rounded_rectangle([(tx+25, py), (tx+tw-25, py+72)], radius=10, fill="#0f172a", outline=col, width=2)
-    draw.ellipse([(tx+40, py+24), (tx+64, py+48)], fill=col, outline="#ffffff", width=2)
-    draw.text((tx+80, py+14), name, fill="#ffffff", font=font_bold)
-    draw.text((tx+80, py+42), desc, fill=text_col, font=font_sm)
-    py += 84
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT_CIRCUIT = os.path.join(ROOT, "circuit_diagrams", "so_do_dau_noi_rpi4_ov5647.png")
+OUT_REPORT = os.path.join(ROOT, "reports", "figures", "signcam_rpi4_ov5647_wiring.png")
 
 
-# --- 2. ESP32-S3 WROOM CAM (Giữa: X=640, Y=160, W=1080, H=1150) ---
-ex, ey, ew, eh = 640, 160, 1080, 1150
-draw.rounded_rectangle([(ex, ey), (ex+ew, ey+eh)], radius=20, fill="#111827", outline="#10b981", width=3)
-draw.rectangle([(ex, ey), (ex+ew, ey+70)], fill="#065f46")
-draw.text((ex+240, ey+20), "2. BO MẠCH ESP32-S3-WROOM-1 CAM (DIP-40)", fill="#ffffff", font=font_sec)
-
-# Vẽ 2 cổng Type-C ở trên đỉnh
-draw.rectangle([(ex+300, ey+85), (ex+460, ey+125)], fill="#374151", outline="#9ca3af", width=2)
-draw.text((ex+320, ey+95), "USB-OTG", fill="#ffffff", font=font_bold)
-
-draw.rectangle([(ex+620, ey+85), (ex+780, ey+125)], fill="#374151", outline="#9ca3af", width=2)
-draw.text((ex+635, ey+95), "USB-UART", fill="#4ade80", font=font_bold)
-
-# Vẽ vị trí Camera FPC ở giữa
-draw.rounded_rectangle([(ex+340, ey+160), (ex+740, ey+250)], radius=8, fill="#1f2937", outline="#f59e0b", width=2)
-draw.text((ex+370, ey+185), "CÁP CAMERA FPC (GPIO 4-18)", fill="#fbbf24", font=font_bold)
-draw.text((ex+390, ey+215), "KHÔNG CẮM DÂY NGOÀI VÀO", fill="#ef4444", font=font_sm)
-
-# Vẽ 20 chân bên Trái (Left Header) và 20 chân bên Phải (Right Header)
-left_pins = [
-    ("GND", "Dây Đen chung", "#000000", True),
-    ("19", "USB D- (Hệ thống)", "#374151", False),
-    ("20", "USB D+ (Hệ thống)", "#374151", False),
-    ("21", "-> MÀN HÌNH RES (Dây Vàng)", "#eab308", True),
-    ("47", "Dự phòng", "#374151", False),
-    ("48", "LED RGB bo mạch", "#10b981", False),
-    ("45", "Dự phòng", "#374151", False),
-    ("0",  "Nút BOOT", "#374151", False),
-    ("35", "-> MÀN HÌNH SDA (Dây Xanh Lá)", "#22c55e", True),
-    ("36", "-> MÀN HÌNH SCL (Dây Cam)", "#f97316", True),
-    ("37", "-> MÀN HÌNH CS (Dây Tím)", "#a855f7", True),
-    ("38", "-> MÀN HÌNH DC (Dây Lam)", "#06b6d4", True),
-    ("39", "Dự phòng Loa LRC", "#6b7280", False),
-    ("40", "-> MICRO SCK (Dây Nâu)", "#854d0e", True),
-    ("41", "-> MICRO WS (Dây Cam)", "#f97316", True),
-    ("42", "-> MICRO SD (Dây Vàng)", "#eab308", True),
-    ("2",  "Dự phòng Loa BCLK", "#6b7280", False),
-    ("1",  "Dự phòng Loa DIN", "#6b7280", False),
-    ("RX", "UART0 RX", "#374151", False),
-    ("TX", "UART0 TX", "#374151", False)
-]
-
-right_pins = [
-    ("5V", "Nguồn 5V USB", "#dc2626", False),
-    ("14", "Dự phòng", "#374151", False),
-    ("13", "Camera PCLK", "#78350f", False),
-    ("12", "Camera D4", "#78350f", False),
-    ("11", "Camera D0", "#78350f", False),
-    ("10", "Camera D3", "#78350f", False),
-    ("9",  "Camera D1", "#78350f", False),
-    ("46", "Dự phòng", "#374151", False),
-    ("3",  "Dự phòng", "#374151", False),
-    ("8",  "Camera D2", "#78350f", False),
-    ("18", "Camera D5", "#78350f", False),
-    ("17", "Camera D6", "#78350f", False),
-    ("16", "Camera D7", "#78350f", False),
-    ("15", "Camera XCLK", "#78350f", False),
-    ("7",  "Camera HREF", "#78350f", False),
-    ("6",  "Camera VSYNC", "#78350f", False),
-    ("5",  "Camera SCL", "#78350f", False),
-    ("4",  "Camera SDA", "#78350f", False),
-    ("EN", "Nút RESET", "#374151", False),
-    ("3V3","Nguồn 3.3V (Dây Đỏ)", "#ef4444", True)
-]
-
-# Vẽ chân trái
-py = ey + 270
-for pin, note, col, highlight in left_pins:
-    box_w = 460
-    border = col if highlight else "#374151"
-    bg = "#1e293b" if highlight else "#0f172a"
-    draw.rounded_rectangle([(ex+30, py), (ex+30+box_w, py+38)], radius=6, fill=bg, outline=border, width=2 if highlight else 1)
-    draw.ellipse([(ex+45, py+10), (ex+63, py+28)], fill=col, outline="#ffffff")
-    draw.text((ex+75, py+8), f"GPIO {pin}" if pin.isdigit() else pin, fill="#ffffff" if highlight else "#9ca3af", font=font_bold if highlight else font_sm)
-    draw.text((ex+175, py+10), note, fill=col if highlight else "#6b7280", font=font_sm)
-    py += 43
-
-# Vẽ chân phải
-py = ey + 270
-for pin, note, col, highlight in right_pins:
-    box_w = 460
-    border = col if highlight else "#374151"
-    bg = "#1e293b" if highlight else "#0f172a"
-    draw.rounded_rectangle([(ex+ew-30-box_w, py), (ex+ew-30, py+38)], radius=6, fill=bg, outline=border, width=2 if highlight else 1)
-    draw.ellipse([(ex+ew-30-box_w+15, py+10), (ex+ew-30-box_w+33, py+28)], fill=col, outline="#ffffff")
-    draw.text((ex+ew-30-box_w+45, py+8), f"GPIO {pin}" if pin.isdigit() else pin, fill="#ffffff" if highlight else "#9ca3af", font=font_bold if highlight else font_sm)
-    draw.text((ex+ew-30-box_w+145, py+10), note, fill=col if highlight else "#6b7280", font=font_sm)
-    py += 43
+def _font(size: int, bold: bool = False):
+    candidates = (
+        [r"C:\Windows\Fonts\segoeuib.ttf", r"C:\Windows\Fonts\arialbd.ttf"]
+        if bold
+        else [r"C:\Windows\Fonts\segoeui.ttf", r"C:\Windows\Fonts\arial.ttf"]
+    )
+    for p in candidates:
+        if os.path.exists(p):
+            return ImageFont.truetype(p, size)
+    return ImageFont.load_default()
 
 
-# --- 3. MICRO INMP441 (Phải: X=1790, Y=160, W=530, H=1150) ---
-mx, my, mw, mh = 1790, 160, 530, 1150
-draw.rounded_rectangle([(mx, my), (mx+mw, my+mh)], radius=20, fill="#1e293b", outline="#ec4899", width=3)
-draw.rectangle([(mx, my), (mx+mw, my+70)], fill="#be185d")
-draw.text((mx+50, my+20), "3. MICRO I2S INMP441 (TRÒN)", fill="#ffffff", font=font_sec)
+def draw_arrow_h(draw: ImageDraw.ImageDraw, x1: int, y: int, x2: int, color, width: int = 4):
+    draw.line([(x1, y), (x2, y)], fill=color, width=width)
+    direction = 1 if x2 > x1 else -1
+    ah = 11
+    draw.polygon([(x2, y), (x2 - direction * ah, y - 7), (x2 - direction * ah, y + 7)], fill=color)
 
-# Vẽ mô hình micro tròn Ø14mm với lỗ acoustic ở giữa
-draw.ellipse([(mx+170, my+110), (mx+360, my+300)], fill="#0f172a", outline="#f472b6", width=4)
-draw.ellipse([(mx+245, my+185), (mx+285, my+225)], fill="#eab308", outline="#ca8a04", width=2)
-draw.text((mx+210, my+315), "Lỗ thu âm vàng ở giữa", fill="#f472b6", font=font_sm)
 
-# Vẽ 2 hàng chân song song 2x3
-draw.rounded_rectangle([(mx+80, my+360), (mx+mw-80, my+520)], radius=12, fill="#0f172a", outline="#64748b", width=2)
-draw.text((mx+130, my+375), "ĐẦU CHÂN 2 HÀNG (2x3 HEADER)", fill="#38bdf8", font=font_bold)
+def draw_tree_branch(draw: ImageDraw.ImageDraw, x_trunk: int, y_node: int, x_target: int, color, width: int = 3):
+    draw.line([(x_trunk, y_node), (x_target, y_node)], fill=color, width=width)
+    draw.ellipse([(x_trunk - 5, y_node - 5), (x_trunk + 5, y_node + 5)], fill=color)
+    draw.polygon([(x_target, y_node), (x_target - 9, y_node - 6), (x_target - 9, y_node + 6)], fill=color)
 
-draw.text((mx+110, my+420), "HÀNG TRÁI:   [ L/R ]    [ WS ]    [ SCK ]", fill="#ffffff", font=font_code)
-draw.text((mx+110, my+465), "HÀNG PHẢI:  [ GND ]   [ VDD ]   [ SD  ]", fill="#ffffff", font=font_code)
 
-# Chi tiết 6 chân nối
-mic_pins = [
-    ("L/R", "Nối GND (Chọn kênh Trái)", "#000000", "#94a3b8"),
-    ("WS",  "Nối GPIO 5 (Dây Cam)", "#f97316", "#fb923c"),
-    ("SCK", "Nối GPIO 4 (Dây Nâu)", "#854d0e", "#a16207"),
-    ("GND", "Nối GND (Dây Đen)", "#000000", "#94a3b8"),
-    ("VDD", "Nối 3.3V (Dây Đỏ)", "#ef4444", "#f87171"),
-    ("SD",  "Nối GPIO 6 (Dây Vàng)", "#eab308", "#facc15")
-]
+def generate_wiring_diagram():
+    # Crisp 2200 x 1240 Light-Theme Canvas
+    W, H = 2200, 1240
+    img = Image.new("RGB", (W, H), "#FFFFFF")
+    draw = ImageDraw.Draw(img)
 
-py = my + 560
-for pin, desc, col, text_col in mic_pins:
-    draw.rounded_rectangle([(mx+30, py), (mx+mw-30, py+80)], radius=10, fill="#0f172a", outline=col, width=2)
-    draw.ellipse([(mx+50, py+28), (mx+74, py+52)], fill=col, outline="#ffffff", width=2)
-    draw.text((mx+90, py+16), f"Chân {pin}", fill="#ffffff", font=font_bold)
-    draw.text((mx+90, py+46), desc, fill=text_col, font=font_sm)
-    py += 95
+    f_title = _font(40, bold=True)
+    f_sub = _font(23, bold=False)
+    f_sec = _font(26, bold=True)
+    f_node_t = _font(23, bold=True)
+    f_node_s = _font(19, bold=False)
+    f_badge = _font(18, bold=True)
+    f_pill = _font(20, bold=True)
 
-# Lưu file ảnh độ nét cao
-out_png = r"d:\Dowload\KHKT\circuit_diagrams\so_do_noi_day_mic_man_hinh.png"
-img.save(out_png, quality=95)
-print(f"Diagram saved: {out_png}")
+    # Outer subtle border
+    draw.rounded_rectangle([(24, 24), (W - 24, H - 24)], radius=22, fill="#FFFFFF", outline="#CBD5E1", width=2)
+
+    # Header Banner (Clean Light Blue Strip)
+    draw.rounded_rectangle([(48, 44), (W - 48, 162)], radius=16, fill="#EFF6FF", outline="#93C5FD", width=2)
+    draw.text((84, 62), "SƠ ĐỒ THIẾT KẾ PHẦN CỨNG & KIẾN TRÚC KẾT NỐI KHÔNG DÂY — SIGNCAM HAT", fill="#1E3A8A", font=f_title)
+    draw.text((84, 118), "Mũ thông minh gắn trực tiếp Raspberry Pi 4 Model B + Camera OV5647  ↔  Kết nối không dây Wi-Fi  ↔  App Điện thoại (Xử lý AI) & Web SignCam", fill="#334155", font=f_sub)
+
+    # =========================================================================
+    # LEFT PANEL: HARDWARE TREE ON HAT (x = 48 .. 1010)
+    # =========================================================================
+    lx, ly, lw, lh = 48, 192, 956, 980
+    draw.rounded_rectangle([(lx, ly), (lx + lw, ly + lh)], radius=18, fill="#F8FAFC", outline="#93C5FD", width=2)
+    draw.rounded_rectangle([(lx, ly), (lx + lw, ly + 62)], radius=18, fill="#1E3A8A")
+    draw.rectangle([(lx, ly + 36), (lx + lw, ly + 62)], fill="#1E3A8A")
+    draw.text((lx + 28, ly + 15), "1. HỆ THỐNG PHẦN CỨNG GẮN TRỰC TIẾP TRÊN MŨ SIGNCAM", fill="#FFFFFF", font=f_sec)
+
+    # Root Node of Tree: Raspberry Pi 4 Model B + Nguồn cấp
+    rx, ry, rw, rh = lx + 36, ly + 92, 884, 146
+    draw.rounded_rectangle([(rx, ry), (rx + rw, ry + rh)], radius=14, fill="#FFFFFF", outline="#1E3A8A", width=3)
+    draw.rounded_rectangle([(rx + 18, ry + 18), (rx + 216, ry + 54)], radius=18, fill="#DBEAFE")
+    draw.text((rx + 38, ry + 24), "BỘ TRUNG TÂM", fill="#1E3A8A", font=f_badge)
+    draw.text((rx + 236, ry + 20), "Raspberry Pi 4 Model B (4GB RAM) + Nguồn cấp", fill="#0F172A", font=f_sec)
+    draw.text((rx + 22, ry + 68), "• Gắn trực tiếp trên mũ; thu ảnh Camera & tiếng Micro truyền không dây sang ĐT.", fill="#334155", font=f_node_s)
+    draw.text((rx + 22, ry + 102), "• Nhận kết quả dịch từ điện thoại để hiển thị chữ tiếng Việt và phát ra loa mũ.", fill="#0E7490", font=f_node_s)
+
+    # Tree Vertical Trunk Line
+    trunk_x = lx + 92
+    trunk_top = ry + rh
+    leaf_centers_y = [ly + 324, ly + 494, ly + 664, ly + 834]
+    draw.line([(trunk_x, trunk_top), (trunk_x, leaf_centers_y[-1])], fill="#2563EB", width=4)
+
+    leaves = [
+        ("Camera OV5647 (5MP góc rộng)", "Vị trí: Mép trước vành mũ", "Ghi hình bàn tay người đeo (dịch VSL) & vật cản phía trước (khiếm thị).", "#0E7490", "#ECFEFF"),
+        ("Màn hình mini TFT ST7735 (1,44\")", "Vị trí: Mặt trước vành mũ", "Hiển thị chữ tiếng Việt có dấu trực quan cho người đối diện đọc ngay.", "#1E3A8A", "#EFF6FF"),
+        ("Micro số INMP441", "Vị trí: Vành trước mũ", "Thu lời nói người đối diện gửi không dây sang ĐT tạo chữ lớn & Robot 3D.", "#0F766E", "#F0FDFA"),
+        ("Loa mini MAX98357A", "Vị trí: Bên hông mũ", "Phát giọng nói tiếng Việt (kết quả dịch VSL) và cảnh báo vật cản cho người mù.", "#C2410C", "#FFF7ED"),
+    ]
+
+    leaf_x = lx + 152
+    leaf_w = 768
+    leaf_h = 138
+    for idx, (title, pos, desc, col, bg) in enumerate(leaves):
+        cy = leaf_centers_y[idx]
+        top_y = cy - leaf_h // 2
+        draw_tree_branch(draw, trunk_x, cy, leaf_x - 4, col, width=3)
+        draw.rounded_rectangle([(leaf_x, top_y), (leaf_x + leaf_w, top_y + leaf_h)], radius=14, fill="#FFFFFF", outline=col, width=2)
+        draw.rectangle([(leaf_x + 2, top_y + 12), (leaf_x + 12, top_y + leaf_h - 12)], fill=col)
+        # Position pill on top-right
+        draw.rounded_rectangle([(leaf_x + leaf_w - 310, top_y + 14), (leaf_x + leaf_w - 18, top_y + 48)], radius=16, fill=bg, outline=col, width=1)
+        draw.text((leaf_x + leaf_w - 294, top_y + 20), pos, fill=col, font=f_badge)
+        draw.text((leaf_x + 28, top_y + 18), title, fill=col, font=f_node_t)
+        draw.text((leaf_x + 28, top_y + 62), desc, fill="#1E293B", font=f_node_s)
+        # Small note bottom line
+        note = "Đầu vào thị giác → gửi về Pi 4" if idx == 0 else (
+            "Đầu ra hiển thị ← nhận từ Pi 4" if idx == 1 else (
+                "Đầu vào âm thanh → gửi về Pi 4" if idx == 2 else "Đầu ra giọng nói ← nhận từ Pi 4"
+            )
+        )
+        draw.text((leaf_x + 28, top_y + 98), note, fill="#64748B", font=f_badge)
+
+    # =========================================================================
+    # CENTER CONNECTOR: WIRELESS ONLY (x = 1012 .. 1228)
+    # =========================================================================
+    # Center Connector: Clean arrows ABOVE and BELOW the wireless badge (zero text overlap)
+    cx1, cx2 = 1014, 1224
+    # Top arrow: Hat -> Phone (Video & Mic)
+    draw.text((cx1 + 26, 368), "Video & Mic", fill="#1E3A8A", font=f_badge)
+    draw_arrow_h(draw, lx + lw + 6, 404, 1242, "#2563EB", width=5)
+
+    # Clean center badge
+    draw.rounded_rectangle([(cx1 + 10, 434), (cx2 - 10, 646)], radius=16, fill="#EFF6FF", outline="#2563EB", width=2)
+    draw.text((cx1 + 32, 456), "KẾT NỐI", fill="#1E3A8A", font=f_pill)
+    draw.text((cx1 + 22, 488), "KHÔNG DÂY", fill="#2563EB", font=f_pill)
+    draw.text((cx1 + 52, 520), "(Wi-Fi)", fill="#0E7490", font=f_pill)
+    draw.line([(cx1 + 26, 560), (cx2 - 26, 560)], fill="#BFDBFE", width=2)
+    draw.text((cx1 + 24, 578), "Không dùng", fill="#475569", font=f_badge)
+    draw.text((cx1 + 28, 604), "dây nối ĐT", fill="#475569", font=f_badge)
+
+    # Bottom arrow: Phone -> Hat (Chữ & Loa)
+    draw_arrow_h(draw, 1242, 682, lx + lw + 6, "#0E7490", width=5)
+    draw.text((cx1 + 38, 696), "Chữ & Loa", fill="#0E7490", font=f_badge)
+
+    # =========================================================================
+    # RIGHT PANEL: SOFTWARE & AI LAYER (x = 1246 .. 2152)
+    # =========================================================================
+    px, py, pw, ph = 1246, 192, 906, 980
+    draw.rounded_rectangle([(px, py), (px + pw, py + ph)], radius=18, fill="#F8FAFC", outline="#93C5FD", width=2)
+    draw.rounded_rectangle([(px, py), (px + pw, py + 62)], radius=18, fill="#0E7490")
+    draw.rectangle([(px, py + 36), (px + pw, py + 62)], fill="#0E7490")
+    draw.text((px + 28, py + 15), "2. XỬ LÝ AI TRÊN ĐIỆN THOẠI & PHIÊN BẢN WEB MỞ RỘNG", fill="#FFFFFF", font=f_sec)
+
+    # Block A: Phone App SignCam (Full AI Processing)
+    ax, ay, aw, ah = px + 32, py + 92, pw - 64, 512
+    draw.rounded_rectangle([(ax, ay), (ax + aw, ay + ah)], radius=16, fill="#FFFFFF", outline="#1E3A8A", width=3)
+    draw.rounded_rectangle([(ax, ay), (ax + aw, ay + 54)], radius=16, fill="#DBEAFE")
+    draw.rectangle([(ax, ay + 30), (ax + aw, ay + 54)], fill="#DBEAFE")
+    draw.text((ax + 24, ay + 12), "APP SIGNCAM TRÊN ĐIỆN THOẠI (Xử lý toàn bộ AI ngoại tuyến)", fill="#1E3A8A", font=f_node_t)
+
+    app_items = [
+        ("A. Dịch Ngôn ngữ Ký hiệu VSL hai chiều (Chức năng lõi)",
+         "• Dùng thư viện MediaPipe nhận diện khớp bàn tay và vai.\n• Dịch cử chỉ thành tiếng Việt (về loa/màn mũ); đổi lời nói thành Robot 3D (379 ký hiệu).",
+         "#1E3A8A", "#EFF6FF"),
+        ("B. Dẫn đường cảnh báo vật cản cho người mù (Chức năng lõi)",
+         "• Nhận diện vật cản ngoại tuyến phía trước (11/20 đồ vật sinh hoạt phổ biến).\n• Cảnh báo bằng giọng nói tiếng Việt và nhịp rung định hướng theo khoảng cách.",
+         "#0E7490", "#ECFEFF"),
+        ("C. Chức năng bổ trợ tích hợp",
+         "• Học ngôn ngữ ký hiệu VSL, luyện phát âm trực quan và trợ thính lọc tạp âm.",
+         "#475569", "#F1F5F9"),
+    ]
+    cur_y = ay + 72
+    for title, body, col, bg in app_items:
+        box_h = 148 if "lõi" in title else 98
+        draw.rounded_rectangle([(ax + 20, cur_y), (ax + aw - 20, cur_y + box_h)], radius=12, fill=bg, outline=col, width=1)
+        draw.text((ax + 38, cur_y + 12), title, fill=col, font=f_node_t)
+        draw.multiline_text((ax + 38, cur_y + 48), body, fill="#1E293B", font=f_node_s, spacing=8)
+        cur_y += box_h + 16
+
+    # Block B: Web SignCam (Open Browser Access Anytime)
+    wx, wy, ww, wh = px + 32, ay + ah + 30, pw - 64, 316
+    draw.rounded_rectangle([(wx, wy), (wx + ww, wy + wh)], radius=16, fill="#FFFFFF", outline="#0F766E", width=3)
+    draw.rounded_rectangle([(wx, wy), (wx + ww, wy + 54)], radius=16, fill="#CCFBF1")
+    draw.rectangle([(wx, wy + 30), (wx + ww, wy + 54)], fill="#CCFBF1")
+    draw.text((wx + 24, wy + 12), "WEB SIGNCAM (Truy cập mọi lúc trên trình duyệt — Không cần cài App)", fill="#0F766E", font=f_node_t)
+
+    web_items = [
+        ("1. Dịch trực tiếp không cần thiết bị đeo",
+         "Bất kỳ ai đều có thể mở trình duyệt, hướng camera vào người ký hiệu để dịch\nngay cả khi không cài App hoặc người khiếm thính không mang theo mũ."),
+        ("2. Học ngôn ngữ ký hiệu & Luyện phát âm miễn phí",
+         "Mọi người (gia đình, giáo viên, cộng đồng) có thể truy cập Web bất cứ lúc nào để tự học\nngôn ngữ ký hiệu VSL qua Robot 3D và luyện phát âm hoàn toàn miễn phí."),
+    ]
+    wy_cur = wy + 74
+    for wt, wb in web_items:
+        draw.rounded_rectangle([(wx + 20, wy_cur), (wx + ww - 20, wy_cur + 104)], radius=12, fill="#F0FDFA", outline="#5EEAD4", width=1)
+        draw.text((wx + 36, wy_cur + 10), wt, fill="#0F766E", font=f_node_t)
+        draw.multiline_text((wx + 36, wy_cur + 44), wb, fill="#1E293B", font=f_node_s, spacing=6)
+        wy_cur += 118
+
+    os.makedirs(os.path.dirname(OUT_CIRCUIT), exist_ok=True)
+    img.save(OUT_CIRCUIT)
+    os.makedirs(os.path.dirname(OUT_REPORT), exist_ok=True)
+    shutil.copy2(OUT_CIRCUIT, OUT_REPORT)
+    print(f"Generated Light-Theme Diagram: {OUT_CIRCUIT} ({os.path.getsize(OUT_CIRCUIT):,} bytes)")
+
+
+if __name__ == "__main__":
+    generate_wiring_diagram()

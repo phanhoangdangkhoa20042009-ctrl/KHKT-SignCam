@@ -3,8 +3,11 @@
  * và từ điển rút gọn dùng khi ghép mệnh đề đa từ liên tục.
  */
 
+import { VSL_LABEL_MAP } from '../../data/vslLabelMap.js';
+
 // Bảng tra cứu chuẩn hóa mã hiệu token sang từ tiếng Việt tự nhiên có dấu
 export const TOKEN_VIETNAMESE_MAP = {
+  ...VSL_LABEL_MAP,
   dong_y: 'tôi đồng ý',
   thumb_up: 'tôi đồng ý',
   khong_dong_y: 'tôi không đồng ý',
@@ -68,7 +71,24 @@ export const TOKEN_VIETNAMESE_MAP = {
   hen_gap_lai: 'hẹn gặp lại nhé',
   cho_mot_chut: 'vui lòng chờ một chút',
   can_gap: 'tôi đang cần gấp',
-  nguy_hiem: 'cảnh báo nguy hiểm'
+  nguy_hiem: 'cảnh báo nguy hiểm',
+  mua_thu: 'mùa thu',
+  nghi_ngoi: 'nghỉ ngơi',
+  rat_vui: 'rất vui',
+  dung_lai: 'dừng lại',
+  yeu_thuong: 'yêu thương',
+  giup_do: 'xin hãy giúp đỡ',
+  giup_toi: 'xin hãy giúp tôi',
+  cuu_toi: 'làm ơn cứu tôi với',
+  uong_nuoc: 'tôi muốn uống nước',
+  can_nuoc: 'tôi cần uống nước',
+  doi_bung: 'tôi đang đói bụng',
+  dau_met: 'tôi thấy đau mệt',
+  khoe_khong: 'bạn có khỏe không',
+  me_oi: 'mẹ ơi',
+  bo_oi: 'bố ơi',
+  tuyet_voi: 'tuyệt vời',
+  towel: 'khăn'
 };
 
 // Từ điển rút gọn tránh lặp đại từ khi ghép chuỗi 2-5 ký hiệu thành mệnh đề liên tục
@@ -121,6 +141,23 @@ export const COMPACT_CLAUSE_LEXICON = {
   viet_ra: 'viết ra giấy',
   xe_bus: 'xe buýt',
   ngu: 'nghỉ ngơi',
+  nghi_ngoi: 'nghỉ ngơi',
+  mua_thu: 'mùa thu',
+  rat_vui: 'rất vui',
+  dung_lai: 'dừng lại',
+  yeu_thuong: 'yêu thương',
+  giup_do: 'giúp đỡ',
+  giup_toi: 'giúp tôi',
+  cuu_toi: 'cứu tôi với',
+  uong_nuoc: 'uống nước',
+  can_nuoc: 'cần nước',
+  doi_bung: 'đói bụng',
+  dau_met: 'đau mệt',
+  khoe_khong: 'khỏe không',
+  me_oi: 'mẹ ơi',
+  bo_oi: 'bố ơi',
+  tuyet_voi: 'tuyệt vời',
+  towel: 'khăn',
   hoc_tap: 'học tập',
   ten_toi: 'tên tôi là'
 };

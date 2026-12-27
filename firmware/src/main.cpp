@@ -75,6 +75,10 @@ String g_sta_ssid = "";
 
 void drawTftStaIpAt(int16_t y, uint16_t color);
 void updateTftWifiStatus();
+extern bool g_camera_ready;
+extern volatile int g_mic_rms;
+bool isSpeakerHardwareReady();
+bool isMicHardwareReady();
 
 // Đèn LED NeoPixel RGB trên bo mạch
 #define LED_PIN 48
@@ -98,15 +102,102 @@ void setLedColor(uint8_t r, uint8_t g, uint8_t b) {
 #define TFT_USE_HW_HSPI 0
 #endif
 
+class SignCamST7735 : public Adafruit_ST7735 {
+public:
+#if TFT_USE_HW_HSPI
+  SignCamST7735(SPIClass *spiClass, int8_t cs, int8_t dc, int8_t rst)
+    : Adafruit_ST7735(spiClass, cs, dc, rst) {}
+#else
+  SignCamST7735(int8_t cs, int8_t dc, int8_t mosi, int8_t sclk, int8_t rst)
+    : Adafruit_ST7735(cs, dc, mosi, sclk, rst) {}
+#endif
+
+  void applyOrientation(uint8_t rot, int8_t xstart_override, int8_t ystart_override, uint8_t rgb_order) {
+    Adafruit_ST7735::setRotation(rot & 3);
+    if (xstart_override >= 0) _xstart = (uint8_t)xstart_override;
+    if (ystart_override >= 0) _ystart = (uint8_t)ystart_override;
+    if (rgb_order == 1) {
+      // Override BGR bit (0x08) -> RGB order if panel requires it
+      uint8_t madctl = 0;
+      switch (rotation) {
+        case 0: madctl = ST77XX_MADCTL_MX | ST77XX_MADCTL_MY | ST77XX_MADCTL_RGB; break;
+        case 1: madctl = ST77XX_MADCTL_MY | ST77XX_MADCTL_MV | ST77XX_MADCTL_RGB; break;
+        case 2: madctl = ST77XX_MADCTL_RGB; break;
+        case 3: madctl = ST77XX_MADCTL_MX | ST77XX_MADCTL_MV | ST77XX_MADCTL_RGB; break;
+      }
+      sendCommand(ST77XX_MADCTL, &madctl, 1);
+    }
+  }
+
+  uint8_t getXStart() const { return _xstart; }
+  uint8_t getYStart() const { return _ystart; }
+};
+
 #if TFT_USE_HW_HSPI
 static SPIClass g_tft_spi(HSPI);
-Adafruit_ST7735 g_tft(&g_tft_spi, TFT_CS, TFT_DC, TFT_RST);
+SignCamST7735 g_tft(&g_tft_spi, TFT_CS, TFT_DC, TFT_RST);
 #else
 // Sử dụng Software SPI 5 tham số chuẩn để độc lập hoàn toàn phần cứng (không chiếm dụng FSPI)
-Adafruit_ST7735 g_tft(TFT_CS, TFT_DC, TFT_MOSI, TFT_SCLK, TFT_RST);
+SignCamST7735 g_tft(TFT_CS, TFT_DC, TFT_MOSI, TFT_SCLK, TFT_RST);
 #endif
 bool g_tft_ready = false;
 uint8_t g_tft_rotation = 3; // Chế độ ngang lật 180 độ xuôi mắt nhìn
+int8_t g_tft_xstart = -1;   // -1 = mặc định theo thư viện; >= 0 = override cố định (NVS)
+int8_t g_tft_ystart = -1;   // -1 = mặc định theo thư viện; >= 0 = override cố định (NVS)
+uint8_t g_tft_rgb_order = 0; // 0 = mặc định (BGR), 1 = ép RGB
+uint8_t g_tft_invert = 0;    // 0 = bình thường, 1 = invertDisplay(true)
+const char* TFT_NVS_NAMESPACE = "signcam_tft";
+
+// Bảng màu HUD 128x128 tương phản cao (RGB565)
+static const uint16_t TFT_HUD_BG       = ST77XX_BLACK;
+static const uint16_t TFT_HUD_CARD_BD  = 0x2965;
+static const uint16_t TFT_HUD_DIVIDER  = 0x31A6;
+static const uint16_t TFT_HUD_CYAN     = 0x07FF;
+static const uint16_t TFT_HUD_MUTED    = 0xCE59;
+static const uint16_t TFT_HUD_DIM      = 0x4208;
+static const uint16_t TFT_HUD_AMBER    = 0xFD20;
+
+static inline void tftBeginTransaction() {
+  if (TFT_CS >= 0) {
+    pinMode(TFT_CS, OUTPUT);
+    digitalWrite(TFT_CS, LOW);
+    delayMicroseconds(20);
+  }
+}
+
+static inline void tftEndTransaction() {
+  if (TFT_CS >= 0) {
+    delayMicroseconds(20);
+    digitalWrite(TFT_CS, HIGH);
+    pinMode(TFT_CS, INPUT_PULLUP);
+  }
+}
+
+static inline void applyTftOrientation() {
+  g_tft.applyOrientation(g_tft_rotation, g_tft_xstart, g_tft_ystart, g_tft_rgb_order);
+}
+
+static void loadTftCalibrationFromNvs() {
+  Preferences prefs;
+  if (prefs.begin(TFT_NVS_NAMESPACE, true)) {
+    g_tft_xstart = (int8_t)prefs.getChar("xstart", -1);
+    g_tft_ystart = (int8_t)prefs.getChar("ystart", -1);
+    g_tft_rgb_order = (uint8_t)prefs.getUChar("rgb", 0);
+    g_tft_invert = (uint8_t)prefs.getUChar("inv", 0);
+    prefs.end();
+  }
+}
+
+static void saveTftCalibrationToNvs() {
+  Preferences prefs;
+  if (prefs.begin(TFT_NVS_NAMESPACE, false)) {
+    prefs.putChar("xstart", (int8_t)g_tft_xstart);
+    prefs.putChar("ystart", (int8_t)g_tft_ystart);
+    prefs.putUChar("rgb", g_tft_rgb_order);
+    prefs.putUChar("inv", g_tft_invert);
+    prefs.end();
+  }
+}
 
 // ======================= FREERTOS SYNCHRONIZATION & BOT STREAM STATE =======================
 // Core 0 (wifi_ws_task) owns ALL g_ws_server.* calls.
@@ -128,6 +219,10 @@ struct PendingCore1Commands {
   uint8_t led_r;
   uint8_t led_g;
   uint8_t led_b;
+  bool has_vol;
+  float vol_val;
+  bool has_mode;
+  char mode_id[24];
 };
 
 static PendingCore1Commands g_pending_cmds = {};
@@ -253,41 +348,374 @@ void queueWsBotAck(uint8_t client_num, uint8_t frame_id) {
 
 // Khai báo trước biến âm lượng để hiển thị lên màn hình TFT
 volatile float g_speaker_vol = 0.30f; // Mặc định 30%, chỉ khi người dùng yêu cầu max loa mới mở full
+static bool g_vol_overlay_active = false;
+static uint32_t g_vol_overlay_until_ms = 0;
+static float g_vol_overlay_val = 0.30f;
 
 void updateTftVolume(float vol) {
-  // Tránh đè lên bus khi camera đang capture
+  if (!g_cmd_mutex) return;
+  if (xSemaphoreTake(g_cmd_mutex, pdMS_TO_TICKS(50)) == pdTRUE) {
+    g_pending_cmds.vol_val = constrain(vol, 0.0f, 1.0f);
+    g_pending_cmds.has_vol = true;
+    xSemaphoreGive(g_cmd_mutex);
+  }
+}
+
+// Vẽ Header Bar chuẩn 128x128 (y=0..18): thanh nhấn Cyan trái + "SIGNCAM" + 4 chấm trạng thái thật hoặc badge [X/N]
+static void drawTftHeaderBar(const char* right_badge = nullptr, uint16_t badge_color = ST77XX_GREEN) {
+  static const uint16_t HDR_BG = 0x0841;
+  g_tft.fillRect(0, 0, 128, 18, HDR_BG);
+  g_tft.fillRect(4, 4, 2, 10, TFT_HUD_CYAN);
+  drawVietString(g_tft, 9, 3, "SIGNCAM", ST77XX_WHITE, HDR_BG, 1);
+
+  if (right_badge && right_badge[0] != '\0') {
+    int16_t bw = getVietStringWidth(right_badge, 1);
+    int16_t bx = max(70, 123 - bw);
+    drawVietString(g_tft, bx, 3, right_badge, badge_color, HDR_BG, 1);
+  } else {
+    uint16_t c_wifi = (g_wifi_initialized && WiFi.status() == WL_CONNECTED) ? ST77XX_GREEN
+                    : (g_wifi_initialized ? TFT_HUD_AMBER : TFT_HUD_DIM);
+    uint16_t c_cam  = g_camera_ready ? ST77XX_GREEN : ST77XX_RED;
+    uint16_t c_spk  = !isSpeakerHardwareReady() ? ST77XX_RED
+                    : (g_speaker_vol > 0.001f ? ST77XX_GREEN : ST77XX_YELLOW);
+    uint16_t c_mic  = isMicHardwareReady() ? ST77XX_GREEN : ST77XX_RED;
+
+    const uint16_t dots[4] = { c_wifi, c_cam, c_spk, c_mic };
+    for (int i = 0; i < 4; i++) {
+      int16_t cx = 92 + i * 9;
+      g_tft.fillCircle(cx, 9, 3, dots[i]);
+    }
+  }
+  g_tft.drawFastHLine(4, 18, 120, TFT_HUD_DIVIDER);
+}
+
+static void truncateUtf8ToWidth(const char* src, char* dst, size_t dst_size, int16_t max_px, uint8_t size);
+
+// Vẽ chuỗi UTF-8 căn giữa, tự word-wrap theo khoảng trắng hoặc hạ scale / cắt an toàn trong maxW (<= 120px)
+static void drawVietWrappedCentered(int16_t yStart, int16_t maxW, uint8_t maxLines, const char* text,
+                                    uint16_t fg, uint16_t bg, uint8_t preferredScale, int16_t lineGap = 2) {
+  if (!text || text[0] == '\0' || maxLines == 0) return;
+  if (maxW > 120) maxW = 120;
+
+  for (uint8_t scale = preferredScale; scale >= 1; scale--) {
+    int16_t total_w = getVietStringWidth(text, scale);
+    if (total_w <= maxW) {
+      int16_t sx = max(4, (128 - total_w) / 2);
+      drawVietString(g_tft, sx, yStart, text, fg, bg, scale);
+      return;
+    }
+
+    if (maxLines == 1) {
+      if (scale > 1) continue;
+      char clipped[64];
+      int16_t dots_w = 24; // "..." = 3 * 8px
+      truncateUtf8ToWidth(text, clipped, sizeof(clipped) - 4, maxW - dots_w, 1);
+      strcat(clipped, "...");
+      int16_t cw = getVietStringWidth(clipped, 1);
+      int16_t sx = max(4, (128 - cw) / 2);
+      drawVietString(g_tft, sx, yStart, clipped, fg, bg, 1);
+      return;
+    }
+
+    // Word-wrap theo khoảng trắng vào tối đa maxLines dòng
+    char lines[4][64];
+    uint8_t line_cnt = 0;
+    const uint8_t cap = (maxLines > 4) ? 4 : maxLines;
+    char cur[64] = "";
+    const char* p = text;
+    bool overflow = false;
+
+    while (*p) {
+      while (*p == ' ') p++;
+      if (!*p) break;
+      const char* wstart = p;
+      while (*p && *p != ' ') p++;
+      size_t wlen = (size_t)(p - wstart);
+      if (wlen >= sizeof(cur)) wlen = sizeof(cur) - 1;
+
+      char word[64];
+      memcpy(word, wstart, wlen);
+      word[wlen] = '\0';
+
+      if (getVietStringWidth(word, scale) > maxW) {
+        overflow = true;
+        break;
+      }
+
+      char cand[64];
+      if (cur[0] == '\0') {
+        snprintf(cand, sizeof(cand), "%s", word);
+      } else {
+        snprintf(cand, sizeof(cand), "%s %s", cur, word);
+      }
+
+      if (getVietStringWidth(cand, scale) <= maxW) {
+        snprintf(cur, sizeof(cur), "%s", cand);
+      } else {
+        if (line_cnt + 1 >= cap) {
+          overflow = true;
+          break;
+        }
+        snprintf(lines[line_cnt++], sizeof(lines[0]), "%s", cur);
+        snprintf(cur, sizeof(cur), "%s", word);
+      }
+    }
+
+    if (!overflow && cur[0] != '\0' && line_cnt < cap) {
+      snprintf(lines[line_cnt++], sizeof(lines[0]), "%s", cur);
+      int16_t line_h = (int16_t)(12 * scale);
+      for (uint8_t i = 0; i < line_cnt; i++) {
+        int16_t lw = getVietStringWidth(lines[i], scale);
+        int16_t lx = max(4, (128 - lw) / 2);
+        int16_t ly = yStart + i * (line_h + lineGap);
+        drawVietString(g_tft, lx, ly, lines[i], fg, bg, scale);
+      }
+      return;
+    }
+
+    if (scale == 1) {
+      // Fallback cuối ở scale=1: vẽ tối đa cap dòng, dòng cuối cắt UTF-8 an toàn
+      char clipped[64];
+      truncateUtf8ToWidth(text, clipped, sizeof(clipped) - 4, maxW - 24, 1);
+      strcat(clipped, "...");
+      int16_t cw = getVietStringWidth(clipped, 1);
+      int16_t sx = max(4, (128 - cw) / 2);
+      drawVietString(g_tft, sx, yStart, clipped, fg, bg, 1);
+      return;
+    }
+  }
+}
+
+static void drawTftIdleFooter() {
+  g_tft.fillRect(0, 108, 128, 20, TFT_HUD_BG);
+  g_tft.drawFastHLine(4, 108, 120, TFT_HUD_DIVIDER);
+  if (g_wifi_initialized && WiFi.status() == WL_CONNECTED) {
+    char ip_line[28];
+    snprintf(ip_line, sizeof(ip_line), "IP:%s", WiFi.localIP().toString().c_str());
+    int16_t w = getVietStringWidth(ip_line, 1);
+    if (w <= 120) {
+      int16_t sx = max(4, (128 - w) / 2);
+      drawVietString(g_tft, sx, 111, ip_line, TFT_HUD_CYAN, TFT_HUD_BG, 1);
+    } else {
+      int16_t tw = (int16_t)strlen(ip_line) * 6;
+      int16_t sx = max(4, (128 - tw) / 2);
+      g_tft.setTextSize(1);
+      g_tft.setTextWrap(false);
+      g_tft.setTextColor(TFT_HUD_CYAN, TFT_HUD_BG);
+      g_tft.setCursor(sx, 113);
+      g_tft.print(ip_line);
+    }
+  } else {
+    drawVietWrappedCentered(111, 120, 1, "Hệ thống sẽ nói", TFT_HUD_MUTED, TFT_HUD_BG, 1);
+  }
+}
+
+struct SignCamModeDisplay {
+  const char* id;
+  const char* badge;
+  const char* subtitle;
+  const char* prompt;
+  uint16_t accent;
+};
+
+static const SignCamModeDisplay SIGNCAM_MODES[] = {
+  { "pov-speak",    "POV · LOA",    "Đang quan sát",   "Làm ký hiệu",     0x07FF },
+  { "pov-avatar",   "POV · AVATAR", "Nghe đối diện",   "Hiện chữ & Bot",  0x07E0 },
+  { "observer",     "QUAN SÁT",     "Nhìn đối diện",   "Dịch thủ ngữ",    0xFFE0 },
+  { "learn",        "HỌC KÝ HIỆU",  "Luyện thủ ngữ",   "Thực hành VSL",   0x07E0 },
+  { "speech-tutor", "LUYỆN NÓI",    "Khẩu hình & Âm",  "Phát âm chuẩn",   0xFD20 },
+  { "blind",        "KHIẾM THỊ",    "Radar 180 độ",    "Tránh vật cản",   0xF81F },
+  { "hearing",      "TRỢ THÍNH",    "Lọc ồn Micro",    "Phụ đề trực tiếp",0x07FF },
+  { "settings",     "CÀI ĐẶT",      "Hệ thống IoT",    "Cấu hình máy",    0xCE59 }
+};
+static const uint8_t SIGNCAM_MODE_COUNT = sizeof(SIGNCAM_MODES) / sizeof(SIGNCAM_MODES[0]);
+static uint8_t g_active_mode_idx = 0;
+
+void drawIdleTftScreen();
+
+void queuePendingMode(const char* mode_id) {
+  if (!mode_id || !g_cmd_mutex) return;
+  if (xSemaphoreTake(g_cmd_mutex, pdMS_TO_TICKS(50)) == pdTRUE) {
+    strncpy(g_pending_cmds.mode_id, mode_id, sizeof(g_pending_cmds.mode_id) - 1);
+    g_pending_cmds.mode_id[sizeof(g_pending_cmds.mode_id) - 1] = '\0';
+    g_pending_cmds.has_mode = true;
+    xSemaphoreGive(g_cmd_mutex);
+  }
+}
+
+void applySignCamMode(const char* mode_id) {
+  if (!mode_id) return;
+  for (uint8_t i = 0; i < SIGNCAM_MODE_COUNT; i++) {
+    if (strcasecmp(mode_id, SIGNCAM_MODES[i].id) == 0) {
+      g_active_mode_idx = i;
+      break;
+    }
+  }
+  g_vol_overlay_active = false;
+  if (g_tft_ready && !g_bot_mode) {
+    drawIdleTftScreen();
+  }
 }
 
 void drawIdleTftScreen() {
-  if (TFT_CS >= 0) {
-    pinMode(TFT_CS, OUTPUT);
-    digitalWrite(TFT_CS, LOW);
-    delayMicroseconds(20);
-  }
-  g_tft.setRotation(g_tft_rotation);
+  static const uint16_t CARD_BG = 0x0841;
+  const SignCamModeDisplay& m = SIGNCAM_MODES[g_active_mode_idx];
 
-  // Xóa màn hình đen êm dịu, không gây sốc dòng nguồn
+  tftBeginTransaction();
+  applyTftOrientation();
+
+  g_tft.fillScreen(TFT_HUD_BG);
+  drawTftHeaderBar();
+
+  // Pill chế độ đang hoạt động (y=22..35)
+  g_tft.drawRoundRect(10, 22, 108, 14, 4, m.accent);
+  drawVietWrappedCentered(23, 102, 1, m.badge, m.accent, TFT_HUD_BG, 1);
+
+  // Card trung tâm nền tối hài hòa (x=4..123, y=39..104)
+  g_tft.fillRoundRect(4, 39, 120, 66, 6, CARD_BG);
+  g_tft.drawRoundRect(4, 39, 120, 66, 6, m.accent);
+  drawVietWrappedCentered(42, 112, 1, m.subtitle, ST77XX_WHITE, CARD_BG, 1);
+  drawVietWrappedCentered(55, 112, 2, m.prompt, ST77XX_YELLOW, CARD_BG, 2, 1);
+
+  drawTftIdleFooter();
+  tftEndTransaction();
+}
+
+void drawSystemDashboardTft() {
+  if (!g_tft_ready) return;
+  static const uint16_t CARD_BG = 0x0841;
+  g_vol_overlay_active = false;
+
+  tftBeginTransaction();
+  applyTftOrientation();
+
+  g_tft.fillScreen(TFT_HUD_BG);
+  drawTftHeaderBar("[SYS]", TFT_HUD_CYAN);
+
+  g_tft.fillRoundRect(4, 22, 120, 82, 5, CARD_BG);
+  g_tft.drawRoundRect(4, 22, 120, 82, 5, TFT_HUD_CARD_BD);
+
+  g_tft.setTextSize(1);
+  g_tft.setTextWrap(false);
+
+  // Dòng 1: CAM + PSRAM
+  g_tft.setCursor(8, 27);
+  g_tft.setTextColor(g_camera_ready ? ST77XX_GREEN : ST77XX_RED, CARD_BG);
+  g_tft.printf("CAM:%s", g_camera_ready ? "OK" : "ERR");
+  g_tft.setTextColor(ST77XX_WHITE, CARD_BG);
+  g_tft.printf(" PSR:%.1fM", (float)ESP.getFreePsram() / (1024.0f * 1024.0f));
+
+  // Dòng 2: HEAP + LOA
+  g_tft.setCursor(8, 40);
+  g_tft.setTextColor(TFT_HUD_CYAN, CARD_BG);
+  g_tft.printf("RAM:%uK", (unsigned)(ESP.getFreeHeap() / 1024));
+  g_tft.setTextColor(ST77XX_YELLOW, CARD_BG);
+  g_tft.printf(" LOA:%d%%", (int)(g_speaker_vol * 100.0f + 0.5f));
+
+  // Dòng 3: MIC RMS bar
+  g_tft.setCursor(8, 53);
+  g_tft.setTextColor(isMicHardwareReady() ? ST77XX_GREEN : ST77XX_RED, CARD_BG);
+  g_tft.printf("MIC:%d", g_mic_rms);
+  g_tft.drawRect(62, 53, 56, 7, TFT_HUD_DIVIDER);
+  int16_t mic_w = (int16_t)constrain((g_mic_rms * 52) / 15000, 0, 52);
+  if (mic_w > 0) g_tft.fillRect(64, 55, mic_w, 3, ST77XX_GREEN);
+
+  // Dòng 4: MODE
+  g_tft.setCursor(8, 67);
+  g_tft.setTextColor(TFT_HUD_MUTED, CARD_BG);
+  g_tft.printf("MODE:%s", SIGNCAM_MODES[g_active_mode_idx].id);
+
+  // Dòng 5: AP IP
+  g_tft.setCursor(8, 80);
+  g_tft.setTextColor(ST77XX_WHITE, CARD_BG);
+  g_tft.printf("AP:%s", WiFi.softAPIP().toString().c_str());
+
+  // Dòng 6: FW
+  g_tft.setCursor(8, 92);
+  g_tft.setTextColor(TFT_HUD_MUTED, CARD_BG);
+  g_tft.printf("FW:%.14s", FW_VERSION);
+
+  drawTftIdleFooter();
+  tftEndTransaction();
+}
+
+void renderTftVolumeOverlay(float vol) {
+  if (!g_tft_ready || g_bot_mode) return;
+  int pct = (int)(constrain(vol, 0.0f, 1.0f) * 100.0f + 0.5f);
+
+  tftBeginTransaction();
+  applyTftOrientation();
+
+  // Card overlay giữa màn hình (x=10..117, y=38..89)
+  g_tft.fillRoundRect(10, 38, 108, 52, 6, TFT_HUD_BG);
+  g_tft.drawRoundRect(10, 38, 108, 52, 6, TFT_HUD_CYAN);
+
+  char label[24];
+  if (pct <= 0) {
+    snprintf(label, sizeof(label), "TẮT TIẾNG");
+  } else {
+    snprintf(label, sizeof(label), "ÂM LƯỢNG %d%%", pct);
+  }
+  int16_t lw = getVietStringWidth(label, 1);
+  int16_t lx = max(14, (128 - lw) / 2);
+  drawVietString(g_tft, lx, 46, label, (pct <= 0) ? ST77XX_YELLOW : ST77XX_WHITE, TFT_HUD_BG, 1);
+
+  // Progress bar (x=18..109, y=66..77)
+  g_tft.drawRoundRect(18, 66, 92, 12, 3, TFT_HUD_CARD_BD);
+  g_tft.fillRect(20, 68, 88, 8, TFT_HUD_BG);
+  int16_t fill_w = (int16_t)((88 * pct) / 100);
+  if (fill_w > 0) {
+    uint16_t bar_col = (pct >= 80) ? TFT_HUD_AMBER : ST77XX_GREEN;
+    g_tft.fillRect(20, 68, fill_w, 8, bar_col);
+  }
+
+  tftEndTransaction();
+}
+
+void drawTftTestPattern() {
+  if (!g_tft_ready) return;
+  tftBeginTransaction();
+  applyTftOrientation();
+
   g_tft.fillScreen(ST77XX_BLACK);
+  // Khung viền ngoài (0,0)-(127,127) màu Trắng & khung trong (1,1)-(126,126) màu Đỏ
+  g_tft.drawRect(0, 0, 128, 128, ST77XX_WHITE);
+  g_tft.drawRect(1, 1, 126, 126, ST77XX_RED);
 
-  // Hiển thị giao diện khởi động tối giản, tinh tế, không viền rườm rà
-  drawVietCentered(g_tft, 8, "SIGNCAM AI", 0x07FF, ST77XX_BLACK, 1);
-  g_tft.drawFastHLine(0, 22, 128, 0x31A6);
-  drawVietCentered(g_tft, 36, "[SẴN SÀNG]", ST77XX_GREEN, ST77XX_BLACK, 1);
-  drawVietCentered(g_tft, 62, "Đang quan sát", ST77XX_WHITE, ST77XX_BLACK, 1);
-  drawVietCentered(g_tft, 82, "Làm ký hiệu", ST77XX_YELLOW, ST77XX_BLACK, 2);
-  g_tft.drawFastHLine(0, 110, 128, 0x31A6);
-  drawVietCentered(g_tft, 114, "Hệ thống sẽ nói", 0xCE59, ST77XX_BLACK, 1);
-
-  // Nếu WiFi STA đã kết nối (ví dụ khi xoay màn hình lúc đang chạy), hiển thị thêm IP Hotspot không đè chữ Việt
-  if (g_wifi_initialized && WiFi.status() == WL_CONNECTED) {
-    drawTftStaIpAt(51, 0x07FF);
+  // 5 ô màu chuẩn: BLK, WHT, RED, GRN, BLU
+  const uint16_t cols[5] = { ST77XX_BLACK, ST77XX_WHITE, ST77XX_RED, ST77XX_GREEN, ST77XX_BLUE };
+  const char* names[5] = { "BLK", "WHT", "RED", "GRN", "BLU" };
+  for (int i = 0; i < 5; i++) {
+    int16_t bx = 6 + i * 24;
+    g_tft.fillRect(bx, 10, 20, 22, cols[i]);
+    g_tft.drawRect(bx, 10, 20, 22, ST77XX_WHITE);
+    g_tft.setTextSize(1);
+    g_tft.setTextColor(ST77XX_WHITE, ST77XX_BLACK);
+    g_tft.setCursor(bx + 1, 35);
+    g_tft.print(names[i]);
   }
 
-  if (TFT_CS >= 0) {
-    delayMicroseconds(20);
-    digitalWrite(TFT_CS, HIGH);
-    pinMode(TFT_CS, INPUT_PULLUP);
-  }
+  char info1[32];
+  snprintf(info1, sizeof(info1), "X=%u Y=%u ROT=%u",
+           (unsigned)g_tft.getXStart(), (unsigned)g_tft.getYStart(), (unsigned)g_tft_rotation);
+  g_tft.setTextSize(1);
+  g_tft.setTextColor(TFT_HUD_CYAN, ST77XX_BLACK);
+  g_tft.setCursor(8, 56);
+  g_tft.print(info1);
+
+  char info2[32];
+  snprintf(info2, sizeof(info2), "RGB=%u INV=%u", (unsigned)g_tft_rgb_order, (unsigned)g_tft_invert);
+  g_tft.setTextColor(ST77XX_YELLOW, ST77XX_BLACK);
+  g_tft.setCursor(8, 70);
+  g_tft.print(info2);
+
+  g_tft.setTextColor(TFT_HUD_MUTED, ST77XX_BLACK);
+  g_tft.setCursor(8, 92);
+  g_tft.print("TFT_OFF:<x>,<y>");
+  g_tft.setCursor(8, 104);
+  g_tft.print("TFT_BGR:<0|1>");
+
+  tftEndTransaction();
 }
 
 void initTftDisplay(uint8_t rot = 3) {
@@ -319,20 +747,17 @@ void initTftDisplay(uint8_t rot = 3) {
   g_tft_spi.begin(TFT_SCLK, -1, TFT_MOSI, TFT_CS);
 #endif
 
+  loadTftCalibrationFromNvs();
   // Khởi tạo ST7735 chuẩn 1.44" (Green Tab) với hướng ngang (Landscape lật 180°)
   g_tft.initR(INITR_144GREENTAB);
 #if TFT_USE_HW_HSPI
   g_tft.setSPISpeed(16000000);
 #endif
-  g_tft.setRotation(g_tft_rotation);
-
-  // Tinh chỉnh thanh ghi Charge Pump nội của ST7735 chống sụp áp nguồn (Low-Voltage Tolerance)
-  const uint8_t pw1[] = { 0x02, 0x70 };
-  g_tft.sendCommand(0xC0, pw1, 2); // PWCTR1: Power Control 1
-  const uint8_t pw2[] = { 0x05 };
-  g_tft.sendCommand(0xC1, pw2, 1); // PWCTR2: Power Control 2
-  const uint8_t vm1[] = { 0x3C, 0x38 };
-  g_tft.sendCommand(0xC5, vm1, 2); // VMCTR1: VCOM Control 1
+  if (g_tft_invert) {
+    g_tft.invertDisplay(true);
+  }
+  applyTftOrientation();
+  // Giữ nguyên PWCTR1/PWCTR2/VMCTR1 chuẩn ST7735R từ initR(INITR_144GREENTAB) để nền đen sâu 0x0000 không bị ám xanh dương
 
   drawIdleTftScreen();
 
@@ -357,12 +782,11 @@ struct TftWordTicker {
 
 static TftWordTicker g_tft_ticker = { "", {}, 0, 0, 0, false, false };
 
-// Cắt chuỗi UTF-8 theo số pixel tối đa ở size 1..2 trên ranh giới codepoint (không bao giờ cắt giữa ký tự tiếng Việt)
+// Cắt chuỗi UTF-8 theo số pixel tối đa (dùng chiều rộng tỷ lệ thực tế) trên ranh giới codepoint
 static void truncateUtf8ToWidth(const char* src, char* dst, size_t dst_size, int16_t max_px, uint8_t size) {
   if (!dst || dst_size == 0) return;
   dst[0] = '\0';
   if (!src) return;
-  const int16_t char_w = (int16_t)(8 * size);
   int16_t used_px = 0;
   size_t out_len = 0;
   const char* p = src;
@@ -370,11 +794,12 @@ static void truncateUtf8ToWidth(const char* src, char* dst, size_t dst_size, int
     const char* prev = p;
     uint32_t cp = nextUtf8Char(p);
     if (cp == 0) break;
+    int16_t adv = getVietCharAdvance(cp, size);
     size_t clen = (size_t)(p - prev);
-    if (used_px + char_w > max_px || out_len + clen >= dst_size) break;
+    if (used_px + adv > max_px || out_len + clen >= dst_size) break;
     memcpy(dst + out_len, prev, clen);
     out_len += clen;
-    used_px += char_w;
+    used_px += adv;
   }
   dst[out_len] = '\0';
 }
@@ -383,59 +808,48 @@ static void truncateUtf8ToWidth(const char* src, char* dst, size_t dst_size, int
 void renderTftBotSubtitle() {
   if (!g_tft_ready) return;
 
-  if (TFT_CS >= 0) {
-    pinMode(TFT_CS, OUTPUT);
-    digitalWrite(TFT_CS, LOW);
-    delayMicroseconds(20);
-  }
-  g_tft.setRotation(g_tft_rotation);
-  g_tft.drawFastHLine(0, BOT_DIVIDER_Y, BOT_FB_WIDTH, 0x31A6);
-  g_tft.fillRect(0, BOT_SUBTITLE_Y, BOT_FB_WIDTH, BOT_SUBTITLE_H, ST77XX_BLACK);
+  tftBeginTransaction();
+  applyTftOrientation();
+  g_tft.drawFastHLine(0, BOT_DIVIDER_Y, BOT_FB_WIDTH, TFT_HUD_DIVIDER);
+  g_tft.fillRect(0, BOT_SUBTITLE_Y, BOT_FB_WIDTH, BOT_SUBTITLE_H, TFT_HUD_BG);
 
   if (!g_tft_ticker.is_active || g_tft_ticker.word_count == 0) {
-    drawVietCentered(g_tft, 108, "SignCam Robot", 0x07FF, ST77XX_BLACK, 1);
+    drawVietWrappedCentered(106, 120, 1, "SignCam Robot", TFT_HUD_CYAN, TFT_HUD_BG, 1);
   } else {
     const char* full = g_tft_ticker.full_text;
     int16_t full_w2 = getVietStringWidth(full, 2);
     int16_t full_w1 = getVietStringWidth(full, 1);
-    if (full_w2 <= 124) {
-      // Câu ngắn (<= 7 ký tự): Size 2 rõ nét căn giữa trong Y=99..127 (y=101..124)
-      int16_t sx = max(2, (128 - full_w2) / 2);
-      drawVietString(g_tft, sx, 101, full, ST77XX_YELLOW, ST77XX_BLACK, 2);
-    } else if (full_w1 <= 124) {
-      // Câu vừa (<= 15 ký tự): Size 1 đầy đủ cả câu không cần nháy ticker (y=108..119)
-      int16_t sx = max(2, (128 - full_w1) / 2);
-      drawVietString(g_tft, sx, 108, full, ST77XX_YELLOW, ST77XX_BLACK, 1);
+    if (full_w2 <= 120) {
+      // Câu ngắn: Size 2 rõ nét căn giữa trong Y=100..123 (chừa 4px đáy)
+      int16_t sx = max(4, (128 - full_w2) / 2);
+      drawVietString(g_tft, sx, 100, full, ST77XX_YELLOW, TFT_HUD_BG, 2);
+    } else if (full_w1 <= 120) {
+      // Câu vừa: Size 1 đầy đủ cả câu (y=106..117)
+      int16_t sx = max(4, (128 - full_w1) / 2);
+      drawVietString(g_tft, sx, 106, full, ST77XX_YELLOW, TFT_HUD_BG, 1);
     } else {
-      // Câu dài (> 15 ký tự): chạy từng từ tuần tự, ưu tiên Size 2 nếu vừa
+      // Câu dài: chạy từng từ tuần tự, ưu tiên Size 2 nếu vừa trong 120px
       const char* cur_word = g_tft_ticker.words[g_tft_ticker.current_idx];
       int16_t w2 = getVietStringWidth(cur_word, 2);
-      if (w2 <= 124) {
-        int16_t sx = max(2, (128 - w2) / 2);
-        drawVietString(g_tft, sx, 101, cur_word, ST77XX_YELLOW, ST77XX_BLACK, 2);
+      if (w2 <= 120) {
+        int16_t sx = max(4, (128 - w2) / 2);
+        drawVietString(g_tft, sx, 100, cur_word, ST77XX_YELLOW, TFT_HUD_BG, 2);
       } else {
-        char clipped[64];
-        truncateUtf8ToWidth(cur_word, clipped, sizeof(clipped), 124, 1);
-        int16_t cw = getVietStringWidth(clipped, 1);
-        int16_t sx = max(2, (128 - cw) / 2);
-        drawVietString(g_tft, sx, 108, clipped, ST77XX_YELLOW, ST77XX_BLACK, 1);
+        drawVietWrappedCentered(106, 120, 1, cur_word, ST77XX_YELLOW, TFT_HUD_BG, 1);
       }
     }
   }
 
   g_tft_ticker.dirty_full_redraw = false;
 
-  if (TFT_CS >= 0) {
-    delayMicroseconds(20);
-    digitalWrite(TFT_CS, HIGH);
-    pinMode(TFT_CS, INPUT_PULLUP);
-  }
+  tftEndTransaction();
 }
 
 void renderTftTickerFrame();
 
 // Chuyển đổi chế độ Bot Mode trên Core 1 (chủ sở hữu duy nhất của TFT)
 void applyBotModeTransition(bool enable) {
+  g_vol_overlay_active = false;
   g_bot_mode_requested = enable;
   if (!g_tft_ready) {
     g_bot_mode = enable;
@@ -446,19 +860,11 @@ void applyBotModeTransition(bool enable) {
     bool entering = !g_bot_mode;
     g_bot_mode = true;
     if (entering) {
-      if (TFT_CS >= 0) {
-        pinMode(TFT_CS, OUTPUT);
-        digitalWrite(TFT_CS, LOW);
-        delayMicroseconds(20);
-      }
-      g_tft.setRotation(g_tft_rotation);
-      g_tft.fillScreen(ST77XX_BLACK);
-      g_tft.drawFastHLine(0, BOT_DIVIDER_Y, BOT_FB_WIDTH, 0x31A6);
-      if (TFT_CS >= 0) {
-        delayMicroseconds(20);
-        digitalWrite(TFT_CS, HIGH);
-        pinMode(TFT_CS, INPUT_PULLUP);
-      }
+      tftBeginTransaction();
+      applyTftOrientation();
+      g_tft.fillScreen(TFT_HUD_BG);
+      g_tft.drawFastHLine(0, BOT_DIVIDER_Y, BOT_FB_WIDTH, TFT_HUD_DIVIDER);
+      tftEndTransaction();
     }
     renderTftBotSubtitle();
     Serial.println("[BOT] TFT Bot Mode: ON (Y=0..97 robot 128x98, Y=98..127 subtitle)");
@@ -520,18 +926,10 @@ void processBotFrameBlit() {
   }
   uint8_t blit_h = (uint8_t)(y_max - y_min + 1);
 
-  if (TFT_CS >= 0) {
-    pinMode(TFT_CS, OUTPUT);
-    digitalWrite(TFT_CS, LOW);
-    delayMicroseconds(20);
-  }
-  g_tft.setRotation(g_tft_rotation);
+  tftBeginTransaction();
+  applyTftOrientation();
   g_tft.drawRGBBitmap(0, y_min, g_bot_fb[read_idx] + ((size_t)y_min * BOT_FB_WIDTH), BOT_FB_WIDTH, blit_h);
-  if (TFT_CS >= 0) {
-    delayMicroseconds(20);
-    digitalWrite(TFT_CS, HIGH);
-    pinMode(TFT_CS, INPUT_PULLUP);
-  }
+  tftEndTransaction();
 
   if (xSemaphoreTake(g_bot_mutex, pdMS_TO_TICKS(20)) == pdTRUE) {
     g_bot_blitting = false;
@@ -550,78 +948,69 @@ void renderTftTickerFrame() {
     return;
   }
 
-  if (TFT_CS >= 0) {
-    pinMode(TFT_CS, OUTPUT);
-    digitalWrite(TFT_CS, LOW);
-    delayMicroseconds(20);
+  static const uint16_t HDR_BG  = 0x0841;
+  static const uint16_t CARD_BG = 0x0841;
+
+  tftBeginTransaction();
+  applyTftOrientation();
+
+  char badge[12] = "";
+  if (g_tft_ticker.word_count > 1) {
+    snprintf(badge, sizeof(badge), "[%d/%d]", g_tft_ticker.current_idx + 1, g_tft_ticker.word_count);
   }
-  g_tft.setRotation(g_tft_rotation);
 
   // 1. Redraw khung nền tĩnh nếu có yêu cầu (đổi câu mới)
   if (g_tft_ticker.dirty_full_redraw) {
-    g_tft.fillScreen(ST77XX_BLACK);
-    // Header nhỏ, thanh lịch ở góc trái
-    drawVietString(g_tft, 4, 4, "SIGNCAM AI", 0x07FF, ST77XX_BLACK, 1);
-    // Kẻ line đáy tách biệt câu đầy đủ
-    g_tft.drawFastHLine(0, 106, 128, 0x31A6);
+    g_tft.fillScreen(TFT_HUD_BG);
+    drawTftHeaderBar(badge[0] ? badge : nullptr, ST77XX_GREEN);
 
-    // Hiển thị toàn bộ câu ở đáy màn hình (size 1) để người xem có ngữ cảnh toàn diện
-    const char* full = g_tft_ticker.full_text;
-    int16_t full_w = getVietStringWidth(full, 1);
-    if (full_w <= 122) {
-      int16_t sx = max(2, (128 - full_w) / 2);
-      drawVietString(g_tft, sx, 112, full, 0xCE59, ST77XX_BLACK, 1);
-    } else {
-      char summary_buf[24];
-      snprintf(summary_buf, sizeof(summary_buf), "%.14s...", full);
-      int16_t sx = max(2, (128 - getVietStringWidth(summary_buf, 1)) / 2);
-      drawVietString(g_tft, sx, 112, summary_buf, 0xCE59, ST77XX_BLACK, 1);
-    }
+    // Kẻ line đáy tách biệt câu đầy đủ (y=107, chữ ở y=111..122, lề 4px)
+    g_tft.drawFastHLine(4, 107, 120, TFT_HUD_DIVIDER);
+    drawVietWrappedCentered(111, 120, 1, g_tft_ticker.full_text, TFT_HUD_MUTED, TFT_HUD_BG, 1);
     g_tft_ticker.dirty_full_redraw = false;
-  }
-
-  // 2. Cập nhật Badge số thứ tự từ [X/N] ở góc phải trên (Zero-flicker)
-  if (g_tft_ticker.word_count > 1) {
-    char badge[12];
-    snprintf(badge, sizeof(badge), "[%d/%d]", g_tft_ticker.current_idx + 1, g_tft_ticker.word_count);
-    g_tft.fillRect(76, 2, 52, 14, ST77XX_BLACK);
-    int16_t bw = getVietStringWidth(badge, 1);
-    drawVietString(g_tft, 126 - bw, 4, badge, ST77XX_GREEN, ST77XX_BLACK, 1);
   } else {
-    g_tft.fillRect(76, 2, 52, 14, ST77XX_BLACK);
+    // Cập nhật chỉ vùng badge góc phải trên (Zero-flicker)
+    g_tft.fillRect(70, 2, 55, 14, HDR_BG);
+    if (badge[0] != '\0') {
+      int16_t bw = getVietStringWidth(badge, 1);
+      drawVietString(g_tft, max(70, 123 - bw), 3, badge, ST77XX_GREEN, HDR_BG, 1);
+    }
   }
 
-  // 3. Xóa vùng giữa (Zero-flicker: chỉ xóa Y=18..105, giữ nguyên header & footer)
-  g_tft.fillRect(0, 18, 128, 87, ST77XX_BLACK);
-  drawTftStaIpAt(21, 0x07FF);
+  // 2. Thanh tiến trình câu ngay dưới Header (y=20..21)
+  g_tft.fillRect(4, 20, 120, 2, 0x18E3);
+  if (g_tft_ticker.word_count > 0) {
+    int16_t prog_w = (int16_t)((120 * (g_tft_ticker.current_idx + 1)) / g_tft_ticker.word_count);
+    if (prog_w > 0) g_tft.fillRect(4, 20, prog_w, 2, TFT_HUD_CYAN);
+  }
 
-  // 4. Lấy từ hiện tại và hiển thị CỠ CHỮ KHỔNG LỒ (Size 3 hoặc Size 2 cho từ dài)
+  // 3. Card trung tâm hiển thị từ hiện tại (x=4..123, y=24..102)
+  g_tft.fillRoundRect(4, 24, 120, 79, 6, CARD_BG);
+  g_tft.drawRoundRect(4, 24, 120, 79, 6, TFT_HUD_CARD_BD);
+
   const char* cur_word = g_tft_ticker.words[g_tft_ticker.current_idx];
   int16_t w3 = getVietStringWidth(cur_word, 3);
+  int16_t w2 = getVietStringWidth(cur_word, 2);
 
-  if (w3 <= 124) {
-    // Từ <= 5 ký tự (vd "TÔI", "CẦN", "GIÚP", "ĐỠ", "XIN", "CHÀO", "BẠN", "CẢM", "ƠN"): Size 3 khổng lồ!
-    int16_t x = max(2, (128 - w3) / 2);
-    int16_t y = 18 + (87 - 36) / 2; // = 43 (Size 3 cao 36px)
-    drawVietString(g_tft, x, y, cur_word, ST77XX_YELLOW, ST77XX_BLACK, 3);
+  if (w3 <= 112) {
+    int16_t x = max(8, (128 - w3) / 2);
+    int16_t y = 24 + (79 - 36) / 2; // = 45 (Size 3 cao 36px)
+    drawVietString(g_tft, x, y, cur_word, ST77XX_YELLOW, CARD_BG, 3);
+  } else if (w2 <= 112) {
+    int16_t x = max(8, (128 - w2) / 2);
+    int16_t y = 24 + (79 - 24) / 2; // = 51 (Size 2 cao 24px)
+    drawVietString(g_tft, x, y, cur_word, ST77XX_YELLOW, CARD_BG, 2);
   } else {
-    // Từ dài hơn 5 ký tự (vd "KHÔNG", "NGHIỆM"): Dùng Size 2 (cao 24px)
-    int16_t w2 = getVietStringWidth(cur_word, 2);
-    int16_t x = max(2, (128 - w2) / 2);
-    int16_t y = 18 + (87 - 24) / 2; // = 49 (Size 2 cao 24px)
-    drawVietString(g_tft, x, y, cur_word, ST77XX_YELLOW, ST77XX_BLACK, 2);
+    drawVietWrappedCentered(48, 112, 2, cur_word, ST77XX_YELLOW, CARD_BG, 1, 3);
   }
 
-  if (TFT_CS >= 0) {
-    delayMicroseconds(20);
-    digitalWrite(TFT_CS, HIGH);
-    pinMode(TFT_CS, INPUT_PULLUP);
-  }
+  tftEndTransaction();
 }
 
 // Cập nhật câu nói lên Màn hình TFT: Tự động tách từng từ để chạy trình tự tuần tự
 void updateTftText(const char* title, const char* text) {
   if (!g_tft_ready || !text || strlen(text) == 0) return;
+  g_vol_overlay_active = false;
 
   strncpy(g_tft_ticker.full_text, text, sizeof(g_tft_ticker.full_text) - 1);
   g_tft_ticker.full_text[sizeof(g_tft_ticker.full_text) - 1] = '\0';
@@ -688,31 +1077,16 @@ void drawTftStaIpAt(int16_t y, uint16_t color) {
   g_tft.print(ip_line);
 }
 
-// Cập nhật vùng hiển thị IP Hotspot trên TFT ST7735 (không làm vỡ layout Tiếng Việt hiện có)
+// Cập nhật trạng thái Wi-Fi trên Header/Footer mà không đè vùng chữ giữa
 void updateTftWifiStatus() {
-  if (!g_tft_ready || g_bot_mode) return;
-
-  if (TFT_CS >= 0) {
-    pinMode(TFT_CS, OUTPUT);
-    digitalWrite(TFT_CS, LOW);
-    delayMicroseconds(20);
-  }
-  g_tft.setRotation(g_tft_rotation);
+  if (!g_tft_ready || g_bot_mode || g_vol_overlay_active) return;
 
   if (!g_tft_ticker.is_active) {
-    // Màn hình chờ: khe trống y=49..59 giữa "[SẴN SÀNG]" (y=36..47) và "Đang quan sát" (y=62..73)
-    g_tft.fillRect(0, 49, 128, 11, ST77XX_BLACK);
-    drawTftStaIpAt(51, 0x07FF);
-  } else {
-    // Màn hình ticker: khe trống y=20..29 giữa header (y=4..15) và từ cỡ lớn (y=43..78)
-    g_tft.fillRect(0, 20, 128, 10, ST77XX_BLACK);
-    drawTftStaIpAt(21, 0x07FF);
-  }
-
-  if (TFT_CS >= 0) {
-    delayMicroseconds(20);
-    digitalWrite(TFT_CS, HIGH);
-    pinMode(TFT_CS, INPUT_PULLUP);
+    tftBeginTransaction();
+    applyTftOrientation();
+    drawTftHeaderBar();
+    drawTftIdleFooter();
+    tftEndTransaction();
   }
 }
 
@@ -944,6 +1318,7 @@ bool captureLatestJpeg(uint8_t **out_buf, size_t *out_len) {
 #define I2S_SPK_BCLK   2
 #define I2S_SPK_LRC   39
 static i2s_chan_handle_t s_spk_tx_chan = NULL;
+bool isSpeakerHardwareReady() { return s_spk_tx_chan != NULL; }
 
 // (g_speaker_vol da duoc khai bao o dau file: mac dinh 0.30f = 30%)
 
@@ -1087,6 +1462,7 @@ void playPcmAudio(size_t total_samples) {
 #define I2S_MIC_WS   41
 #define I2S_MIC_SD   42
 static i2s_chan_handle_t s_mic_rx_chan = NULL;
+bool isMicHardwareReady() { return s_mic_rx_chan != NULL; }
 volatile int g_mic_rms = 0;
 volatile int g_mic_peak = 0;
 
@@ -1561,6 +1937,13 @@ void onWebSocketEvent(uint8_t num, WStype_t type, uint8_t * payload, size_t leng
           g_ws_server.sendTXT(num, g_bot_mode ? "botmode:on" : "botmode:off");
         }
       }
+      // 10. Chuyển chế độ SignCam ('mode:<id>') — đẩy về Core 1
+      else if (msg.startsWith("mode:")) {
+        String m = msg.substring(5);
+        m.trim();
+        queuePendingMode(m.c_str());
+        g_ws_server.sendTXT(num, "status:mode_ok");
+      }
       break;
     }
     default:
@@ -1580,6 +1963,8 @@ void processPendingCore1Commands() {
     g_pending_cmds.has_botmode = false;
     g_pending_cmds.has_beep = false;
     g_pending_cmds.has_led = false;
+    g_pending_cmds.has_vol = false;
+    g_pending_cmds.has_mode = false;
     xSemaphoreGive(g_cmd_mutex);
   } else {
     return;
@@ -1602,8 +1987,18 @@ void processPendingCore1Commands() {
   if (local.has_botmode) {
     applyBotModeTransition(local.botmode_val);
   }
+  if (local.has_mode) {
+    g_tft_ticker.is_active = false;
+    applySignCamMode(local.mode_id);
+  }
   if (local.has_disp) {
     updateTftText("SIGNCAM AI:", local.disp_text);
+  }
+  if (local.has_vol && !g_bot_mode && g_tft_ready) {
+    g_vol_overlay_val = local.vol_val;
+    g_vol_overlay_active = true;
+    g_vol_overlay_until_ms = millis() + 1500;
+    renderTftVolumeOverlay(g_vol_overlay_val);
   }
   if (local.has_beep) {
     playBeepAudio(1000, 300);
@@ -1708,7 +2103,21 @@ void loop() {
   processBotFrameBlit();
 
   // 1. Bước tuần tự từ ngữ hiển thị trên Màn hình TFT (Ticker khổng lồ hoặc phụ đề Bot Mode)
-  tickTftSequential();
+  if (g_vol_overlay_active) {
+    if ((int32_t)(millis() - g_vol_overlay_until_ms) >= 0) {
+      g_vol_overlay_active = false;
+      if (!g_bot_mode && g_tft_ready) {
+        if (g_tft_ticker.is_active && g_tft_ticker.word_count > 0) {
+          g_tft_ticker.dirty_full_redraw = true;
+          renderTftTickerFrame();
+        } else {
+          drawIdleTftScreen();
+        }
+      }
+    }
+  } else {
+    tickTftSequential();
+  }
 
   // (Đã gỡ g_ws_server.loop() trùng lặp khỏi Core 1 — WS chạy độc quyền trên Core 0 wifi_ws_task!)
 
@@ -1849,6 +2258,64 @@ void loop() {
         Serial.println("ERR:WIFI_FORMAT");
         Serial.flush();
       }
+    } else if (cmd.startsWith("MODE:")) {
+      String m = cmd.substring(5);
+      m.trim();
+      g_tft_ticker.is_active = false;
+      if (g_bot_mode) applyBotModeTransition(false);
+      applySignCamMode(m.c_str());
+      Serial.printf("OK:MODE:%s\n", SIGNCAM_MODES[g_active_mode_idx].id);
+      Serial.flush();
+    } else if (cmd == "SYS_TFT" || cmd == "SCREEN:SYS") {
+      g_tft_ticker.is_active = false;
+      if (g_bot_mode) applyBotModeTransition(false);
+      drawSystemDashboardTft();
+      Serial.println("OK:SYS_TFT");
+      Serial.flush();
+    } else if (cmd == "IDLE_TFT" || cmd == "SCREEN:IDLE") {
+      g_tft_ticker.is_active = false;
+      if (g_bot_mode) applyBotModeTransition(false);
+      drawIdleTftScreen();
+      Serial.println("OK:IDLE_TFT");
+      Serial.flush();
+    } else if (cmd == "TEST_TFT") {
+      drawTftTestPattern();
+      Serial.printf("OK:TEST_TFT:x=%d,y=%d,rot=%u,rgb=%u,inv=%u\n",
+                    (int)g_tft.getXStart(), (int)g_tft.getYStart(),
+                    (unsigned)g_tft_rotation, (unsigned)g_tft_rgb_order, (unsigned)g_tft_invert);
+      Serial.flush();
+    } else if (cmd.startsWith("TFT_OFF:")) {
+      String args = cmd.substring(8);
+      int comma = args.indexOf(',');
+      if (comma > 0) {
+        int8_t xo = (int8_t)constrain(args.substring(0, comma).toInt(), -1, 16);
+        int8_t yo = (int8_t)constrain(args.substring(comma + 1).toInt(), -1, 16);
+        g_tft_xstart = xo;
+        g_tft_ystart = yo;
+        saveTftCalibrationToNvs();
+        applyTftOrientation();
+        drawTftTestPattern();
+        Serial.printf("OK:TFT_OFF:x=%d,y=%d\n", (int)g_tft.getXStart(), (int)g_tft.getYStart());
+      } else {
+        Serial.println("ERR:TFT_OFF_FORMAT");
+      }
+      Serial.flush();
+    } else if (cmd.startsWith("TFT_BGR:")) {
+      int val = cmd.substring(8).toInt();
+      g_tft_rgb_order = (val != 0) ? 0 : 1; // 1 = BGR default, 0 = RGB override
+      saveTftCalibrationToNvs();
+      applyTftOrientation();
+      drawTftTestPattern();
+      Serial.printf("OK:TFT_BGR:%d (rgb_order=%u)\n", val != 0 ? 1 : 0, (unsigned)g_tft_rgb_order);
+      Serial.flush();
+    } else if (cmd.startsWith("TFT_INV:")) {
+      int val = cmd.substring(8).toInt();
+      g_tft_invert = (val != 0) ? 1 : 0;
+      saveTftCalibrationToNvs();
+      g_tft.invertDisplay(g_tft_invert != 0);
+      drawTftTestPattern();
+      Serial.printf("OK:TFT_INV:%u\n", (unsigned)g_tft_invert);
+      Serial.flush();
     } else if (cmd == "PING") {
       Serial.printf("PONG:cam=%d,heap=%u,psram=%u\n",
                     g_camera_ready ? 1 : 0, ESP.getFreeHeap(), ESP.getFreePsram());

@@ -1,0 +1,268 @@
+{
+  "lessons": [
+    {
+      "id": "lesson_chao",
+      "sign_key": "chao_ban",
+      "title_vi": "Xin chào",
+      "category": "Chào hỏi & Xã giao",
+      "youtube_id": "YSPRe4TeTxw",
+      "video_url": "https://www.youtube.com/watch?v=YSPRe4TeTxw",
+      "start_sec": null,
+      "end_sec": null,
+      "has_template": true
+    },
+    {
+      "id": "lesson_cam_on",
+      "sign_key": "cam_on",
+      "title_vi": "Cảm ơn",
+      "category": "Chào hỏi & Xã giao",
+      "youtube_id": "eTnH5yPzdc4",
+      "video_url": "https://www.youtube.com/watch?v=eTnH5yPzdc4",
+      "start_sec": 5.0,
+      "end_sec": 10.0,
+      "has_template": true
+    },
+    {
+      "id": "lesson_tam_biet",
+      "sign_key": "tam_biet",
+      "title_vi": "Tạm biệt",
+      "category": "Chào hỏi & Xã giao",
+      "youtube_id": "obBaOwK1JT0",
+      "video_url": "https://www.youtube.com/watch?v=obBaOwK1JT0",
+      "start_sec": 12.0,
+      "end_sec": 24.0,
+      "has_template": true
+    },
+    {
+      "id": "lesson_nuoc",
+      "sign_key": "can_nuoc",
+      "title_vi": "Muốn uống nước",
+      "category": "Nhu cầu Thiết yếu",
+      "youtube_id": "do_62EgejTQ",
+      "video_url": "https://www.youtube.com/watch?v=do_62EgejTQ",
+      "start_sec": null,
+      "end_sec": null,
+      "has_template": true
+    },
+    {
+      "id": "lesson_giup_do",
+      "sign_key": "giup_do",
+      "title_vi": "Cần giúp đỡ",
+      "category": "Nhu cầu Thiết yếu",
+      "youtube_id": "obBaOwK1JT0",
+      "video_url": "https://www.youtube.com/watch?v=obBaOwK1JT0",
+      "start_sec": 120.0,
+      "end_sec": 132.0,
+      "has_template": true
+    },
+    {
+      "id": "lesson_dong_y",
+      "sign_key": "dong_y",
+      "title_vi": "Đồng ý",
+      "category": "Biểu tượng & Cảm xúc",
+      "youtube_id": "m8KYh78rpqc",
+      "video_url": "https://www.youtube.com/watch?v=m8KYh78rpqc",
+      "start_sec": null,
+      "end_sec": null,
+      "has_template": true
+    },
+    {
+      "id": "lesson_tuyet_voi",
+      "sign_key": "tuyet_voi",
+      "title_vi": "Tuyệt vời / OK",
+      "category": "Biểu tượng & Cảm xúc",
+      "youtube_id": "sM-1XNtmYa0",
+      "video_url": "https://www.youtube.com/watch?v=sM-1XNtmYa0",
+      "start_sec": null,
+      "end_sec": null,
+      "has_template": true
+    },
+    {
+      "id": "lesson_yeu_thuong",
+      "sign_key": "yeu_thuong",
+      "title_vi": "Tôi yêu bạn",
+      "category": "Biểu tượng & Cảm xúc",
+      "youtube_id": "SpHpHU093YU",
+      "video_url": "https://www.youtube.com/watch?v=SpHpHU093YU",
+      "start_sec": 133.33,
+      "end_sec": 138.4,
+      "has_template": true
+    },
+    {
+      "id": "lesson_xin_loi",
+      "sign_key": "xin_loi",
+      "title_vi": "Xin lỗi",
+      "category": "Chào hỏi & Xã giao",
+      "youtube_id": "eTnH5yPzdc4",
+      "video_url": "https://www.youtube.com/watch?v=eTnH5yPzdc4",
+      "start_sec": 0.0,
+      "end_sec": 5.0,
+      "has_template": true
+    },
+    {
+      "id": "lesson_khoe_khong",
+      "sign_key": "khoe_khong",
+      "title_vi": "Bạn khỏe không?",
+      "category": "Chào hỏi & Xã giao",
+      "youtube_id": "mHrWXAlIBeI",
+      "video_url": "https://www.youtube.com/watch?v=mHrWXAlIBeI",
+      "start_sec": 205.6,
+      "end_sec": 216.53,
+      "has_template": true
+    },
+    {
+      "id": "lesson_doi_bung",
+      "sign_key": "doi_bung",
+      "title_vi": "Đói bụng / Muốn ăn",
+      "category": "Nhu cầu Thiết yếu",
+      "youtube_id": "D6_MIH3WtwU",
+      "video_url": "https://www.youtube.com/watch?v=D6_MIH3WtwU",
+      "start_sec": 53.33,
+      "end_sec": 57.6,
+      "has_template": true
+    },
+    {
+      "id": "lesson_ve_sinh",
+      "sign_key": "ve_sinh",
+      "title_vi": "Đi vệ sinh",
+      "category": "Nhu cầu Thiết yếu",
+      "youtube_id": "G_U4svXvlVg",
+      "video_url": "https://www.youtube.com/watch?v=G_U4svXvlVg",
+      "start_sec": null,
+      "end_sec": null,
+      "has_template": true
+    },
+    {
+      "id": "lesson_giup_toi",
+      "sign_key": "giup_toi",
+      "title_vi": "Giúp tôi với",
+      "category": "Cấp thiết",
+      "youtube_id": "RBnMJKW9PnQ",
+      "video_url": "https://www.youtube.com/watch?v=RBnMJKW9PnQ",
+      "start_sec": 90.0,
+      "end_sec": 105.0,
+      "has_template": true
+    },
+    {
+      "id": "lesson_cuu_toi",
+      "sign_key": "cuu_toi",
+      "title_vi": "Cứu tôi với / Khẩn cấp",
+      "category": "Cấp thiết",
+      "youtube_id": "zxNwpTE_NuA",
+      "video_url": "https://www.youtube.com/watch?v=zxNwpTE_NuA",
+      "start_sec": 100.8,
+      "end_sec": 106.67,
+      "has_template": true
+    },
+    {
+      "id": "lesson_bao_nhieu_tien",
+      "sign_key": "bao_nhieu_tien",
+      "title_vi": "Bao nhiêu tiền?",
+      "category": "Mua sắm & Hỏi đường",
+      "youtube_id": "_m8SBIZUDT4",
+      "video_url": "https://www.youtube.com/watch?v=_m8SBIZUDT4",
+      "start_sec": 215.47,
+      "end_sec": 226.13,
+      "has_template": true
+    },
+    {
+      "id": "lesson_di_dau",
+      "sign_key": "di_dau",
+      "title_vi": "Đi đâu? / Ở đâu?",
+      "category": "Mua sắm & Hỏi đường",
+      "youtube_id": "_m8SBIZUDT4",
+      "video_url": "https://www.youtube.com/watch?v=_m8SBIZUDT4",
+      "start_sec": 108.8,
+      "end_sec": 112.53,
+      "has_template": true
+    },
+    {
+      "id": "lesson_dau_bung",
+      "sign_key": "dau_bung",
+      "title_vi": "Đau bụng",
+      "category": "Y tế & Sức khỏe",
+      "youtube_id": "1BO1nX8dyWU",
+      "video_url": "https://www.youtube.com/watch?v=1BO1nX8dyWU",
+      "start_sec": null,
+      "end_sec": null,
+      "has_template": true
+    },
+    {
+      "id": "lesson_can_bac_si",
+      "sign_key": "bac_si",
+      "title_vi": "Cần bác sĩ",
+      "category": "Y tế & Sức khỏe",
+      "youtube_id": "O3kqi_EDTmQ",
+      "video_url": "https://www.youtube.com/watch?v=O3kqi_EDTmQ",
+      "start_sec": 15.47,
+      "end_sec": 23.47,
+      "has_template": true
+    },
+    {
+      "id": "lesson_uong_thuoc",
+      "sign_key": "uong_thuoc",
+      "title_vi": "Uống thuốc",
+      "category": "Y tế & Sức khỏe",
+      "youtube_id": "OB42phkWV2E",
+      "video_url": "https://www.youtube.com/watch?v=OB42phkWV2E",
+      "start_sec": 77.07,
+      "end_sec": 88.53,
+      "has_template": true
+    },
+    {
+      "id": "lesson_met_moi",
+      "sign_key": "met_moi",
+      "title_vi": "Mệt / Cần nghỉ ngơi",
+      "category": "Nhu cầu Thiết yếu",
+      "youtube_id": "zxNwpTE_NuA",
+      "video_url": "https://www.youtube.com/watch?v=zxNwpTE_NuA",
+      "start_sec": 83.47,
+      "end_sec": 88.27,
+      "has_template": true
+    },
+    {
+      "id": "lesson_ba_me",
+      "sign_key": "me_oi",
+      "title_vi": "Ba / Mẹ",
+      "category": "Gia đình & Xã hội",
+      "youtube_id": "Gb0pvRDdISI",
+      "video_url": "https://www.youtube.com/watch?v=Gb0pvRDdISI",
+      "start_sec": 107.2,
+      "end_sec": 112.0,
+      "has_template": true
+    },
+    {
+      "id": "lesson_ban_be",
+      "sign_key": "ban_be",
+      "title_vi": "Bạn bè",
+      "category": "Gia đình & Xã hội",
+      "youtube_id": "_IZtpqGIMvg",
+      "video_url": "https://www.youtube.com/watch?v=_IZtpqGIMvg",
+      "start_sec": 124.8,
+      "end_sec": 128.8,
+      "has_template": true
+    },
+    {
+      "id": "lesson_hen_gap_lai",
+      "sign_key": "hen_gap_lai",
+      "title_vi": "Hẹn gặp lại",
+      "category": "Gia đình & Xã hội",
+      "youtube_id": "hLEQuuht_wI",
+      "video_url": "https://www.youtube.com/watch?v=hLEQuuht_wI",
+      "start_sec": null,
+      "end_sec": null,
+      "has_template": true
+    },
+    {
+      "id": "lesson_cho_mot_chut",
+      "sign_key": "cho_mot_chut",
+      "title_vi": "Chờ một chút",
+      "category": "Gia đình & Xã hội",
+      "youtube_id": "TPU17Hl-GWw",
+      "video_url": "https://www.youtube.com/watch?v=TPU17Hl-GWw",
+      "start_sec": 50.0,
+      "end_sec": 58.0,
+      "has_template": true
+    }
+  ]
+}

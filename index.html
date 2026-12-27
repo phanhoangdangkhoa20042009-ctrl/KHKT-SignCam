@@ -1461,7 +1461,7 @@
           <span class="material-symbols-outlined drawer-icon" aria-hidden="true" style="background:#FEF3C7; color:#D97706;">memory</span>
           <div>
             <div class="drawer-link-title">Phần Cứng Smart Hat</div>
-            <div class="drawer-link-sub">Sơ đồ bóc tách mạch ESP32-S3 & Pin</div>
+            <div class="drawer-link-sub">Sơ đồ bóc tách Raspberry Pi 4B &amp; OV5647</div>
           </div>
         </a>
         <a href="#comparison" class="drawer-link-item" data-drawer-nav>
@@ -1616,7 +1616,7 @@
             <span class="material-symbols-outlined chip-icon chip-icon-purple" aria-hidden="true">smart_toy</span> 04. Robot 3D
           </button>
           <button type="button" class="mobile-chip" data-mod="mod-5" role="tab" aria-selected="false">
-            <span class="material-symbols-outlined chip-icon chip-icon-amber" aria-hidden="true">memory</span> 05. Mũ ESP32
+            <span class="material-symbols-outlined chip-icon chip-icon-amber" aria-hidden="true">memory</span> 05. Mũ Pi 4B
           </button>
         </div>
       </div>
@@ -1764,31 +1764,31 @@
           <div class="module-icon-wrap" style="background:#B45309;">
             <span class="material-symbols-outlined" aria-hidden="true">memory</span>
           </div>
-          <h3 class="module-title">Phần Cứng Mũ Thông Minh ESP32-S3 Smart Hat</h3>
+          <h3 class="module-title">Phần Cứng Mũ Thông Minh Raspberry Pi 4 Model B (4GB)</h3>
           <p class="module-text">
-            Thiết kế phần cứng hoàn chỉnh dưới dạng Mũ Lưỡi Trai (POV Smart Hat) có thể đội đầu thoải mái, 
-            trọng lượng chỉ 135 gram, tích hợp đầy đủ camera hồng ngoại, vi xử lý, loa và micro không dây.
+            Kiến trúc Split-Wearable đeo tách khối công thái học: trên vành mũ chỉ gắn cụm cảm biến siêu nhẹ dưới 35 gram 
+            (Camera OV5647 CSI-2, màn hình phụ đề, micro, loa), nối xuống hộp đeo hông chứa Raspberry Pi 4B &amp; nguồn 5V/3A.
           </p>
           <div class="mod-hw-subgrid">
             <div style="background:var(--landing-tray); padding:1rem; border-radius:14px; border:2px solid rgba(38,61,91,0.3);">
-              <div style="font-weight:800; font-size:0.85rem; color:#0369A1; margin-bottom:0.25rem;">BO MẠCH CHÍNH</div>
-              <div style="font-size:0.8rem; color:#526581;">ESP32-S3 N16R8 CAM Dual-Core 240MHz, 8MB PSRAM, Wi-Fi & BLE 5.0</div>
+              <div style="font-weight:800; font-size:0.85rem; color:#0369A1; margin-bottom:0.25rem;">MÁY TÍNH NHÚNG SBC</div>
+              <div style="font-size:0.8rem; color:#526581;">Raspberry Pi 4 Model B (4GB RAM), BCM2711 4 nhân 1.5GHz, Wi-Fi 5GHz &amp; BLE 5.0</div>
             </div>
             <div style="background:var(--landing-tray); padding:1rem; border-radius:14px; border:2px solid rgba(38,61,91,0.3);">
-              <div style="font-weight:800; font-size:0.85rem; color:#C83000; margin-bottom:0.25rem;">CỤM CAMERA TRƯỚC TRÁN</div>
-              <div style="font-size:0.8rem; color:#526581;">Camera NoIR góc rộng 120° + LED hồng ngoại 850nm nhìn trong đêm</div>
+              <div style="font-weight:800; font-size:0.85rem; color:#C83000; margin-bottom:0.25rem;">CAMERA OV5647 CSI-2</div>
+              <div style="font-size:0.8rem; color:#526581;">Cảm biến 5MP ống kính 3.6mm góc rộng, binning 4:3 640×480 @ 58.9fps (0 chân GPIO)</div>
             </div>
             <div style="background:var(--landing-tray); padding:1rem; border-radius:14px; border:2px solid rgba(38,61,91,0.3);">
-              <div style="font-weight:800; font-size:0.85rem; color:#14532D; margin-bottom:0.25rem;">ÂM THANH I2S VÀNH MŨ</div>
-              <div style="font-size:0.8rem; color:#526581;">Loa I2S DAC MAX98357A phát âm to rõ + Micro lọc ồn INMP441</div>
+              <div style="font-weight:800; font-size:0.85rem; color:#14532D; margin-bottom:0.25rem;">ÂM THANH I2S &amp; PHỤ ĐỀ SPI0</div>
+              <div style="font-size:0.8rem; color:#526581;">Loa MAX98357A + Micro INMP441 I2S Full-Duplex &amp; Màn TFT ST7735 Tiếng Việt</div>
             </div>
             <div style="background:var(--landing-tray); padding:1rem; border-radius:14px; border:2px solid rgba(38,61,91,0.3);">
-              <div style="font-weight:800; font-size:0.85rem; color:#78350F; margin-bottom:0.25rem;">KHỐI NGUỒN ĐỐI TRỌNG</div>
-              <div style="font-size:0.8rem; color:#526581;">Powerbank USB-C 5V phía sau gáy cấp nguồn trực tiếp cho ESP32-S3 (không có Li-Po/TP4056)</div>
+              <div style="font-weight:800; font-size:0.85rem; color:#78350F; margin-bottom:0.25rem;">ĐEO TÁCH KHỐI SPLIT-WEARABLE</div>
+              <div style="font-size:0.8rem; color:#526581;">Powerbank USB-C PD 5V/3A (15W) + Pi 4B đeo thắt lưng/túi áo, không nóng đầu</div>
             </div>
           </div>
           <div class="module-action-row">
-            <span style="font-size:0.8rem; font-weight:700; color:#92400E;">Firmware C++ ESP-IDF Sẵn Sàng</span>
+            <span style="font-size:0.8rem; font-weight:700; color:#92400E;">Raspberry Pi OS Bookworm 64-bit Sẵn Sàng</span>
             <a href="#hardware" class="btn-3d btn-3d-white module-cta-btn">Xem Sơ Đồ Bóc Tách</a>
           </div>
         </div>
@@ -1801,14 +1801,14 @@
         <span class="section-pill-tag">BẢN VẼ KỸ THUẬT PHẦN CỨNG</span>
         <h2 class="section-heading">Sơ Đồ Bóc Tách Linh Kiện (Exploded View)</h2>
         <p class="section-lead">
-          Bản vẽ kết cấu thực tế của Mũ Thông Minh SignCam Hat ESP32-S3, tối ưu đối trọng vật lý khi đội đầu.
+          Bản vẽ kết cấu thực tế của Mũ Thông Minh SignCam Hat (Raspberry Pi 4 Model B 4GB + Camera OV5647), tối ưu công thái học Split-Wearable.
         </p>
       </div>
 
       <div class="hardware-section-card">
         <div class="hw-grid">
           <div class="hw-img-wrap" id="hwImgWrap" role="button" tabindex="0" aria-label="Chạm phóng to sơ đồ phần cứng" title="Chạm để phóng to xem chi tiết mạch">
-            <img src="/reports/figures/signcam_hardware_schematic_1791087338539.jpg" alt="Sơ đồ phần cứng Mũ SignCam Hat ESP32-S3" id="schematicThumbImg" />
+            <img src="/reports/figures/signcam_rpi4_ov5647_wiring.png" alt="Sơ đồ phần cứng Mũ SignCam Hat Raspberry Pi 4 Model B (4GB) + Camera OV5647" id="schematicThumbImg" />
             <div class="hw-img-hint">
               <span class="material-symbols-outlined" aria-hidden="true" style="font-size:16px;">zoom_in</span> Chạm phóng to
             </div>
@@ -2013,7 +2013,7 @@
       <span class="material-symbols-outlined" aria-hidden="true">close</span>
     </button>
     <img src="/reports/figures/signcam_hardware_schematic_1791087338539.jpg" alt="Phóng to sơ đồ phần cứng Mũ SignCam Hat" class="lightbox-img" />
-    <div class="lightbox-caption">Sơ đồ bóc tách Mũ Thông Minh SignCam Hat ESP32-S3 — Chạm ngoài để đóng</div>
+    <div class="lightbox-caption">Sơ đồ đấu nối Mũ Thông Minh SignCam Hat (Raspberry Pi 4 Model B 4GB + OV5647) — Chạm ngoài để đóng</div>
   </div>
 
   <script>

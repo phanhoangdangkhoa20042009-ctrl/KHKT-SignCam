@@ -109,3 +109,9 @@ archive/cleanup-2026-12/*
 .DS_Store
 Thumbs.db
 *.tmp
+
+# --- Runtime SQLite Edge DB (khong commit du lieu phien nguoi dung) ---
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+*.sqlite3-journal

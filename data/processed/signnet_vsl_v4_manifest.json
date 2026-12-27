@@ -85,14 +85,14 @@
   "fp32ModelPath": "/models/signnet_vsl_v4_fp32.onnx",
   "fp32SizeBytes": 1104556,
   "int8SizeBytes": 298308,
-  "fp32LatencyMs": 0.38,
-  "int8LatencyMs": 0.71,
+  "fp32LatencyMs": 0.67,
+  "int8LatencyMs": 1.11,
   "fp32Parity": {
     "onnx_path": "data\\processed\\signnet_vsl_v4_fp32.onnx",
     "input_name": "landmarks",
-    "batch1_max_abs_diff": 1.1920928955078125e-06,
-    "max_abs_diff": 2.0265579223632812e-06,
-    "mean_abs_diff": 3.250206361826713e-07,
+    "batch1_max_abs_diff": 9.5367431640625e-07,
+    "max_abs_diff": 2.384185791015625e-06,
+    "mean_abs_diff": 2.587935910014494e-07,
     "cosine_similarity": 1.0,
     "argmax_match_rate": 100.0,
     "tolerance": 0.001,
@@ -100,9 +100,9 @@
     "passed": true
   },
   "int8Consistency": {
-    "cosine_similarity": 0.999968,
-    "argmax_match_rate": 100.0,
-    "max_abs_diff": 0.10875272750854492
+    "cosine_similarity": 0.999933,
+    "argmax_match_rate": 98.72,
+    "max_abs_diff": 0.25747132301330566
   },
   "version": "3.0.0-v4-observer-pov",
   "evaluationProtocol": "strict_signer_and_video_disjoint",
@@ -110,5 +110,5 @@
     "observer_162",
     "pov_162_30_70deg"
   ],
-  "trainedAt": "2026-12-14T06:43:31.886002+00:00"
+  "trainedAt": "2026-12-27T15:13:04.146365+00:00"
 }

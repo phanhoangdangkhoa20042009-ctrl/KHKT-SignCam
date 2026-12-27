@@ -142,7 +142,7 @@
         <div class="nav-group-header" style="padding:0.5rem 1rem 0.25rem; font-size:0.65rem; font-weight:800; color:var(--text-sub); text-transform:uppercase; letter-spacing:0.08em;">HỆ THỐNG</div>
 
         <!-- HUB 8: QUẢN LÝ MŨ & THIẾT BỊ (SETTINGS) -->
-        <button class="sidebar-nav-item" data-mode="settings" id="navHubHardware" title="Quản lý Mũ ESP32, Màn hình TFT, Loa, Micro và Bluetooth">
+        <button class="sidebar-nav-item" data-mode="settings" id="navHubHardware" title="Quản lý Mũ Raspberry Pi 4B, Camera OV5647, Màn hình TFT, Loa, Micro và Bluetooth">
           <span class="material-symbols-outlined nav-icon icon-slate" aria-hidden="true">settings</span>
           <div class="nav-hub-text">
             <span class="nav-text font-bold">Cài Đặt Hệ Thống</span>
@@ -287,6 +287,9 @@
       <div class="camera-floating-toolbar" id="cameraControlDock">
         <button class="btn-floating-action" id="btnFlipCamera" title="Đổi camera trước / sau" aria-label="Đổi camera trước hoặc sau">
           <span class="material-symbols-outlined" aria-hidden="true">flip_camera_ios</span>
+        </button>
+        <button class="btn-floating-action" id="btnUseEsp32Camera" title="Chuyển Camera OV5647 (Raspberry Pi 4B Wi-Fi)" aria-label="Chuyển sang Camera OV5647 Raspberry Pi 4B Wi-Fi">
+          <span class="material-symbols-outlined" aria-hidden="true">router</span>
         </button>
         <div class="dock-volume-group">
           <button class="btn-floating-action dock-audio-toggle-btn" id="btnToggleAudio" title="Bật / Tắt âm thanh phát loa" aria-label="Bật hoặc tắt âm thanh phát loa">
@@ -1414,12 +1417,12 @@
         </div>
       </div>
 
-      <!-- TÌM ĐỒ THÔNG MINH (GEMINI LIVE + ESP32 HOTSPOT — OPT-IN) -->
-      <div id="blindGeminiLivePanel" class="gemini-live-finder-card" role="region" aria-label="Tìm Đồ Thông Minh Gemini Live và ESP32 Hotspot" style="background:var(--bg-glass-1); border-radius:22px; border:1px solid rgba(56,189,248,0.35); padding:1.25rem; display:flex; flex-direction:column; gap:0.75rem;">
+      <!-- TÌM ĐỒ THÔNG MINH (GEMINI LIVE + RASPBERRY PI 4B HOTSPOT — OPT-IN) -->
+      <div id="blindGeminiLivePanel" class="gemini-live-finder-card" role="region" aria-label="Tìm Đồ Thông Minh Gemini Live và Raspberry Pi 4B Hotspot" style="background:var(--bg-glass-1); border-radius:22px; border:1px solid rgba(56,189,248,0.35); padding:1.25rem; display:flex; flex-direction:column; gap:0.75rem;">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.4rem;">
           <div style="font-size:0.84rem; font-weight:800; color:var(--primary-cyan); text-transform:uppercase; letter-spacing:0.04em; display:flex; align-items:center; gap:0.4rem;">
             <span class="material-symbols-outlined" style="font-size:18px;" aria-hidden="true">travel_explore</span>
-            Tìm Đồ Thông Minh (Gemini Live + ESP32 Hotspot)
+            Tìm Đồ Thông Minh (Gemini Live + Raspberry Pi 4B Hotspot)
           </div>
           <span style="font-size:0.7rem; color:var(--accent-amber); background:rgba(245,158,11,0.14); border:1px solid rgba(245,158,11,0.35); padding:0.18rem 0.5rem; border-radius:999px; font-weight:700;">Opt-in · Mặc định tắt</span>
         </div>
@@ -1444,10 +1447,10 @@
           </button>
         </div>
 
-        <!-- Cấu hình IP ESP32 Hotspot -->
+        <!-- Cấu hình IP Raspberry Pi 4B Hotspot -->
         <div class="blind-input-row">
-          <input type="text" id="inputBlindEsp32Ip" aria-label="Địa chỉ IP ESP32 Hotspot" placeholder="192.168.4.1 hoặc IP Hotspot" style="flex:1; min-height:44px; padding:0.55rem 0.75rem; background:rgba(0,0,0,0.35); border:1px solid var(--border-glass-bright); border-radius:10px; color:#fff; font-size:0.82rem;" />
-          <button type="button" class="phrase-chip-btn" id="btnBlindSaveEsp32Ip" aria-label="Lưu IP ESP32 Hotspot" style="min-height:44px; padding:0.55rem 0.9rem; font-size:0.8rem; white-space:nowrap;">
+          <input type="text" id="inputBlindEsp32Ip" aria-label="Địa chỉ IP Raspberry Pi 4B Hotspot" placeholder="192.168.4.1 hoặc signcam.local" style="flex:1; min-height:44px; padding:0.55rem 0.75rem; background:rgba(0,0,0,0.35); border:1px solid var(--border-glass-bright); border-radius:10px; color:#fff; font-size:0.82rem;" />
+          <button type="button" class="phrase-chip-btn" id="btnBlindSaveEsp32Ip" aria-label="Lưu IP Raspberry Pi 4B Hotspot" style="min-height:44px; padding:0.55rem 0.9rem; font-size:0.8rem; white-space:nowrap;">
             Lưu IP
           </button>
         </div>
@@ -1835,7 +1838,7 @@
           <div class="tts-slider-header">
             <div style="display:flex; align-items:center; gap:8px;">
               <span class="material-symbols-outlined icon-title-cyan" style="font-size:22px;" aria-hidden="true">screen_rotation</span>
-              <label class="tts-label" style="margin-bottom:0; font-weight:800;">HƯỚNG XOAY MÀN HÌNH TFT ESP32 (ST7735):</label>
+              <label class="tts-label" style="margin-bottom:0; font-weight:800;">HƯỚNG XOAY MÀN HÌNH TFT SPI0 (ST7735):</label>
             </div>
             <span id="tftRotationValBadge" class="tts-val-badge">Ngang Lật 180° (Mặc định)</span>
           </div>
@@ -1862,22 +1865,22 @@
 
       <div class="settings-section-title">
         <span class="material-symbols-outlined icon-title-cyan" aria-hidden="true">developer_board</span>
-        <span>6. Kết Nối Phần Cứng IoT ESP32-S3 & Bluetooth BLE</span>
+        <span>6. Kết Nối Phần Cứng Raspberry Pi 4 Model B (4GB) &amp; Bluetooth BLE</span>
       </div>
       <details class="mobile-collapse-group" open>
-        <summary class="mobile-collapse-summary">Mở Trạm Kết Nối Phần Cứng ESP32-S3 &amp; Bluetooth BLE</summary>
+        <summary class="mobile-collapse-summary">Mở Trạm Kết Nối Phần Cứng Raspberry Pi 4B &amp; Bluetooth BLE</summary>
         <div class="settings-section-desc">
-          Ghép nối trực tiếp với kính thông minh NoIR, bộ rung cảm biến Haptic và vi điều khiển ESP32-S3:
+          Ghép nối trực tiếp với Raspberry Pi 4 Model B (4GB RAM), Camera OV5647 CSI-2, màn hình TFT ST7735 và bộ âm thanh I2S:
         </div>
           <div class="settings-buttons-bank">
           <button class="phrase-chip-btn" id="btnSettingConnectBle">
-            <span class="material-symbols-outlined" aria-hidden="true">bluetooth</span> Kết nối BLE ESP32
+            <span class="material-symbols-outlined" aria-hidden="true">bluetooth</span> Kết nối BLE Pi 4B
           </button>
           <button class="phrase-chip-btn" id="btnBluetoothScan">
             <span class="material-symbols-outlined" aria-hidden="true">headphones</span> Quét Tai Nghe Bluetooth
           </button>
           <button class="phrase-chip-btn" id="btnSettingConnectEsp">
-            <span class="material-symbols-outlined" aria-hidden="true">wifi</span> Kết nối WiFi ESP32
+            <span class="material-symbols-outlined" aria-hidden="true">wifi</span> Kết nối WiFi Pi 4B
           </button>
           <button class="btn-primary-action tactile-button-3d" id="btnSettingOpenIotDiag">
             <span class="material-symbols-outlined" aria-hidden="true">build</span> Chẩn Đoán Phần Cứng IoT
@@ -1931,18 +1934,18 @@
       </div>
     </div>
 
-    <!-- 8. HƯỚNG DẪN CÀI WEB LÊN ĐIỆN THOẠI (PWA) & KẾT NỐI ESP32-S3 -->
+    <!-- 8. HƯỚNG DẪN CÀI WEB LÊN ĐIỆN THOẠI (PWA) & KẾT NỐI RASPBERRY PI 4B -->
     <div class="settings-section-card" id="settingsConnectionGuideCard">
       <div class="screw-stud card-screw-tl"></div>
       <div class="screw-stud card-screw-tr"></div>
-      <div class="washi-tape washi-tape-cyan card-tape-header">MÔ-ĐUN 08 · CÀI ĐẶT PWA & KẾT NỐI ESP32-S3</div>
+      <div class="washi-tape washi-tape-cyan card-tape-header">MÔ-ĐUN 08 · CÀI ĐẶT PWA &amp; KẾT NỐI RASPBERRY PI 4B</div>
 
       <div class="settings-section-title">
         <span class="material-symbols-outlined icon-title-cyan" aria-hidden="true">install_mobile</span>
-        <span>8. Cài Thẳng Web Vào Điện Thoại (PWA) & Kết Nối Camera ESP32-S3</span>
+        <span>8. Cài Thẳng Web Vào Điện Thoại (PWA) &amp; Kết Nối Camera OV5647 (Pi 4B)</span>
       </div>
       <div class="settings-section-desc">
-        Dùng trực tiếp SignCam như ứng dụng di động trên Android/iPhone mà <strong>không cần tải file APK</strong>, sau đó kết nối với mũ/camera ESP32-S3 qua WiFi nội bộ hoặc USB-C:
+        Dùng trực tiếp SignCam như ứng dụng di động trên Android/iPhone mà <strong>không cần tải file APK</strong>, sau đó kết nối với Raspberry Pi 4 Model B (4GB) + Camera OV5647 qua Wi-Fi 5GHz nội bộ:
       </div>
 
       <div class="settings-buttons-bank" style="margin-bottom:1rem;">
@@ -1952,7 +1955,7 @@
       </div>
 
       <details class="mobile-collapse-group" open>
-        <summary class="mobile-collapse-summary">Xem Hướng Dẫn Cài PWA &amp; Kết Nối ESP32-S3</summary>
+        <summary class="mobile-collapse-summary">Xem Hướng Dẫn Cài PWA &amp; Kết Nối Raspberry Pi 4B</summary>
         <div style="display:grid; gap:0.85rem; font-size:0.82rem; line-height:1.6;">
           <div class="tts-field-card tactile-bevel-tray" style="padding:0.9rem 1rem;">
             <div class="guide-sub-heading guide-heading-info" style="font-weight:800; margin-bottom:0.35rem;">
@@ -1974,25 +1977,25 @@
 
           <div class="tts-field-card tactile-bevel-tray" style="padding:0.9rem 1rem;">
             <div class="guide-sub-heading guide-heading-warm" style="font-weight:800; margin-bottom:0.35rem;">
-              📷 Phần B · Kết nối ESP32-S3 SignCam và sử dụng trên Điện thoại / Trình duyệt
+              📷 Phần B · Kết nối Raspberry Pi 4 Model B (4GB) + Camera OV5647 trên Điện thoại / Trình duyệt
             </div>
             <div style="margin-bottom:0.5rem;">
-              <strong>• Cách 1 — Kết nối WiFi trực tiếp từ Điện thoại / PWA (Khuyên dùng):</strong><br/>
-              1. Cấp nguồn 5V cho mạch <strong>ESP32-S3 SignCam</strong>. Cho điện thoại và ESP32-S3 dùng <strong>cùng mạng WiFi</strong> (hoặc kết nối trực tiếp vào WiFi do ESP32 phát ra, IP mặc định <code>192.168.4.1</code>).<br/>
-              2. Cuộn lên <strong>Mô-đun 06 · Trạm Kết Nối Phần Cứng</strong> ở trên → nhập địa chỉ IP của ESP32 (ví dụ <code>192.168.4.1</code> hoặc IP hiển thị trên màn hình TFT) vào ô <strong>SignCam Controller</strong> (hoặc bấm <strong>Scan</strong>) → bấm <strong>Kết Nối</strong>.<br/>
-              3. Hệ thống sẽ mở luồng WebSocket (<code>ws://&lt;IP&gt;/ws</code>) và camera MJPEG (<code>http://&lt;IP&gt;/stream</code>) để xem video, bật/tắt LED và điều chỉnh độ phân giải ngay trên điện thoại.
+              <strong>• Cách 1 — Kết nối Wi-Fi 5GHz/2.4GHz trực tiếp từ Điện thoại / PWA (Khuyên dùng):</strong><br/>
+              1. Cấp nguồn USB-C 5V/3A cho <strong>Raspberry Pi 4 Model B (4GB)</strong>. Kết nối điện thoại vào Hotspot <code>SignCam-AI</code> do Pi 4B phát ra (IP tĩnh <code>192.168.4.1</code> hoặc mDNS <code>signcam.local</code>).<br/>
+              2. Cuộn lên <strong>Mô-đun 06 · Trạm Kết Nối Phần Cứng</strong> ở trên → nhập địa chỉ <code>192.168.4.1</code> hoặc <code>signcam.local</code> vào ô <strong>SignCam Controller</strong> → bấm <strong>Kết Nối</strong>.<br/>
+              3. Hệ thống sẽ mở luồng WebSocket (<code>ws://192.168.4.1:81</code>) và camera MJPEG OV5647 Full FoV 4:3 (<code>http://192.168.4.1/stream</code>) để dịch cử chỉ, hiển thị phụ đề TFT và phát loa ngay lập tức.
             </div>
             <div style="margin-bottom:0.5rem;">
               <strong>• Lưu ý khi dùng link HTTPS (<code>suachuadanhda-bnh.web.app</code>) — Mở chặn Mixed Content:</strong><br/>
-              Trình duyệt Chrome mặc định chặn trang HTTPS kết nối tới IP/HTTP nội bộ (ESP32 hoặc máy tính). Để dùng camera ESP32 trên bản web HTTPS:<br/>
+              Trình duyệt Chrome mặc định chặn trang HTTPS kết nối tới IP/HTTP nội bộ (Raspberry Pi 4B hoặc máy tính). Để dùng camera OV5647 trên bản web HTTPS:<br/>
               1. Bấm vào biểu tượng <strong>Cài đặt trang web / Ổ khóa</strong> bên trái thanh địa chỉ URL.<br/>
               2. Chọn <strong>Cài đặt trang web (Site settings)</strong> → tìm mục <strong>Nội dung không an toàn (Insecure content)</strong> → đổi sang <strong>Cho phép (Allow)</strong>.<br/>
-              3. Tải lại trang (F5 / kéo xuống làm mới) để nhận luồng camera ESP32-S3 ngay lập tức.
+              3. Tải lại trang (F5 / kéo xuống làm mới) để nhận luồng camera OV5647 (Raspberry Pi 4B) ngay lập tức.
             </div>
             <div>
-              <strong>• Cách 2 — Kết nối qua cáp USB-C trên máy tính (60 FPS) hoặc Bluetooth BLE:</strong><br/>
-              - <strong>USB-C (Máy tính):</strong> Cắm cáp USB-C ESP32-S3 vào máy tính, bật bridge cục bộ (<code>127.0.0.1:5000</code>) và mở <a href="http://localhost:5173/app/dich-pov" target="_blank" rel="noopener noreferrer" class="settings-guide-link">http://localhost:5173/app/dich-pov</a> (hoặc cho phép <em>Insecure content</em> như trên).<br/>
-              - <strong>Bluetooth BLE / Tai nghe:</strong> Bấm <strong>Kết nối BLE ESP32</strong> hoặc <strong>Quét Tai Nghe Bluetooth</strong> ở Mô-đun 06 để ghép nối trực tiếp từ Chrome trên Android/Máy tính.
+              <strong>• Cách 2 — Chạy độc lập On-Board Edge-AI trên Raspberry Pi 4B hoặc Bluetooth BLE:</strong><br/>
+              - <strong>Standalone Edge-AI:</strong> Mở trực tiếp PWA cục bộ phục vụ trên Raspberry Pi 4B (4GB RAM) tại <code>http://signcam.local</code>.<br/>
+              - <strong>Bluetooth 5.0 / Tai nghe:</strong> Bấm <strong>Kết nối BLE Pi 4B</strong> hoặc <strong>Quét Tai Nghe Bluetooth</strong> ở Mô-đun 06 để ghép nối trực tiếp từ Chrome trên Android/Máy tính.
             </div>
           </div>
         </div>
@@ -2040,13 +2043,13 @@
     </div>
   </div>
 
-  <!-- MODAL IOT DIAGNOSTICS ESP32-S3 -->
+  <!-- MODAL IOT DIAGNOSTICS RASPBERRY PI 4B -->
   <div class="modal-overlay" id="iotModal" role="dialog" aria-modal="true" aria-labelledby="iotModalTitle">
     <div class="modal-card">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
         <h3 id="iotModalTitle" style="font-size:1rem; font-weight:700; color:#fff; display:flex; align-items:center; gap:0.4rem;">
           <span class="material-symbols-outlined" style="color:var(--primary-cyan);" aria-hidden="true">developer_board</span>
-          Kiểm Tra Phần Cứng IoT ESP32-S3 & Đèn NoIR
+          Kiểm Tra Phần Cứng Raspberry Pi 4 Model B &amp; Camera OV5647
         </h3>
         <button class="btn-icon-chip" id="btnCloseIotModal" aria-label="Đóng hộp thoại kiểm tra phần cứng IoT">
           <span class="material-symbols-outlined" aria-hidden="true">close</span>
@@ -2099,7 +2102,7 @@
 
       <div style="display:flex; gap:0.5rem;">
         <button class="phrase-chip-btn" id="btnConnectBle" style="flex:1;">Kết nối BLE Bluetooth</button>
-        <button class="phrase-chip-btn" id="btnConnectEspWs" style="flex:1;">Kết nối WiFi ESP32</button>
+        <button class="phrase-chip-btn" id="btnConnectEspWs" style="flex:1;">Kết nối WiFi Raspberry Pi 4B</button>
       </div>
       <input type="hidden" id="espWsInput" value="ws://192.168.4.1:81" />
       <input type="hidden" id="selectViseme" value="phoneme_a" />
