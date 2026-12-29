@@ -69,6 +69,20 @@ SECURITY checklist (run before every commit):
   Check git: Get-Command git -ErrorAction SilentlyContinue
   Performance token budget: $env:MAX_THINKING_TOKENS = "10000"
 
+## MOONAGY / PROXY TOKEN LIMIT MITIGATION
+
+  Problem: MoonAGY (and similar proxies) enforce a combined reasoning+output token limit
+  (~8k-16k). Long reasoning chains + tool calls in one turn hit this limit and get truncated.
+
+  Mitigation (apply to all projects):
+  1. Keep reasoning concise. State root cause + actionable fix in 1-3 sentences max.
+  2. Split complex tasks: one tool call batch per turn, then respond.
+  3. Use /compact when context grows; start new turns instead of long monologues.
+  4. For deep analysis: delegate to subagent (research/browser) — their context is separate.
+  5. If you see "combined reasoning and output exceeded" → immediately shorten next response.
+
+  Do NOT increase thinking budget or disable reasoning — proxy enforces its own cap.
+
 ## INSTALLED SKILLS (read SKILL.md for full workflow)
   Workflow: ecc-tdd-workflow, ecc-verification-loop, ecc-security-review,
     ecc-api-design, ecc-backend-patterns, ecc-frontend-patterns, ecc-e2e-testing,

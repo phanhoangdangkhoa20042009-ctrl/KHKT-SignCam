@@ -1,0 +1,31 @@
+# KHKT SignCam — Python Environment Requirements (Python 3.12+)
+# Cài đặt chuẩn trên Windows/Linux:
+#   python -m venv .venv
+#   .\.venv\Scripts\python.exe -m pip install --upgrade pip
+#   .\.venv\Scripts\python.exe -m pip install -r requirements.txt
+#
+# Lưu ý: Nếu máy không có GPU NVIDIA và muốn bản PyTorch CPU nhẹ hơn, cài torch trước bằng:
+#   .\.venv\Scripts\python.exe -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+# --- Edge Daemon (Raspberry Pi 4B + OV5647) & Local Bridge ---
+aiohttp>=3.10.0
+pillow>=10.4.0
+requests>=2.32.0
+
+# --- Testing ---
+pytest>=8.3.0
+
+# --- Machine Learning / VSL Pipeline & ONNX Export ---
+numpy>=1.26.0
+scipy>=1.13.0
+scikit-learn>=1.5.0
+torch>=2.4.0
+pytorch-lightning>=2.4.0
+onnx>=1.17.0
+onnxruntime>=1.20.0
+mediapipe>=0.10.14
+opencv-python>=4.10.0
+
+# --- Curated VSL Video Harvester & KHKT Docs ---
+yt-dlp>=2025.1.0
+python-docx>=1.1.0
