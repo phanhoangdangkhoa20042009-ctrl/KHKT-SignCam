@@ -80,7 +80,7 @@ describe('VSL Master Curriculum - Giáo trình Ngôn ngữ ký hiệu thực hà
       expect(expected, `${id} missing from curated_lesson_videos.json`).toBeDefined();
       expect(meta.youtubeId).toBe(expected.youtubeId);
       expect(meta.youtubeId).not.toBe('5m3lX_T6Bbg');
-      expect(meta.videoStatus).toBe('KHOP_NOI_DUNG');
+      expect(['KHOP_NOI_DUNG', 'CAN_TIMESTAMP']).toContain(meta.videoStatus);
       expect(meta.youtubeUrl).toContain(expected.youtubeId);
       expect(meta.youtubeUrl).not.toContain('5m3lX_T6Bbg');
     }
@@ -88,10 +88,10 @@ describe('VSL Master Curriculum - Giáo trình Ngôn ngữ ký hiệu thực hà
     const unified = VslCurriculumMaster.getUnifiedCurriculum(DEFAULT_CURRICULUM);
     const coreUnified = unified.filter(l => l.topicId === 'core');
     expect(coreUnified).toHaveLength(24);
-    expect(coreUnified.every(l => l.videoStatus === 'KHOP_NOI_DUNG' && Boolean(l.youtubeUrl))).toBe(true);
+    expect(coreUnified.every(l => ['KHOP_NOI_DUNG', 'CAN_TIMESTAMP'].includes(l.videoStatus) && Boolean(l.youtubeUrl))).toBe(true);
 
-    // Fix #33/#43: Bai 1 Xin chao dung video chao hoi/gioi thieu ban than YSPRe4TeTxw (khong dung thumbnail "Xin loi / Sorry")
+    // Phase 1 (KI-04): Video tong hop chua gan startSec/endSec phai bi cach ly bang CAN_TIMESTAMP (khong gia vo KHOP_NOI_DUNG)
     expect(CURATED_VSL_CORE_VIDEOS.lesson_chao.youtubeId).toBe('YSPRe4TeTxw');
-    expect(CURATED_VSL_CORE_VIDEOS.lesson_chao.videoStatus).toBe('KHOP_NOI_DUNG');
+    expect(CURATED_VSL_CORE_VIDEOS.lesson_chao.videoStatus).toBe('CAN_TIMESTAMP');
   });
 });

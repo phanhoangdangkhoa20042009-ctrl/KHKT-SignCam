@@ -261,7 +261,8 @@ const RAW_CURATED_VSL_CORE_VIDEOS = {
   lesson_chao: {
     youtubeId: 'YSPRe4TeTxw',
     videoTitle: '[5 KÝ HIỆU MỖI TUẦN] Giới thiệu bản thân bằng Ngôn ngữ ký hiêu',
-    videoSource: 'YouTube · Trung tâm đào tạo Ngôn ngữ ký hiệu Hà Nội'
+    videoSource: 'YouTube · Trung tâm đào tạo Ngôn ngữ ký hiệu Hà Nội',
+    videoStatus: 'CAN_TIMESTAMP'
   },
   lesson_cam_on: {
     youtubeId: 'eTnH5yPzdc4',
@@ -279,7 +280,7 @@ const RAW_CURATED_VSL_CORE_VIDEOS = {
     startSec: 12,
     endSec: 24
   },
-  lesson_nuoc: { youtubeId: 'do_62EgejTQ', videoTitle: '#13 Chủ Đề "Các Hoạt Động Thường Ngày" (Phần 1) - 1O Ký Hiệu Mỗi Ngày', videoSource: 'YouTube · CDS' },
+  lesson_nuoc: { youtubeId: 'do_62EgejTQ', videoTitle: '#13 Chủ Đề "Các Hoạt Động Thường Ngày" (Phần 1) - 1O Ký Hiệu Mỗi Ngày', videoSource: 'YouTube · CDS', videoStatus: 'CAN_TIMESTAMP' },
   lesson_giup_do: {
     youtubeId: 'obBaOwK1JT0',
     videoTitle: 'TOP 20 Ký Hiệu Phải Biết - Top 20 Signs To Learn',
@@ -288,8 +289,8 @@ const RAW_CURATED_VSL_CORE_VIDEOS = {
     startSec: 120,
     endSec: 132
   },
-  lesson_dong_y: { youtubeId: 'm8KYh78rpqc', videoTitle: '10 Ký hiệu Cảm Xúc Cơ Bản - Sign Language Emotions', videoSource: 'YouTube · CDS' },
-  lesson_tuyet_voi: { youtubeId: 'sM-1XNtmYa0', videoTitle: 'Các tính từ chỉ cảm xúc bằng Ngôn Ngữ Ký Hiệu', videoSource: 'YouTube · CDS' },
+  lesson_dong_y: { youtubeId: 'm8KYh78rpqc', videoTitle: '10 Ký hiệu Cảm Xúc Cơ Bản - Sign Language Emotions', videoSource: 'YouTube · CDS', videoStatus: 'CAN_TIMESTAMP' },
+  lesson_tuyet_voi: { youtubeId: 'sM-1XNtmYa0', videoTitle: 'Các tính từ chỉ cảm xúc bằng Ngôn Ngữ Ký Hiệu', videoSource: 'YouTube · CDS', videoStatus: 'CAN_TIMESTAMP' },
   lesson_yeu_thuong: {
     youtubeId: 'SpHpHU093YU',
     videoTitle: 'Chủ đề TÌNH YÊU (Phần 4) - Ngôn ngữ ký hiệu - cộng đồng khiếm thính',
@@ -322,7 +323,7 @@ const RAW_CURATED_VSL_CORE_VIDEOS = {
     startSec: 53.33,
     endSec: 57.6
   },
-  lesson_ve_sinh: { youtubeId: 'G_U4svXvlVg', videoTitle: '#44 Chủ đề "SINH HOẠT HÀNG NGÀY" -1O Ký Hiệu Mỗi Ngày [10 ACTIVITIES OF DAILY LIVING SIGNS]', videoSource: 'YouTube · CDS' },
+  lesson_ve_sinh: { youtubeId: 'G_U4svXvlVg', videoTitle: '#44 Chủ đề "SINH HOẠT HÀNG NGÀY" -1O Ký Hiệu Mỗi Ngày [10 ACTIVITIES OF DAILY LIVING SIGNS]', videoSource: 'YouTube · CDS', videoStatus: 'CAN_TIMESTAMP' },
   lesson_giup_toi: {
     youtubeId: 'RBnMJKW9PnQ',
     videoTitle: 'Giao tiếp bằng Ngôn ngữ ký hiệu - communicate in sign language',
@@ -355,7 +356,7 @@ const RAW_CURATED_VSL_CORE_VIDEOS = {
     startSec: 108.8,
     endSec: 112.53
   },
-  lesson_dau_bung: { youtubeId: '1BO1nX8dyWU', videoTitle: '#37 Chủ đề "Các loại bệnh" (Phần 1) - 1O Ký Hiệu Mỗi Ngày [10 DISEASES SIGNS PART 1]', videoSource: 'YouTube · CDS' },
+  lesson_dau_bung: { youtubeId: '1BO1nX8dyWU', videoTitle: '#37 Chủ đề "Các loại bệnh" (Phần 1) - 1O Ký Hiệu Mỗi Ngày [10 DISEASES SIGNS PART 1]', videoSource: 'YouTube · CDS', videoStatus: 'CAN_TIMESTAMP' },
   lesson_can_bac_si: {
     youtubeId: 'O3kqi_EDTmQ',
     videoTitle: 'Chủ đề : Sức khỏe (Phần 3) - Ngôn ngữ của người điếc',
@@ -399,7 +400,8 @@ const RAW_CURATED_VSL_CORE_VIDEOS = {
   lesson_hen_gap_lai: {
     youtubeId: 'hLEQuuht_wI',
     videoTitle: '[5 KÝ HIỆU MỖI TUẦN] Giới thiệu bản thân bằng Ngôn ngữ ký hiệu (P2)',
-    videoSource: 'YouTube · Trung tâm đào tạo Ngôn ngữ ký hiệu Hà Nội'
+    videoSource: 'YouTube · Trung tâm đào tạo Ngôn ngữ ký hiệu Hà Nội',
+    videoStatus: 'CAN_TIMESTAMP'
   },
   lesson_cho_mot_chut: {
     youtubeId: 'TPU17Hl-GWw',

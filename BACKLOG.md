@@ -1,6 +1,7 @@
 # BACKLOG — KHKT SignCam v2.9
 > Danh sách các vấn đề phát hiện, đã phân tích root cause, chờ nâng cấp theo thứ tự ưu tiên.  
 > **Nguyên tắc:** Mỗi task bắt đầu bằng HỢP ĐỒNG PHẠM VI (Scope Lock) — chỉ làm trong phạm vi, vấn đề ngoài ghi vào đây.
+> **Sổ tay lỗi thực tế & cổng kiểm chứng bắt buộc (2026-12-30):** Xem [`.agents/rules/04-known-issues-and-verification-gate.md`](.agents/rules/04-known-issues-and-verification-gate.md) (**KI-01 .. KI-07** — số liệu đo thật, cấm vẽ dữ liệu).
 
 ---
 

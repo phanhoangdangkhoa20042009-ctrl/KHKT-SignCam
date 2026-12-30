@@ -55,7 +55,7 @@ export function applyGreetingsPose(poseKey, { rArm, lArm, headGroup, phase, wave
   if (poseKey === 'chao_ban') {
     rArm.group.rotation.set(-1.72, 0.14, 0.48 + wave * 0.08);
     rArm.elbowGroup.rotation.set(-1.24, 0, 0);
-    twist(rArm, 2.80);
+    twist(rArm, 1.40);
     rArm.wristGroup.rotation.set(0.18, 0.24, -wave * 0.28);
     rArm.fingers.forEach((f, idx) => curlFinger(f, idx === 0 ? 0.08 : 0.04));
     if (headGroup) {
@@ -89,7 +89,7 @@ export function applyGreetingsPose(poseKey, { rArm, lArm, headGroup, phase, wave
   if (poseKey === 'tam_biet') {
     rArm.group.rotation.set(-1.02, 0.14, 0.56);
     rArm.elbowGroup.rotation.set(-1.40, 0, 0);
-    twist(rArm, 2.75);
+    twist(rArm, 1.40);
     rArm.wristGroup.rotation.set(0.32 + wave * 0.16, 0.26, wave * 0.14);
     const flap = (Math.sin(phase * Math.PI * 6) + 1) * 0.5;
     rArm.fingers.forEach((f, idx) => {
@@ -103,11 +103,11 @@ export function applyGreetingsPose(poseKey, { rArm, lArm, headGroup, phase, wave
   if (poseKey === 'khoe_khong') {
     rArm.group.rotation.set(-0.84, 0.22, 0.52);
     rArm.elbowGroup.rotation.set(-1.08, 0, 0);
-    twist(rArm, 2.95);
+    twist(rArm, 1.40);
     rArm.wristGroup.rotation.set(0.56, -0.14, wave * 0.16);
     lArm.group.rotation.set(-0.84, -0.22, -0.52);
     lArm.elbowGroup.rotation.set(-1.08, 0, 0);
-    twist(lArm, 2.95);
+    twist(lArm, 1.40);
     lArm.wristGroup.rotation.set(0.56, 0.14, -wave * 0.16);
     rArm.fingers.forEach(f => curlFinger(f, 0.22));
     lArm.fingers.forEach(f => curlFinger(f, 0.22));
@@ -121,7 +121,7 @@ export function applyGreetingsPose(poseKey, { rArm, lArm, headGroup, phase, wave
   if (poseKey === 'ten_gi') {
     rArm.group.rotation.set(-0.90, -0.06, 0.26);
     rArm.elbowGroup.rotation.set(-1.18, 0, 0);
-    twist(rArm, 2.85);
+    twist(rArm, 1.40);
     rArm.wristGroup.rotation.set(0.36 + wave * 0.14, 0, 0);
     rArm.fingers.forEach((f, idx) => {
       if (idx === 1 || idx === 2) curlFinger(f, 0.05);
@@ -135,11 +135,11 @@ export function applyGreetingsPose(poseKey, { rArm, lArm, headGroup, phase, wave
     const joy = (Math.sin(phase * Math.PI * 4) + 1) * 0.5;
     rArm.group.rotation.set(-1.08 - joy * 0.12, 0.20 - joy * 0.10, 0.64 - joy * 0.12);
     rArm.elbowGroup.rotation.set(-1.26, 0, 0);
-    twist(rArm, 2.92);
+    twist(rArm, 1.40);
     rArm.wristGroup.rotation.set(0.34, 0, wave * 0.20);
     lArm.group.rotation.set(-1.08 - joy * 0.12, -0.20 + joy * 0.10, -0.64 + joy * 0.12);
     lArm.elbowGroup.rotation.set(-1.26, 0, 0);
-    twist(lArm, 2.92);
+    twist(lArm, 1.40);
     lArm.wristGroup.rotation.set(0.34, 0, -wave * 0.20);
     rArm.fingers.forEach(f => curlFinger(f, 0.04));
     lArm.fingers.forEach(f => curlFinger(f, 0.04));
@@ -152,7 +152,7 @@ export function applyGreetingsPose(poseKey, { rArm, lArm, headGroup, phase, wave
   if (poseKey === 'yeu_thuong') {
     rArm.group.rotation.set(-1.02, 0.14, 0.52);
     rArm.elbowGroup.rotation.set(-1.46, 0, 0);
-    twist(rArm, 2.75);
+    twist(rArm, 1.40);
     rArm.wristGroup.rotation.set(0.32, 0.28, wave * 0.16);
     rArm.fingers.forEach((f, idx) => {
       if (idx === 0 || idx === 1 || idx === 4) {
@@ -176,7 +176,7 @@ export function applyGreetingsPose(poseKey, { rArm, lArm, headGroup, phase, wave
   if (poseKey === 'dong_y') {
     rArm.group.rotation.set(-0.88, 0.12, 0.38);
     rArm.elbowGroup.rotation.set(-1.18, 0, 0);
-    twist(rArm, 2.55);
+    twist(rArm, 1.40);
     rArm.wristGroup.rotation.set(0.28, 0, 0.12);
     rArm.fingers.forEach((f, idx) => {
       if (idx === 0) curlFinger(f, 0.02); // Ngón cái duỗi thẳng tự nhiên (không gập ngược âm)
@@ -202,7 +202,7 @@ export function applyGreetingsPose(poseKey, { rArm, lArm, headGroup, phase, wave
   if (poseKey === 'tuyet_voi') {
     rArm.group.rotation.set(-1.04, 0.04, 0.36);
     rArm.elbowGroup.rotation.set(-1.42, 0, 0);
-    twist(rArm, 2.95);
+    twist(rArm, 1.40);
     rArm.wristGroup.rotation.set(0.38, -0.06, wave * 0.10);
     rArm.fingers.forEach((f, idx) => {
       if (idx <= 1) curlFinger(f, 0.86);
@@ -215,11 +215,11 @@ export function applyGreetingsPose(poseKey, { rArm, lArm, headGroup, phase, wave
     const pump = (Math.sin(phase * Math.PI * 4) + 1) * 0.5;
     rArm.group.rotation.set(-0.98 - pump * 0.18, 0.12, 0.42);
     rArm.elbowGroup.rotation.set(-1.32 - pump * 0.16, 0, 0);
-    twist(rArm, 2.75);
+    twist(rArm, 1.40);
     rArm.wristGroup.rotation.set(0.24, 0, 0);
     lArm.group.rotation.set(-0.98 - pump * 0.18, -0.12, -0.42);
     lArm.elbowGroup.rotation.set(-1.32 - pump * 0.16, 0, 0);
-    twist(lArm, 2.75);
+    twist(lArm, 1.40);
     lArm.wristGroup.rotation.set(0.24, 0, 0);
     rArm.fingers.forEach(f => curlFinger(f, 1.30));
     lArm.fingers.forEach(f => curlFinger(f, 1.30));
@@ -231,11 +231,11 @@ export function applyGreetingsPose(poseKey, { rArm, lArm, headGroup, phase, wave
     const calm = (Math.sin(phase * Math.PI * 2) + 1) * 0.5;
     rArm.group.rotation.set(-0.58 - calm * 0.18, -0.10, 0.26);
     rArm.elbowGroup.rotation.set(-0.96 - calm * 0.16, 0, 0);
-    twist(rArm, 2.70);
+    twist(rArm, 1.40);
     rArm.wristGroup.rotation.set(0.32, 0, 0);
     lArm.group.rotation.set(-0.58 - calm * 0.18, 0.10, -0.26);
     lArm.elbowGroup.rotation.set(-0.96 - calm * 0.16, 0, 0);
-    twist(lArm, 2.70);
+    twist(lArm, 1.40);
     lArm.wristGroup.rotation.set(0.32, 0, 0);
     rArm.fingers.forEach(f => curlFinger(f, 0.04));
     lArm.fingers.forEach(f => curlFinger(f, 0.04));
@@ -247,11 +247,11 @@ export function applyGreetingsPose(poseKey, { rArm, lArm, headGroup, phase, wave
   if (poseKey === 'o_dau') {
     rArm.group.rotation.set(-0.78, 0.18, 0.46);
     rArm.elbowGroup.rotation.set(-1.04, 0, 0);
-    twist(rArm, 2.65);
+    twist(rArm, 1.40);
     rArm.wristGroup.rotation.set(0.42, 0, wave * 0.22);
     lArm.group.rotation.set(-0.78, -0.18, -0.46);
     lArm.elbowGroup.rotation.set(-1.04, 0, 0);
-    twist(lArm, 2.65);
+    twist(lArm, 1.40);
     lArm.wristGroup.rotation.set(0.42, 0, -wave * 0.22);
     rArm.fingers.forEach(f => curlFinger(f, 0.18));
     lArm.fingers.forEach(f => curlFinger(f, 0.18));
@@ -262,7 +262,7 @@ export function applyGreetingsPose(poseKey, { rArm, lArm, headGroup, phase, wave
   if (poseKey === 'bao_nhieu_tien') {
     rArm.group.rotation.set(-0.86, -0.14, 0.20);
     rArm.elbowGroup.rotation.set(-1.20, 0, 0);
-    twist(rArm, 2.55);
+    twist(rArm, 1.40);
     const rub = Math.sin(phase * Math.PI * 8) * 0.28;
     rArm.wristGroup.rotation.set(0.28, 0, rub * 0.20);
     rArm.fingers.forEach((f, idx) => {
@@ -284,7 +284,7 @@ export function applyGreetingsPose(poseKey, { rArm, lArm, headGroup, phase, wave
   if (poseKey === 'me_oi') {
     rArm.group.rotation.set(-1.30, -0.56, -0.22);
     rArm.elbowGroup.rotation.set(-1.62, 0, 0);
-    twist(rArm, 2.55);
+    twist(rArm, 1.40);
     rArm.wristGroup.rotation.set(0.18, 0, wave * 0.10);
     rArm.fingers.forEach(f => curlFinger(f, 0.08));
     if (headGroup) headGroup.rotation.x = 0.06;
@@ -294,7 +294,7 @@ export function applyGreetingsPose(poseKey, { rArm, lArm, headGroup, phase, wave
   if (poseKey === 'bo_oi') {
     rArm.group.rotation.set(-1.72, -0.40, -0.20);
     rArm.elbowGroup.rotation.set(-1.32, 0, 0);
-    twist(rArm, 2.60);
+    twist(rArm, 1.40);
     rArm.wristGroup.rotation.set(0.14, 0, wave * 0.10);
     rArm.fingers.forEach(f => curlFinger(f, 0.08));
     if (headGroup) headGroup.rotation.x = 0.06;
@@ -304,7 +304,7 @@ export function applyGreetingsPose(poseKey, { rArm, lArm, headGroup, phase, wave
   if (poseKey === 'di_dau') {
     rArm.group.rotation.set(-0.78, 0.08 + wave * 0.14, 0.16);
     rArm.elbowGroup.rotation.set(-1.12, 0, 0);
-    twist(rArm, 2.65);
+    twist(rArm, 1.40);
     rArm.wristGroup.rotation.set(0.30, 0, wave * 0.14);
     rArm.fingers.forEach((f, idx) => {
       if (idx === 1 || idx === 2) curlFinger(f, 0.08);
@@ -317,11 +317,11 @@ export function applyGreetingsPose(poseKey, { rArm, lArm, headGroup, phase, wave
   if (poseKey === 'ban_be') {
     rArm.group.rotation.set(-0.70, -0.24, -0.10);
     rArm.elbowGroup.rotation.set(-1.12, 0, 0);
-    twist(rArm, 2.55);
+    twist(rArm, 1.40);
     rArm.wristGroup.rotation.set(0.28, 0, 0);
     lArm.group.rotation.set(-0.70, 0.24, 0.10);
     lArm.elbowGroup.rotation.set(-1.12, 0, 0);
-    twist(lArm, 2.55);
+    twist(lArm, 1.40);
     lArm.wristGroup.rotation.set(0.28, 0, 0);
     rArm.fingers.forEach(f => curlFinger(f, 0.12));
     lArm.fingers.forEach(f => curlFinger(f, 0.12));
@@ -331,7 +331,7 @@ export function applyGreetingsPose(poseKey, { rArm, lArm, headGroup, phase, wave
   if (poseKey === 'hen_gap_lai') {
     rArm.group.rotation.set(-0.88, 0.12 + wave * 0.10, 0.24);
     rArm.elbowGroup.rotation.set(-1.16, 0, 0);
-    twist(rArm, 2.85);
+    twist(rArm, 1.40);
     rArm.wristGroup.rotation.set(0.32, 0, wave * 0.18);
     rArm.fingers.forEach((f, idx) => {
       if (idx === 1 || idx === 2) curlFinger(f, 0.05);
@@ -344,12 +344,12 @@ export function applyGreetingsPose(poseKey, { rArm, lArm, headGroup, phase, wave
   if (poseKey === 'cho_mot_chut') {
     rArm.group.rotation.set(-0.62, 0.08, 0.22);
     rArm.elbowGroup.rotation.set(-1.26, 0, 0);
-    twist(rArm, 2.85);
+    twist(rArm, 1.40);
     rArm.wristGroup.rotation.set(0.30, 0, wave * 0.08);
     rArm.fingers.forEach((f, idx) => curlFinger(f, idx <= 1 ? 0.10 : 0.72));
     lArm.group.rotation.set(-0.48, -0.06, -0.14);
     lArm.elbowGroup.rotation.set(-1.02, 0, 0);
-    twist(lArm, 2.55);
+    twist(lArm, 1.40);
     lArm.wristGroup.rotation.set(0.24, 0, 0);
     lArm.fingers.forEach(f => curlFinger(f, 0.25));
     return true;
@@ -362,7 +362,7 @@ export function applyGreetingsPose(poseKey, { rArm, lArm, headGroup, phase, wave
       const tPos = Math.sin(phase * Math.PI * 2) > 0 ? 0.20 : 0.60;
       rArm.group.rotation.set(-1.16 - tPos * 0.16, -0.36, -0.16);
       rArm.elbowGroup.rotation.set(-1.44, 0, 0);
-      twist(rArm, 2.45);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.22, 0, 0);
       rArm.fingers.forEach((f, idx) => curlFinger(f, idx === 1 ? 0.05 : 1.25));
     } else if (poseKey === 'ho_ten') {
@@ -370,7 +370,7 @@ export function applyGreetingsPose(poseKey, { rArm, lArm, headGroup, phase, wave
       const tap = Math.sin(phase * Math.PI * 4) * 0.10;
       rArm.group.rotation.set(-0.76 + tap, -0.26, -0.16);
       rArm.elbowGroup.rotation.set(-1.14, 0, 0);
-      twist(rArm, 2.75);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.26, 0, 0);
       rArm.fingers.forEach((f, idx) => curlFinger(f, idx === 1 || idx === 2 ? 0.05 : 1.25));
     } else {
@@ -378,11 +378,11 @@ export function applyGreetingsPose(poseKey, { rArm, lArm, headGroup, phase, wave
       const flutter = Math.sin(phase * Math.PI * 6) * 0.12;
       rArm.group.rotation.set(-0.76 + flutter, -0.24, -0.14);
       rArm.elbowGroup.rotation.set(-1.12, 0, 0);
-      twist(rArm, 2.70);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.26, 0, 0);
       lArm.group.rotation.set(-0.76 - flutter, 0.24, 0.14);
       lArm.elbowGroup.rotation.set(-1.12, 0, 0);
-      twist(lArm, 2.70);
+      twist(lArm, 1.40);
       lArm.wristGroup.rotation.set(0.26, 0, 0);
       rArm.fingers.forEach(f => curlFinger(f, 0.05));
       lArm.fingers.forEach(f => curlFinger(f, 0.05));
@@ -396,7 +396,7 @@ export function applyGreetingsPose(poseKey, { rArm, lArm, headGroup, phase, wave
       // Ngón trỏ chỉ nhẹ về phía người đối diện
       rArm.group.rotation.set(-0.82, 0.06, 0.14);
       rArm.elbowGroup.rotation.set(-0.98, 0, 0);
-      twist(rArm, 2.75);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.28, 0, 0);
       rArm.fingers.forEach((f, idx) => curlFinger(f, idx === 1 ? 0.06 : 1.15));
     } else if (poseKey === 'hom_nay') {
@@ -404,11 +404,11 @@ export function applyGreetingsPose(poseKey, { rArm, lArm, headGroup, phase, wave
       const dip = (Math.sin(phase * Math.PI * 4) + 1) * 0.5;
       rArm.group.rotation.set(-0.60 - dip * 0.08, 0.10, 0.14);
       rArm.elbowGroup.rotation.set(-1.06, 0, 0);
-      twist(rArm, 2.65);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.32, 0, 0);
       lArm.group.rotation.set(-0.60 - dip * 0.08, -0.10, -0.14);
       lArm.elbowGroup.rotation.set(-1.06, 0, 0);
-      twist(lArm, 2.65);
+      twist(lArm, 1.40);
       lArm.wristGroup.rotation.set(0.32, 0, 0);
       rArm.fingers.forEach(f => curlFinger(f, 0.12));
       lArm.fingers.forEach(f => curlFinger(f, 0.12));
@@ -417,7 +417,7 @@ export function applyGreetingsPose(poseKey, { rArm, lArm, headGroup, phase, wave
       const arc = (Math.sin(phase * Math.PI * 2) + 1) * 0.5;
       rArm.group.rotation.set(-0.94 + arc * 0.14, 0.08, 0.16);
       rArm.elbowGroup.rotation.set(-1.24 + arc * 0.22, 0, 0);
-      twist(rArm, 2.70);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.30, 0, 0);
       rArm.fingers.forEach((f, idx) => curlFinger(f, idx === 0 ? 0.10 : 0.72));
     } else if (poseKey === 'hom_qua') {
@@ -425,14 +425,14 @@ export function applyGreetingsPose(poseKey, { rArm, lArm, headGroup, phase, wave
       const back = (Math.sin(phase * Math.PI * 2) + 1) * 0.5;
       rArm.group.rotation.set(-0.92 - back * 0.10, 0.10, 0.18);
       rArm.elbowGroup.rotation.set(-1.32, 0, 0);
-      twist(rArm, 2.55);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.24, 0, 0);
       rArm.fingers.forEach((f, idx) => curlFinger(f, idx === 0 ? 0.06 : 1.05));
     } else if (poseKey === 'chien_thang') {
       // Giơ hai ngón trỏ & giữa chữ V chiến thắng / hòa bình (lòng bàn tay hướng người xem)
       rArm.group.rotation.set(-0.94, 0.08, 0.28);
       rArm.elbowGroup.rotation.set(-1.36, 0, 0);
-      twist(rArm, 2.95);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.36, 0, wave * 0.12);
       rArm.fingers.forEach((f, idx) => curlFinger(f, idx === 1 || idx === 2 ? 0.05 : 1.20));
     } else {
@@ -440,11 +440,11 @@ export function applyGreetingsPose(poseKey, { rArm, lArm, headGroup, phase, wave
       const attn = Math.sin(phase * Math.PI * 6) * 0.12;
       rArm.group.rotation.set(-0.88, 0.12, 0.24);
       rArm.elbowGroup.rotation.set(-1.26, 0, 0);
-      twist(rArm, 2.88);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.34 + attn, 0, 0);
       lArm.group.rotation.set(-0.88, -0.12, -0.24);
       lArm.elbowGroup.rotation.set(-1.26, 0, 0);
-      twist(lArm, 2.88);
+      twist(lArm, 1.40);
       lArm.wristGroup.rotation.set(0.34 - attn, 0, 0);
       rArm.fingers.forEach(f => curlFinger(f, 0.08));
       lArm.fingers.forEach(f => curlFinger(f, 0.08));

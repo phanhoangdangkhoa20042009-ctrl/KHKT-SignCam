@@ -4,6 +4,7 @@
  */
 
 import { ThreeAvatarRenderer } from '../../avatar/threeAvatarRenderer.js';
+import { getMotionVerificationStatus } from '../../avatar/motion/vslMotionLibrary.js';
 import { getLanguage } from '../../core/i18n/index.js';
 import { parseVietnameseToSignGloss, getTokenDisplayLabel } from '../../conversation/vietnameseToSignParser.js';
 
@@ -143,11 +144,21 @@ export class AvatarHeroController {
 
       const renderChips = (category = 'all') => {
         const filtered = category === 'all' ? AVATAR_VOCAB_LIST : AVATAR_VOCAB_LIST.filter(item => item.cat === category);
-        this.dom.heroVocabGrid.innerHTML = filtered.map(v => `
-          <button class="hero-ctrl-btn hero-vocab-btn" data-id="${v.id}" data-vi="${v.vi}">
-            <span>${v.vi}</span>
+        this.dom.heroVocabGrid.innerHTML = filtered.map(v => {
+          const status = getMotionVerificationStatus(v.id);
+          const isVerified = status === 'canonical';
+          const badge = isVerified
+            ? ''
+            : ' <small aria-label="Chưa thẩm định VSL" style="opacity:0.75;font-size:0.72em;">(chưa duyệt)</small>';
+          const title = isVerified
+            ? 'Đã thẩm định VSL chuẩn'
+            : 'Chưa thẩm định bởi người ký VSL thật — chỉ mang tính tham khảo kỹ thuật';
+          return `
+          <button class="hero-ctrl-btn hero-vocab-btn" data-id="${v.id}" data-vi="${v.vi}" data-verification="${status}" title="${title}">
+            <span>${v.vi}${badge}</span>
           </button>
-        `).join('');
+        `;
+        }).join('');
 
         this.dom.heroVocabGrid.querySelectorAll('.hero-vocab-btn').forEach(btn => {
           btn.addEventListener('click', () => {

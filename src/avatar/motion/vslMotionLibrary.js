@@ -326,6 +326,19 @@ export function getMotionSourceForPose(poseKey, options = {}) {
 }
 
 /**
+ * Trả về trạng thái thẩm định VSL thực tế cho `poseKey`:
+ * - `'canonical'`: clip đã được người thật duyệt (`verifiedCanonical === true`)
+ * - `'unverified_corpus'`: có clip trích từ video nhưng chưa được người thật duyệt
+ * - `'unverified_procedural'`: fallback pose procedural chưa được người thật duyệt
+ */
+export function getMotionVerificationStatus(poseKey, options = {}) {
+  const clip = getVslMotionClip(poseKey, options);
+  if (clip && clip.verifiedCanonical === true) return 'canonical';
+  if (clip) return 'unverified_corpus';
+  return 'unverified_procedural';
+}
+
+/**
  * Nội suy khung hình chuyển động tại pha chuẩn hóa `u ∈ [0, 1]` bằng `THREE.Quaternion.slerpQuaternions`.
  */
 export function sampleMotionClip(clip, tNormalized) {

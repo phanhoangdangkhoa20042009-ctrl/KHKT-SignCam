@@ -31,7 +31,7 @@ export function applyDailyNeedsPose(poseKey, { rArm, lArm, headGroup, phase, wav
     const tip = (Math.sin(phase * Math.PI * 4) + 1) * 0.5;
     rArm.group.rotation.set(-1.38 - tip * 0.08, -0.54, -0.18);
     rArm.elbowGroup.rotation.set(-1.54 - tip * 0.08, 0, 0);
-    twist(rArm, 2.52);
+    twist(rArm, 1.40);
     rArm.wristGroup.rotation.set(0.14 + tip * 0.22, -0.14, 0.16 + tip * 0.16);
     rArm.fingers.forEach((f, idx) => curlFinger(f, idx === 0 ? 0.42 : 0.70));
     if (headGroup) headGroup.rotation.x = -0.08 - tip * 0.10;
@@ -42,7 +42,7 @@ export function applyDailyNeedsPose(poseKey, { rArm, lArm, headGroup, phase, wav
     const tip = (Math.sin(phase * Math.PI * 4) + 1) * 0.5;
     rArm.group.rotation.set(-1.28 - tip * 0.08, -0.50, -0.16);
     rArm.elbowGroup.rotation.set(-1.50 - tip * 0.08, 0, 0);
-    twist(rArm, 2.55);
+    twist(rArm, 1.40);
     rArm.wristGroup.rotation.set(0.16 + tip * 0.20, -0.12, 0.14 + tip * 0.14);
     rArm.fingers.forEach((f, idx) => curlFinger(f, idx === 0 ? 0.42 : 0.70));
     if (headGroup) headGroup.rotation.x = -0.08 - tip * 0.08;
@@ -52,7 +52,7 @@ export function applyDailyNeedsPose(poseKey, { rArm, lArm, headGroup, phase, wav
   if (poseKey === 'nha_ve_sinh' || poseKey === 've_sinh') {
     rArm.group.rotation.set(-0.96, 0.10, 0.36);
     rArm.elbowGroup.rotation.set(-1.38, 0, 0);
-    twist(rArm, 2.95);
+    twist(rArm, 1.40);
     rArm.wristGroup.rotation.set(0.36, 0, wave * 0.30);
     rArm.fingers.forEach((f, idx) => {
       if (idx >= 1 && idx <= 3) curlFinger(f, 0.04); // 3 ngón giơ cao chữ W
@@ -80,7 +80,7 @@ export function applyDailyNeedsPose(poseKey, { rArm, lArm, headGroup, phase, wav
   if (poseKey === 'troi_nong') {
     rArm.group.rotation.set(-1.14, -0.14, 0.30);
     rArm.elbowGroup.rotation.set(-1.34, 0, 0);
-    twist(rArm, 2.70);
+    twist(rArm, 1.40);
     rArm.wristGroup.rotation.set(0.28, 0, wave * 0.38);
     rArm.fingers.forEach(f => curlFinger(f, 0.06));
     if (headGroup) headGroup.rotation.x = 0.08;
@@ -105,60 +105,60 @@ export function applyDailyNeedsPose(poseKey, { rArm, lArm, headGroup, phase, wav
     if (poseKey === 'gia_dinh') {
       rArm.group.rotation.set(-0.90, 0.12, 0.16);
       rArm.elbowGroup.rotation.set(-1.18, 0, 0);
-      twist(rArm, 2.75);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.32, 0, 0);
       lArm.group.rotation.set(-0.90, -0.12, -0.16);
       lArm.elbowGroup.rotation.set(-1.18, 0, 0);
-      twist(lArm, 2.75);
+      twist(lArm, 1.40);
       lArm.wristGroup.rotation.set(0.32, 0, 0);
       rArm.fingers.forEach((f, i) => curlFinger(f, i <= 1 ? 0.25 : 0.08));
       lArm.fingers.forEach((f, i) => curlFinger(f, i <= 1 ? 0.25 : 0.08));
     } else if (poseKey === 'anh_chi_em') {
       rArm.group.rotation.set(-0.68, -0.10, -0.06);
       rArm.elbowGroup.rotation.set(-1.06 - pat * 0.08, 0, 0);
-      twist(rArm, 2.65);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.28, 0, 0);
       lArm.group.rotation.set(-0.68, 0.10, 0.06);
       lArm.elbowGroup.rotation.set(-1.06 + pat * 0.08, 0, 0);
-      twist(lArm, 2.65);
+      twist(lArm, 1.40);
       lArm.wristGroup.rotation.set(0.28, 0, 0);
       rArm.fingers.forEach((f, i) => curlFinger(f, i <= 1 ? 0.10 : 0.78));
       lArm.fingers.forEach((f, i) => curlFinger(f, i <= 1 ? 0.10 : 0.78));
     } else if (poseKey === 'ong_ba') {
       rArm.group.rotation.set(-0.96, 0.12, 0.14);
       rArm.elbowGroup.rotation.set(-1.22 - pat * 0.10, 0, 0);
-      twist(rArm, 2.75);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.30, 0, 0);
       rArm.fingers.forEach(f => curlFinger(f, 0.15));
     } else if (poseKey === 'anh_trai') {
       rArm.group.rotation.set(-0.84, 0.08, 0.16);
       rArm.elbowGroup.rotation.set(-1.20, 0, 0);
-      twist(rArm, 2.80);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.32, 0, 0);
       rArm.fingers.forEach((f, i) => curlFinger(f, i <= 1 ? 0.12 : 0.85));
     } else if (poseKey === 'chi_gai') {
       rArm.group.rotation.set(-0.86, 0.12, 0.14);
       rArm.elbowGroup.rotation.set(-1.18, 0, 0);
-      twist(rArm, 2.78);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.26, 0, 0);
       rArm.fingers.forEach((f, i) => curlFinger(f, i === 1 ? 0.05 : 0.90));
     } else if (poseKey === 'chu_bac') {
       rArm.group.rotation.set(-0.88, 0.10, 0.16);
       rArm.elbowGroup.rotation.set(-1.16, 0, 0);
-      twist(rArm, 2.80);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.30, 0, 0);
       rArm.fingers.forEach((f, i) => curlFinger(f, i <= 2 ? 0.05 : 1.10));
     } else if (poseKey === 'con_cai') {
       rArm.group.rotation.set(-0.62, 0.12, 0.12);
       rArm.elbowGroup.rotation.set(-1.02 - pat * 0.12, 0, 0);
-      twist(rArm, 2.70);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.28, 0, 0);
       rArm.fingers.forEach(f => curlFinger(f, 0.15));
     } else {
       // em_ut: giơ ngón út
       rArm.group.rotation.set(-0.78, 0.10, 0.22);
       rArm.elbowGroup.rotation.set(-1.24, 0, 0);
-      twist(rArm, 2.90);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.34, 0, 0);
       rArm.fingers.forEach((f, i) => curlFinger(f, i === 4 ? 0.05 : 1.20));
     }
@@ -173,11 +173,11 @@ export function applyDailyNeedsPose(poseKey, { rArm, lArm, headGroup, phase, wav
       const open = (Math.sin(phase * Math.PI * 2) + 1) * 0.14;
       rArm.group.rotation.set(-0.64, 0.16 + open * 0.5, 0.20 + open);
       rArm.elbowGroup.rotation.set(-1.04, 0, 0);
-      twist(rArm, 2.40);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.42, 0, 0);
       lArm.group.rotation.set(-0.64, -0.16 - open * 0.5, -0.20 - open);
       lArm.elbowGroup.rotation.set(-1.04, 0, 0);
-      twist(lArm, 2.40);
+      twist(lArm, 1.40);
       lArm.wristGroup.rotation.set(0.42, 0, 0);
       rArm.fingers.forEach(f => curlFinger(f, 0.08));
       lArm.fingers.forEach(f => curlFinger(f, 0.08));
@@ -186,11 +186,11 @@ export function applyDailyNeedsPose(poseKey, { rArm, lArm, headGroup, phase, wav
       const clap = Math.abs(Math.sin(phase * Math.PI * 3)) * 0.14;
       rArm.group.rotation.set(-0.74, -0.34 + clap, -0.18);
       rArm.elbowGroup.rotation.set(-1.10, 0, 0);
-      twist(rArm, 2.45);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.28, 0, 0);
       lArm.group.rotation.set(-0.74, 0.34 - clap, 0.18);
       lArm.elbowGroup.rotation.set(-1.10, 0, 0);
-      twist(lArm, 2.45);
+      twist(lArm, 1.40);
       lArm.wristGroup.rotation.set(0.28, 0, 0);
       rArm.fingers.forEach(f => curlFinger(f, 0.05));
       lArm.fingers.forEach(f => curlFinger(f, 0.05));
@@ -198,7 +198,7 @@ export function applyDailyNeedsPose(poseKey, { rArm, lArm, headGroup, phase, wav
       // Đưa tay cao ngang trán chỉ về phía trước
       rArm.group.rotation.set(-1.12, -0.22, -0.12);
       rArm.elbowGroup.rotation.set(-1.24, 0, 0);
-      twist(rArm, 2.80);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.32, 0, 0);
       rArm.fingers.forEach((f, i) => curlFinger(f, i <= 1 ? 0.05 : 0.85));
     } else if (poseKey === 'lop_hoc') {
@@ -206,11 +206,11 @@ export function applyDailyNeedsPose(poseKey, { rArm, lArm, headGroup, phase, wav
       const sweep = Math.sin(phase * Math.PI * 2) * 0.16;
       rArm.group.rotation.set(-0.74, 0.20 + sweep, 0.28);
       rArm.elbowGroup.rotation.set(-1.02, 0, 0);
-      twist(rArm, 2.65);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.30, 0, 0);
       lArm.group.rotation.set(-0.74, -0.20 - sweep, -0.28);
       lArm.elbowGroup.rotation.set(-1.02, 0, 0);
-      twist(lArm, 2.65);
+      twist(lArm, 1.40);
       lArm.wristGroup.rotation.set(0.30, 0, 0);
       rArm.fingers.forEach(f => curlFinger(f, 0.35));
       lArm.fingers.forEach(f => curlFinger(f, 0.35));
@@ -218,28 +218,28 @@ export function applyDailyNeedsPose(poseKey, { rArm, lArm, headGroup, phase, wav
       // Tay phải lướt ngang xếp sách trên giá
       rArm.group.rotation.set(-0.92, 0.14 + write * 2, 0.30);
       rArm.elbowGroup.rotation.set(-1.08, 0, 0);
-      twist(rArm, 2.80);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.30, 0, 0);
       rArm.fingers.forEach(f => curlFinger(f, 0.25));
     } else if (poseKey === 'thi_cu') {
       // Chấm điểm / đánh dấu
       rArm.group.rotation.set(-0.84, -0.18, -0.12 + write);
       rArm.elbowGroup.rotation.set(-1.16, 0, 0);
-      twist(rArm, 2.75);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.28, 0, 0);
       rArm.fingers.forEach((f, i) => curlFinger(f, i === 1 || i === 2 ? 0.10 : 1.15));
     } else if (poseKey === 'but_viet') {
       // Cầm bút viết trên không
       rArm.group.rotation.set(-0.78, -0.20, -0.12 + write);
       rArm.elbowGroup.rotation.set(-1.12, 0, 0);
-      twist(rArm, 2.65);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.22, 0, write);
       rArm.fingers.forEach((f, i) => curlFinger(f, i <= 1 ? 0.55 : 1.15));
     } else if (poseKey === 'bai_tap') {
       // Viết lên lòng bàn tay trái
       rArm.group.rotation.set(-0.78, -0.26, -0.14 + write);
       rArm.elbowGroup.rotation.set(-1.10, 0, 0);
-      twist(rArm, 2.60);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.24, 0, 0);
       lArm.group.rotation.set(-0.62, 0.24, 0.14);
       lArm.elbowGroup.rotation.set(-1.04, 0, 0);
@@ -251,7 +251,7 @@ export function applyDailyNeedsPose(poseKey, { rArm, lArm, headGroup, phase, wav
       // hoc_tap: đưa tay mở từ sách lên trán
       rArm.group.rotation.set(-0.98, -0.22, -0.14);
       rArm.elbowGroup.rotation.set(-1.24, 0, 0);
-      twist(rArm, 2.70);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.28, 0, 0);
       rArm.fingers.forEach(f => curlFinger(f, 0.20));
     }
@@ -264,32 +264,32 @@ export function applyDailyNeedsPose(poseKey, { rArm, lArm, headGroup, phase, wav
       const eat = (Math.sin(phase * Math.PI * 3) + 1) * 0.5;
       rArm.group.rotation.set(-1.06 - eat * 0.14, -0.44, -0.20);
       rArm.elbowGroup.rotation.set(-1.38, 0, 0);
-      twist(rArm, 2.45);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.20, 0, 0);
       rArm.fingers.forEach((f, i) => curlFinger(f, i <= 2 ? 0.55 : 1.05));
     } else if (poseKey === 'uong_tra') {
       const sip = (Math.sin(phase * Math.PI * 2) + 1) * 0.5;
       rArm.group.rotation.set(-0.96 - sip * 0.16, -0.40, -0.18);
       rArm.elbowGroup.rotation.set(-1.36, 0, 0);
-      twist(rArm, 2.50);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.22, 0, 0);
       rArm.fingers.forEach((f, i) => curlFinger(f, i <= 1 ? 0.65 : 0.25));
     } else if (poseKey === 'nau_an') {
       const stirAngle = phase * Math.PI * 4;
       rArm.group.rotation.set(-0.68 + Math.cos(stirAngle) * 0.12, -0.22, -0.12 + Math.sin(stirAngle) * 0.10);
       rArm.elbowGroup.rotation.set(-1.04, 0, 0);
-      twist(rArm, 2.65);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.26, 0, 0);
       rArm.fingers.forEach(f => curlFinger(f, 0.85));
     } else if (poseKey === 'mac_quan_ao') {
       const pull = Math.sin(phase * Math.PI * 2) * 0.12;
       rArm.group.rotation.set(-0.88 + pull, -0.24, -0.14);
       rArm.elbowGroup.rotation.set(-1.16, 0, 0);
-      twist(rArm, 2.55);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.22, 0, 0);
       lArm.group.rotation.set(-0.88 + pull, 0.24, 0.14);
       lArm.elbowGroup.rotation.set(-1.16, 0, 0);
-      twist(lArm, 2.55);
+      twist(lArm, 1.40);
       lArm.wristGroup.rotation.set(0.22, 0, 0);
       rArm.fingers.forEach(f => curlFinger(f, 0.70));
       lArm.fingers.forEach(f => curlFinger(f, 0.70));
@@ -298,11 +298,11 @@ export function applyDailyNeedsPose(poseKey, { rArm, lArm, headGroup, phase, wav
       const rub = Math.sin(phase * Math.PI * 4) * 0.14;
       rArm.group.rotation.set(-0.68 + rub, -0.26, -0.16);
       rArm.elbowGroup.rotation.set(-1.10, 0, 0);
-      twist(rArm, 2.55);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.22, 0, 0);
       lArm.group.rotation.set(-0.68 - rub, 0.26, 0.16);
       lArm.elbowGroup.rotation.set(-1.10, 0, 0);
-      twist(lArm, 2.55);
+      twist(lArm, 1.40);
       lArm.wristGroup.rotation.set(0.22, 0, 0);
       rArm.fingers.forEach(f => curlFinger(f, 0.10));
       lArm.fingers.forEach(f => curlFinger(f, 0.10));

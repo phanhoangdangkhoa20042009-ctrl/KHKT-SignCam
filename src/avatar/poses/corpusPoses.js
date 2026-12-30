@@ -21,11 +21,11 @@ export function applyCorpusPose(poseKey, { rArm, lArm, headGroup, phase, curlFin
       const rainDrop = (Math.sin(phase * Math.PI * 6) + 1) * 0.5;
       rArm.group.rotation.set(-0.78 - rainDrop * 0.10, 0.08, 0.18);
       rArm.elbowGroup.rotation.set(-1.08, 0, 0);
-      twist(rArm, 2.75);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.28, 0, 0);
       lArm.group.rotation.set(-0.78 - rainDrop * 0.10, -0.08, -0.18);
       lArm.elbowGroup.rotation.set(-1.08, 0, 0);
-      twist(lArm, 2.75);
+      twist(lArm, 1.40);
       lArm.wristGroup.rotation.set(0.28, 0, 0);
       rArm.fingers.forEach((f, idx) => curlFinger(f, 0.08 + (idx % 2 === 0 ? rainDrop : 1 - rainDrop) * 0.24));
       lArm.fingers.forEach((f, idx) => curlFinger(f, 0.08 + (idx % 2 === 0 ? 1 - rainDrop : rainDrop) * 0.24));
@@ -33,24 +33,24 @@ export function applyCorpusPose(poseKey, { rArm, lArm, headGroup, phase, curlFin
       const flash = Math.sin(phase * Math.PI * 4) * 0.16;
       rArm.group.rotation.set(-1.12 + flash, 0.08, 0.20);
       rArm.elbowGroup.rotation.set(-1.08, 0, 0);
-      twist(rArm, 2.85);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.32, 0, 0);
       rArm.fingers.forEach((f, i) => curlFinger(f, i === 1 ? 0.05 : 1.20));
     } else if (poseKey === 'troi_nang') {
       rArm.group.rotation.set(-1.12, 0.10, 0.26);
       rArm.elbowGroup.rotation.set(-1.12, 0, 0);
-      twist(rArm, 2.92);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.34, 0, 0);
       rArm.fingers.forEach(f => curlFinger(f, 0.08));
     } else if (poseKey === 'gio_bao') {
       const sway = Math.sin(phase * Math.PI * 4) * 0.20;
       rArm.group.rotation.set(-0.86, 0.12 + sway, 0.22);
       rArm.elbowGroup.rotation.set(-1.08, 0, 0);
-      twist(rArm, 2.78);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.28, 0, 0);
       lArm.group.rotation.set(-0.86, -0.12 + sway, -0.22);
       lArm.elbowGroup.rotation.set(-1.08, 0, 0);
-      twist(lArm, 2.78);
+      twist(lArm, 1.40);
       lArm.wristGroup.rotation.set(0.28, 0, 0);
       rArm.fingers.forEach(f => curlFinger(f, 0.15));
       lArm.fingers.forEach(f => curlFinger(f, 0.15));
@@ -58,11 +58,11 @@ export function applyCorpusPose(poseKey, { rArm, lArm, headGroup, phase, curlFin
       // Vòng tròn trên cao rồi xòe tia nắng
       rArm.group.rotation.set(-1.08, 0.08, 0.22);
       rArm.elbowGroup.rotation.set(-1.12, 0, 0);
-      twist(rArm, 2.85);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.32, 0, 0);
       lArm.group.rotation.set(-0.88, -0.08, -0.18);
       lArm.elbowGroup.rotation.set(-1.08, 0, 0);
-      twist(lArm, 2.75);
+      twist(lArm, 1.40);
       lArm.wristGroup.rotation.set(0.28, 0, 0);
       rArm.fingers.forEach(f => curlFinger(f, 0.62));
       lArm.fingers.forEach(f => curlFinger(f, 0.62));
@@ -70,7 +70,7 @@ export function applyCorpusPose(poseKey, { rArm, lArm, headGroup, phase, curlFin
       // Hình chữ C cong như trăng khuyết
       rArm.group.rotation.set(-1.06, 0.12, 0.24);
       rArm.elbowGroup.rotation.set(-1.18, 0, 0);
-      twist(rArm, 2.75);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.30, 0, 0);
       rArm.fingers.forEach(f => curlFinger(f, 0.55));
     } else if (poseKey === 'may_troi') {
@@ -78,11 +78,11 @@ export function applyCorpusPose(poseKey, { rArm, lArm, headGroup, phase, curlFin
       const floatY = Math.sin(phase * Math.PI * 2) * 0.08;
       rArm.group.rotation.set(-1.18 + floatY, 0.10, 0.26);
       rArm.elbowGroup.rotation.set(-1.08, 0, 0);
-      twist(rArm, 2.75);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.30, 0, 0);
       lArm.group.rotation.set(-1.18 - floatY, -0.10, -0.26);
       lArm.elbowGroup.rotation.set(-1.08, 0, 0);
-      twist(lArm, 2.75);
+      twist(lArm, 1.40);
       lArm.wristGroup.rotation.set(0.30, 0, 0);
       rArm.fingers.forEach(f => curlFinger(f, 0.36));
       lArm.fingers.forEach(f => curlFinger(f, 0.36));
@@ -91,7 +91,7 @@ export function applyCorpusPose(poseKey, { rArm, lArm, headGroup, phase, curlFin
       const arch = (phase - 0.5) * 0.34;
       rArm.group.rotation.set(-0.84, 0.08 + arch, 0.20);
       rArm.elbowGroup.rotation.set(-1.12, 0, 0);
-      twist(rArm, 2.75);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.28, 0, 0);
       rArm.fingers.forEach(f => curlFinger(f, 0.75));
     }
@@ -104,18 +104,18 @@ export function applyCorpusPose(poseKey, { rArm, lArm, headGroup, phase, curlFin
       const swim = Math.sin(phase * Math.PI * 6) * 0.18;
       rArm.group.rotation.set(-0.72, 0.10 + swim * 0.4, 0.14 + swim * 0.3);
       rArm.elbowGroup.rotation.set(-1.08, 0, 0);
-      twist(rArm, 2.45);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.22, 0, swim * 0.9);
       rArm.fingers.forEach(f => curlFinger(f, 0.08));
     } else if (poseKey === 'con_chim') {
       const flap = Math.sin(phase * Math.PI * 6) * 0.14;
       rArm.group.rotation.set(-0.74, 0.08, 0.22 + flap);
       rArm.elbowGroup.rotation.set(-1.08, 0, 0);
-      twist(rArm, 2.70);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.26, 0, 0);
       lArm.group.rotation.set(-0.74, -0.08, -0.22 - flap);
       lArm.elbowGroup.rotation.set(-1.08, 0, 0);
-      twist(lArm, 2.70);
+      twist(lArm, 1.40);
       lArm.wristGroup.rotation.set(0.26, 0, 0);
       rArm.fingers.forEach(f => curlFinger(f, 1.05));
       lArm.fingers.forEach(f => curlFinger(f, 1.05));
@@ -123,59 +123,59 @@ export function applyCorpusPose(poseKey, { rArm, lArm, headGroup, phase, curlFin
       const peck = Math.sin(phase * Math.PI * 6) * 0.08;
       rArm.group.rotation.set(-0.56 + peck, 0.08, 0.12);
       rArm.elbowGroup.rotation.set(-1.14, 0, 0);
-      twist(rArm, 2.65);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.26, 0, 0);
       rArm.fingers.forEach((f, i) => curlFinger(f, i <= 1 ? 0.22 : 0.12));
     } else if (poseKey === 'con_bo') {
       rArm.group.rotation.set(-0.84, 0.10, 0.18);
       rArm.elbowGroup.rotation.set(-1.24, 0, 0);
-      twist(rArm, 2.80);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.28, 0, 0);
       lArm.group.rotation.set(-0.84, -0.10, -0.18);
       lArm.elbowGroup.rotation.set(-1.24, 0, 0);
-      twist(lArm, 2.80);
+      twist(lArm, 1.40);
       lArm.wristGroup.rotation.set(0.28, 0, 0);
       rArm.fingers.forEach((f, i) => curlFinger(f, i === 0 || i === 4 ? 0.85 : 1.18));
       lArm.fingers.forEach((f, i) => curlFinger(f, i === 0 || i === 4 ? 0.85 : 1.18));
     } else if (poseKey === 'con_lon') {
       rArm.group.rotation.set(-0.74, 0.08, 0.12);
       rArm.elbowGroup.rotation.set(-1.20, 0, 0);
-      twist(rArm, 2.70);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.26, 0, 0);
       rArm.fingers.forEach(f => curlFinger(f, 0.34));
     } else if (poseKey === 'con_ngua') {
       rArm.group.rotation.set(-1.12, 0.12, 0.22);
       rArm.elbowGroup.rotation.set(-1.26, 0, 0);
-      twist(rArm, 2.85);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.30, 0, 0);
       rArm.fingers.forEach((f, i) => curlFinger(f, i <= 2 ? 0.05 : 1.20));
     } else if (poseKey === 'con_cho') {
       const pat = Math.sin(phase * Math.PI * 4) * 0.10;
       rArm.group.rotation.set(-0.60 + pat, 0.10, 0.14);
       rArm.elbowGroup.rotation.set(-0.98, 0, 0);
-      twist(rArm, 2.65);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.24, 0, 0);
       rArm.fingers.forEach(f => curlFinger(f, 0.15));
     } else if (poseKey === 'con_meo') {
       const stroke = Math.sin(phase * Math.PI * 4) * 0.08;
       rArm.group.rotation.set(-0.76, 0.10 + stroke, 0.14);
       rArm.elbowGroup.rotation.set(-1.26, 0, 0);
-      twist(rArm, 2.70);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.26, 0, 0);
       lArm.group.rotation.set(-0.76, -0.10 - stroke, -0.14);
       lArm.elbowGroup.rotation.set(-1.26, 0, 0);
-      twist(lArm, 2.70);
+      twist(lArm, 1.40);
       lArm.wristGroup.rotation.set(0.26, 0, 0);
       rArm.fingers.forEach((f, i) => curlFinger(f, i <= 1 ? 0.52 : 0.44));
       lArm.fingers.forEach((f, i) => curlFinger(f, i <= 1 ? 0.52 : 0.44));
     } else if (poseKey === 'cay_xanh') {
       rArm.group.rotation.set(-1.04, 0.10, 0.22);
       rArm.elbowGroup.rotation.set(-1.16, 0, 0);
-      twist(rArm, 2.90);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.32, 0, 0);
       lArm.group.rotation.set(-0.62, -0.10, -0.14);
       lArm.elbowGroup.rotation.set(-1.06, 0, 0);
-      twist(lArm, 2.60);
+      twist(lArm, 1.40);
       lArm.wristGroup.rotation.set(0.26, 0, 0);
       rArm.fingers.forEach(f => curlFinger(f, 0.05));
       lArm.fingers.forEach(f => curlFinger(f, 0.10));
@@ -184,11 +184,11 @@ export function applyCorpusPose(poseKey, { rArm, lArm, headGroup, phase, curlFin
       const bloom = (Math.sin(phase * Math.PI * 2) + 1) * 0.5;
       rArm.group.rotation.set(-0.82, 0.10, 0.14);
       rArm.elbowGroup.rotation.set(-1.12, 0, 0);
-      twist(rArm, 2.75);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.28, 0, 0);
       lArm.group.rotation.set(-0.82, -0.10, -0.14);
       lArm.elbowGroup.rotation.set(-1.12, 0, 0);
-      twist(lArm, 2.75);
+      twist(lArm, 1.40);
       lArm.wristGroup.rotation.set(0.28, 0, 0);
       rArm.fingers.forEach(f => curlFinger(f, (1 - bloom) * 0.75));
       lArm.fingers.forEach(f => curlFinger(f, (1 - bloom) * 0.75));
@@ -202,7 +202,7 @@ export function applyCorpusPose(poseKey, { rArm, lArm, headGroup, phase, curlFin
       const fly = Math.sin(phase * Math.PI * 2) * 0.14;
       rArm.group.rotation.set(-1.12, 0.14, 0.42 + fly);
       rArm.elbowGroup.rotation.set(-0.98, 0, 0);
-      twist(rArm, 2.75);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.28, 0, 0);
       rArm.fingers.forEach((f, idx) => curlFinger(f, idx === 0 || idx === 4 ? 0.05 : 1.25));
     } else if (poseKey === 'xe_may') {
@@ -210,11 +210,11 @@ export function applyCorpusPose(poseKey, { rArm, lArm, headGroup, phase, curlFin
       const rev = Math.sin(phase * Math.PI * 4) * 0.22;
       rArm.group.rotation.set(-0.72, 0.16, 0.28);
       rArm.elbowGroup.rotation.set(-1.04, 0, 0);
-      twist(rArm, 2.65);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.24 + rev, 0, 0);
       lArm.group.rotation.set(-0.72, -0.16, -0.28);
       lArm.elbowGroup.rotation.set(-1.04, 0, 0);
-      twist(lArm, 2.65);
+      twist(lArm, 1.40);
       lArm.wristGroup.rotation.set(0.24, 0, 0);
       rArm.fingers.forEach(f => curlFinger(f, 0.95));
       lArm.fingers.forEach(f => curlFinger(f, 0.95));
@@ -223,11 +223,11 @@ export function applyCorpusPose(poseKey, { rArm, lArm, headGroup, phase, curlFin
       const pedal = phase * Math.PI * 4;
       rArm.group.rotation.set(-0.62 + Math.sin(pedal) * 0.14, 0.14, 0.22);
       rArm.elbowGroup.rotation.set(-0.98 + Math.cos(pedal) * 0.14, 0, 0);
-      twist(rArm, 2.60);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.22, 0, 0);
       lArm.group.rotation.set(-0.62 - Math.sin(pedal) * 0.14, -0.14, -0.22);
       lArm.elbowGroup.rotation.set(-0.98 - Math.cos(pedal) * 0.14, 0, 0);
-      twist(lArm, 2.60);
+      twist(lArm, 1.40);
       lArm.wristGroup.rotation.set(0.22, 0, 0);
       rArm.fingers.forEach(f => curlFinger(f, 0.80));
       lArm.fingers.forEach(f => curlFinger(f, 0.80));
@@ -236,18 +236,18 @@ export function applyCorpusPose(poseKey, { rArm, lArm, headGroup, phase, curlFin
       const steer = Math.sin(phase * Math.PI * 2) * 0.20;
       rArm.group.rotation.set(-0.78 + steer, 0.18, 0.26);
       rArm.elbowGroup.rotation.set(-1.06, 0, 0);
-      twist(rArm, 2.65);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.24, 0, 0);
       lArm.group.rotation.set(-0.78 - steer, -0.18, -0.26);
       lArm.elbowGroup.rotation.set(-1.06, 0, 0);
-      twist(lArm, 2.65);
+      twist(lArm, 1.40);
       lArm.wristGroup.rotation.set(0.24, 0, 0);
       rArm.fingers.forEach(f => curlFinger(f, 0.85));
       lArm.fingers.forEach(f => curlFinger(f, 0.85));
     } else if (poseKey === 'tram_xe_buyt') {
       rArm.group.rotation.set(-0.92, 0.12, 0.26);
       rArm.elbowGroup.rotation.set(-1.02, 0, 0);
-      twist(rArm, 2.80);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.30, 0, 0);
       rArm.fingers.forEach((f, idx) => curlFinger(f, idx === 1 ? 0.05 : 1.15));
     } else if (poseKey === 'tau_hoa') {
@@ -255,11 +255,11 @@ export function applyCorpusPose(poseKey, { rArm, lArm, headGroup, phase, curlFin
       const chug = Math.sin(phase * Math.PI * 6) * 0.18;
       rArm.group.rotation.set(-0.62 + chug, 0.14, 0.26);
       rArm.elbowGroup.rotation.set(-1.16, 0, 0);
-      twist(rArm, 2.65);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.24, 0, 0);
       lArm.group.rotation.set(-0.62 - chug, -0.14, -0.26);
       lArm.elbowGroup.rotation.set(-1.16, 0, 0);
-      twist(lArm, 2.65);
+      twist(lArm, 1.40);
       lArm.wristGroup.rotation.set(0.24, 0, 0);
       rArm.fingers.forEach(f => curlFinger(f, 1.05));
       lArm.fingers.forEach(f => curlFinger(f, 1.05));
@@ -268,11 +268,11 @@ export function applyCorpusPose(poseKey, { rArm, lArm, headGroup, phase, curlFin
       const trade = Math.sin(phase * Math.PI * 4) * 0.16;
       rArm.group.rotation.set(-0.74, 0.16 + trade, 0.22);
       rArm.elbowGroup.rotation.set(-1.04, 0, 0);
-      twist(rArm, 2.65);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.28, 0, 0);
       lArm.group.rotation.set(-0.74, -0.16 + trade, -0.22);
       lArm.elbowGroup.rotation.set(-1.04, 0, 0);
-      twist(lArm, 2.65);
+      twist(lArm, 1.40);
       lArm.wristGroup.rotation.set(0.28, 0, 0);
       rArm.fingers.forEach(f => curlFinger(f, 0.20));
       lArm.fingers.forEach(f => curlFinger(f, 0.20));
@@ -286,11 +286,11 @@ export function applyCorpusPose(poseKey, { rArm, lArm, headGroup, phase, curlFin
       const pulse = Math.sin(phase * Math.PI * 2) * 0.06;
       rArm.group.rotation.set(-0.60, -0.18, -0.10);
       rArm.elbowGroup.rotation.set(-1.20 + pulse, 0, 0);
-      twist(rArm, 2.55);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.26, 0.20, 0);
       lArm.group.rotation.set(-0.60, 0.18, 0.10);
       lArm.elbowGroup.rotation.set(-1.20 + pulse, 0, 0);
-      twist(lArm, 2.55);
+      twist(lArm, 1.40);
       lArm.wristGroup.rotation.set(0.26, -0.20, 0);
       rArm.fingers.forEach(f => curlFinger(f, 0.72));
       lArm.fingers.forEach(f => curlFinger(f, 0.72));
@@ -298,11 +298,11 @@ export function applyCorpusPose(poseKey, { rArm, lArm, headGroup, phase, curlFin
       const shiver = Math.sin(phase * Math.PI * 10) * 0.05;
       rArm.group.rotation.set(-0.56, 0.08, 0.12);
       rArm.elbowGroup.rotation.set(-1.12 + shiver, 0, 0);
-      twist(rArm, 2.65);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.24, 0, 0);
       lArm.group.rotation.set(-0.56, -0.08, -0.12);
       lArm.elbowGroup.rotation.set(-1.12 - shiver, 0, 0);
-      twist(lArm, 2.65);
+      twist(lArm, 1.40);
       lArm.wristGroup.rotation.set(0.24, 0, 0);
       rArm.fingers.forEach(f => curlFinger(f, 0.60));
       lArm.fingers.forEach(f => curlFinger(f, 0.60));
@@ -311,7 +311,7 @@ export function applyCorpusPose(poseKey, { rArm, lArm, headGroup, phase, curlFin
       const crave = Math.sin(phase * Math.PI * 4) * 0.06;
       rArm.group.rotation.set(-0.74 - crave, -0.20, -0.10);
       rArm.elbowGroup.rotation.set(-1.22, 0, 0);
-      twist(rArm, 2.60);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.24, 0, 0);
       rArm.fingers.forEach(f => curlFinger(f, 0.66));
       if (headGroup) headGroup.rotation.x = 0.06;
@@ -319,11 +319,11 @@ export function applyCorpusPose(poseKey, { rArm, lArm, headGroup, phase, curlFin
       const bloom = (Math.sin(phase * Math.PI * 2) + 1) * 0.5;
       rArm.group.rotation.set(-0.72 - bloom * 0.14, 0.12, 0.18);
       rArm.elbowGroup.rotation.set(-1.14, 0, 0);
-      twist(rArm, 2.80);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.28, 0, 0);
       lArm.group.rotation.set(-0.72 - bloom * 0.14, -0.12, -0.18);
       lArm.elbowGroup.rotation.set(-1.14, 0, 0);
-      twist(lArm, 2.80);
+      twist(lArm, 1.40);
       lArm.wristGroup.rotation.set(0.28, 0, 0);
       rArm.fingers.forEach(f => curlFinger(f, (1 - bloom) * 0.72));
       lArm.fingers.forEach(f => curlFinger(f, (1 - bloom) * 0.72));
@@ -331,17 +331,17 @@ export function applyCorpusPose(poseKey, { rArm, lArm, headGroup, phase, curlFin
       const drift = Math.sin(phase * Math.PI * 4) * 0.14;
       rArm.group.rotation.set(-0.86, 0.12 + drift, 0.22);
       rArm.elbowGroup.rotation.set(-1.10, 0, 0);
-      twist(rArm, 2.80);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.28, 0, drift * 0.6);
       rArm.fingers.forEach(f => curlFinger(f, 0.12));
     } else if (poseKey === 'nguoi_yeu') {
       rArm.group.rotation.set(-0.68, -0.22, -0.10);
       rArm.elbowGroup.rotation.set(-1.18, 0, 0);
-      twist(rArm, 2.65);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.26, 0, 0);
       lArm.group.rotation.set(-0.68, 0.22, 0.10);
       lArm.elbowGroup.rotation.set(-1.18, 0, 0);
-      twist(lArm, 2.65);
+      twist(lArm, 1.40);
       lArm.wristGroup.rotation.set(0.26, 0, 0);
       rArm.fingers.forEach(f => curlFinger(f, 0.25));
       lArm.fingers.forEach(f => curlFinger(f, 0.25));
@@ -349,11 +349,11 @@ export function applyCorpusPose(poseKey, { rArm, lArm, headGroup, phase, curlFin
       const greet = Math.sin(phase * Math.PI * 4) * 0.10;
       rArm.group.rotation.set(-0.70 + greet, 0.14, 0.16);
       rArm.elbowGroup.rotation.set(-1.10, 0, 0);
-      twist(rArm, 2.75);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.26, 0, 0);
       lArm.group.rotation.set(-0.70 - greet, -0.14, -0.16);
       lArm.elbowGroup.rotation.set(-1.10, 0, 0);
-      twist(lArm, 2.75);
+      twist(lArm, 1.40);
       lArm.wristGroup.rotation.set(0.26, 0, 0);
       rArm.fingers.forEach(f => curlFinger(f, 0.15));
       lArm.fingers.forEach(f => curlFinger(f, 0.15));
@@ -361,11 +361,11 @@ export function applyCorpusPose(poseKey, { rArm, lArm, headGroup, phase, curlFin
       const talk = Math.sin(phase * Math.PI * 4) * 0.14;
       rArm.group.rotation.set(-0.74, 0.12 + talk, 0.18);
       rArm.elbowGroup.rotation.set(-1.08, 0, 0);
-      twist(rArm, 2.75);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.28, 0, 0);
       lArm.group.rotation.set(-0.74, -0.12 + talk, -0.18);
       lArm.elbowGroup.rotation.set(-1.08, 0, 0);
-      twist(lArm, 2.75);
+      twist(lArm, 1.40);
       lArm.wristGroup.rotation.set(0.28, 0, 0);
       rArm.fingers.forEach(f => curlFinger(f, 0.12));
       lArm.fingers.forEach(f => curlFinger(f, 0.12));
@@ -373,7 +373,7 @@ export function applyCorpusPose(poseKey, { rArm, lArm, headGroup, phase, curlFin
       // Zone 1 (Temple Question): Ngón trỏ chỉ sát thái dương phải (RW.y >= 0.56) + nghiêng đầu hỏi
       rArm.group.rotation.set(-1.58, -0.14, 0.28);
       rArm.elbowGroup.rotation.set(-1.52, 0, 0);
-      twist(rArm, 2.50);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.18, -0.14, 0.08);
       rArm.fingers.forEach((f, idx) => curlFinger(f, idx === 1 ? 0.04 : 1.25));
       if (headGroup) {
@@ -384,7 +384,7 @@ export function applyCorpusPose(poseKey, { rArm, lArm, headGroup, phase, curlFin
       // thich_khong
       rArm.group.rotation.set(-0.76, 0.12, 0.16);
       rArm.elbowGroup.rotation.set(-1.16, 0, 0);
-      twist(rArm, 2.75);
+      twist(rArm, 1.40);
       rArm.wristGroup.rotation.set(0.28, 0, 0);
       rArm.fingers.forEach((f, idx) => curlFinger(f, idx <= 1 ? 0.25 : 0.75));
       if (headGroup) headGroup.rotation.z = 0.08;

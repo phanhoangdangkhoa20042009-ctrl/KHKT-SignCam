@@ -16,10 +16,11 @@ export const BIOMECHANICAL_LIMITS = Object.freeze({
   shoulderZLeft: [-1.05, 0.85],
   elbowX: [-2.35, -0.15],
   elbowZ: [0, 0],
-  forearmTwistY: [-0.35, Math.PI],
-  wristX: [-1.20, 1.20],
-  wristY: [-0.75, 0.75],
-  wristZ: [-0.55, 0.55]
+  // Giới hạn sấp/ngửa cẳng tay người thật (~±80°, cấm quay ngược 180° = Math.PI)
+  forearmTwistY: [-1.40, 1.40],
+  wristX: [-1.05, 1.05],
+  wristY: [-0.65, 0.65],
+  wristZ: [-0.50, 0.50]
 });
 
 const FINGER_PHALANX_RATIOS = [1.05, 1.15, 0.78];

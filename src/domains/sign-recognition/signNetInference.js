@@ -138,6 +138,11 @@ export class SignNetInference {
     this.calibrationTemperature = 1.0;
     this.prototypes = [];
     this.embeddingOutputName = options.embeddingOutputName || null;
+    this._explicitFullVocabOutputName = options.fullVocabOutputName || null;
+    this.fullVocabOutputName = this._explicitFullVocabOutputName;
+    this.fullVocabLabels = Array.isArray(options.fullVocabLabels) ? options.fullVocabLabels.slice() : [];
+    this.fullVocabNumClasses = this.fullVocabLabels.length;
+    this.fullVocabCalibrationTemperature = 1.0;
 
     // M4 fix: Default to clean leak-free MediaPipe model (/models/signnet_vsl_int8.onnx + signnet_vsl_manifest.json),
     // NEVER the corrupted FaceMesh legacy /models/signnet_int8.onnx unless explicitly requested.
@@ -178,6 +183,10 @@ export class SignNetInference {
     this._scaledLogitsBuf = new Float32Array(Math.max(1, this.numClasses || VSL_36_LABELS.length));
     this._topIndices = new Int32Array(8);
     this._topProbs = new Float64Array(8);
+    this._fullVocabExpBuf = this.fullVocabNumClasses > 0 ? new Float32Array(this.fullVocabNumClasses) : null;
+    this._fullVocabScaledLogitsBuf = this.fullVocabNumClasses > 0 ? new Float32Array(this.fullVocabNumClasses) : null;
+    this._fullVocabTopIndices = new Int32Array(8);
+    this._fullVocabTopProbs = new Float64Array(8);
   }
 
   /**
@@ -220,6 +229,20 @@ export class SignNetInference {
     if (typeof manifest.embeddingOutputName === 'string' && manifest.embeddingOutputName.trim()) {
       this.embeddingOutputName = manifest.embeddingOutputName.trim();
     }
+    this.fullVocabOutputName = (typeof manifest.fullVocabOutputName === 'string' && manifest.fullVocabOutputName.trim())
+      ? manifest.fullVocabOutputName.trim()
+      : this._explicitFullVocabOutputName;
+    if (Array.isArray(manifest.fullVocabLabels) && manifest.fullVocabLabels.length > 0) {
+      this.fullVocabLabels = manifest.fullVocabLabels.slice();
+      this.fullVocabNumClasses = Number.isInteger(manifest.fullVocabNumClasses) && manifest.fullVocabNumClasses > 0
+        ? manifest.fullVocabNumClasses
+        : this.fullVocabLabels.length;
+    } else {
+      this.fullVocabLabels = [];
+      this.fullVocabNumClasses = 0;
+    }
+    const fvTemp = Number(manifest.fullVocabCalibrationTemperature);
+    this.fullVocabCalibrationTemperature = (Number.isFinite(fvTemp) && fvTemp > 0.05 && fvTemp <= 10.0) ? fvTemp : 1.0;
     if (Array.isArray(manifest.prototypes)) {
       this.setPrototypes(manifest.prototypes);
     } else if (manifest.classPrototypes && typeof manifest.classPrototypes === 'object') {
@@ -238,6 +261,17 @@ export class SignNetInference {
     }
     if (!this._scaledLogitsBuf || this._scaledLogitsBuf.length !== this.numClasses) {
       this._scaledLogitsBuf = new Float32Array(Math.max(1, this.numClasses));
+    }
+    if (this.fullVocabNumClasses > 0) {
+      if (!this._fullVocabExpBuf || this._fullVocabExpBuf.length !== this.fullVocabNumClasses) {
+        this._fullVocabExpBuf = new Float32Array(this.fullVocabNumClasses);
+      }
+      if (!this._fullVocabScaledLogitsBuf || this._fullVocabScaledLogitsBuf.length !== this.fullVocabNumClasses) {
+        this._fullVocabScaledLogitsBuf = new Float32Array(this.fullVocabNumClasses);
+      }
+    } else {
+      this._fullVocabExpBuf = null;
+      this._fullVocabScaledLogitsBuf = null;
     }
     return true;
   }
@@ -314,6 +348,12 @@ export class SignNetInference {
           this.manifestPath = this._explicitManifestPath;
           this.inputName = this._explicitInputName;
           this.outputName = this._explicitOutputName;
+          this.fullVocabOutputName = this._explicitFullVocabOutputName;
+          this.fullVocabLabels = [];
+          this.fullVocabNumClasses = 0;
+          this.fullVocabCalibrationTemperature = 1.0;
+          this._fullVocabExpBuf = null;
+          this._fullVocabScaledLogitsBuf = null;
           if (isCleanVsl36ModelPath(modelPath)) {
             this.labels = VSL_36_LABELS.slice();
             this.numClasses = VSL_36_LABELS.length;
@@ -355,6 +395,17 @@ export class SignNetInference {
       return this.labels[index];
     }
     return 'unknown';
+  }
+
+  getFullVocabLabel(index) {
+    if (index >= 0 && index < this.fullVocabLabels.length) {
+      return this.fullVocabLabels[index];
+    }
+    return 'unknown';
+  }
+
+  hasDualHead() {
+    return this.fullVocabLabels.length > 0 && Boolean(this.fullVocabOutputName);
   }
 
   getLabelVi(label) {
@@ -435,7 +486,7 @@ export class SignNetInference {
       : { data: this._flatBuf, dims: [1, this.sequenceLength, featDim], type: 'float32' };
     const inputName = this.inputName || (this.session.inputNames && this.session.inputNames[0]) || 'landmarks';
     const output = await this.session.run({ [inputName]: tensor });
-    const embTensor = (this.embeddingOutputName && output[this.embeddingOutputName]) || output.embedding || output.embeddings || null;
+    const embTensor = (this.embeddingOutputName && output[this.embeddingOutputName]) || output.embedding || output.embedding_96 || output.embeddings || null;
     if (!embTensor || !embTensor.data || embTensor.data.length === 0) return null;
     const out = new Float32Array(embTensor.data.length);
     let normSq = 0;
@@ -671,6 +722,7 @@ export class SignNetInference {
 
     let logits;
     let embeddingData = null;
+    let fullVocabLogits = null;
 
     if (this.session && this.session.run) {
       const tensor = this.ort && this.ort.Tensor
@@ -680,11 +732,15 @@ export class SignNetInference {
       const inputName = this.inputName || (this.session.inputNames && this.session.inputNames[0]) || 'landmarks';
       const feeds = { [inputName]: tensor };
       const output = await this.session.run(feeds);
-      const outTensor = (this.outputName && output[this.outputName]) || output.fine_output || output.logits || Object.values(output)[0];
+      const outTensor = (this.outputName && output[this.outputName]) || output.fine_output || output.logits || output.logits_36 || Object.values(output)[0];
       logits = outTensor.data;
-      const embTensor = (this.embeddingOutputName && output[this.embeddingOutputName]) || output.embedding || output.embeddings || null;
+      const embTensor = (this.embeddingOutputName && output[this.embeddingOutputName]) || output.embedding || output.embedding_96 || output.embeddings || null;
       if (embTensor && embTensor.data) {
         embeddingData = embTensor.data;
+      }
+      const fvTensor = (this.fullVocabOutputName && output[this.fullVocabOutputName]) || output.logits_full_vocab || null;
+      if (fvTensor && fvTensor.data && fvTensor.data.length > 0) {
+        fullVocabLogits = fvTensor.data;
       }
     } else {
       throw new Error('[SignNetInference] ONNX model chưa sẵn sàng — không dịch bằng Mock/Fallback. Hãy chờ loadModel() hoàn tất và kiểm tra trạng thái REAL trên UI.');
@@ -772,16 +828,99 @@ export class SignNetInference {
 
     const prototypeCandidates = embeddingData ? this._matchEmbeddingPrototypes(embeddingData, k) : [];
 
-    // Open-vocab prototype override when an out-of-closed-set prototype matches with high cosine similarity (> 0.86)
-    // and closed-set softmax is uncertain (< 0.45), unlocking 150-300+ open-vocab classes seamlessly.
+    // Dual-Head Open-Vocab decoding (`logits_full_vocab`) using preallocated Zero-GC typed arrays
+    let fullVocabTopK = null;
+    let fullVocabPrediction = null;
+    if (fullVocabLogits && this.fullVocabLabels.length === fullVocabLogits.length) {
+      const fvLen = fullVocabLogits.length;
+      if (!this._fullVocabExpBuf || this._fullVocabExpBuf.length !== fvLen) {
+        this._fullVocabExpBuf = new Float32Array(fvLen);
+      }
+      const fvTemp = this.fullVocabCalibrationTemperature > 0.05 ? this.fullVocabCalibrationTemperature : 1.0;
+      let fvScaled = fullVocabLogits;
+      if (Math.abs(fvTemp - 1.0) > 1e-4) {
+        if (!this._fullVocabScaledLogitsBuf || this._fullVocabScaledLogitsBuf.length !== fvLen) {
+          this._fullVocabScaledLogitsBuf = new Float32Array(fvLen);
+        }
+        fvScaled = this._fullVocabScaledLogitsBuf;
+        const invFvTemp = 1 / fvTemp;
+        for (let i = 0; i < fvLen; i++) {
+          fvScaled[i] = fullVocabLogits[i] * invFvTemp;
+        }
+      }
+      const fvProbs = softmax(fvScaled, this._fullVocabExpBuf);
+      const fvK = Math.max(1, Math.min(fvLen, requestedK));
+      if (!this._fullVocabTopIndices || this._fullVocabTopIndices.length < fvK) {
+        this._fullVocabTopIndices = new Int32Array(fvK);
+        this._fullVocabTopProbs = new Float64Array(fvK);
+      }
+      const fvTopIdx = this._fullVocabTopIndices;
+      const fvTopProbs = this._fullVocabTopProbs;
+      for (let j = 0; j < fvK; j++) {
+        fvTopIdx[j] = -1;
+        fvTopProbs[j] = -Infinity;
+      }
+      for (let i = 0; i < fvLen; i++) {
+        const p = fvProbs[i];
+        if (p > fvTopProbs[fvK - 1]) {
+          let pos = fvK - 1;
+          while (pos > 0 && p > fvTopProbs[pos - 1]) {
+            fvTopProbs[pos] = fvTopProbs[pos - 1];
+            fvTopIdx[pos] = fvTopIdx[pos - 1];
+            pos--;
+          }
+          fvTopProbs[pos] = p;
+          fvTopIdx[pos] = i;
+        }
+      }
+      fullVocabTopK = [];
+      for (let j = 0; j < fvK; j++) {
+        const idx = fvTopIdx[j];
+        if (idx >= 0) {
+          const pRounded = Number(fvTopProbs[j].toFixed(4));
+          fullVocabTopK.push({
+            label: this.getFullVocabLabel(idx),
+            classIndex: idx,
+            confidence: pRounded,
+            score: pRounded,
+            prob: pRounded
+          });
+        }
+      }
+      const fvIdx1 = fvTopIdx[0];
+      const fvP1 = fvIdx1 >= 0 ? fvTopProbs[0] : 0;
+      const fvP2 = fvK > 1 && fvTopIdx[1] >= 0 ? fvTopProbs[1] : 0;
+      fullVocabPrediction = {
+        label: this.getFullVocabLabel(fvIdx1),
+        classIndex: fvIdx1,
+        confidence: Number(fvP1.toFixed(4)),
+        margin: Number((fvP1 - fvP2).toFixed(4))
+      };
+    }
+
+    // Priority order:
+    //   1. Personal user-enrolled prototype (1-3 sample IndexedDB calibration, cosine >= 0.80)
+    //   2. Dual-Head `logits_full_vocab` (when explicitly preferred OR confident open-vocab sign while core-36 is uncertain)
+    //   3. Open-vocab embedding prototype override (cosine >= 0.86 & core-36 uncertain < 0.45)
+    //   4. Core-36 closed-set `logits` (100% backward compatible default)
     let finalLabel = this.getLabel(idx1);
     let finalClassIndex = idx1;
     let finalConfidence = Number(top1Prob.toFixed(4));
     let finalMargin = margin;
     let finalTopK = topK;
+    let predictionHead = 'logits_36';
+
     const userProtoMatch = prototypeCandidates.length > 0 && prototypeCandidates[0].isUserEnrolled && prototypeCandidates[0].cosine >= 0.80;
+    const preferFullVocab = Boolean(options?.preferFullVocab);
+    const fullVocabConfidentOov = Boolean(
+      fullVocabPrediction
+      && fullVocabPrediction.confidence >= 0.55
+      && fullVocabPrediction.margin >= 0.12
+      && (preferFullVocab || (top1Prob < 0.55 && fullVocabPrediction.confidence > top1Prob + 0.08))
+    );
     const openVocabProtoMatch = prototypeCandidates.length > 0 && prototypeCandidates[0].cosine >= 0.86 && top1Prob < 0.45;
-    if (userProtoMatch || openVocabProtoMatch) {
+
+    if (userProtoMatch) {
       const pBest = prototypeCandidates[0];
       const pSecond = prototypeCandidates[1] || null;
       finalLabel = pBest.label;
@@ -789,17 +928,43 @@ export class SignNetInference {
       finalConfidence = pBest.confidence;
       finalMargin = Number(Math.max(0, pBest.confidence - (pSecond ? pSecond.confidence : 0)).toFixed(4));
       finalTopK = prototypeCandidates;
+      predictionHead = 'user_prototype';
+    } else if (fullVocabConfidentOov) {
+      finalLabel = fullVocabPrediction.label;
+      finalClassIndex = this.labels.indexOf(finalLabel);
+      finalConfidence = fullVocabPrediction.confidence;
+      finalMargin = fullVocabPrediction.margin;
+      finalTopK = fullVocabTopK;
+      predictionHead = 'logits_full_vocab';
+    } else if (openVocabProtoMatch) {
+      const pBest = prototypeCandidates[0];
+      const pSecond = prototypeCandidates[1] || null;
+      finalLabel = pBest.label;
+      finalClassIndex = this.labels.indexOf(finalLabel);
+      finalConfidence = pBest.confidence;
+      finalMargin = Number(Math.max(0, pBest.confidence - (pSecond ? pSecond.confidence : 0)).toFixed(4));
+      finalTopK = prototypeCandidates;
+      predictionHead = 'embedding_prototype';
     }
+
+    const isVerifiedHoldoutClass = predictionHead === 'logits'
+      ? VSL_36_LABELS.includes(finalLabel)
+      : false;
+    const evalTier = isVerifiedHoldoutClass ? 'verified_36_holdout' : 'experimental_open_vocab';
 
     return {
       label: finalLabel,
       classIndex: finalClassIndex,
       confidence: finalConfidence,
       margin: finalMargin,
+      predictionHead,
+      evalTier,
+      isVerifiedHoldoutClass,
       top3,
       topK: finalTopK,
       topCandidates: finalTopK,
-      ...(prototypeCandidates.length > 0 ? { prototypeCandidates } : {})
+      ...(prototypeCandidates.length > 0 ? { prototypeCandidates } : {}),
+      ...(fullVocabPrediction ? { fullVocabPrediction, fullVocabTopK } : {})
     };
   }
 }

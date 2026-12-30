@@ -437,7 +437,23 @@ export class CameraManager {
     }
 
     try {
-      this.stream = await navigator.mediaDevices.getUserMedia(constraints);
+      try {
+        this.stream = await navigator.mediaDevices.getUserMedia(constraints);
+      } catch (firstErr) {
+        if (firstErr && firstErr.name === 'OverconstrainedError') {
+          try {
+            this.stream = await navigator.mediaDevices.getUserMedia({ video: { width: { ideal: 640 }, height: { ideal: 480 } }, audio: Boolean(constraints.audio) });
+          } catch (secondErr) {
+            if (secondErr && secondErr.name === 'OverconstrainedError') {
+              this.stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: Boolean(constraints.audio) });
+            } else {
+              throw secondErr;
+            }
+          }
+        } else {
+          throw firstErr;
+        }
+      }
       if (this.video) {
         this.video.srcObject = this.stream;
         if (typeof this.video.play === 'function') {

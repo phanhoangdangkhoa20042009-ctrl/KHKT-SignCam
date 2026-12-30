@@ -81,6 +81,11 @@ export function showVideoFallback(
     if (reason === 'offline') {
       titleText = 'Đang ngoại tuyến — không thể tải video YouTube';
       subText = 'Bạn vẫn có thể luyện cùng Avatar 3D & hướng dẫn từng bước bên cạnh mà không cần kết nối mạng.';
+    } else if (reason === 'needs_timestamp') {
+      titleText = 'Video tổng hợp chưa xác định đoạn thời gian cho bài này';
+      subText = directUrl
+        ? 'Đã tạm cách ly tự động phát để tránh hiển thị sai ký hiệu. Bấm "Mở YouTube" để xem video gốc.'
+        : 'Video bài giảng đang chờ gắn đúng mốc thời gian.';
     } else if (reason === 'embed_error') {
       titleText = `Video YouTube tạm không phát được trong khung nhúng${errorCode ? ` (Mã lỗi ${errorCode})` : ''}`;
       subText = directUrl
@@ -212,6 +217,8 @@ export function applyLessonVideoUi(ctrl, lesson) {
 
   if (!videoInfo.hasVideo || !safeEmbedUrl) {
     ctrl._showVideoFallback('missing', { directUrl: '', lesson });
+  } else if (lesson?.videoStatus === 'CAN_TIMESTAMP') {
+    ctrl._showVideoFallback('needs_timestamp', { directUrl: safeDirectUrl, lesson });
   } else if (isNavigatorOffline()) {
     ctrl._showVideoFallback('offline', { directUrl: safeDirectUrl, lesson });
   } else {
