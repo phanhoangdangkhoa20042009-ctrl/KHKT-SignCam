@@ -54,6 +54,7 @@ class CameraService:
         self.config = config
         self.requested_backend = backend
         self.active_backend = "uninitialized"
+        self.last_error: Optional[str] = None
         self._frame_provider = frame_provider
         self._lock = threading.Lock()
         self._latest_jpeg: Optional[bytes] = None
@@ -76,9 +77,20 @@ class CameraService:
         if self._frame_provider is not None:
             self.active_backend = "custom"
         elif self.requested_backend in ("auto", "picamera2") and Picamera2 is not None:
-            self._init_picamera2()
+            try:
+                self._init_picamera2()
+            except Exception as exc:
+                self.last_error = f"picamera2 init failed: {exc}"
+                if self.requested_backend == "auto" and cv2 is not None:
+                    self._init_opencv()
+                else:
+                    self.active_backend = "synthetic"
         elif self.requested_backend in ("auto", "opencv") and cv2 is not None:
-            self._init_opencv()
+            try:
+                self._init_opencv()
+            except Exception as exc:
+                self.last_error = f"opencv init failed: {exc}"
+                self.active_backend = "synthetic"
         else:
             self.active_backend = "synthetic"
 
@@ -203,4 +215,6 @@ class CameraService:
                 "aspect": self.config.sensor_mode_aspect,
                 "frames_captured": self._frame_count,
                 "last_frame_bytes": len(self._latest_jpeg) if self._latest_jpeg else 0,
+                "hardware_detected": self.active_backend in ("picamera2", "opencv"),
+                "error": self.last_error,
             }

@@ -1,5 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { detectStaticSign, FingerspellingDebouncer } from '@/recognition/staticSigns.js';
+import {
+  detectStaticSign,
+  FingerspellingDebouncer,
+  extractHandGeometryDescriptor,
+  computeStaticPoseSimilarity
+} from '@/recognition/staticSigns.js';
 
 describe('staticSigns - Geometric Rules', () => {
   it('Phát hiện ký hiệu OK khi ngón cái và ngón trỏ chạm nhau', () => {
@@ -54,5 +59,67 @@ describe('Task 3.3 (Ý tưởng 13): Bộ đệm chống dội đánh vần ngó
     const secondO = debouncer.process('O', 1430, 0.02);
     expect(secondO).not.toBeNull();
     expect(secondO.letter).toBe('O');
+  });
+});
+
+function buildOpenHand3D(scale = 1.0, offsetX = 0.5, offsetY = 0.6, mirrorX = false) {
+  const s = scale * 0.1;
+  const xDir = mirrorX ? -1 : 1;
+  const raw = [
+    [0.0, 0.0, 0.0],
+    [-0.4, -0.2, -0.05], [-0.7, -0.5, -0.08], [-1.0, -0.8, -0.10], [-1.2, -1.1, -0.12],
+    [-0.5, -1.0, 0.0], [-0.52, -1.5, 0.0], [-0.54, -1.9, 0.0], [-0.56, -2.3, 0.0],
+    [-0.15, -1.0, 0.0], [-0.15, -1.55, 0.0], [-0.15, -2.0, 0.0], [-0.15, -2.4, 0.0],
+    [0.2, -1.0, 0.0], [0.22, -1.5, 0.0], [0.24, -1.9, 0.0], [0.26, -2.3, 0.0],
+    [0.55, -0.95, 0.0], [0.58, -1.35, 0.0], [0.60, -1.65, 0.0], [0.62, -1.95, 0.0]
+  ];
+  return raw.map(([x, y, z]) => ({
+    x: offsetX + xDir * x * s,
+    y: offsetY + y * s,
+    z: z * s
+  }));
+}
+
+function buildFistHand3D() {
+  const lm = buildOpenHand3D(1.0, 0.5, 0.6, false);
+  for (const base of [5, 9, 13, 17]) {
+    const mcp = lm[base];
+    lm[base + 1] = { x: mcp.x, y: mcp.y - 0.02, z: -0.045 };
+    lm[base + 2] = { x: mcp.x, y: mcp.y + 0.02, z: -0.040 };
+    lm[base + 3] = { x: mcp.x, y: mcp.y + 0.05, z: -0.015 };
+  }
+  return lm;
+}
+
+describe('Static/Pose-Only Geometry Descriptor (s02_geometry aligned)', () => {
+  it('trích xuất 15 góc gập + 4 góc xòe + pháp tuyến đơn vị bất biến tỷ lệ 0.5x–2.0x và bất biến tay trái/phải', () => {
+    const refHand = buildOpenHand3D(1.0, 0.5, 0.6, false);
+    const halfScale = buildOpenHand3D(0.5, 0.2, 0.8, false);
+    const doubleScale = buildOpenHand3D(2.0, 0.8, 0.4, false);
+    const leftMirrored = buildOpenHand3D(1.2, 0.3, 0.5, true);
+
+    const dRef = extractHandGeometryDescriptor(refHand, { handedness: 'Right' });
+    const dHalf = extractHandGeometryDescriptor(halfScale, { handedness: 'Right' });
+    const dDouble = extractHandGeometryDescriptor(doubleScale, { handedness: 'Right' });
+    const dLeft = extractHandGeometryDescriptor(leftMirrored, { handedness: 'Left' });
+
+    expect(dRef).not.toBeNull();
+    expect(dRef.flexion15).toHaveLength(15);
+    expect(dRef.spread4).toHaveLength(4);
+    const pNormLen = Math.hypot(...dRef.palmNormal);
+    expect(pNormLen).toBeCloseTo(1.0, 5);
+
+    expect(computeStaticPoseSimilarity(dRef, dHalf)).toBeGreaterThanOrEqual(0.999);
+    expect(computeStaticPoseSimilarity(dRef, dDouble)).toBeGreaterThanOrEqual(0.999);
+    expect(computeStaticPoseSimilarity(dRef, dLeft)).toBeGreaterThanOrEqual(0.999);
+  });
+
+  it('phân tách rõ tư thế bàn tay mở (open palm) với nắm tay (fist)', () => {
+    const dOpen = extractHandGeometryDescriptor(buildOpenHand3D(), { handedness: 'Right' });
+    const dFist = extractHandGeometryDescriptor(buildFistHand3D(), { handedness: 'Right' });
+
+    expect(dOpen.curls5.slice(1).every((c) => c < 0.25)).toBe(true);
+    expect(dFist.curls5.slice(1).every((c) => c > 0.60)).toBe(true);
+    expect(computeStaticPoseSimilarity(dOpen, dFist)).toBeLessThan(0.65);
   });
 });

@@ -113,6 +113,24 @@ export function buildClusterIndex(classifier) {
     }
   }
 
+  // Precompute merged real + custom/non-overlapping synthetic pool ONCE (zero-GC hot loop)
+  if (classifier.realDataset.length > 0) {
+    const realLabels = new Set();
+    for (let i = 0; i < classifier.realDataset.length; i++) {
+      realLabels.add(classifier.realDataset[i].label);
+    }
+    const merged = classifier.realDataset.slice();
+    for (let i = 0; i < classifier.syntheticDataset.length; i++) {
+      const s = classifier.syntheticDataset[i];
+      if (s && (s.isCustom || !realLabels.has(s.label))) {
+        merged.push(s);
+      }
+    }
+    classifier._mergedRealPool = merged;
+  } else {
+    classifier._mergedRealPool = [];
+  }
+
   classifier._ensureRowBuffers(maxSeqLen);
 
   // Prebuild combined (primary + TWO_HANDED) pools once to avoid per-predict array spread

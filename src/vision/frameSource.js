@@ -8,6 +8,16 @@ import { RESOLUTION } from '../config/constants.js';
 import { HandRoiClahe } from './claheEnhancer.js';
 export { HandRoiClahe } from './claheEnhancer.js';
 
+export const ADAPTIVE_RESOLUTIONS = {
+  OPTIMAL: { width: RESOLUTION.PROCESS_WIDTH, height: RESOLUTION.PROCESS_HEIGHT },
+  THROTTLED: { width: 320, height: 240 },
+  CRITICAL_CONSERVE: { width: 256, height: 192 }
+};
+
+export function getAdaptiveResolutionForBudget(budgetState) {
+  return ADAPTIVE_RESOLUTIONS[budgetState] || ADAPTIVE_RESOLUTIONS.OPTIMAL;
+}
+
 export class FrameSource {
   constructor(width = RESOLUTION.PROCESS_WIDTH, height = RESOLUTION.PROCESS_HEIGHT) {
     this.width = width;
@@ -76,6 +86,27 @@ export class FrameSource {
     } catch {
       return null;
     }
+  }
+
+  setTargetResolution(width, height) {
+    const nextW = Math.max(1, Math.round(Number(width) || RESOLUTION.PROCESS_WIDTH));
+    const nextH = Math.max(1, Math.round(Number(height) || RESOLUTION.PROCESS_HEIGHT));
+    if (this.width === nextW && this.height === nextH) return false;
+    this.width = nextW;
+    this.height = nextH;
+    if (this.canvas) {
+      if (this.canvas.width !== nextW) this.canvas.width = nextW;
+      if (this.canvas.height !== nextH) this.canvas.height = nextH;
+    }
+    if (this._readbackCanvas) {
+      if (this._readbackCanvas.width !== nextW) this._readbackCanvas.width = nextW;
+      if (this._readbackCanvas.height !== nextH) this._readbackCanvas.height = nextH;
+    }
+    return true;
+  }
+
+  getTargetResolution() {
+    return { width: this.width, height: this.height };
   }
 
   reset() {

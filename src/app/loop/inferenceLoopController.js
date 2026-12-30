@@ -6,6 +6,8 @@
  */
 
 import { UserModes, MODE_CONFIGS } from '../../config/modes.js';
+import { getAdaptiveResolutionForBudget } from '../../vision/frameSource.js';
+import { BudgetState } from '../../utils/adaptiveBudgetController.js';
 import {
   isFrameQualityBlocked,
   prepareCompactInput,
@@ -38,6 +40,74 @@ export class InferenceLoopController {
     this._compactCtx = null;
     this.maxMediaPipeWidth = 480;
     this.maxMediaPipeHeight = 360;
+    this._currentResolutionTier = BudgetState.OPTIMAL;
+    this._pendingTier = null;
+    this._pendingTierFrames = 0;
+    this._tierHysteresisFrames = 8;
+    this._lastOverloadNoticeAt = 0;
+    this._overloadNoticeCooldownMs = 8000;
+    this._cpuDelegateWarned = false;
+  }
+
+  /**
+   * Điều chỉnh độ phân giải động và cảnh báo người dùng khi thiết bị quá tải hoặc rơi về CPU.
+   * Sử dụng hysteresis (8 frame liên tiếp) để tránh giật độ phân giải liên tục.
+   */
+  applyAdaptiveMobilePolicy(nowMs = performance.now()) {
+    const app = this.app;
+    if (
+      !this._cpuDelegateWarned &&
+      app.handEngine &&
+      typeof app.handEngine.getActiveDelegate === 'function' &&
+      app.handEngine.getActiveDelegate() === 'CPU'
+    ) {
+      this._cpuDelegateWarned = true;
+      if (typeof app.showToast === 'function') {
+        app.showToast('⚠️ Thiết bị đang chạy nhận diện tay bằng CPU (WebGL GPU không khả dụng).', 4500);
+      }
+    }
+
+    if (!app.budgetController) return this._currentResolutionTier;
+    const targetState = app.budgetController.currentState || BudgetState.OPTIMAL;
+
+    if (targetState === this._currentResolutionTier) {
+      this._pendingTier = null;
+      this._pendingTierFrames = 0;
+      return this._currentResolutionTier;
+    }
+
+    if (this._pendingTier !== targetState) {
+      this._pendingTier = targetState;
+      this._pendingTierFrames = 1;
+      return this._currentResolutionTier;
+    }
+
+    this._pendingTierFrames += 1;
+    if (this._pendingTierFrames < this._tierHysteresisFrames) {
+      return this._currentResolutionTier;
+    }
+
+    this._currentResolutionTier = targetState;
+    this._pendingTier = null;
+    this._pendingTierFrames = 0;
+
+    const { width, height } = getAdaptiveResolutionForBudget(targetState);
+    this.maxMediaPipeWidth = width;
+    this.maxMediaPipeHeight = height;
+    if (app.frameSource && typeof app.frameSource.setTargetResolution === 'function') {
+      app.frameSource.setTargetResolution(width, height);
+    }
+
+    if (
+      (targetState === BudgetState.THROTTLED || targetState === BudgetState.CRITICAL_CONSERVE) &&
+      (nowMs - this._lastOverloadNoticeAt) >= this._overloadNoticeCooldownMs &&
+      typeof app.showToast === 'function'
+    ) {
+      this._lastOverloadNoticeAt = nowMs;
+      app.showToast(`⚡ Thiết bị đang tải cao — tự hạ độ phân giải xuống ${width}×${height} để giữ mượt.`, 3000);
+    }
+
+    return this._currentResolutionTier;
   }
 
   /** @private */
@@ -182,7 +252,9 @@ export class InferenceLoopController {
         let hasTrackedHands = false;
         let ranSignGestureMode = false;
         try {
-          const prep = this._prepareCompactInput(sourceEl, timestamp || performance.now());
+          const frameNowMs = timestamp || performance.now();
+          this.applyAdaptiveMobilePolicy(frameNowMs);
+          const prep = this._prepareCompactInput(sourceEl, frameNowMs);
           // Sử dụng canvas chuẩn hóa <= 480x360 cân bằng độ nét ngón tay và tốc độ GPU
           const inputEl = prep.element;
 
@@ -221,16 +293,26 @@ export class InferenceLoopController {
           hasTrackedHands = Boolean(leftSmoothed || rightSmoothed);
 
           // 3. Pose Landmarker (Chỉ chạy trong chế độ Quan sát đối diện hoặc Studio Observer)
+          // Giãn nhịp khi quá tải (THROTTLED: 2 frame/lần, CRITICAL_CONSERVE: 3 frame/lần) và giữ pose gần nhất
           let poseLandmarks = null;
           const isPoseNeeded = (
             app.currentMode === UserModes.OBSERVER ||
             (app.isStudioRecording && app.currentMode === UserModes.OBSERVER)
           );
           if (isPoseNeeded && app.poseEngine.isReady) {
-            const poseRes = app.poseEngine.detect(inputEl, prep.timestamp);
-            if (poseRes && poseRes.landmarks && poseRes.landmarks[0]) {
-              poseLandmarks = poseRes.landmarks[0];
-              app.lastPoseLandmarks = poseLandmarks;
+            const poseCadence = this._currentResolutionTier === BudgetState.CRITICAL_CONSERVE
+              ? 3
+              : (this._currentResolutionTier === BudgetState.THROTTLED ? 2 : 1);
+            const frameIdx = app.budgetController ? app.budgetController.frameIndex : 0;
+            const shouldRunPose = poseCadence <= 1 || (frameIdx % poseCadence) === 0 || !app.lastPoseLandmarks;
+            if (shouldRunPose) {
+              const poseRes = app.poseEngine.detect(inputEl, prep.timestamp);
+              if (poseRes && poseRes.landmarks && poseRes.landmarks[0]) {
+                poseLandmarks = poseRes.landmarks[0];
+                app.lastPoseLandmarks = poseLandmarks;
+              }
+            } else {
+              poseLandmarks = app.lastPoseLandmarks || null;
             }
           }
 

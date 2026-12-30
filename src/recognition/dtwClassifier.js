@@ -44,8 +44,9 @@ export class DtwGestureClassifier {
     this.k = options.k || 3;
     this.band = options.band || SAKOE_CHIBA_BAND;
     this.maxAllowedDistance = options.maxAllowedDistance || 2.4;
-    this.realMaxAllowedDistance = options.realMaxAllowedDistance ?? 3.1;
+    this.realMaxAllowedDistance = options.realMaxAllowedDistance ?? 3.85;
     this.realSoftmaxTemp = options.realSoftmaxTemp ?? 0.38;
+    this.angleInvariantWeight = options.angleInvariantWeight ?? 0.42;
     this.directionWeight = options.directionWeight !== undefined ? options.directionWeight : 0.65;
     this.armWeight = options.armWeight !== undefined ? options.armWeight : 3.5;
     this.handWeight = options.handWeight !== undefined ? options.handWeight : 1.0;
@@ -63,6 +64,7 @@ export class DtwGestureClassifier {
     this.dataset = [];
     this.realDataset = [];
     this.syntheticDataset = [];
+    this._mergedRealPool = [];
     this.hasRealTemplates = false;
 
     // Reusable zero-GC scratch buffers (grown on demand)
@@ -74,9 +76,11 @@ export class DtwGestureClassifier {
     this._envU = new Float32Array(64 * 162);
     this._lbScores = new Float64Array(256);
     this._candOrder = new Int32Array(256);
+    this._realSoftmaxWeights = new Float64Array(64);
     this._topKDist = new Float64Array(Math.max(1, this.k));
     this._topKLabel = new Array(Math.max(1, this.k));
     this._topKTitle = new Array(Math.max(1, this.k));
+    this._topKSample = new Array(Math.max(1, this.k));
   }
 
   _ensureQueryBuffers(len, dim) {

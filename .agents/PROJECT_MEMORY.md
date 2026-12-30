@@ -10,7 +10,7 @@
 - **Phong cách làm việc:** Trực diện, hành động trước (Action-first), không báo cáo lý thuyết sáo rỗng, làm đúng yêu cầu, không tự ý refactor phá hoại mã nguồn đang chạy.
 - **Ngôn ngữ bắt buộc:** Tiếng Việt chuẩn 100% trên toàn bộ giao diện và phát âm giọng nói (TTS). Khóa triệt để phát âm tiếng Anh hay tiếng bồi.
 - **Thẩm mỹ giao diện:** Cao cấp (ThreeUI + Awesome Design Skills), WebGL 3D, Cyber/Neon/Modern HSL dark/light modes, chuyển trang mượt mà không delay giả tạo.
-- **Khóa Cứng Thiết Bị:** 100% sử dụng phần cứng ESP32-S3 (Camera, Loa, Mic, Màn). Cấm tuyệt đối lấy webcam, mic hay loa của máy tính laptop.
+- **Khóa Cứng Thiết Bị (Cập nhật 2026-12-29):** Trung tâm phần cứng hiện tại là **Raspberry Pi 4 Model B (4GB, Bookworm 64-bit) + Camera OV5647 + ST7735 SPI0 + INMP441/MAX98357A I2S** (đã bỏ ESP32-S3/OV2640). Luôn giữ Camera điện thoại / Webcam làm fallback khi chưa kết nối Pi 4B.
 
 ---
 
@@ -23,8 +23,8 @@
 - **APK Android:** build `gradlew assembleDebug` → 101 MB, phát hành GitHub Release tag `apk-v2.9.0` (asset `SignCamHat.apk`). Firebase Hosting gói Spark **cấm file thực thi** → deploy có `.apk` sẽ fail (HTTP 400 "Executable files are forbidden").
 - **Cổng kết nối:**
   - Vite Dev Server: `http://localhost:5173/` (`app/dich-pov`, `app.html`)
-  - Hardware Bridge Daemon (`scripts/web_viewer.py`): Port 5000 (`http://127.0.0.1:5000/`) kết nối qua USB COM8 (921600 baud).
-  - ESP32 Standalone: SoftAP `SignCam-AI` (Pass: `12345678`), Web Port 80 (`http://192.168.4.1/`), WebSocket Port 81 (`ws://192.168.4.1:81`).
+  - RPi 4B Standalone (`scripts/rpi4_edge/`): Hotspot `SignCam-AI`, IP `192.168.4.1`, mDNS `signcam.local`, HTTP `:80`, WebSocket `:81`, SQLite WAL (`data/rpi4_edge.sqlite3`).
+  - Gemini Live Token Proxy (`scripts/gemini_proxy/`): `http://127.0.0.1:5000/`.
 - **Bộ kiểm thử tự động (2026-12-14, nhánh `chore/repo-restructure-2026-12`):** Vitest (**137 test files, 1,154/1,154 tests PASS**) + pytest (**218 passed, 3 skipped**) + Playwright Mobile+A11y+E2E (**89/89 PASS**, desktop 1280×800 diffs `0.00–0.61%`) + TypeScript type-check gate (`npm run typecheck` — phủ **toàn bộ** `src/**/*.ts`, 0 lỗi).
 - **Cấu trúc chuẩn hóa (2026-12-14):** Bản đồ chi tiết tại [`docs/architecture/DIRECTORY_MAP.md`](file:///c:/Users/ADMIN/Downloads/KHKT-SignCam/docs/architecture/DIRECTORY_MAP.md) & [`CHI_MUC_KIEN_TRUC.md`](file:///c:/Users/ADMIN/Downloads/KHKT-SignCam/CHI_MUC_KIEN_TRUC.md). Root `93 → 40` tệp; `src/` `25 → 23` thư mục cấp 1 (`src/iot/` → `src/hardware/`, `src/styles/` → `src/ui/styles/`); `scripts/{build,bench,esp32_bridge,hardware,ops,data}`; `tests/{unit/<domain>,integration,e2e,e2e_vsl_pipeline,fixtures}`; `docs/{architecture,hardware/camera-reference,khkt-submission,plans,poster}`; `archive/cleanup-2026-12/` cách ly `130` tệp (`26.98 MB`, hoàn tác qua `restore.ps1`); **19** tệp khổng lồ đã tách `<= 400L` (6 JS lõi, 6 UI JS, 4 CSS/39 partials, 3 Python ML, 0 circular imports); Q4 đồng bộ byte-for-byte `app.html` ↔ `spa.html` qua `scripts/build/sync-spa-html.mjs`.
 - **Quality Gates Framework** (`src/recognition/evaluation/`): Gate 1 Signer-Independent · Gate 2 Loss/Overfitting · Gate 3 MediaPipe Quality Control · Gate 4 Robot 3D · `qualityGateRunner.ts` điều phối, dừng tuần tự tại gate fail đầu tiên.
@@ -33,8 +33,10 @@
 
 ---
 
-## ⚡ L3: BẢN ĐỒ NGOẠI VI PHẦN CỨNG THẬT & CƠ CHẾ HOẠT ĐỘNG (ĐÃ XÁC THỰC)
-Bo mạch: **ESP32-S3-WROOM-1 CAM (N16R8 — 16MB Flash / 8MB Octal PSRAM OPI)**.
+## ⚡ L3: BẢN ĐỒ NGOẠI VI PHẦN CỨNG THẬT & CƠ CHẾ HOẠT ĐỘNG (LỊCH SỬ ESP32 CŨ — ĐÃ NGỪNG DÙNG TỪ 2026-12-29)
+> **Lưu ý:** Toàn bộ cấu hình Raspberry Pi 4 Model B (4GB) + OV5647 hiện hành xem tại [`docs/HARDWARE_SIGNCAM.md`](file:///c:/Users/Admin/.gemini/antigravity/scratch/KHKT-SignCam/docs/HARDWARE_SIGNCAM.md) và [`.agents/rules/03-rpi4-hardware-and-edge.md`](file:///c:/Users/Admin/.gemini/antigravity/scratch/KHKT-SignCam/.agents/rules/03-rpi4-hardware-and-edge.md). Mục L3/L5 bên dưới chỉ lưu lại làm hồ sơ lịch sử ESP32-S3 cũ.
+
+Bo mạch cũ: **ESP32-S3-WROOM-1 CAM (N16R8 — 16MB Flash / 8MB Octal PSRAM OPI)**.
 
 ### 1. Camera OV2640 (DVP 8-bit Parallel Bus)
 - **Ánh xạ chân FPC:**

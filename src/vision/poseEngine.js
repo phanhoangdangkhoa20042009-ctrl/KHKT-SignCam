@@ -13,6 +13,11 @@ export class PoseEngine {
     this.landmarker = null;
     this.isReady = false;
     this.isLoading = false;
+    this.activeDelegate = null;
+  }
+
+  getActiveDelegate() {
+    return this.activeDelegate;
   }
 
   async initialize(onProgress = () => {}) {
@@ -46,12 +51,15 @@ export class PoseEngine {
 
     try {
       this.landmarker = await tryCreate(PATHS.MODELS.POSE, 'GPU', 0.4);
+      this.activeDelegate = 'GPU';
     } catch (errLocalGpu) {
       console.warn('Local GPU PoseLandmarker fallback CPU:', errLocalGpu.message || errLocalGpu);
       try {
         this.landmarker = await tryCreate(PATHS.MODELS.POSE, 'CPU', 0.35);
+        this.activeDelegate = 'CPU';
       } catch (errLocalCpu) {
         this.isLoading = false;
+        this.activeDelegate = null;
         console.error('[PoseEngine] Load local model that bai, KHONG fallback CDN (offline-first):', errLocalCpu.message || errLocalCpu);
         throw errLocalCpu;
       }
@@ -76,5 +84,6 @@ export class PoseEngine {
       this.landmarker = null;
       this.isReady = false;
     }
+    this.activeDelegate = null;
   }
 }

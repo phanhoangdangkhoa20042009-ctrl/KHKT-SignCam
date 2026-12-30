@@ -5,7 +5,7 @@
     {
       "name": "source",
       "output": "signcam-source-v2.9.0.zip",
-      "description": "Source code day du: app web Vite/JS, model, app Android (Capacitor), firmware ESP32-S3, scripts, tests, docs",
+      "description": "Source code day du: app web Vite/JS, model, app Android (Capacitor), scripts RPi4B & Gemini proxy, tests, docs",
       "includes": [
         "src", "public/models", "scripts", "tests", "docs", "reports", "notebooks",
         "models/model_registry.json",
@@ -15,7 +15,6 @@
         "android/app/src/main", "android/app/build.gradle", "android/build.gradle",
         "android/settings.gradle", "android/capacitor.settings.gradle", "android/gradle",
         "android/gradlew", "android/gradlew.bat", "android/gradle.properties",
-        "firmware/src", "firmware/include", "firmware/platformio.ini",
         "package.json", "package-lock.json", "vite.config.js",
         "index.html", "app.html", "spa.html", "landing.html", "capacitor.config.json",
         "playwright.config.ts", "playwright.prod.config.ts", "playwright.calibration.config.ts",
@@ -23,7 +22,7 @@
       ],
       "excludes": [
         "android/app/src/main/assets/public", "android/build", "android/.gradle",
-        "android/app/build", "firmware/backups",
+        "android/app/build",
         "reports/FULL_5000_SYSTEM_ISSUES.json",
         "reports/figures/index.html", "reports/figures/viewer.html",
         "**/__pycache__/**", "**/*.log"

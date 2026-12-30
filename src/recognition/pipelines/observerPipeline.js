@@ -8,7 +8,7 @@
  */
 
 import { extractObserverFrameVector } from '../features/observerFeatures.js';
-import { detectStaticSign } from '../staticSigns.js';
+import { detectStaticSign, matchStaticPosePrototypes } from '../staticSigns.js';
 import { MotionSegmenter } from '../segmenter.js';
 import { DtwGestureClassifier, FEATURE_LAYOUTS } from '../dtwClassifier.js';
 import { DecisionGate } from '../decisionGate.js';
@@ -16,9 +16,11 @@ import { extractFacialActionUnits, FAU_VECTOR_DIM } from '../features/facialActi
 import { NonManualGrammarEngine, GrammaticalMarkers } from '../features/nonManualGrammar.js';
 
 export const REAL_VSL_GATE_THRESHOLDS = Object.freeze({
-  'ensemble-signnet-dtw': Object.freeze({ minConfidence: 0.22, minMargin: 0.015 }),
-  'signnet-real': Object.freeze({ minConfidence: 0.24, minMargin: 0.02 }),
-  'real-dtw': Object.freeze({ minConfidence: 0.38, minMargin: 0.012 })
+  'ensemble-signnet-dtw': Object.freeze({ minConfidence: 0.18, minMargin: 0.012 }),
+  'signnet-real': Object.freeze({ minConfidence: 0.20, minMargin: 0.015 }),
+  'real-dtw': Object.freeze({ minConfidence: 0.34, minMargin: 0.010 }),
+  'static-dtw': Object.freeze({ minConfidence: 0.42, minMargin: 0.012 }),
+  'static-prototype': Object.freeze({ minConfidence: 0.70, minMargin: 0.025 })
 });
 
 /**
@@ -200,7 +202,7 @@ export class ObserverPipeline {
     this.classifier = new DtwGestureClassifier({
       k: 3,
       maxAllowedDistance: 2.3,
-      realMaxAllowedDistance: options.realMaxAllowedDistance ?? 3.1,
+      realMaxAllowedDistance: options.realMaxAllowedDistance ?? 3.85,
       featureLayout: FEATURE_LAYOUTS.OBSERVER,
       useClustering: true
     });
@@ -209,13 +211,13 @@ export class ObserverPipeline {
       stopMotionThreshold: 0.008,
       stillFrameTolerance: 2,
       stillDurationMs: 32,
-      minDurationFrames: 8,
-      minDurationMs: 280,
+      minDurationFrames: 6,
+      minDurationMs: 180,
       maxDurationFrames: 150,
       maxDurationMs: 2500,
       inflectionDipThreshold: 0.012,
-      minContinuousFrames: 10,
-      minContinuousMs: 350,
+      minContinuousFrames: 9,
+      minContinuousMs: 300,
       continuousTransitionFrames: 32,
       continuousTransitionMs: 1050,
       maxContinuousFrames: 120,
@@ -223,7 +225,7 @@ export class ObserverPipeline {
       overlapFrames: 4,
       overlapMs: 100,
       normalizeEnergyByDt: true,
-      minStaticHoldFrames: 6,
+      minStaticHoldFrames: 5,
       isObserverMode: true,
       onEnergyUpdate: onEnergy
     });
@@ -235,16 +237,17 @@ export class ObserverPipeline {
       sourceThresholds: REAL_VSL_GATE_THRESHOLDS
     });
     // Keep fast 2-frame static trigger in synthetic/fingerspelling mode (<150ms),
-    // while requiring sustained 6-frame near-zero hold (~200ms @ 30fps) + post-dynamic cooldown when real VSL templates or SignNet are active.
+    // while requiring sustained 4-frame near-zero hold (~130ms @ 30fps) + post-dynamic cooldown only after a PASSED dynamic sign.
     this.minStaticConfirmFrames = options.minStaticConfirmFrames ?? 2;
-    this.realVslStaticConfirmFrames = options.realVslStaticConfirmFrames ?? 6;
-    this.staticSuppressAfterDynamicMs = options.staticSuppressAfterDynamicMs ?? 450;
+    this.realVslStaticConfirmFrames = options.realVslStaticConfirmFrames ?? 4;
+    this.staticSuppressAfterDynamicMs = options.staticSuppressAfterDynamicMs ?? 240;
     this._lastDynamicEndMs = -Infinity;
     this._staticCandidateLabel = null;
     this._staticCandidateCount = 0;
     this._earlyPollCounter = 0;
     this._earlyCandidateLabel = null;
     this._earlyCandidateCount = 0;
+    this.staticPrototypes = Array.isArray(options.staticPrototypes) ? options.staticPrototypes : [];
     this.nmmEngine = new NonManualGrammarEngine();
     this._fauScratch = new Float32Array(FAU_VECTOR_DIM);
     this.lastNmmState = { marker: GrammaticalMarkers.NEUTRAL, confidence: 0 };
@@ -253,7 +256,12 @@ export class ObserverPipeline {
     this.signNetEngine = options.signNetEngine || null;
     this.onEnsembleResult = typeof options.onEnsembleResult === 'function' ? options.onEnsembleResult : null;
     this._ensembleBusy = false;
+    this._pendingEnsemble = null;
     this.refresh();
+  }
+
+  setStaticPrototypes(prototypes) {
+    this.staticPrototypes = Array.isArray(prototypes) ? prototypes : [];
   }
 
   setSignNetEngine(engine, options = {}) {
@@ -407,11 +415,17 @@ export class ObserverPipeline {
   }
 
   _dispatchEnsembleAsync(sequence, dtwResult, timestamp) {
-    if (this._ensembleBusy || !this.onEnsembleResult) return;
+    if (!this.onEnsembleResult) return;
+    if (this._ensembleBusy) {
+      // Queue latest completed sign instead of silently dropping it during continuous multi-sign sentences
+      this._pendingEnsemble = { sequence, dtwResult, timestamp };
+      return;
+    }
     this._ensembleBusy = true;
     this.predictEnsemble(sequence, { dtwResult, timestamp, applyGate: true })
       .then((detection) => {
         if (detection && this.onEnsembleResult) {
+          this._lastDynamicEndMs = timestamp;
           this.onEnsembleResult(detection);
         }
       })
@@ -420,6 +434,11 @@ export class ObserverPipeline {
       })
       .finally(() => {
         this._ensembleBusy = false;
+        if (this._pendingEnsemble) {
+          const next = this._pendingEnsemble;
+          this._pendingEnsemble = null;
+          this._dispatchEnsembleAsync(next.sequence, next.dtwResult, next.timestamp);
+        }
       });
   }
 
@@ -454,7 +473,6 @@ export class ObserverPipeline {
       this._staticCandidateLabel = null;
       this._staticCandidateCount = 0;
       this._resetEarlyTriggerState();
-      this._lastDynamicEndMs = timestamp;
 
       const dtwResult = this.classifier.predict(completedSequence, { topK: 5 });
       if (dtwResult && dtwResult.isRealMatch && !dtwResult.source) {
@@ -476,6 +494,7 @@ export class ObserverPipeline {
 
       const gateRes = this.gate.evaluate(dtwResult, timestamp);
       if (gateRes.pass) {
+        this._lastDynamicEndMs = timestamp;
         this.lastCompletedSequence = null;
         return { type: 'dynamic', ...gateRes.prediction, nmmState: this.getNmmState() };
       }
@@ -544,12 +563,27 @@ export class ObserverPipeline {
       this._staticCandidateLabel = null;
       this._staticCandidateCount = 0;
 
-      // 4B. R2 Stationary-Hold Fallback: Nhận diện toàn bộ ký hiệu tĩnh velocity=0 trong dataset (số đếm, chữ cái...)
+      // 4B. Open-Vocab Static Pose Prototype Fallback (±20°–30° rotation & 5–20% pose variance tolerant)
+      if (this.staticPrototypes.length > 0 && this.segmenter.isStationaryHoldReady()) {
+        const protoPred = matchStaticPosePrototypes(activeHand, this.staticPrototypes, {
+          isLeftHanded: this.isLeftHanded
+        });
+        if (protoPred) {
+          const gateRes = this.gate.evaluate(protoPred, timestamp);
+          if (gateRes.pass) {
+            this.segmenter.consumeStaticHold();
+            return { type: 'static', ...gateRes.prediction, nmmState: this.getNmmState() };
+          }
+        }
+      }
+
+      // 4C. R2 Stationary-Hold Fallback: Nhận diện toàn bộ ký hiệu tĩnh velocity=0 trong dataset (số đếm, chữ cái, real VSL hold-poses...)
       if (this.segmenter.isStationaryHoldReady()) {
         this.segmenter.consumeStaticHold();
         const staticPred = this.classifier.predictStatic(featureVector);
         if (staticPred && staticPred.label && staticPred.label !== 'unknown' && staticPred.label !== 'none') {
-          const gateRes = this.gate.evaluate(staticPred, timestamp);
+          const predWithSource = staticPred.source ? staticPred : { ...staticPred, source: 'static-dtw' };
+          const gateRes = this.gate.evaluate(predWithSource, timestamp);
           if (gateRes.pass) {
             return { type: 'static', source: 'static-dtw', ...gateRes.prediction, nmmState: this.getNmmState() };
           }

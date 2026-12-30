@@ -135,6 +135,9 @@ export class SignNetInference {
     this.featureLayout = options.featureLayout || 'observer_162';
     this.supportedViews = [];
     this.labelsVi = {};
+    this.calibrationTemperature = 1.0;
+    this.prototypes = [];
+    this.embeddingOutputName = options.embeddingOutputName || null;
 
     // M4 fix: Default to clean leak-free MediaPipe model (/models/signnet_vsl_int8.onnx + signnet_vsl_manifest.json),
     // NEVER the corrupted FaceMesh legacy /models/signnet_int8.onnx unless explicitly requested.
@@ -169,9 +172,12 @@ export class SignNetInference {
       this.numClasses = options.numClasses || 0;
     }
 
-    // Preallocated scratch buffers (zero per-inference Float32Array allocation)
+    // Preallocated scratch buffers (zero per-inference Float32Array/Int32Array allocation)
     this._flatBuf = new Float32Array(this.sequenceLength * this.featureDim);
     this._expBuf = new Float32Array(Math.max(1, this.numClasses || VSL_36_LABELS.length));
+    this._scaledLogitsBuf = new Float32Array(Math.max(1, this.numClasses || VSL_36_LABELS.length));
+    this._topIndices = new Int32Array(8);
+    this._topProbs = new Float64Array(8);
   }
 
   /**
@@ -209,6 +215,16 @@ export class SignNetInference {
     this.labelsVi = (manifest.labelsVi && typeof manifest.labelsVi === 'object')
       ? { ...manifest.labelsVi }
       : {};
+    const temp = Number(manifest.calibrationTemperature);
+    this.calibrationTemperature = (Number.isFinite(temp) && temp > 0.05 && temp <= 10.0) ? temp : 1.0;
+    if (typeof manifest.embeddingOutputName === 'string' && manifest.embeddingOutputName.trim()) {
+      this.embeddingOutputName = manifest.embeddingOutputName.trim();
+    }
+    if (Array.isArray(manifest.prototypes)) {
+      this.setPrototypes(manifest.prototypes);
+    } else if (manifest.classPrototypes && typeof manifest.classPrototypes === 'object') {
+      this.setPrototypes(manifest.classPrototypes);
+    }
 
     this.manifest = manifest;
     this._labelSource = 'manifest';
@@ -219,6 +235,9 @@ export class SignNetInference {
     }
     if (!this._expBuf || this._expBuf.length !== this.numClasses) {
       this._expBuf = new Float32Array(Math.max(1, this.numClasses));
+    }
+    if (!this._scaledLogitsBuf || this._scaledLogitsBuf.length !== this.numClasses) {
+      this._scaledLogitsBuf = new Float32Array(Math.max(1, this.numClasses));
     }
     return true;
   }
@@ -343,6 +362,269 @@ export class SignNetInference {
     return (this.labelsVi && this.labelsVi[label]) || label;
   }
 
+  /**
+   * Register open-vocab prototype embeddings (supports 150-300+ classes, never hard-capped at 36).
+   * Accepts either Array<{ label, embedding, labelVi? }> or Record<label, number[]>.
+   */
+  setPrototypes(prototypes) {
+    const normalized = [];
+    const pushEntry = (label, vec, labelVi = null) => {
+      if (!label || !vec || typeof vec.length !== 'number' || vec.length === 0) return;
+      let normSq = 0;
+      const arr = new Float32Array(vec.length);
+      for (let i = 0; i < vec.length; i++) {
+        const v = Number(vec[i]) || 0;
+        arr[i] = v;
+        normSq += v * v;
+      }
+      const norm = Math.sqrt(normSq);
+      if (norm > 1e-8) {
+        for (let i = 0; i < arr.length; i++) arr[i] /= norm;
+      }
+      normalized.push({ label: String(label), embedding: arr });
+      if (labelVi && typeof labelVi === 'string' && !this.labelsVi[label]) {
+        this.labelsVi[label] = labelVi;
+      }
+    };
+
+    if (Array.isArray(prototypes)) {
+      for (const item of prototypes) {
+        if (item && typeof item === 'object') {
+          pushEntry(item.label || item.slug || item.id, item.embedding || item.vector, item.labelVi || item.label_vi);
+        }
+      }
+    } else if (prototypes && typeof prototypes === 'object') {
+      for (const [label, vec] of Object.entries(prototypes)) {
+        if (Array.isArray(vec) || vec instanceof Float32Array) {
+          pushEntry(label, vec);
+        } else if (vec && typeof vec === 'object' && (vec.embedding || vec.vector)) {
+          pushEntry(label, vec.embedding || vec.vector, vec.labelVi || vec.label_vi);
+        }
+      }
+    }
+    this.prototypes = normalized;
+    return this.prototypes.length;
+  }
+
+  /**
+   * Extract L2-normalized neural embedding for a 35x162 sequence (used for 1-3 sample adaptive user calibration).
+   * @param {Array<Array<number>|Float32Array>} sequence
+   * @returns {Promise<Float32Array|null>}
+   */
+  async extractEmbedding(sequence) {
+    if (!this.session || !this.session.run || !sequence || sequence.length !== this.sequenceLength) {
+      return null;
+    }
+    const featDim = this.featureDim;
+    const totalElements = this.sequenceLength * featDim;
+    if (!this._flatBuf || this._flatBuf.length !== totalElements) {
+      this._flatBuf = new Float32Array(totalElements);
+    }
+    for (let t = 0; t < this.sequenceLength; t++) {
+      const frame = sequence[t];
+      if (!frame || frame.length !== featDim) return null;
+      const offset = t * featDim;
+      if (frame instanceof Float32Array) {
+        this._flatBuf.set(frame, offset);
+      } else {
+        for (let d = 0; d < featDim; d++) this._flatBuf[offset + d] = frame[d];
+      }
+    }
+    const tensor = this.ort && this.ort.Tensor
+      ? new this.ort.Tensor('float32', this._flatBuf, [1, this.sequenceLength, featDim])
+      : { data: this._flatBuf, dims: [1, this.sequenceLength, featDim], type: 'float32' };
+    const inputName = this.inputName || (this.session.inputNames && this.session.inputNames[0]) || 'landmarks';
+    const output = await this.session.run({ [inputName]: tensor });
+    const embTensor = (this.embeddingOutputName && output[this.embeddingOutputName]) || output.embedding || output.embeddings || null;
+    if (!embTensor || !embTensor.data || embTensor.data.length === 0) return null;
+    const out = new Float32Array(embTensor.data.length);
+    let normSq = 0;
+    for (let i = 0; i < embTensor.data.length; i++) {
+      const v = Number(embTensor.data[i]) || 0;
+      out[i] = v;
+      normSq += v * v;
+    }
+    const norm = Math.sqrt(normSq);
+    if (norm > 1e-8) {
+      for (let i = 0; i < out.length; i++) out[i] /= norm;
+    }
+    return out;
+  }
+
+  /**
+   * Adaptive User Calibration (1-3 samples): incrementally enrolls a user's personal hand/angle
+   * prototype via L2-normalized moving average and persists it to IndexedDB (`localDb`).
+   * @param {string} label
+   * @param {Float32Array|Array<number>|Array<Array<number>|Float32Array>} sequenceOrEmbedding
+   * @param {{ labelVi?: string, localDb?: object, cameraView?: string }} [options]
+   */
+  async enrollUserPrototype(label, sequenceOrEmbedding, options = {}) {
+    const cleanLabel = String(label || '').trim();
+    if (!cleanLabel || !sequenceOrEmbedding) return null;
+
+    let emb = null;
+    if (Array.isArray(sequenceOrEmbedding) && Array.isArray(sequenceOrEmbedding[0]) || (Array.isArray(sequenceOrEmbedding) && sequenceOrEmbedding[0] instanceof Float32Array)) {
+      emb = await this.extractEmbedding(sequenceOrEmbedding);
+    } else if (typeof sequenceOrEmbedding.length === 'number' && sequenceOrEmbedding.length > 0) {
+      emb = new Float32Array(sequenceOrEmbedding.length);
+      let normSq = 0;
+      for (let i = 0; i < sequenceOrEmbedding.length; i++) {
+        const v = Number(sequenceOrEmbedding[i]) || 0;
+        emb[i] = v;
+        normSq += v * v;
+      }
+      const norm = Math.sqrt(normSq);
+      if (norm > 1e-8) {
+        for (let i = 0; i < emb.length; i++) emb[i] /= norm;
+      }
+    }
+    if (!emb || emb.length === 0) return null;
+
+    const existingIdx = this.prototypes.findIndex((p) => p.label === cleanLabel && p.isUserEnrolled);
+    let finalEmb = emb;
+    let sampleCount = 1;
+    if (existingIdx >= 0 && this.prototypes[existingIdx].embedding.length === emb.length) {
+      const prev = this.prototypes[existingIdx];
+      sampleCount = (prev.sampleCount || 1) + 1;
+      const blended = new Float32Array(emb.length);
+      let normSq = 0;
+      for (let i = 0; i < emb.length; i++) {
+        const v = (prev.embedding[i] * (sampleCount - 1) + emb[i]) / sampleCount;
+        blended[i] = v;
+        normSq += v * v;
+      }
+      const norm = Math.sqrt(normSq);
+      if (norm > 1e-8) {
+        for (let i = 0; i < blended.length; i++) blended[i] /= norm;
+      }
+      finalEmb = blended;
+      this.prototypes[existingIdx] = {
+        label: cleanLabel,
+        embedding: finalEmb,
+        isUserEnrolled: true,
+        sampleCount
+      };
+    } else {
+      // Replace any base prototype for the same label or append new user prototype
+      const baseIdx = this.prototypes.findIndex((p) => p.label === cleanLabel);
+      const entry = { label: cleanLabel, embedding: finalEmb, isUserEnrolled: true, sampleCount };
+      if (baseIdx >= 0) this.prototypes[baseIdx] = entry;
+      else this.prototypes.push(entry);
+    }
+
+    if (options.labelVi && typeof options.labelVi === 'string') {
+      this.labelsVi[cleanLabel] = options.labelVi;
+    }
+
+    const localDb = options.localDb || null;
+    if (localDb && typeof localDb.putSignSample === 'function') {
+      await localDb.putSignSample({
+        id: `user_proto_${cleanLabel}`,
+        label: cleanLabel,
+        labelVi: options.labelVi || this.labelsVi[cleanLabel] || cleanLabel,
+        cameraView: options.cameraView === 'observer' ? 'observer' : 'pov',
+        isUserPrototype: true,
+        sampleCount,
+        embedding: Array.from(finalEmb),
+        sequence: [],
+        updated_at_ms: Date.now()
+      }).catch(() => {});
+    }
+
+    return { label: cleanLabel, sampleCount, embedding: finalEmb, isUserEnrolled: true };
+  }
+
+  /**
+   * Hydrate persisted user-enrolled prototypes from IndexedDB (`localDb.getSignSamples()`).
+   */
+  async loadUserPrototypesFromIndexedDB(options = {}) {
+    const localDb = options.localDb || null;
+    if (!localDb || typeof localDb.getSignSamples !== 'function') return 0;
+    try {
+      const records = await localDb.getSignSamples();
+      if (!Array.isArray(records)) return 0;
+      let loaded = 0;
+      for (const rec of records) {
+        if (!rec || !rec.isUserPrototype || !rec.label || !Array.isArray(rec.embedding) || rec.embedding.length === 0) {
+          continue;
+        }
+        const arr = new Float32Array(rec.embedding.length);
+        let normSq = 0;
+        for (let i = 0; i < rec.embedding.length; i++) {
+          arr[i] = Number(rec.embedding[i]) || 0;
+          normSq += arr[i] * arr[i];
+        }
+        const norm = Math.sqrt(normSq);
+        if (norm > 1e-8) {
+          for (let i = 0; i < arr.length; i++) arr[i] /= norm;
+        }
+        const entry = {
+          label: String(rec.label),
+          embedding: arr,
+          isUserEnrolled: true,
+          sampleCount: Number(rec.sampleCount) || 1
+        };
+        const idx = this.prototypes.findIndex((p) => p.label === entry.label);
+        if (idx >= 0) this.prototypes[idx] = entry;
+        else this.prototypes.push(entry);
+        if (rec.labelVi) this.labelsVi[entry.label] = rec.labelVi;
+        loaded++;
+      }
+      return loaded;
+    } catch {
+      return 0;
+    }
+  }
+
+  _matchEmbeddingPrototypes(embeddingData, topK = 5) {
+    if (!embeddingData || !embeddingData.length || this.prototypes.length === 0) return [];
+    const dim = embeddingData.length;
+    let normSq = 0;
+    for (let i = 0; i < dim; i++) {
+      const v = embeddingData[i];
+      normSq += v * v;
+    }
+    const norm = Math.sqrt(normSq);
+    if (norm < 1e-8) return [];
+
+    const scored = [];
+    const tau = 0.14;
+    let maxSim = -Infinity;
+    for (let i = 0; i < this.prototypes.length; i++) {
+      const p = this.prototypes[i];
+      if (p.embedding.length !== dim) continue;
+      let dot = 0;
+      for (let d = 0; d < dim; d++) {
+        dot += (embeddingData[d] / norm) * p.embedding[d];
+      }
+      if (dot > maxSim) maxSim = dot;
+      scored.push({ label: p.label, cosine: dot, isUserEnrolled: Boolean(p.isUserEnrolled) });
+    }
+    if (scored.length === 0) return [];
+
+    let sumExp = 0;
+    for (let i = 0; i < scored.length; i++) {
+      const w = Math.exp((scored[i].cosine - maxSim) / tau);
+      scored[i].w = w;
+      sumExp += w;
+    }
+    scored.sort((a, b) => b.cosine - a.cosine);
+    const invSum = sumExp > 0 ? 1 / sumExp : 0;
+    return scored.slice(0, Math.max(1, topK)).map((item) => {
+      const prob = Number((item.w * invSum).toFixed(4));
+      const cos01 = Math.max(0, Math.min(1, (item.cosine + 1) * 0.5));
+      const conf = Number(Math.min(0.99, Math.max(0.01, prob * 0.55 + cos01 * 0.45)).toFixed(4));
+      return {
+        label: item.label,
+        confidence: conf,
+        score: prob,
+        prob,
+        cosine: Number(item.cosine.toFixed(4)),
+        ...(item.isUserEnrolled ? { isUserEnrolled: true } : {})
+      };
+    });
+  }
+
   supportsPovView() {
     if (Array.isArray(this.supportedViews) && this.supportedViews.some(v => /pov/i.test(String(v)))) {
       return true;
@@ -388,6 +670,7 @@ export class SignNetInference {
     }
 
     let logits;
+    let embeddingData = null;
 
     if (this.session && this.session.run) {
       const tensor = this.ort && this.ort.Tensor
@@ -399,6 +682,10 @@ export class SignNetInference {
       const output = await this.session.run(feeds);
       const outTensor = (this.outputName && output[this.outputName]) || output.fine_output || output.logits || Object.values(output)[0];
       logits = outTensor.data;
+      const embTensor = (this.embeddingOutputName && output[this.embeddingOutputName]) || output.embedding || output.embeddings || null;
+      if (embTensor && embTensor.data) {
+        embeddingData = embTensor.data;
+      }
     } else {
       throw new Error('[SignNetInference] ONNX model chưa sẵn sàng — không dịch bằng Mock/Fallback. Hãy chờ loadModel() hoàn tất và kiểm tra trạng thái REAL trên UI.');
     }
@@ -412,18 +699,36 @@ export class SignNetInference {
     if (!this._expBuf || this._expBuf.length !== logits.length) {
       this._expBuf = new Float32Array(logits.length);
     }
-    const probs = softmax(logits, this._expBuf);
+    const temp = this.calibrationTemperature > 0.05 ? this.calibrationTemperature : 1.0;
+    let scaledLogits = logits;
+    if (Math.abs(temp - 1.0) > 1e-4) {
+      if (!this._scaledLogitsBuf || this._scaledLogitsBuf.length !== logits.length) {
+        this._scaledLogitsBuf = new Float32Array(logits.length);
+      }
+      scaledLogits = this._scaledLogitsBuf;
+      const invTemp = 1 / temp;
+      for (let i = 0; i < logits.length; i++) {
+        scaledLogits[i] = logits[i] * invTemp;
+      }
+    }
+    const probs = softmax(scaledLogits, this._expBuf);
 
-    // Tìm Top-K (mặc định k = 5) trong O(N * k) một lượt duyệt không sort toàn mảng
+    // Tìm Top-K (mặc định k = 5) trong O(N * k) một lượt duyệt không sort toàn mảng (zero-GC buffer reuse)
     const len = probs.length;
     const requestedK = Number.isInteger(options?.topK)
       ? options.topK
       : (Number.isInteger(options?.k) ? options.k : 5);
     const k = Math.max(1, Math.min(len, requestedK));
-    const topIndices = new Int32Array(k);
-    const topProbs = new Float64Array(k);
-    topIndices.fill(-1);
-    topProbs.fill(-Infinity);
+    if (!this._topIndices || this._topIndices.length < k) {
+      this._topIndices = new Int32Array(k);
+      this._topProbs = new Float64Array(k);
+    }
+    const topIndices = this._topIndices;
+    const topProbs = this._topProbs;
+    for (let j = 0; j < k; j++) {
+      topIndices[j] = -1;
+      topProbs[j] = -Infinity;
+    }
 
     for (let i = 0; i < len; i++) {
       const p = probs[i];
@@ -465,14 +770,36 @@ export class SignNetInference {
     const top2Prob = k > 1 && topIndices[1] >= 0 ? topProbs[1] : 0;
     const margin = Number((top1Prob - top2Prob).toFixed(4));
 
+    const prototypeCandidates = embeddingData ? this._matchEmbeddingPrototypes(embeddingData, k) : [];
+
+    // Open-vocab prototype override when an out-of-closed-set prototype matches with high cosine similarity (> 0.86)
+    // and closed-set softmax is uncertain (< 0.45), unlocking 150-300+ open-vocab classes seamlessly.
+    let finalLabel = this.getLabel(idx1);
+    let finalClassIndex = idx1;
+    let finalConfidence = Number(top1Prob.toFixed(4));
+    let finalMargin = margin;
+    let finalTopK = topK;
+    const userProtoMatch = prototypeCandidates.length > 0 && prototypeCandidates[0].isUserEnrolled && prototypeCandidates[0].cosine >= 0.80;
+    const openVocabProtoMatch = prototypeCandidates.length > 0 && prototypeCandidates[0].cosine >= 0.86 && top1Prob < 0.45;
+    if (userProtoMatch || openVocabProtoMatch) {
+      const pBest = prototypeCandidates[0];
+      const pSecond = prototypeCandidates[1] || null;
+      finalLabel = pBest.label;
+      finalClassIndex = this.labels.indexOf(finalLabel);
+      finalConfidence = pBest.confidence;
+      finalMargin = Number(Math.max(0, pBest.confidence - (pSecond ? pSecond.confidence : 0)).toFixed(4));
+      finalTopK = prototypeCandidates;
+    }
+
     return {
-      label: this.getLabel(idx1),
-      classIndex: idx1,
-      confidence: Number(top1Prob.toFixed(4)),
-      margin,
+      label: finalLabel,
+      classIndex: finalClassIndex,
+      confidence: finalConfidence,
+      margin: finalMargin,
       top3,
-      topK,
-      topCandidates: topK
+      topK: finalTopK,
+      topCandidates: finalTopK,
+      ...(prototypeCandidates.length > 0 ? { prototypeCandidates } : {})
     };
   }
 }

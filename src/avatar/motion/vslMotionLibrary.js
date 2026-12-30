@@ -6,6 +6,7 @@
  */
 
 import * as THREE from 'three';
+import { registerMotionLibraryPoseKeys } from '../poses/poseKeyResolver.js';
 import {
   curlFinger,
   resetArmToRest,
@@ -74,7 +75,9 @@ function _isValidArmKeyframe(armKf) {
   if (!_isFiniteArray(armKf.elbowQ, 4)) return false;
   if (!_isFiniteArray(armKf.wristQ, 4)) return false;
   if (typeof armKf.forearmTwistY !== 'number' || !Number.isFinite(armKf.forearmTwistY)) return false;
-  if (!_isFiniteArray(armKf.fingers, 5)) return false;
+  const hasFingers5 = _isFiniteArray(armKf.fingers, 5);
+  const hasJoints15 = _isFiniteArray(armKf.fingerJoints15, 15) || _isFiniteArray(armKf.flexion15, 15);
+  if (!hasFingers5 && !hasJoints15) return false;
   return true;
 }
 
@@ -118,15 +121,32 @@ function _interpolateArm(armA, armB, alpha) {
   if (!armA) return armB;
   if (!armB) return armA;
 
-  const fingers = [0, 1, 2, 3, 4].map((i) =>
-    Math.max(0, Math.min(1.2, _lerpNum(armA.fingers[i], armB.fingers[i], alpha)))
-  );
+  const rawJointsA = _isFiniteArray(armA.fingerJoints15, 15) ? armA.fingerJoints15 : (_isFiniteArray(armA.flexion15, 15) ? armA.flexion15 : null);
+  const rawJointsB = _isFiniteArray(armB.fingerJoints15, 15) ? armB.fingerJoints15 : (_isFiniteArray(armB.flexion15, 15) ? armB.flexion15 : null);
+  let fingerJoints15 = null;
+  if (rawJointsA && rawJointsB) {
+    fingerJoints15 = new Array(15);
+    for (let i = 0; i < 15; i++) {
+      fingerJoints15[i] = Math.max(0, Math.min(1.85, _lerpNum(rawJointsA[i], rawJointsB[i], alpha)));
+    }
+  } else if (rawJointsA || rawJointsB) {
+    const src = rawJointsA || rawJointsB;
+    fingerJoints15 = src.slice(0, 15).map((v) => Math.max(0, Math.min(1.85, Number(v) || 0)));
+  }
+
+  const fingers = _isFiniteArray(armA.fingers, 5) && _isFiniteArray(armB.fingers, 5)
+    ? [0, 1, 2, 3, 4].map((i) => Math.max(0, Math.min(1.2, _lerpNum(armA.fingers[i], armB.fingers[i], alpha))))
+    : (fingerJoints15
+        ? [0, 1, 2, 3, 4].map((fi) => Math.max(0, Math.min(1.2, (fingerJoints15[fi * 3] + fingerJoints15[fi * 3 + 1] + fingerJoints15[fi * 3 + 2]) / (fi === 0 ? 2.1 : 3.2))))
+        : [0.2, 0.2, 0.2, 0.2, 0.2]);
+
   return {
     shoulderQ: _slerpQuatArrays(armA.shoulderQ, armB.shoulderQ, alpha),
     elbowQ: _slerpQuatArrays(armA.elbowQ, armB.elbowQ, alpha),
     forearmTwistY: _lerpNum(armA.forearmTwistY, armB.forearmTwistY, alpha),
     wristQ: _slerpQuatArrays(armA.wristQ, armB.wristQ, alpha),
     fingers,
+    ...(fingerJoints15 ? { fingerJoints15 } : {}),
     thumbOpposition: _lerpNum(armA.thumbOpposition ?? 0.2, armB.thumbOpposition ?? 0.2, alpha),
     spread: _lerpNum(armA.spread ?? 0.15, armB.spread ?? 0.15, alpha)
   };
@@ -171,6 +191,7 @@ export async function loadVslMotionLibrary(url = DEFAULT_MOTION_LIBRARY_URL) {
       if (data && typeof data === 'object' && data.signs && typeof data.signs === 'object') {
         _motionLibrary = data;
         _librarySource = 'auto_corpus';
+        registerMotionLibraryPoseKeys(data);
         return _motionLibrary;
       }
       return null;
@@ -211,8 +232,14 @@ export function clearVslMotionLibrary() {
  * hoặc bị chặn ghi đè bởi lớp ưu tiên tư thế cốt lõi Gate-4.
  */
 export function getVslMotionClip(poseKey, options = {}) {
-  if (!poseKey || !_motionLibrary || !_motionLibrary.signs) return null;
-  const clip = _motionLibrary.signs[poseKey];
+  if (!poseKey || !_motionLibrary) return null;
+  // Whole-sentence clips in `library.sentences` are explicitly compiled for whole-sentence Robot expression
+  const sentenceClip = _motionLibrary.sentences && _motionLibrary.sentences[poseKey];
+  if (sentenceClip && _isValidClip(sentenceClip)) {
+    return sentenceClip;
+  }
+
+  const clip = (_motionLibrary.signs && _motionLibrary.signs[poseKey]) || null;
   if (!_isValidClip(clip)) return null;
 
   const allowCoreOverride = Boolean(options && options.includeCoreVideoOverride);
@@ -226,6 +253,62 @@ export function getVslMotionClip(poseKey, options = {}) {
   }
 
   return clip;
+}
+
+function _normalizeSentenceMatchText(text) {
+  return String(text || '')
+    .normalize('NFC')
+    .toLowerCase()
+    .replace(/[.,?!;:""''()\[\]{}—–-]+/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * Look up a whole-phrase/sentence motion clip in `vsl_robot_motion_library.json`
+ * (`sentences` or multi-word `signs`) before falling back to word-by-word decomposition.
+ * Returns `{ poseKey, clip, labelVi }` or `null`.
+ */
+export function findWholeSentenceMotionClip(rawText, options = {}) {
+  if (!rawText || !_motionLibrary) return null;
+  const normInput = _normalizeSentenceMatchText(rawText);
+  if (!normInput) return null;
+
+  const pools = [];
+  if (_motionLibrary.sentences && typeof _motionLibrary.sentences === 'object') {
+    pools.push({ entries: _motionLibrary.sentences, isSentencePool: true });
+  }
+  if (_motionLibrary.signs && typeof _motionLibrary.signs === 'object') {
+    pools.push({ entries: _motionLibrary.signs, isSentencePool: false });
+  }
+
+  for (const { entries, isSentencePool } of pools) {
+    for (const [key, clip] of Object.entries(entries)) {
+      if (!clip || typeof clip !== 'object') continue;
+      if (!_isValidClip(clip)) continue;
+      const allowCoreOverride = Boolean(options && options.includeCoreVideoOverride);
+      if (
+        !isSentencePool
+        && _librarySource === 'auto_corpus'
+        && !allowCoreOverride
+        && isCoreCalibratedPoseKey(key)
+        && clip.verifiedCanonical !== true
+      ) {
+        continue;
+      }
+      const candidates = [
+        clip.sentenceVi,
+        clip.labelVi,
+        ...(Array.isArray(clip.phrases) ? clip.phrases : [])
+      ].filter(Boolean);
+      for (const c of candidates) {
+        if (_normalizeSentenceMatchText(c) === normInput) {
+          return { poseKey: key, clip, labelVi: clip.sentenceVi || clip.labelVi || key };
+        }
+      }
+    }
+  }
+  return null;
 }
 
 /**
@@ -301,15 +384,38 @@ function _applyArmPoseFrame(arm, armFrame, side, curlFn) {
     arm.wristGroup.quaternion.copy(_qOut);
   }
 
-  // 5. 5-Finger Curl (dải JSON [0..1] ánh xạ sang hệ số curlFactor [0..1.20])
-  if (Array.isArray(arm.fingers) && Array.isArray(armFrame.fingers)) {
-    const scaleCurl = 1.20;
-    arm.fingers.forEach((f, idx) => {
-      const rawCurl = armFrame.fingers[idx];
-      if (typeof rawCurl === 'number' && Number.isFinite(rawCurl)) {
-        curlFn(f, Math.max(0, rawCurl) * scaleCurl);
-      }
-    });
+  // 5. Exact 15-Joint Finger Flexion (5 fingers x 3 phalanges MCP/PIP/DIP) with 5-scalar fallback
+  if (Array.isArray(arm.fingers)) {
+    const joints15 = _isFiniteArray(armFrame.fingerJoints15, 15)
+      ? armFrame.fingerJoints15
+      : (_isFiniteArray(armFrame.flexion15, 15) ? armFrame.flexion15 : null);
+
+    if (joints15) {
+      arm.fingers.forEach((f, fi) => {
+        if (!f || !Array.isArray(f.phalanxes)) return;
+        const base = fi * 3;
+        const isThumb = f.name === 'thumb' || fi === 0;
+        for (let si = 0; si < 3 && si < f.phalanxes.length; si++) {
+          const seg = f.phalanxes[si];
+          if (!seg || !seg.rotation) continue;
+          const rad = Math.max(0, Math.min(1.85, Number(joints15[base + si]) || 0));
+          seg.rotation.x = -rad;
+          if (isThumb && si === 0) {
+            const opp = Number.isFinite(armFrame.thumbOpposition) ? armFrame.thumbOpposition : 0.2;
+            seg.rotation.y = side * -rad * (0.14 + opp * 0.12);
+            seg.rotation.z = side * -rad * (0.24 + opp * 0.18);
+          }
+        }
+      });
+    } else if (Array.isArray(armFrame.fingers)) {
+      const scaleCurl = 1.20;
+      arm.fingers.forEach((f, idx) => {
+        const rawCurl = armFrame.fingers[idx];
+        if (typeof rawCurl === 'number' && Number.isFinite(rawCurl)) {
+          curlFn(f, Math.max(0, rawCurl) * scaleCurl);
+        }
+      });
+    }
   }
 }
 

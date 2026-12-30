@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import textwrap
-from typing import Optional, Tuple
+from typing import Dict, Optional, Tuple
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -60,8 +60,13 @@ class St7735Display:
         self.last_framebuffer: Image.Image = Image.new("RGB", (pins.width, pins.height), (8, 16, 32))
         self._spi = None
         self._hw_ready = False
+        self.last_error: Optional[str] = None
         if hardware_enabled and spidev is not None and GPIO is not None:  # pragma: no cover
-            self._init_hardware()
+            try:
+                self._init_hardware()
+            except Exception as exc:
+                self.last_error = f"ST7735 SPI0 init failed: {exc}"
+                self._hw_ready = False
 
     @property
     def hardware_ready(self) -> bool:
@@ -118,6 +123,49 @@ class St7735Display:
         self._push_framebuffer(canvas)
         return canvas
 
+    def render_boot_status_table(
+        self,
+        statuses: Dict[str, str],
+        title: str = "SIGNCAM POST",
+    ) -> Image.Image:
+        """Render a compact Vietnamese hardware boot status table on 128x128 TFT."""
+        w, h = self.pins.width, self.pins.height
+        canvas = Image.new("RGB", (w, h), (10, 22, 42))
+        draw = ImageDraw.Draw(canvas)
+        draw.rectangle([(0, 0), (w - 1, h - 1)], outline=(56, 189, 248), width=2)
+        draw.rectangle([(2, 2), (w - 3, 20)], fill=(14, 116, 144))
+
+        font_hdr = _load_unicode_font(10)
+        font_row = _load_unicode_font(10)
+        draw.text((6, 4), self.sanitize_text(title, 16), fill=(255, 255, 255), font=font_hdr)
+
+        labels = [
+            ("camera", "Cam OV5647"),
+            ("display", "TFT ST7735"),
+            ("microphone", "Mic INMP441"),
+            ("speaker", "Loa MAX98357"),
+            ("database", "CSDL SQLite"),
+        ]
+        badge_map = {
+            "ok": ("OK", (74, 222, 128)),
+            "degraded": ("SIM", (250, 204, 21)),
+            "error": ("LỖI", (248, 113, 113)),
+        }
+        y = 25
+        summary_parts = []
+        for key, vi_label in labels:
+            st = str(statuses.get(key, "error")).lower()
+            badge_text, color = badge_map.get(st, ("LỖI", (248, 113, 113)))
+            draw.text((5, y), vi_label, fill=(226, 232, 240), font=font_row)
+            draw.text((92, y), badge_text, fill=color, font=font_row)
+            summary_parts.append(f"{vi_label}:{badge_text}")
+            y += 19
+
+        self.last_text = self.sanitize_text(" | ".join(summary_parts))
+        self.last_framebuffer = canvas
+        self._push_framebuffer(canvas)
+        return canvas
+
     def render_avatar_packet(self, payload: bytes) -> Tuple[bool, int]:
         """Accept binary RGB565 frame packet (compatible with TftAvatarStreamer)."""
         if not payload or len(payload) < 8:
@@ -131,7 +179,11 @@ class St7735Display:
     def _push_framebuffer(self, img: Image.Image) -> None:
         if not self._hw_ready or self._spi is None:
             return
-        data = rgb888_to_rgb565_bytes(img)  # pragma: no cover
-        chunk = 4096
-        for idx in range(0, len(data), chunk):
-            self._spi.xfer2(list(data[idx : idx + chunk]))
+        try:  # pragma: no cover
+            data = rgb888_to_rgb565_bytes(img)
+            chunk = 4096
+            for idx in range(0, len(data), chunk):
+                self._spi.xfer2(list(data[idx : idx + chunk]))
+        except Exception as exc:  # pragma: no cover
+            self.last_error = f"ST7735 SPI0 write failed: {exc}"
+            self._hw_ready = False

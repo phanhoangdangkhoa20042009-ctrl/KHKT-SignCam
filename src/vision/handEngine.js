@@ -27,9 +27,14 @@ export class HandEngine {
     this.frameCounter = 0;
     this.lastQualityFlags = null;
     this.lastTimestamp = 0;
+    this.activeDelegate = null;
   }
 
-  async initialize(onProgress = () => {}) {
+  getActiveDelegate() {
+    return this.activeDelegate;
+  }
+
+  async initialize(onProgress = () => {}, onDelegateFallback = null) {
     if (this.isReady || this.isLoading) return;
     this.isLoading = true;
     onProgress('Khởi tạo mô hình Bàn tay (HandLandmarker GPU)...');
@@ -45,6 +50,7 @@ export class HandEngine {
     // OFFLINE-FIRST: khong fallback CDN, chi dung model local /models/hand_landmarker.task
 
     const tryCreate = async (modelPath, delegate, minConfidence) => {
+      const trackConf = Math.max(minConfidence, 0.45);
       return await HandLandmarker.createFromOptions(wasm, {
         baseOptions: {
           modelAssetPath: modelPath,
@@ -53,19 +59,26 @@ export class HandEngine {
         runningMode: 'VIDEO',
         numHands: 2,
         minHandDetectionConfidence: minConfidence,
-        minHandPresenceConfidence: minConfidence,
-        minTrackingConfidence: minConfidence
+        minHandPresenceConfidence: trackConf,
+        minTrackingConfidence: trackConf
       });
     };
 
     try {
-      this.landmarker = await tryCreate(PATHS.MODELS.HAND, 'GPU', 0.35);
+      this.landmarker = await tryCreate(PATHS.MODELS.HAND, 'GPU', 0.4);
+      this.activeDelegate = 'GPU';
     } catch (errLocalGpu) {
       console.warn('Local GPU HandLandmarker không khả dụng, thử Local CPU:', errLocalGpu.message || errLocalGpu);
+      onProgress('⚠️ GPU không khả dụng, chuyển HandLandmarker sang CPU...');
       try {
-        this.landmarker = await tryCreate(PATHS.MODELS.HAND, 'CPU', 0.3);
+        this.landmarker = await tryCreate(PATHS.MODELS.HAND, 'CPU', 0.35);
+        this.activeDelegate = 'CPU';
+        if (typeof onDelegateFallback === 'function') {
+          onDelegateFallback('CPU');
+        }
       } catch (errLocalCpu) {
         this.isLoading = false;
+        this.activeDelegate = null;
         console.error('[HandEngine] Load local model that bai, KHONG fallback CDN (offline-first):', errLocalCpu.message || errLocalCpu);
         throw errLocalCpu;
       }
@@ -180,5 +193,6 @@ export class HandEngine {
     this.lastHandSeenAt = [0, 0];
     this.lastTimestamp = 0;
     this.lastQualityFlags = null;
+    this.activeDelegate = null;
   }
 }

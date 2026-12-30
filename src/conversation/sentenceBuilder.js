@@ -22,7 +22,8 @@ import {
   buildFallbackSentence,
   assembleMultiWordClause,
   inferClauseUrgency,
-  applyNonManualModulation
+  applyNonManualModulation,
+  registerOpenVocabLabels
 } from './sentence/clauseAssembler.js';
 import {
   getNowTimestamp,
@@ -34,7 +35,7 @@ import {
 // GeminiOrchestrator nạp lười qua dynamic import() trong synthesizeWithGemini(),
 // để vendor-genai không bị kéo vào main chunk lúc mở app.
 
-export { TOKEN_VIETNAMESE_MAP, GRAMMAR_RULES };
+export { TOKEN_VIETNAMESE_MAP, GRAMMAR_RULES, registerOpenVocabLabels };
 
 export class SentenceBuilder {
   constructor(options = {}) {

@@ -33,6 +33,9 @@ class I2sAudioPins:
     default_volume: float = 0.30
 
 
+ALLOWED_43_CAMERA_MODES = frozenset({(320, 240), (640, 480), (1296, 972), (2592, 1944)})
+
+
 @dataclass(frozen=True)
 class CameraPovConfig:
     """OV5647 5MP MIPI CSI-2 sensor binning config preserving 100% 4:3 Full FoV."""
@@ -46,6 +49,17 @@ class CameraPovConfig:
     hflip: bool = True
     vflip: bool = True
     jpeg_quality: int = 75
+
+    def __post_init__(self) -> None:
+        if (self.width, self.height) not in ALLOWED_43_CAMERA_MODES:
+            raise ValueError(
+                f"OV5647 {self.width}x{self.height} mode crops or violates 4:3 Full FoV; "
+                "use 640x480@58.9fps or 1296x972@46fps for Full FoV POV."
+            )
+
+    @property
+    def is_full_fov_4_3(self) -> bool:
+        return (self.width, self.height) in ALLOWED_43_CAMERA_MODES
 
 
 @dataclass(frozen=True)
@@ -68,6 +82,55 @@ class Rpi4EdgeConfig:
     display: SpiDisplayPins = field(default_factory=SpiDisplayPins)
     audio: I2sAudioPins = field(default_factory=I2sAudioPins)
 
+    def pinout_safety_metadata(self) -> dict:
+        """Return locked BCM pinout & 3.3V/5V electrical safety contract (docs/HARDWARE_SIGNCAM.md)."""
+        return {
+            "source_of_truth": "docs/HARDWARE_SIGNCAM.md",
+            "camera_ov5647": {
+                "interface": self.camera.interface,
+                "gpio_used": 0,
+                "locked_mode": f"{self.camera.width}x{self.camera.height}@{self.camera.target_fps}fps",
+                "aspect": self.camera.sensor_mode_aspect,
+                "forbid_1080p_crop": True,
+            },
+            "display_st7735_spi0": {
+                "scl_bcm": self.display.sclk_bcm,
+                "scl_pin": 23,
+                "sda_bcm": self.display.mosi_bcm,
+                "sda_pin": 19,
+                "cs_bcm": self.display.ce0_bcm,
+                "cs_pin": 24,
+                "dc_bcm": self.display.dc_bcm,
+                "dc_pin": 22,
+                "res_bcm": self.display.rst_bcm,
+                "res_pin": 13,
+                "vcc_blk_rail": "3.3V (Pin 1)",
+                "gnd_pin": 6,
+            },
+            "i2s_shared": {
+                "bclk_bcm": self.audio.bclk_bcm,
+                "bclk_pin": 12,
+                "ws_lrc_bcm": self.audio.lrclk_bcm,
+                "ws_lrc_pin": 35,
+            },
+            "mic_inmp441": {
+                "sd_bcm": self.audio.mic_din_bcm,
+                "sd_pin": 38,
+                "vdd_rail": "3.3V (Pin 17) — NEVER 5V",
+                "lr_pin": "GND (Pin 34)",
+                "gnd_pin": 39,
+                "voltage_warning": "3.3V ONLY — connecting 5V will permanently destroy INMP441",
+            },
+            "speaker_max98357a": {
+                "din_bcm": self.audio.spk_dout_bcm,
+                "din_pin": 40,
+                "vin_rail": "5V (Pin 2/4)",
+                "gnd_pin": 14,
+                "decoupling_capacitor": "1000uF/6.3V",
+                "default_volume": self.audio.default_volume,
+            },
+        }
+
     @classmethod
     def from_env(cls) -> "Rpi4EdgeConfig":
         """Load runtime overrides from SIGNCAM_RPI4_* environment variables."""
@@ -79,9 +142,9 @@ class Rpi4EdgeConfig:
         height = int(os.environ.get("SIGNCAM_RPI4_CAM_H", "480"))
         fps = float(os.environ.get("SIGNCAM_RPI4_CAM_FPS", "58.9"))
         quality = int(os.environ.get("SIGNCAM_RPI4_JPEG_Q", "75"))
-        if width == 1920 and height == 1080:
+        if (width, height) not in ALLOWED_43_CAMERA_MODES:
             raise ValueError(
-                "OV5647 1920x1080 mode crops the 4:3 sensor FoV; "
+                f"OV5647 {width}x{height} mode crops or violates 4:3 Full FoV; "
                 "use 640x480@58.9fps or 1296x972@46fps for Full FoV POV."
             )
         return cls(

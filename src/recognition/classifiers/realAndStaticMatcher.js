@@ -5,6 +5,17 @@
 import { classifyFeatureVectorShape, HandShapeClusters } from '../clusters/handShapeCluster.js';
 import { frameDistance } from './dtwDistanceKernel.js';
 import { computeDtwFlat, computeDtwDistance } from './dtwFlatSolver.js';
+import {
+  FRAME_ANGLE_INV_DIM,
+  extractAngleInvariantFrameSignature,
+  computeAngleInvariantFrameDistance,
+  extractAngleInvariantSequenceSignatures,
+  computeAngleInvariantFlatDistance
+} from '../normalization/angleTolerance.js';
+
+const ANGLE_INV_MAX_STEPS = 15;
+const _queryInvFlatScratch = new Float32Array(ANGLE_INV_MAX_STEPS * FRAME_ANGLE_INV_DIM);
+const _staticQuerySigScratch = new Float32Array(FRAME_ANGLE_INV_DIM);
 
 export function predictRealTemplatePool(
   classifier,
@@ -17,12 +28,10 @@ export function predictRealTemplatePool(
   queryLayout,
   options = {}
 ) {
-  const realLabels = new Set(classifier.realDataset.map(s => s.label));
-  const extraSamples = classifier.syntheticDataset.filter(
-    s => s && (s.isCustom || !realLabels.has(s.label))
-  );
-  const pool = extraSamples.length > 0 ? [...classifier.realDataset, ...extraSamples] : classifier.realDataset;
-  if (pool.length === 0) return null;
+  const pool = (classifier._mergedRealPool && classifier._mergedRealPool.length > 0)
+    ? classifier._mergedRealPool
+    : classifier.realDataset;
+  if (!pool || pool.length === 0) return null;
 
   const armW2 = classifier.armWeight * classifier.armWeight;
   const handW2 = classifier.handWeight * classifier.handWeight;
@@ -33,6 +42,12 @@ export function predictRealTemplatePool(
     ? options.maxAllowedDistance
     : Math.max(classifier.maxAllowedDistance, classifier.realMaxAllowedDistance);
   const topKLimit = Math.max(1, Number.isInteger(options.topK) ? options.topK : 5);
+  const angleInvariantWeight = options.angleInvariantWeight !== undefined
+    ? options.angleInvariantWeight
+    : (classifier.angleInvariantWeight ?? 0.42);
+  const useAngleTolerance = dim >= 162 && angleInvariantWeight > 0;
+  let queryInvFlat = null;
+  let queryInvSteps = 0;
 
   const bestByLabel = new Map();
   for (let i = 0; i < pool.length; i++) {
@@ -41,7 +56,7 @@ export function predictRealTemplatePool(
     if (m === 0) continue;
     classifier._ensureRowBuffers(m);
     const activeMask = queryMask | sample.nzMask;
-    const dist = sample.dim === dim
+    let dist = sample.dim === dim
       ? computeDtwFlat(
           flatA, n, dirsA,
           sample.flatSeq, m, sample.flatDirs,
@@ -60,6 +75,29 @@ export function predictRealTemplatePool(
         });
 
     if (!Number.isFinite(dist)) continue;
+
+    // SO(3) ±20°–30° camera angle & 5–20% pose variance tolerance (zero-GC cached):
+    // Extract query signature ONCE per query and lazy-cache template signature ONCE on sample.
+    if (useAngleTolerance && sample.dim >= 162 && dist > 0.35 && dist < effectiveMaxDist * 2.2) {
+      if (!queryInvFlat) {
+        const qPacked = extractAngleInvariantSequenceSignatures(inputSeq, ANGLE_INV_MAX_STEPS, _queryInvFlatScratch);
+        queryInvFlat = qPacked.flat;
+        queryInvSteps = qPacked.steps;
+      }
+      if (!sample._angleInvFlat) {
+        const sPacked = extractAngleInvariantSequenceSignatures(sample.sequence, ANGLE_INV_MAX_STEPS);
+        sample._angleInvFlat = sPacked.flat;
+        sample._angleInvSteps = sPacked.steps;
+      }
+      const invDist = computeAngleInvariantFlatDistance(
+        queryInvFlat, queryInvSteps,
+        sample._angleInvFlat, sample._angleInvSteps
+      );
+      if (Number.isFinite(invDist) && invDist < dist) {
+        dist = (1 - angleInvariantWeight) * dist + angleInvariantWeight * invDist;
+      }
+    }
+
     const prev = bestByLabel.get(sample.label);
     if (!prev || dist < prev.distance) {
       bestByLabel.set(sample.label, {
@@ -80,10 +118,13 @@ export function predictRealTemplatePool(
   const second = ranked.length > 1 ? ranked[1] : null;
   const margin = second ? (second.distance - best.distance) : 1.0;
 
-  // Calibrated softmax over class minimum distances for ensemble fusion & Beam Search topCandidates
+  // Calibrated softmax over class minimum distances for ensemble fusion & Beam Search topCandidates (zero-GC buffer reuse)
   const tau = classifier.realSoftmaxTemp > 0.05 ? classifier.realSoftmaxTemp : 0.38;
   const minDist = best.distance;
-  const weights = new Float64Array(ranked.length);
+  if (!classifier._realSoftmaxWeights || classifier._realSoftmaxWeights.length < ranked.length) {
+    classifier._realSoftmaxWeights = new Float64Array(Math.max(ranked.length, 64));
+  }
+  const weights = classifier._realSoftmaxWeights;
   let weightSum = 0;
   for (let i = 0; i < ranked.length; i++) {
     const w = Math.exp(-(ranked[i].distance - minDist) / tau);
@@ -171,10 +212,18 @@ export function predictStaticSample(classifier, frame162, options = {}) {
 
   let candidatePool = classifier.staticSamples;
   if (candidatePool.length === 0) {
-    if (!options.includeDynamicFallback) {
+    // Live hold-pose fallback: real video VSL templates often have human jitter > staticMotionThreshold,
+    // so when staticSamples is empty, match against realDataset midpoint/nucleus poses (unless explicitly disabled).
+    if (options.includeDynamicFallback === false) {
       return emptyResult;
     }
-    candidatePool = classifier.dataset;
+    if (classifier.realDataset && classifier.realDataset.length > 0) {
+      candidatePool = classifier.realDataset;
+    } else if (options.includeDynamicFallback) {
+      candidatePool = classifier.dataset;
+    } else {
+      return emptyResult;
+    }
   }
 
   // Chỉ lọc theo cụm khi kho mẫu tĩnh lớn để tránh bỏ sót hình thái bàn tay ở ranh giới cụm
@@ -191,44 +240,89 @@ export function predictStaticSample(classifier, frame162, options = {}) {
   }
 
   const distOpts = { armWeight, handWeight, interWeight };
-  const distances = new Array(candidatePool.length);
+  const querySig = extractAngleInvariantFrameSignature(frame162, _staticQuerySigScratch);
+  const angleBlend = options.angleInvariantWeight !== undefined
+    ? options.angleInvariantWeight
+    : (classifier.angleInvariantWeight ?? 0.45);
+
+  // Zero-GC single-pass Top-K & inter-class second-best tracking (no per-sample object array allocation)
+  const k = Math.max(1, classifier.k);
+  if (!classifier._topKDist || classifier._topKDist.length < k) {
+    classifier._topKDist = new Float64Array(k);
+    classifier._topKSample = new Array(k);
+  }
+  if (!classifier._topKSample || classifier._topKSample.length < k) {
+    classifier._topKSample = new Array(k);
+  }
+  const topKDist = classifier._topKDist;
+  const topKSample = classifier._topKSample;
+  let topKCount = 0;
+
+  let bestDist = Infinity;
+  let bestSample = null;
+  let secondDist = Infinity;
+  let secondLabel = null;
+
   for (let i = 0; i < candidatePool.length; i++) {
     const sample = candidatePool[i];
     const proto = sample.staticPrototype || sample.sequence[Math.floor(sample.sequence.length / 2)];
-    const dist = frameDistance(frame162, proto, distOpts);
-    distances[i] = {
-      label: sample.label,
-      title: sample.title || sample.label,
-      spokenVi: sample.spokenVi,
-      spokenEn: sample.spokenEn,
-      distance: dist
-    };
+    let dist = frameDistance(frame162, proto, distOpts);
+    if (angleBlend > 0 && proto && proto.length >= 162 && dist > 0.2) {
+      if (!sample._angleInvProto) {
+        sample._angleInvProto = extractAngleInvariantFrameSignature(proto);
+      }
+      const invDist = computeAngleInvariantFrameDistance(querySig, sample._angleInvProto, { armAngleWeight: armWeight > 0 ? 1.6 : 0 });
+      if (Number.isFinite(invDist) && invDist < dist) {
+        dist = (1 - angleBlend) * dist + angleBlend * invDist;
+      }
+    }
+
+    if (dist < bestDist) {
+      if (bestSample && sample.label !== bestSample.label && bestDist < secondDist) {
+        secondDist = bestDist;
+        secondLabel = bestSample.label;
+      }
+      bestDist = dist;
+      bestSample = sample;
+    } else if (bestSample && sample.label !== bestSample.label && dist < secondDist) {
+      secondDist = dist;
+      secondLabel = sample.label;
+    }
+
+    if (topKCount < k || dist < topKDist[k - 1]) {
+      let pos = topKCount < k ? topKCount++ : k - 1;
+      while (pos > 0 && dist < topKDist[pos - 1]) {
+        topKDist[pos] = topKDist[pos - 1];
+        topKSample[pos] = topKSample[pos - 1];
+        pos--;
+      }
+      topKDist[pos] = dist;
+      topKSample[pos] = sample;
+    }
   }
 
-  distances.sort((a, b) => a.distance - b.distance);
-  const best = distances[0];
-  const second = distances.find(d => d.label !== best.label) || null;
-  const margin = second ? (second.distance - best.distance) : 1.0;
+  if (!bestSample) return emptyResult;
+  const margin = secondDist < Infinity ? (secondDist - bestDist) : 1.0;
 
-  if (best.distance > maxDist) {
+  if (bestDist > maxDist) {
     return {
       label: 'unknown',
       title: 'Chưa rõ cử chỉ',
       confidence: 0.1,
-      distance: parseFloat(best.distance.toFixed(3)),
+      distance: parseFloat(bestDist.toFixed(3)),
       margin: parseFloat(margin.toFixed(3)),
-      secondLabel: second ? second.label : null,
+      secondLabel,
       isStatic: true
     };
   }
 
-  const topK = distances.slice(0, Math.min(classifier.k, distances.length));
   const votes = {};
   const metaByLabel = {};
   let totalWeight = 0;
 
-  for (const match of topK) {
-    const weight = 1 / (match.distance + 1e-4);
+  for (let i = 0; i < topKCount; i++) {
+    const match = topKSample[i];
+    const weight = 1 / (topKDist[i] + 1e-4);
     votes[match.label] = (votes[match.label] || 0) + weight;
     if (!metaByLabel[match.label]) {
       metaByLabel[match.label] = match;
@@ -236,7 +330,7 @@ export function predictStaticSample(classifier, frame162, options = {}) {
     totalWeight += weight;
   }
 
-  let winningLabel = best.label;
+  let winningLabel = bestSample.label;
   let maxWeight = 0;
   for (const [label, weight] of Object.entries(votes)) {
     if (weight > maxWeight) {
@@ -246,9 +340,9 @@ export function predictStaticSample(classifier, frame162, options = {}) {
   }
 
   const rawRatio = maxWeight / totalWeight;
-  const distanceScore = Math.max(0, 1 - best.distance / maxDist);
+  const distanceScore = Math.max(0, 1 - bestDist / maxDist);
   const confidence = Math.min(0.99, rawRatio * 0.4 + distanceScore * 0.6);
-  const winner = metaByLabel[winningLabel] || best;
+  const winner = metaByLabel[winningLabel] || bestSample;
 
   return {
     label: winningLabel,
@@ -256,9 +350,9 @@ export function predictStaticSample(classifier, frame162, options = {}) {
     spokenVi: winner.spokenVi,
     spokenEn: winner.spokenEn,
     confidence: parseFloat(confidence.toFixed(3)),
-    distance: parseFloat(best.distance.toFixed(3)),
+    distance: parseFloat(bestDist.toFixed(3)),
     margin: parseFloat(margin.toFixed(3)),
-    secondLabel: second ? second.label : null,
+    secondLabel,
     isStatic: true
   };
 }

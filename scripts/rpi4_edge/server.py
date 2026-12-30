@@ -11,6 +11,9 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
+import socket
+import time
 from typing import Optional
 
 from aiohttp import WSMsgType, web
@@ -20,6 +23,22 @@ from .camera_service import CameraService
 from .config import DEFAULT_CONFIG, Rpi4EdgeConfig
 from .database import Rpi4EdgeDatabase
 from .display_st7735 import St7735Display
+from .selftest import run_hardware_selftest
+
+
+def _sd_notify(message: str) -> bool:
+    """Send a systemd sd_notify datagram if NOTIFY_SOCKET is configured (Linux only)."""
+    addr = os.environ.get("NOTIFY_SOCKET")
+    if not addr or not hasattr(socket, "AF_UNIX"):
+        return False
+    if addr.startswith("@"):
+        addr = "\0" + addr[1:]
+    try:  # pragma: no cover (Linux systemd only)
+        with socket.socket(socket.AF_UNIX, socket.SOCK_DGRAM) as sock:
+            sock.sendto(message.encode("utf-8"), addr)
+        return True
+    except OSError:
+        return False
 
 
 def _cors_headers() -> dict:
@@ -69,9 +88,11 @@ def build_http_app(
     display: St7735Display,
     audio: AlsaAudioService,
     db: Optional[Rpi4EdgeDatabase] = None,
+    started_at_monotonic: Optional[float] = None,
 ) -> web.Application:
     """Create the aiohttp HTTP application serving camera, display, audio, and SQLite DB APIs."""
     edge_db = db or Rpi4EdgeDatabase(":memory:", default_config=config)
+    boot_monotonic = started_at_monotonic if started_at_monotonic is not None else time.monotonic()
     app = web.Application(client_max_size=config.max_pcm_bytes + 512 * 1024)
 
     async def handle_options(_request: web.Request) -> web.Response:
@@ -165,6 +186,21 @@ def build_http_app(
 
     async def handle_db_health(_request: web.Request) -> web.Response:
         return web.json_response(edge_db.get_health(), headers=_cors_headers())
+
+    async def handle_hardware_health(request: web.Request) -> web.Response:
+        play_beep = request.query.get("beep", "0") in ("1", "true", "yes")
+        render_tft = request.query.get("render", "0") in ("1", "true", "yes")
+        report = run_hardware_selftest(
+            config,
+            camera=camera,
+            display=display,
+            audio=audio,
+            db=edge_db,
+            play_beep=play_beep,
+            render_tft=render_tft,
+            started_at_monotonic=boot_monotonic,
+        )
+        return web.json_response(report, headers=_cors_headers())
 
     async def handle_get_device_config(_request: web.Request) -> web.Response:
         return web.json_response(
@@ -293,6 +329,7 @@ def build_http_app(
     app.router.add_post("/display", handle_display)
     app.router.add_post("/play_pcm", handle_play_pcm)
     app.router.add_get("/api/db/health", handle_db_health)
+    app.router.add_get("/api/health/hardware", handle_hardware_health)
     app.router.add_get("/api/device/config", handle_get_device_config)
     app.router.add_put("/api/device/config", handle_put_device_config)
     app.router.add_get("/api/telemetry", handle_get_telemetry)
@@ -424,12 +461,40 @@ class Rpi4EdgeServer:
         self.audio = audio or AlsaAudioService(config.audio)
         self.db = db or Rpi4EdgeDatabase(config.db_path, default_config=config)
         self._runners: list[web.AppRunner] = []
+        self._started_at_monotonic: float = time.monotonic()
+        self._watchdog_task: Optional[asyncio.Task] = None
+        self.last_post_report: Optional[dict] = None
+
+    async def _watchdog_loop(self) -> None:  # pragma: no cover
+        while True:
+            _sd_notify("WATCHDOG=1")
+            await asyncio.sleep(10.0)
 
     async def start(self) -> None:
+        self._started_at_monotonic = time.monotonic()
         self.db.seed_curriculum_if_empty()
         self.camera.start()
-        self.display.render_text("SIGNCAM PI4 SẴN SÀNG")
-        http_app = build_http_app(self.config, self.camera, self.display, self.audio, db=self.db)
+        try:
+            self.last_post_report = run_hardware_selftest(
+                self.config,
+                camera=self.camera,
+                display=self.display,
+                audio=self.audio,
+                db=self.db,
+                play_beep=False,
+                render_tft=True,
+                started_at_monotonic=self._started_at_monotonic,
+            )
+        except Exception:
+            self.display.render_text("SIGNCAM PI4 SẴN SÀNG")
+        http_app = build_http_app(
+            self.config,
+            self.camera,
+            self.display,
+            self.audio,
+            db=self.db,
+            started_at_monotonic=self._started_at_monotonic,
+        )
         ws_app = build_ws_app(self.config, self.camera, self.display, self.audio, db=self.db)
 
         for app, port in ((http_app, self.config.http_port), (ws_app, self.config.ws_port)):
@@ -439,7 +504,18 @@ class Rpi4EdgeServer:
             await site.start()
             self._runners.append(runner)
 
+        _sd_notify("READY=1")
+        if os.environ.get("NOTIFY_SOCKET"):  # pragma: no cover
+            self._watchdog_task = asyncio.create_task(self._watchdog_loop())
+
     async def stop(self) -> None:
+        if self._watchdog_task is not None:  # pragma: no cover
+            self._watchdog_task.cancel()
+            try:
+                await self._watchdog_task
+            except asyncio.CancelledError:
+                pass
+            self._watchdog_task = None
         for runner in self._runners:
             await runner.cleanup()
         self._runners.clear()

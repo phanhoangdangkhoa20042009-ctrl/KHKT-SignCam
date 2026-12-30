@@ -69,7 +69,7 @@ GATE D: Before done/xong -> confirm: tests pass, files read, no stubs, scope cor
 | **Hiệu năng & Giật lag** | `lag quá`, `giật`, `chậm`, `tụt FPS`, `nặng máy`, `tốn RAM`, `slow`, `perf`, `memory` | `ecc-agent-performance-optimizer` | `ecc-web-performance.md` \| `fix-bug.md` | `chrome-devtools-mcp` |
 | **Người khiếm thị (A11y)** | `người mù`, `khiếm thị`, `khó bấm`, `đọc to lên`, `rung phản hồi`, `a11y`, `blind`, `TTS` | `ecc-agent-a11y-architect` | `ecc-web-design-quality.md` \| `signcam-development.md` | — |
 | **Nhận diện VSL & Train AI** | `nhận sai ký hiệu`, `thêm từ mới`, `train lại`, `mô hình ngu quá`, `dataset`, `ONNX`, `DTW`, `MediaPipe` | `ecc-mle-workflow` + `ecc-agent-mle-reviewer` | `01-signcam-vsl-ai-architecture.md` + `ecc-python-*` \| `signcam-ml-pipeline.md` | — |
-| **Phần cứng ESP32 & Mạch** | `trắng màn hình`, `loa rè`, `mic không thu`, `cam bị ngược/sọc`, `nạp code`, `GPIO`, `TFT`, `ST7735`, `INMP441`, `MAX98357A`, `COM8` | `ecc-agent-introspection-debugging` + `mp-diagnosing-bugs` | `docs/HARDWARE_SIGNCAM.md` (BẮT BUỘC đọc trước) + `ANCHOR.md` \| `fix-bug.md` | — |
+| **Phần cứng RPi4B & Mạch** | `trắng màn hình`, `loa rè`, `mic không thu`, `cam bị ngược/sọc`, `RPi4`, `OV5647`, `GPIO`, `TFT`, `ST7735`, `INMP441`, `MAX98357A`, `signcam.local` | `rpi4-signcam-edge` + `ecc-agent-introspection-debugging` + `mp-diagnosing-bugs` | `docs/HARDWARE_SIGNCAM.md` + `.agents/rules/03-rpi4-hardware-and-edge.md` + `ANCHOR.md` \| `fix-bug.md` | — |
 | **Sửa lỗi & Build fail** | `bị lỗi rồi`, `không chạy`, `đỏ màn hình`, `crash`, `build fail`, `bug`, `error`, `fix` | `mp-diagnosing-bugs` + `ecc-agent-build-error-resolver` + `ecc-agent-silent-failure-hunter` | `00-gemini-discipline.md` \| `fix-bug.md` | `chrome-devtools-mcp` |
 | **Test & Bấm thử Web** | `chạy thử xem`, `bấm thử nút`, `kiểm tra web`, `viết test`, `test`, `E2E`, `Playwright`, `coverage` | `ecc-tdd-workflow` + `ecc-e2e-testing` + `webapp-testing` | `ecc-common-testing.md` + `ecc-web-testing.md` \| `verify-and-release.md` | `chrome-devtools-mcp` (`/browser`) |
 | **Review, Bảo mật & Dọn code** | `xem lại code`, `có lộ key không`, `dọn code thừa`, `code rối quá`, `review`, `security`, `refactor` | `ecc-agent-code-reviewer` + `ecc-agent-security-reviewer` + `ecc-agent-refactor-cleaner` | `ecc-common-code-review.md` + `ecc-common-security.md` \| `review-project.md` | — |
@@ -152,7 +152,7 @@ Directory map:
   src/blind/          - Voice object finder, haptic feedback
   src/vision/         - Smoothing, skeleton renderer
   src/ui/             - Render layer, UI components, styles/ (merged src/styles/), themes/
-  src/hardware/       - DeviceHub, IoTTester, ESP32Controller (merged src/iot/) — local only
+  src/hardware/       - DeviceHub, IoTTester, Rpi4EdgeController (merged src/iot/) — local only
   src/khkt_signcam/   - Python pipeline (config, features, models)
   models/             - model_registry.json + weights
   tests/              - All vitest test files
@@ -160,9 +160,8 @@ Directory map:
 
 Test command:   npx vitest run
 Python tests:   pytest src/khkt_signcam/
-Current status: Vitest 541/541 PASS (74 files) + pytest 45/45 PASS — Baseline 2026-11-12.
-Firmware: ALL 4 DEVICES WORKING (TFT+Loa+Mic+Cam) — Confirmed 2026-11-19, tag: firmware-working-20261119.
-Backup: firmware/backups/main_working_20261119_all4devices.cpp | FW_VERSION="2026-11-19-STABLE-ALL4"
+Current status: Vitest 1,166/1,166 PASS (140 files) + pytest 228 passed (3 skipped) — Baseline 2026-12-27.
+Hardware Edge: Raspberry Pi 4 Model B (4GB, Bookworm 64-bit) + OV5647 (640x480@58.9fps) + ST7735 + INMP441 + MAX98357A (`scripts/rpi4_edge/`).
 
 ---
 
@@ -187,7 +186,7 @@ Backup: firmware/backups/main_working_20261119_all4devices.cpp | FW_VERSION="202
     - Debug man hinh, mic, loa, camera
     - Bat ky cau hoi nao lien quan phần cứng SignCam
 
-  File chua: pinout chinh xac, thong so ESP32-S3, TFT ST7735, INMP441, MAX98357A,
+  File chua: pinout chinh xac, thong so Raspberry Pi 4B (4GB), OV5647, TFT ST7735, INMP441, MAX98357A,
              so do dau noi, lich su xac nhan day noi, canh bao nguon dien.
 
   Hardware trigger keywords:
@@ -198,7 +197,7 @@ Backup: firmware/backups/main_working_20261119_all4devices.cpp | FW_VERSION="202
     nguon/3.3V/5V/VCC/GND    -> doc HARDWARE_SIGNCAM.md truoc
     SPI/I2S/SCL/SDA/SCK      -> doc HARDWARE_SIGNCAM.md truoc
     so do/wiring/diagram      -> doc HARDWARE_SIGNCAM.md truoc
-    upload/COM11/firmware     -> doc HARDWARE_SIGNCAM.md truoc
+    RPi4/OV5647/signcam.local -> doc HARDWARE_SIGNCAM.md + rpi4-signcam-edge truoc
 
 ---
 

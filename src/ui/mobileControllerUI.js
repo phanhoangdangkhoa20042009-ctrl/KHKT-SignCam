@@ -6,7 +6,11 @@
  *   - Cùng màn hình web desktop
  */
 
-import { esp32, ESP32Status, ESP32Controller } from '../hardware/esp32Controller.js';
+import {
+  rpi4Edge as esp32,
+  Rpi4EdgeStatus as ESP32Status,
+  Rpi4EdgeController as ESP32Controller
+} from '../hardware/rpi4Controller.js';
 
 export class MobileControllerUI {
   constructor(container) {
@@ -29,13 +33,19 @@ export class MobileControllerUI {
 
         <!-- KẾT NỐI -->
         <div class="mc-card">
-          <label for="mc-ip-input" class="mc-label">ĐỊA CHỈ RASPBERRY PI 4B / EDGE (IP)</label>
+          <label for="mc-ip-input" class="mc-label">ĐỊA CHỈ RASPBERRY PI 4B / EDGE (IP HOẶC MDNS)</label>
           <div class="mc-input-row">
-            <input id="mc-ip-input" class="mc-input" type="text" value="192.168.4.1" placeholder="192.168.4.1 hoặc signcam.local" aria-label="Địa chỉ IP thiết bị Raspberry Pi 4B" />
-            <button type="button" id="mc-scan-btn" class="mc-scan-btn" aria-label="Quét thiết bị SignCam trong mạng" aria-busy="false">🔍 Scan</button>
+            <input id="mc-ip-input" class="mc-input" type="text" value="signcam.local" placeholder="signcam.local hoặc 192.168.4.1" aria-label="Địa chỉ IP hoặc mDNS thiết bị Raspberry Pi 4B" />
+            <button type="button" id="mc-scan-btn" class="mc-scan-btn" aria-label="Tự tìm thiết bị SignCam trong mạng" aria-busy="false">🔍 Tự tìm Pi</button>
           </div>
           <button type="button" id="mc-connect-btn" class="mc-connect-btn">Kết Nối</button>
           <div id="mc-scan-results" class="mc-scan-results" style="display:none;"></div>
+        </div>
+
+        <!-- LIVE HARDWARE HEALTH (5 SUBSYSTEMS) -->
+        <div id="mc-hw-health" class="mc-card mc-hw-health" style="display:none;" aria-live="polite">
+          <div class="mc-label">TRẠNG THÁI PHẦN CỨNG RPI4B (5 PHÂN HỆ)</div>
+          <div id="mc-hw-badges" class="mc-hw-badges"></div>
         </div>
 
         <!-- CAMERA STREAM -->
@@ -110,25 +120,31 @@ export class MobileControllerUI {
       }
     };
 
-    // Scan
+    // Scan / Auto-Discover (signcam.local -> 192.168.4.1 -> localhost -> subnet scan)
     $('mc-scan-btn').onclick = async () => {
       const scanBtn = $('mc-scan-btn');
       scanBtn.setAttribute('aria-busy', 'true');
       scanBtn.textContent = '⏳';
       try {
-        const results = await ESP32Controller.scanNetwork();
+        const discovered = await esp32.autoDiscover();
+        const results = discovered
+          ? [{ ip: discovered.host, name: discovered.name, version: discovered.version, health: discovered.health }]
+          : await ESP32Controller.scanNetwork();
         const panel = $('mc-scan-results');
         panel.style.display = 'block';
         panel.textContent = '';
         if (results.length === 0) {
           const emptyMsg = document.createElement('div');
           emptyMsg.className = 'mc-empty-msg';
-          emptyMsg.textContent = 'Không tìm thấy thiết bị nào';
+          emptyMsg.textContent = 'Không tìm thấy SignCam Pi 4B (thử kết nối Wi-Fi SignCam-AI)';
           panel.appendChild(emptyMsg);
         } else {
           results.forEach(d => {
             const safeIp = String(d?.ip ?? '');
             const safeName = String(d?.name || 'SignCam');
+            if (d?.health) {
+              this._updateHardwareHealth(d.health);
+            }
             const btn = document.createElement('button');
             btn.type = 'button';
             btn.className = 'mc-found-device';
@@ -143,7 +159,7 @@ export class MobileControllerUI {
         }
       } finally {
         scanBtn.setAttribute('aria-busy', 'false');
-        scanBtn.textContent = '🔍 Scan';
+        scanBtn.textContent = '🔍 Tự tìm Pi';
       }
     };
 
@@ -176,7 +192,7 @@ export class MobileControllerUI {
 
     // Reboot
     $('mc-reboot').onclick = () => {
-      if (confirm('Reboot ESP32?')) esp32.reboot();
+      if (confirm('Khởi động lại Raspberry Pi 4B?')) esp32.reboot();
     };
 
     // Disconnect
@@ -222,9 +238,10 @@ export class MobileControllerUI {
       };
     }
 
-    // ESP32 events
+    // RPi4 Edge events
     this._unsubscribers.push(
       esp32.on('status_update', data => this._updateDeviceStatus(data)),
+      esp32.on('hardware_health', report => this._updateHardwareHealth(report)),
       esp32.on('disconnected', () => this._onDisconnected())
     );
   }
@@ -237,24 +254,68 @@ export class MobileControllerUI {
     $('mc-connect-btn').disabled = true;
     $('mc-stream-panel').style.display = 'block';
     $('mc-controls').style.display = 'block';
+    const hwPanel = $('mc-hw-health');
+    if (hwPanel) hwPanel.style.display = 'block';
 
     // Start camera stream
     this.streamImg = $('mc-stream-img');
     this.streamImg.src = esp32.getStreamUrl();
 
-    // Request device status
+    // Request device status & poll live 5-subsystem hardware health
     esp32.requestStatus();
+    esp32.startHardwareHealthPolling(5000, ip);
   }
 
   _onDisconnected() {
     const $ = id => document.getElementById(id);
+    esp32.stopHardwareHealthPolling();
     $('mc-status-dot').style.background = '#666';
     $('mc-status-text').textContent = 'Chưa kết nối';
     $('mc-connect-btn').textContent = 'Kết Nối';
     $('mc-connect-btn').disabled = false;
     $('mc-stream-panel').style.display = 'none';
     $('mc-controls').style.display = 'none';
+    const hwPanel = $('mc-hw-health');
+    if (hwPanel) hwPanel.style.display = 'none';
     if (this.streamImg) this.streamImg.src = '';
+  }
+
+  _updateHardwareHealth(report) {
+    const panel = document.getElementById('mc-hw-health');
+    const container = document.getElementById('mc-hw-badges');
+    if (!panel || !container || !report || typeof report !== 'object') return;
+    panel.style.display = 'block';
+    container.textContent = '';
+
+    const subsystems = report.subsystems || {};
+    const items = [
+      { key: 'camera', label: '📷 OV5647 4:3' },
+      { key: 'display', label: '🖥️ TFT ST7735' },
+      { key: 'microphone', label: '🎙️ Mic INMP441' },
+      { key: 'speaker', label: '🔊 Loa MAX98357A' },
+      { key: 'database', label: '💾 SQLite WAL' },
+    ];
+    const badgeLabels = {
+      ok: { text: 'OK', cls: 'mc-stat-ok' },
+      degraded: { text: 'Cảnh báo', cls: 'mc-stat-val' },
+      error: { text: 'Lỗi', cls: 'mc-stat-err' },
+    };
+
+    items.forEach(({ key, label }) => {
+      const sub = subsystems[key] || {};
+      const st = String(sub.status || 'error').toLowerCase();
+      const meta = badgeLabels[st] || badgeLabels.error;
+      const row = document.createElement('div');
+      row.className = 'mc-hw-badge-row';
+      row.dataset.subsystem = key;
+      row.dataset.status = st;
+      row.appendChild(document.createTextNode(`${label}: `));
+      const strong = document.createElement('strong');
+      strong.className = meta.cls;
+      strong.textContent = meta.text;
+      row.appendChild(strong);
+      container.appendChild(row);
+    });
   }
 
   _updateDeviceStatus(data) {
@@ -290,6 +351,7 @@ export class MobileControllerUI {
   }
 
   destroy() {
+    esp32.stopHardwareHealthPolling();
     this._unsubscribers.forEach(fn => typeof fn === 'function' && fn());
   }
 }

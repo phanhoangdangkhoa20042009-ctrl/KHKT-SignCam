@@ -7,6 +7,7 @@
 import { VSL_PHRASE_DICTIONARY } from './motionVocabRegistry.js';
 import { VSL_LABEL_MAP } from '../../data/vslLabelMap.js';
 import { COMPACT_CLAUSE_LEXICON, TOKEN_VIETNAMESE_MAP } from '../sentence/tokenVietnameseMap.js';
+import { getDynamicOpenVocabLabel } from '../sentence/clauseAssembler.js';
 
 /**
  * @param {Array<string>} tokens - Danh sách token VSL
@@ -51,19 +52,34 @@ export function parseSignGlossToVietnamese(tokens = [], options = {}) {
     ngay_mai: { text: 'Ngày mai', role: 'TIME_FUT' }
   };
 
+  const lookupTokenText = (tk) => {
+    const dyn = getDynamicOpenVocabLabel(tk);
+    if (dyn) return dyn;
+    if (wordMap[tk]?.text) return wordMap[tk].text;
+    if (COMPACT_CLAUSE_LEXICON[tk]) return COMPACT_CLAUSE_LEXICON[tk];
+    if (TOKEN_VIETNAMESE_MAP[tk]) return TOKEN_VIETNAMESE_MAP[tk];
+    const dictHit = VSL_PHRASE_DICTIONARY.find(entry => entry.token === tk)?.phrases?.[0];
+    if (dictHit) return dictHit;
+    if (VSL_LABEL_MAP[tk]) return VSL_LABEL_MAP[tk];
+    return tk.replace(/_/g, ' ');
+  };
+
   // 1. Token đơn lẻ
   if (tks.length === 1) {
     const single = tks[0];
+    const dynLabel = getDynamicOpenVocabLabel(single);
     const dictMatch = VSL_PHRASE_DICTIONARY.find(entry => entry.token === single);
     let outputText = '';
-    if (dictMatch && dictMatch.phrases[0]) {
+    if (dynLabel) {
+      outputText = dynLabel.charAt(0).toUpperCase() + dynLabel.slice(1);
+    } else if (dictMatch && dictMatch.phrases[0]) {
       const phrase = dictMatch.phrases[0];
       outputText = phrase.charAt(0).toUpperCase() + phrase.slice(1);
     } else if (wordMap[single]) {
       outputText = wordMap[single].text;
     } else {
-      outputText = single.replace(/_/g, ' ');
-      outputText = outputText.charAt(0).toUpperCase() + outputText.slice(1);
+      const fallback = lookupTokenText(single);
+      outputText = fallback.charAt(0).toUpperCase() + fallback.slice(1);
     }
     if (!outputText.endsWith('.') && !outputText.endsWith('!') && !outputText.endsWith('?')) {
       outputText += '!';
@@ -75,7 +91,7 @@ export function parseSignGlossToVietnamese(tokens = [], options = {}) {
   // [SUBJ (ngôi thứ 2), ADJ/VERB, 'khong'] -> e.g. ['ban', 'khoe', 'khong'] -> "Bạn có khỏe không?"
   if (tks.length === 3 && tks[2] === 'khong' && tks[0] === 'ban') {
     const subj = wordMap[tks[0]]?.text || 'Bạn';
-    const pred = wordMap[tks[1]]?.text || tks[1];
+    const pred = wordMap[tks[1]]?.text || getDynamicOpenVocabLabel(tks[1]) || tks[1];
     return {
       text: `${subj} có ${pred} không?`,
       pattern: 'INTERROGATIVE_CONFIRM',
@@ -87,7 +103,7 @@ export function parseSignGlossToVietnamese(tokens = [], options = {}) {
   // [TOPIC, 'o_dau'] -> e.g. ['ve_sinh', 'o_dau'] -> "Nhà vệ sinh ở đâu vậy?"
   if (tks.includes('o_dau')) {
     const topicTokens = tks.filter(t => t !== 'o_dau');
-    const topicName = topicTokens.map(t => wordMap[t]?.text || t.replace(/_/g, ' ')).join(' ');
+    const topicName = topicTokens.map(t => wordMap[t]?.text || getDynamicOpenVocabLabel(t) || t.replace(/_/g, ' ')).join(' ');
     const formattedTopic = topicName.charAt(0).toUpperCase() + topicName.slice(1);
     return {
       text: `${formattedTopic} ở đâu vậy?`,
@@ -108,7 +124,7 @@ export function parseSignGlossToVietnamese(tokens = [], options = {}) {
       };
     }
     const middleTokens = tks.slice(1, -1);
-    const middleText = middleTokens.map(t => wordMap[t]?.text || t.replace(/_/g, ' ')).join(' ');
+    const middleText = middleTokens.map(t => wordMap[t]?.text || getDynamicOpenVocabLabel(t) || t.replace(/_/g, ' ')).join(' ');
     return {
       text: `${subj} không ${middleText}.`,
       pattern: 'NEGATION',
@@ -122,7 +138,7 @@ export function parseSignGlossToVietnamese(tokens = [], options = {}) {
     const timeStr = 'Ngày mai';
     const subj = wordMap[tks[1]]?.text?.toLowerCase() || 'tôi';
     const actionTokens = tks.slice(2);
-    const actionStr = actionTokens.map(t => wordMap[t]?.text || t.replace(/_/g, ' ')).join(' ');
+    const actionStr = actionTokens.map(t => wordMap[t]?.text || getDynamicOpenVocabLabel(t) || t.replace(/_/g, ' ')).join(' ');
     return {
       text: `${timeStr} ${subj} sẽ ${actionStr}.`,
       pattern: 'TIME_FUTURE',
@@ -140,9 +156,9 @@ export function parseSignGlossToVietnamese(tokens = [], options = {}) {
       const objToken = withoutRoi[1];
       const verbToken = withoutRoi[2];
 
-      const subj = wordMap[subjToken]?.text || (subjToken.charAt(0).toUpperCase() + subjToken.slice(1));
-      const obj = wordMap[objToken]?.text || objToken;
-      const verb = wordMap[verbToken]?.text || verbToken;
+      const subj = wordMap[subjToken]?.text || getDynamicOpenVocabLabel(subjToken) || (subjToken.charAt(0).toUpperCase() + subjToken.slice(1));
+      const obj = wordMap[objToken]?.text || getDynamicOpenVocabLabel(objToken) || objToken;
+      const verb = wordMap[verbToken]?.text || getDynamicOpenVocabLabel(verbToken) || verbToken;
 
       const isHonorific = wordMap[subjToken]?.honorific || polite;
       const closing = isHonorific ? ' rồi ạ.' : ' rồi.';
@@ -158,13 +174,7 @@ export function parseSignGlossToVietnamese(tokens = [], options = {}) {
   const dedupedWords = [];
   for (let idx = 0; idx < tks.length; idx++) {
     const t = tks[idx];
-    const dictHit = VSL_PHRASE_DICTIONARY.find(entry => entry.token === t)?.phrases?.[0];
-    const w = wordMap[t]?.text
-      || COMPACT_CLAUSE_LEXICON[t]
-      || TOKEN_VIETNAMESE_MAP[t]
-      || dictHit
-      || VSL_LABEL_MAP[t]
-      || t.replace(/_/g, ' ');
+    const w = lookupTokenText(t);
     const normalized = String(w).trim();
     if (normalized && dedupedWords[dedupedWords.length - 1]?.toLowerCase() !== normalized.toLowerCase()) {
       dedupedWords.push(dedupedWords.length === 0 ? (normalized.charAt(0).toUpperCase() + normalized.slice(1)) : normalized.toLowerCase());

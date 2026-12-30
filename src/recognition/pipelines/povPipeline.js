@@ -14,7 +14,7 @@ import {
   clampPovPitchDeg,
   DEFAULT_HAT_POV_VIEWPOINT_OPTS
 } from '../features/viewpointTransform.js';
-import { detectStaticSign } from '../staticSigns.js';
+import { detectStaticSign, matchStaticPosePrototypes } from '../staticSigns.js';
 import { MotionSegmenter } from '../segmenter.js';
 import { DtwGestureClassifier, FEATURE_LAYOUTS } from '../dtwClassifier.js';
 import { DecisionGate } from '../decisionGate.js';
@@ -40,7 +40,7 @@ export class PovPipeline {
     this.classifier = new DtwGestureClassifier({
       k: 3,
       maxAllowedDistance: 2.3,
-      realMaxAllowedDistance: options.realMaxAllowedDistance ?? 3.1,
+      realMaxAllowedDistance: options.realMaxAllowedDistance ?? 3.85,
       featureLayout: FEATURE_LAYOUTS.POV,
       useClustering: true
     });
@@ -49,13 +49,13 @@ export class PovPipeline {
       stopMotionThreshold: 0.008,
       stillFrameTolerance: 2,
       stillDurationMs: 32,
-      minDurationFrames: 8,
-      minDurationMs: 280,
+      minDurationFrames: 6,
+      minDurationMs: 180,
       maxDurationFrames: 150,
       maxDurationMs: 2500,
       inflectionDipThreshold: 0.012,
-      minContinuousFrames: 10,
-      minContinuousMs: 350,
+      minContinuousFrames: 9,
+      minContinuousMs: 300,
       continuousTransitionFrames: 32,
       continuousTransitionMs: 1050,
       maxContinuousFrames: 120,
@@ -63,7 +63,7 @@ export class PovPipeline {
       overlapFrames: 4,
       overlapMs: 100,
       normalizeEnergyByDt: true,
-      minStaticHoldFrames: 6,
+      minStaticHoldFrames: 5,
       isObserverMode: false,
       onEnergyUpdate: onEnergy
     });
@@ -75,14 +75,15 @@ export class PovPipeline {
       sourceThresholds: REAL_VSL_GATE_THRESHOLDS
     });
     this.minStaticConfirmFrames = options.minStaticConfirmFrames ?? 2;
-    this.realVslStaticConfirmFrames = options.realVslStaticConfirmFrames ?? 6;
-    this.staticSuppressAfterDynamicMs = options.staticSuppressAfterDynamicMs ?? 450;
+    this.realVslStaticConfirmFrames = options.realVslStaticConfirmFrames ?? 4;
+    this.staticSuppressAfterDynamicMs = options.staticSuppressAfterDynamicMs ?? 240;
     this._lastDynamicEndMs = -Infinity;
     this._staticCandidateLabel = null;
     this._staticCandidateCount = 0;
     this._earlyPollCounter = 0;
     this._earlyCandidateLabel = null;
     this._earlyCandidateCount = 0;
+    this.staticPrototypes = Array.isArray(options.staticPrototypes) ? options.staticPrototypes : [];
     this._lastHandFrame = null;
     this._activeHandFrames = [];
     this.lastCompletedSequence = null;
@@ -91,7 +92,12 @@ export class PovPipeline {
     this.signNetEngine = options.signNetEngine || null;
     this.onEnsembleResult = typeof options.onEnsembleResult === 'function' ? options.onEnsembleResult : null;
     this._ensembleBusy = false;
+    this._pendingEnsemble = null;
     this.refresh();
+  }
+
+  setStaticPrototypes(prototypes) {
+    this.staticPrototypes = Array.isArray(prototypes) ? prototypes : [];
   }
 
   setPovPitchDeg(pitchDeg) {
@@ -277,11 +283,16 @@ export class PovPipeline {
   }
 
   _dispatchEnsembleAsync(povSequence, observerSequence, dtwResult, timestamp) {
-    if (this._ensembleBusy || !this.onEnsembleResult) return;
+    if (!this.onEnsembleResult) return;
+    if (this._ensembleBusy) {
+      this._pendingEnsemble = { povSequence, observerSequence, dtwResult, timestamp };
+      return;
+    }
     this._ensembleBusy = true;
     this.predictEnsemble(povSequence, { dtwResult, observerSequence, timestamp, applyGate: true })
       .then((detection) => {
         if (detection && this.onEnsembleResult) {
+          this._lastDynamicEndMs = timestamp;
           this.onEnsembleResult(detection);
         }
       })
@@ -290,6 +301,11 @@ export class PovPipeline {
       })
       .finally(() => {
         this._ensembleBusy = false;
+        if (this._pendingEnsemble) {
+          const next = this._pendingEnsemble;
+          this._pendingEnsemble = null;
+          this._dispatchEnsembleAsync(next.povSequence, next.observerSequence, next.dtwResult, next.timestamp);
+        }
       });
   }
 
@@ -327,7 +343,6 @@ export class PovPipeline {
       this._staticCandidateLabel = null;
       this._staticCandidateCount = 0;
       this._resetEarlyTriggerState();
-      this._lastDynamicEndMs = timestamp;
 
       // M2 fix: build Observer-compatible 162-dim projection via viewpointTransform (30°-70° pitch + 2-bone IK arms)
       const pitchDeg = clampPovPitchDeg(opts.pitchDeg ?? this.povPitchDeg);
@@ -361,6 +376,7 @@ export class PovPipeline {
 
       const gateRes = this.gate.evaluate(dtwResult, timestamp);
       if (gateRes.pass) {
+        this._lastDynamicEndMs = timestamp;
         this.lastCompletedSequence = null;
         return { type: 'dynamic', ...gateRes.prediction };
       }
@@ -432,12 +448,27 @@ export class PovPipeline {
       this._staticCandidateLabel = null;
       this._staticCandidateCount = 0;
 
-      // 4B. R2 Stationary-Hold Fallback: Nhận diện toàn bộ ký hiệu tĩnh velocity=0 trong dataset (số đếm, chữ cái...)
+      // 4B. Open-Vocab Static Pose Prototype Fallback (±20°–30° rotation & 5–20% pose variance tolerant)
+      if (this.staticPrototypes.length > 0 && this.segmenter.isStationaryHoldReady()) {
+        const protoPred = matchStaticPosePrototypes(activeHand, this.staticPrototypes, {
+          isLeftHanded: this.isLeftHanded
+        });
+        if (protoPred) {
+          const gateRes = this.gate.evaluate(protoPred, timestamp);
+          if (gateRes.pass) {
+            this.segmenter.consumeStaticHold();
+            return { type: 'static', ...gateRes.prediction };
+          }
+        }
+      }
+
+      // 4C. R2 Stationary-Hold Fallback: Nhận diện toàn bộ ký hiệu tĩnh velocity=0 trong dataset (số đếm, chữ cái, real VSL hold-poses...)
       if (this.segmenter.isStationaryHoldReady()) {
         this.segmenter.consumeStaticHold();
         const staticPred = this.classifier.predictStatic(featureVector);
         if (staticPred && staticPred.label && staticPred.label !== 'unknown' && staticPred.label !== 'none') {
-          const gateRes = this.gate.evaluate(staticPred, timestamp);
+          const predWithSource = staticPred.source ? staticPred : { ...staticPred, source: 'static-dtw' };
+          const gateRes = this.gate.evaluate(predWithSource, timestamp);
           if (gateRes.pass) {
             return { type: 'static', source: 'static-dtw', ...gateRes.prediction };
           }

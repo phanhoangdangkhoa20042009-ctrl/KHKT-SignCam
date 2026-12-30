@@ -259,6 +259,9 @@ export function enforceArmConstraints(arm, side, rootGroup) {
         arm.group.rotation.x = Math.max(BIOMECHANICAL_LIMITS.shoulderX[0], arm.group.rotation.x - 0.12);
         arm.elbowGroup.rotation.x = Math.max(BIOMECHANICAL_LIMITS.elbowX[0], arm.elbowGroup.rotation.x - 0.10);
       }
+      if (Math.abs(arm.group.rotation.y) > 0.45) {
+        arm.group.rotation.y *= 0.85;
+      }
       rootGroup.updateMatrixWorld(true);
       arm.wristGroup.getWorldPosition(wristPos);
     }

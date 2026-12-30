@@ -5,6 +5,38 @@
 import { TOKEN_VIETNAMESE_MAP, COMPACT_CLAUSE_LEXICON } from './tokenVietnameseMap.js';
 import { GRAMMAR_RULES } from './grammarRulesCatalog.js';
 
+const DYNAMIC_OPEN_VOCAB_VI = new Map();
+
+/**
+ * Register open-vocab Vietnamese display phrases (150-300+ classes from manifest/templates)
+ * so continuous multi-sign decoding always outputs fluent accented Vietnamese (never raw underscores).
+ * @param {Record<string, string>} labelsViMap
+ */
+export function registerOpenVocabLabels(labelsViMap) {
+  if (!labelsViMap || typeof labelsViMap !== 'object') return 0;
+  let added = 0;
+  for (const [rawSlug, rawVi] of Object.entries(labelsViMap)) {
+    const slug = String(rawSlug || '').toLowerCase().trim();
+    const vi = String(rawVi || '').normalize('NFC').trim();
+    if (slug && vi) {
+      DYNAMIC_OPEN_VOCAB_VI.set(slug, vi);
+      added++;
+    }
+  }
+  return added;
+}
+
+export function getDynamicOpenVocabLabel(token) {
+  if (!token) return null;
+  return DYNAMIC_OPEN_VOCAB_VI.get(String(token).toLowerCase().trim()) || null;
+}
+
+export function resolveOpenVocabPhrase(token) {
+  if (!token) return '';
+  const key = String(token).toLowerCase().trim();
+  return DYNAMIC_OPEN_VOCAB_VI.get(key) || COMPACT_CLAUSE_LEXICON[key] || TOKEN_VIETNAMESE_MAP[key] || key.replace(/_/g, ' ');
+}
+
 const HIGH_URGENCY_TOKENS = new Set(['cuu', 'cap_cuu', 'nguy_hiem', 'can_gap', 'benh_vien', 'kho_tho']);
 const MEDIUM_URGENCY_TOKENS = new Set([
   'dau', 'dau_dau', 'dau_bung', 'sot', 'thuoc', 'bac_si', 'giup', 've_sinh', 'nha_ve_sinh'
@@ -90,7 +122,7 @@ export function matchSingleTokenRule(lastToken) {
  * Sinh câu fallback tự nhiên không chứa dấu gạch dưới hay tiền tố máy móc.
  */
 export function buildFallbackSentence(lastToken) {
-  const rawPhrase = TOKEN_VIETNAMESE_MAP[lastToken] || lastToken.replace(/_/g, ' ');
+  const rawPhrase = resolveOpenVocabPhrase(lastToken);
   let naturalSentence = rawPhrase.charAt(0).toUpperCase() + rawPhrase.slice(1);
   if (!naturalSentence.endsWith('.') && !naturalSentence.endsWith('!') && !naturalSentence.endsWith('?')) {
     naturalSentence += '!';
@@ -131,7 +163,7 @@ export function assembleMultiWordClause(tokenList, fstRes = null, { politeMode =
       parts.push(spelled);
       continue;
     }
-    let word = COMPACT_CLAUSE_LEXICON[tk] || TOKEN_VIETNAMESE_MAP[tk] || tk.replace(/_/g, ' ');
+    let word = DYNAMIC_OPEN_VOCAB_VI.get(tk) || COMPACT_CLAUSE_LEXICON[tk] || TOKEN_VIETNAMESE_MAP[tk] || tk.replace(/_/g, ' ');
     if (i > 0 && word.startsWith('tôi ') && parts.some(p => p === 'tôi' || p.startsWith('tôi '))) {
       word = word.slice(4);
     }

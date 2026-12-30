@@ -22,11 +22,7 @@ if (Test-Path $venvPy) {
     $venvPy = 'python'
 }
 
-if (Get-Command pio -ErrorAction SilentlyContinue) {
-    pio --version
-} else {
-    Write-Host 'PlatformIO: chưa cài (tùy chọn — chỉ cần nếu build lại archive ESP32-S3 cũ)' -ForegroundColor DarkGray
-}
+# PlatformIO ESP32-S3 đã ngừng sử dụng (chuẩn hóa sang Raspberry Pi 4B + OV5647)
 
 Write-Host '=== 2. Kiểm tra tệp hệ thống Antigravity & mô hình cốt lõi ===' -ForegroundColor Cyan
 $requiredFiles = @(
@@ -75,7 +71,7 @@ try {
         if ($LASTEXITCODE -ne 0) { throw 'Vitest failed' }
 
         Write-Host '=== 5. Chạy Pytest (ML Pipeline + RPi4B Edge SQLite + Bridge Proxy) ===' -ForegroundColor Cyan
-        & $venvPy -m pytest src/khkt_signcam/ tests/test_rpi4_edge_daemon.py tests/test_esp32_bridge_token_proxy.py -q
+        & $venvPy -m pytest src/khkt_signcam/ tests/test_rpi4_edge_daemon.py tests/test_gemini_token_proxy.py -q
         if ($LASTEXITCODE -ne 0) { throw 'Pytest failed' }
     }
 

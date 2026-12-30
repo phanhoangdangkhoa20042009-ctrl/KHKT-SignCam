@@ -1,6 +1,7 @@
 import { describe, it, expect, beforeEach, afterEach, vi } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
+import * as THREE from 'three';
 import {
   CORE_CALIBRATED_PROCEDURAL_KEYS,
   isCoreCalibratedPoseKey,
@@ -9,8 +10,11 @@ import {
   clearVslMotionLibrary,
   getVslMotionClip,
   hasMotionClip,
-  getMotionSourceForPose
+  getMotionSourceForPose,
+  applyVslMotionClip
 } from '../../../src/avatar/motion/vslMotionLibrary.js';
+import { ThreeAvatarRenderer } from '../../../src/avatar/threeAvatarRenderer.js';
+import { buildRobotTeachingPlan } from '../../../src/conversation/vietnameseToSignParser.js';
 import { SignNetInference } from '../../../src/domains/sign-recognition/signNetInference.js';
 
 function makeValidClip(extra = {}) {
@@ -172,5 +176,40 @@ describe('vslMotionLibrary core calibrated priority & content-type guards', () =
     const ok = await signNet.loadManifest('/models/signnet_int8.manifest.json');
     expect(ok).toBe(false);
     expect(manifestJsonSpy).not.toHaveBeenCalled();
+  });
+
+  it('Gate 4 regression: cua_ai motion clip keeps wrist in front of torso (z >= 0.145) with elbow.z === 0', () => {
+    setVslMotionLibrary(realCorpusData);
+    const rig = Object.create(ThreeAvatarRenderer.prototype);
+    rig.scene = new THREE.Scene();
+    rig._buildHumanoidSkeleton();
+
+    for (const t of [0.0, 0.35, 0.714, 1.0, 1.35]) {
+      const ok = applyVslMotionClip(rig, 'cua_ai', t, { duration: 1.4 });
+      expect(ok).toBe(true);
+      rig.rootGroup.updateMatrixWorld(true);
+      const wristWorld = new THREE.Vector3();
+      rig.rightArm.wristGroup.getWorldPosition(wristWorld);
+      expect(wristWorld.z).toBeGreaterThanOrEqual(0.145);
+      expect(rig.rightArm.elbowGroup.rotation.z).toBe(0);
+    }
+  });
+
+  it('buildRobotTeachingPlan bridges Vietnamese sentences to 3D Robot poseKeys with zero letter_* hijack on known VSL vocab', async () => {
+    vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+      ok: true,
+      headers: { get: () => 'application/json' },
+      json: async () => realCorpusData
+    }));
+    await loadVslMotionLibrary();
+
+    const plan = buildRobotTeachingPlan('Xin chào, gia đình bạn khỏe không?', { vslGrammar: true });
+    expect(plan.poseKeys.length).toBeGreaterThanOrEqual(3);
+    expect(plan.hasFingerspelling).toBe(false);
+    expect(plan.poseKeys.some((k) => k.startsWith('letter_'))).toBe(false);
+    expect(plan.nmmTag).toBe('question');
+    const giaDinhStep = plan.steps.find((s) => s.poseKey === 'gia_dinh');
+    expect(giaDinhStep).toBeDefined();
+    expect(giaDinhStep.motionSource).toBe('video_3d');
   });
 });

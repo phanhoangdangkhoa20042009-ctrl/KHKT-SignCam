@@ -3,11 +3,46 @@
 from __future__ import annotations
 
 import array
+import math
 import shutil
 import subprocess
 from typing import Optional
 
 from .config import I2sAudioPins
+
+
+def compute_pcm16_rms(pcm_bytes: bytes) -> float:
+    """Compute normalized RMS amplitude (0.0..1.0) of signed 16-bit little-endian PCM."""
+    if not pcm_bytes or len(pcm_bytes) < 2 or len(pcm_bytes) % 2 != 0:
+        return 0.0
+    samples = array.array("h")
+    samples.frombytes(pcm_bytes)
+    if not samples:
+        return 0.0
+    mean_sq = sum(s * s for s in samples) / len(samples)
+    return round(math.sqrt(mean_sq) / 32768.0, 6)
+
+
+def generate_soft_beep_pcm16(
+    freq_hz: float = 880.0,
+    duration_sec: float = 0.12,
+    sample_rate: int = 16000,
+    amplitude: float = 0.35,
+) -> bytes:
+    """Generate a gentle sine-wave beep PCM16 buffer for MAX98357A boot POST."""
+    amp = max(0.05, min(0.8, float(amplitude)))
+    n_samples = max(1, int(sample_rate * max(0.02, min(1.0, float(duration_sec)))))
+    samples = array.array("h")
+    fade = max(1, min(n_samples // 6, 160))
+    for i in range(n_samples):
+        env = 1.0
+        if i < fade:
+            env = i / fade
+        elif i >= n_samples - fade:
+            env = (n_samples - 1 - i) / fade
+        val = int(round(32767.0 * amp * env * math.sin(2.0 * math.pi * freq_hz * i / sample_rate)))
+        samples.append(max(-32768, min(32767, val)))
+    return samples.tobytes()
 
 
 def scale_pcm16(pcm_bytes: bytes, volume: float) -> bytes:
@@ -44,6 +79,7 @@ class AlsaAudioService:
         self.hardware_enabled = hardware_enabled and (shutil.which("aplay") is not None)
         self.played_chunks: int = 0
         self.played_bytes: int = 0
+        self.last_error: Optional[str] = None
 
     def set_volume(self, value: str | float) -> float:
         """Accept numeric 0.0..1.0 or 'MAX' (matching ESP32 VOL: protocol)."""
@@ -73,7 +109,12 @@ class AlsaAudioService:
                 "raw",
                 "-",
             ]
-            subprocess.run(cmd, input=scaled, check=False, timeout=15)
+            try:
+                proc = subprocess.run(cmd, input=scaled, capture_output=True, check=False, timeout=15)
+                if proc.returncode != 0:
+                    self.last_error = (proc.stderr or b"aplay failed").decode("utf-8", errors="ignore").strip()
+            except Exception as exc:
+                self.last_error = f"aplay exception: {exc}"
         self.played_chunks += 1
         self.played_bytes += len(scaled)
         return len(scaled)
@@ -99,7 +140,12 @@ class AlsaAudioService:
                 "-t",
                 "raw",
             ]
-            proc = subprocess.run(cmd, capture_output=True, check=False, timeout=int(dur) + 5)
-            if proc.stdout:
-                return proc.stdout
+            try:
+                proc = subprocess.run(cmd, capture_output=True, check=False, timeout=int(dur) + 5)
+                if proc.returncode == 0 and proc.stdout:
+                    return proc.stdout
+                if proc.returncode != 0:
+                    self.last_error = (proc.stderr or b"arecord failed").decode("utf-8", errors="ignore").strip()
+            except Exception as exc:
+                self.last_error = f"arecord exception: {exc}"
         return bytes(expected_bytes)

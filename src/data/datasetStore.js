@@ -305,6 +305,39 @@ export class DatasetStore {
     return this.samples;
   }
 
+  /**
+   * Hydrate persisted custom user samples from IndexedDB (`_edgeClient.localDb.getSignSamples(this.mode)`)
+   * so adaptive 1-3 sample user calibration survives browser reloads even beyond localStorage 5MB limits.
+   * @returns {Promise<number>} Number of hydrated custom samples merged into `this.samples`
+   */
+  async hydrateFromIndexedDB() {
+    if (!this._edgeClient?.localDb || typeof this._edgeClient.localDb.getSignSamples !== 'function') {
+      return 0;
+    }
+    try {
+      const persisted = await this._edgeClient.localDb.getSignSamples(this.mode);
+      if (!Array.isArray(persisted) || persisted.length === 0) return 0;
+      const existingIds = new Set(this.samples.map((s) => s?.id).filter(Boolean));
+      let added = 0;
+      for (const item of persisted) {
+        if (!item || !item.id || !item.label || item.isUserPrototype) continue;
+        if (!Array.isArray(item.sequence) || item.sequence.length === 0) continue;
+        if (existingIds.has(item.id)) continue;
+        this.samples.push({
+          ...item,
+          cluster: item.cluster || getSequenceCluster(item.sequence),
+          isCustom: true,
+          isBaseline: false,
+        });
+        existingIds.add(item.id);
+        added += 1;
+      }
+      return added;
+    } catch {
+      return 0;
+    }
+  }
+
   save() {
     try {
       if (typeof localStorage !== 'undefined') {

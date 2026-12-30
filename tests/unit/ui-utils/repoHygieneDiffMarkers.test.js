@@ -108,7 +108,7 @@ describe('Repo Hygiene — Diff Markers, Agent Config JSON & CI Workflow (C-01, 
 
     // Python pytest job is present
     expect(content).toMatch(/^  pytest:/m);
-    expect(content).toContain('pytest src/khkt_signcam/ tests/test_esp32_bridge_token_proxy.py');
+    expect(content).toContain('pytest src/khkt_signcam/ tests/test_gemini_token_proxy.py');
 
     // Deploy job preserves Firebase projectId
     expect(content).toMatch(/^  deploy:/m);

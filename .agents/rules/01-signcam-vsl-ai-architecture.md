@@ -34,4 +34,4 @@
 - Không chia cắt 8 tab lộn xộn cũ. Toàn bộ giao diện quy tụ vào **3 phân hệ trực quan duy nhất**:
   1. **Trợ Lý Dịch Ký Hiệu Hai Chiều:** Chiều 1 (Camera $\rightarrow$ Giọng nói & Màn hình Mũ TFT); Chiều 2 (Giọng nói/Văn bản $\rightarrow$ Robot 3D Humanoid).
   2. **Phòng Luyện Tập Ký Hiệu AI:** Robot làm mẫu cử chỉ theo giáo trình VSL + Camera AI chấm điểm thực hành trực tiếp.
-  3. **Quản Lý Thiết Bị Ngoại Vi:** Theo dõi pin, kết nối Mũ ESP32, Camera, Loa, Mic và kết nối Bluetooth tai nghe trợ thính.
+  3. **Quản Lý Thiết Bị Ngoại Vi:** Theo dõi kết nối Mũ Raspberry Pi 4B (OV5647, ST7735, Loa MAX98357A, Mic INMP441) và kết nối Bluetooth tai nghe trợ thính.

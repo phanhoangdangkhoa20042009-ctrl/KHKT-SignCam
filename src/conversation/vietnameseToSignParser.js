@@ -24,9 +24,86 @@ import {
   reorderToVslGloss
 } from './parser/clausePlanParser.js';
 import { parseSignGlossToVietnamese } from './parser/signGlossToVietnamese.js';
+import { resolvePoseKey, expandSequenceTokens } from '../avatar/poses/poseKeyResolver.js';
+import { getMotionSourceForPose, findWholeSentenceMotionClip } from '../avatar/motion/vslMotionLibrary.js';
 
 // Kết nối VSLGrammarEngine với bộ từ điển đầy đủ (curated + 321 motion library)
 VSLGrammarEngine.attachParser(parseVietnameseToSignGloss);
+
+/**
+ * Bridge Vietnamese text -> 3D Robot teaching & performing plan.
+ * Preserves zero `letter_*` hijack on known VSL vocabulary and returns ordered `poseKeys`,
+ * per-step `motionSource` (`video_3d` vs `procedural`), display labels, and facial `nmmTag`
+ * ready for `ThreeAvatarRenderer.playSequence(plan.poseKeys, onStep, onDone, { nmmTag: plan.nmmTag })`.
+ *
+ * @param {string} rawText
+ * @param {{ vslGrammar?: boolean, deduplicateConsecutive?: boolean, includeCoreVideoOverride?: boolean }} [options]
+ */
+export function buildRobotTeachingPlan(rawText, options = {}) {
+  const motionOpts = options.includeCoreVideoOverride ? { includeCoreVideoOverride: true } : {};
+
+  // Chiều B priority: if `vsl_robot_motion_library.json` has a whole-phrase/sentence motion clip
+  // matching the full input sentence, prioritize it directly (smooth Quaternion SLERP + 15 finger joints,
+  // never reverting to letter-by-letter fingerspelling).
+  const wholeSentenceHit = options.preferWholeSentenceClip !== false
+    ? findWholeSentenceMotionClip(rawText, motionOpts)
+    : null;
+  if (wholeSentenceHit) {
+    const nmmTag = inferNmmTag(rawText, [wholeSentenceHit.poseKey]);
+    const step = {
+      index: 0,
+      token: wholeSentenceHit.poseKey,
+      poseKey: wholeSentenceHit.poseKey,
+      displayLabel: wholeSentenceHit.labelVi || getTokenDisplayLabel(wholeSentenceHit.poseKey),
+      motionSource: 'video_3d',
+      isFingerspelling: false,
+      isWholeSentenceClip: true
+    };
+    return {
+      text: String(rawText || '').normalize('NFC').trim(),
+      tokens: [wholeSentenceHit.poseKey],
+      vslTokens: [wholeSentenceHit.poseKey],
+      poseKeys: [wholeSentenceHit.poseKey],
+      nmmTag,
+      isSequence: false,
+      isWholeSentenceClip: true,
+      hasFingerspelling: false,
+      clauses: [{
+        text: String(rawText || '').normalize('NFC').trim(),
+        tokens: [wholeSentenceHit.poseKey],
+        vslTokens: [wholeSentenceHit.poseKey],
+        nmmTag,
+        startIndex: 0,
+        endIndex: 1,
+        connector: null
+      }],
+      steps: [step]
+    };
+  }
+
+  const parsed = parseVietnameseToSignGloss(rawText, options);
+  const poseKeys = expandSequenceTokens(parsed.tokens, resolvePoseKey);
+  const steps = poseKeys.map((poseKey, index) => ({
+    index,
+    token: parsed.tokens[index] || poseKey,
+    poseKey,
+    displayLabel: getTokenDisplayLabel(poseKey),
+    motionSource: getMotionSourceForPose(poseKey, motionOpts),
+    isFingerspelling: poseKey.startsWith('letter_')
+  }));
+  return {
+    text: parsed.text,
+    tokens: parsed.tokens,
+    vslTokens: parsed.vslTokens,
+    poseKeys,
+    nmmTag: parsed.nmmTag,
+    isSequence: poseKeys.length > 1,
+    isWholeSentenceClip: false,
+    hasFingerspelling: steps.some((s) => s.isFingerspelling),
+    clauses: parsed.clauses,
+    steps
+  };
+}
 
 export {
   VSLGrammarEngine,

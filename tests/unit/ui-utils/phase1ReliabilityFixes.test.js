@@ -3,7 +3,11 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 
-import { ESP32Controller, ESP32Status, isAllowedEsp32Host } from '@/hardware/esp32Controller.js';
+import {
+  Rpi4EdgeController as ESP32Controller,
+  Rpi4EdgeStatus as ESP32Status,
+  isAllowedRpi4Host as isAllowedEsp32Host
+} from '@/hardware/rpi4Controller.js';
 import { SpeechPracticeEngine } from '@/speechTutor/speechPracticeEngine.js';
 import { MultiFactorSpeechScorer } from '@/speechTutor/scoring/index.js';
 import { HearingDspEngine } from '@/audio/dsp.js';

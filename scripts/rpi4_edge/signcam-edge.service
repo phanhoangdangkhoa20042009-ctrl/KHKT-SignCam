@@ -1,6 +1,6 @@
 [Unit]
 Description=SignCam Edge Daemon (Raspberry Pi 4 Model B + OV5647 CSI-2)
-After=network-online.target sound.target
+After=network-online.target sound.target avahi-daemon.service
 Wants=network-online.target
 
 [Service]
@@ -12,9 +12,11 @@ Environment=SIGNCAM_RPI4_WS_PORT=81
 Environment=SIGNCAM_RPI4_CAM_W=640
 Environment=SIGNCAM_RPI4_CAM_H=480
 Environment=SIGNCAM_RPI4_CAM_FPS=58.9
-ExecStart=/usr/bin/python3 -m scripts.rpi4_edge.server
-Restart=on-failure
+ExecStartPre=-/home/pi/KHKT-SignCam/.venv/bin/python -m scripts.rpi4_edge.selftest --boot
+ExecStart=/home/pi/KHKT-SignCam/.venv/bin/python -m scripts.rpi4_edge.server
+Restart=always
 RestartSec=3
+WatchdogSec=30
 
 [Install]
 WantedBy=multi-user.target

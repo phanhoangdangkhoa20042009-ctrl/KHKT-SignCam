@@ -7,7 +7,7 @@
  * - Khóa bảo mật KHKT Local-Only: TUYỆT ĐỐI chỉ kết nối tới IP LAN cục bộ / signcam.local / localhost.
  */
 
-import { isAllowedEsp32Host } from '../hardware/esp32Controller.js';
+import { isAllowedRpi4Host } from '../hardware/rpi4Controller.js';
 
 const DB_NAME = 'SignCamEdgeDB';
 const DB_VERSION = 1;
@@ -42,7 +42,7 @@ export function normalizeLocalEdgeHttpBase(rawHostOrUrl) {
   }
 
   const hostname = parsed.hostname.toLowerCase();
-  if (!isAllowedEsp32Host(hostname)) {
+  if (!isAllowedRpi4Host(hostname)) {
     throw new Error(
       `Chặn kết nối ngoài mạng cục bộ (KHKT Local-Only Policy): ${hostname}`
     );
@@ -249,6 +249,17 @@ export class EdgeDatabaseClient {
     const base = normalizeLocalEdgeHttpBase(host);
     const res = await this._requireFetch()(`${base}/api/db/health`);
     if (!res.ok) throw new Error(`HTTP ${res.status} từ ${base}/api/db/health`);
+    return res.json();
+  }
+
+  async getHardwareHealth(host, { timeoutMs = 3000 } = {}) {
+    const base = normalizeLocalEdgeHttpBase(host);
+    const init = {};
+    if (typeof AbortSignal !== 'undefined' && typeof AbortSignal.timeout === 'function' && timeoutMs > 0) {
+      init.signal = AbortSignal.timeout(timeoutMs);
+    }
+    const res = await this._requireFetch()(`${base}/api/health/hardware`, init);
+    if (!res.ok) throw new Error(`HTTP ${res.status} từ ${base}/api/health/hardware`);
     return res.json();
   }
 

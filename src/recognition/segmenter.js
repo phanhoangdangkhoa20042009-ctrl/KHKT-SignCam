@@ -273,7 +273,17 @@ export class MotionSegmenter {
       const ePrev2 = this._energyRing[idxPrev2];
       if (ePrev2 > peakBeforeDip) peakBeforeDip = ePrev2;
     }
-    return eDip < this.inflectionDipThreshold && peakBeforeDip > eDip + 0.003 && eCurr > eDip + 0.002;
+    const isAbsoluteDip = eDip < this.inflectionDipThreshold && peakBeforeDip > eDip + 0.003 && eCurr > eDip + 0.002;
+    // Relative co-articulation valley detector (aligned with blind_decoder.py min_seg_sec ~0.5-0.75s):
+    // only activates after >= 15 frames of uninterrupted signing so short single-sign wave crests never over-split.
+    const isRelativeValley =
+      this.buffer.length >= Math.max(15, this.minContinuousFrames + 5) &&
+      eDip < this.inflectionDipThreshold * 1.75 &&
+      peakBeforeDip >= this.startMotionThreshold * 1.8 &&
+      eDip <= peakBeforeDip * 0.45 &&
+      eCurr >= eDip * 1.35 &&
+      (peakBeforeDip - eDip) >= 0.008;
+    return isAbsoluteDip || isRelativeValley;
   }
 
   _resetStationaryHold() {

@@ -43,7 +43,7 @@ jobs:
           python -m pip install --upgrade pip
           pip install --extra-index-url https://download.pytorch.org/whl/cpu pytest numpy pandas scipy scikit-learn requests torch pytorch-lightning torchmetrics onnx onnxruntime
       - name: Run Python unit and bridge tests
-        run: pytest src/khkt_signcam/ tests/test_esp32_bridge_token_proxy.py -q
+        run: pytest src/khkt_signcam/ tests/test_gemini_token_proxy.py -q
 
   e2e:
     needs: unit

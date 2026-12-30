@@ -210,6 +210,22 @@ class Rpi4EdgeDatabase:
             mode = str(self._conn.execute("PRAGMA journal_mode;").fetchone()[0])
             return {"ok": True, "db_path": self.db_path, "journal_mode": mode, "counts": counts}
 
+    def check_integrity(self) -> Dict[str, Any]:
+        """Run SQLite PRAGMA integrity_check and return WAL & lesson seeding status."""
+        with self._lock:
+            integrity = str(self._conn.execute("PRAGMA integrity_check;").fetchone()[0])
+            health = self.get_health()
+            is_wal = health["journal_mode"].lower() == "wal" or self.db_path == ":memory:"
+            lessons_count = int(health["counts"].get("vsl_lessons", 0))
+            return {
+                "ok": integrity.lower() == "ok" and is_wal,
+                "integrity": integrity,
+                "journal_mode": health["journal_mode"],
+                "db_path": self.db_path,
+                "lessons_count": lessons_count,
+                "counts": health["counts"],
+            }
+
     def get_device_profile(self) -> Dict[str, Any]:
         with self._lock:
             row = self._conn.execute(

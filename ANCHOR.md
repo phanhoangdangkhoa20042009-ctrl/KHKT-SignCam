@@ -13,46 +13,13 @@ Goi phat hanh: Release v2.9.0 (source 64.8MB + dataset 82.4MB + models 42.9MB + 
 Quality Gates + MediaPipe QC: src/recognition/evaluation/*.ts + src/vision/filters/*.ts — đã có test, đã fix 12 lỗi logic/syntax
 Stability = TÍNH NHẤT QUÁN hướng (net/path), không phải tốc độ: cử chỉ nhanh đều hướng → ~0.6 (cho phép), rung đảo hướng → ~0.13 (chặn, ngưỡng 0.35)
 
-=== FIRMWARE STATE (Working baseline: 2026-11-20; v4 FW 2026-12-14-VSL-V4-TFTBOT build PASS, CHỜ TEST COM8 THẬT) ===
-Port: COM8 | Baud: 921600 | Board: lolin_s3 | PIO env: esp32s3_cam
-File: firmware/src/main.cpp (1,904L, FW_VERSION="2026-12-14-VSL-V4-TFTBOT" — Q3 hoãn tách theo reports/repo-audit/FIRMWARE_SPLIT_PLAN.md đến sau test COM8 thật) + firmware/include/vietnamese_font.h
-Known-good backups: tag firmware-working-20261119 (firmware/backups/main_working_20261119_all4devices.cpp) & firmware/backups/main_pre_tftbot_20261214.cpp
-
-HARDWARE MAP (Khóa cứng, 100% độc lập không xung đột):
-  - TFT ST7735 1.44" : SCL=21, SDA=47, DC=38, CS=GND, RES=14  [Độc lập 100%]
-  - Cam OV2640 DVP   : D0=11, D1=9, D2=8, D3=10, D4=12, D5=18, D6=17, D7=16
-                       XCLK=15, PCLK=13, VSYNC=6, HREF=7, SIOD=4, SIOC=5
-  - Loa MAX98357A I2S0: DIN=1, BCLK=2,  LRC=39, VIN=5V  [Hàng Dưới]
-  - Mic INMP441  I2S1: SCK=40, WS=41,  SD=42,  VDD=3.3V [Hàng Dưới]
-  - PSRAM 8MB OPI    : GPIO 33-37 bị chiếm cứng — KHÔNG cắm ngoại vi vào đây
-
-FIRMWARE WORKING STATE (ĐÃ XÁC THỰC — Upright 100%, Sắc nét VGA, Zero-Lag Wi-Fi & USB):
-  - Màn hình ST7735: Font Tiếng Việt 8x12 nhúng (vietnamese_font.h), hiển thị 100% tiếng Việt có dấu: Sắc, Huyền, Hỏi, Ngã, Nặng, Mũ, Râu, Đ/đ.
-  - Camera OV2640:
-    + Chiều ảnh: vflip=1, hmirror=1 (Đứng thẳng tự nhiên 100%, người ở dưới, trần ở trên, triệt tiêu hoàn toàn lộn ngược 180°).
-    + Màu sắc & Độ nét: contrast=1, saturation=2 (da tay hồng hào, chi tiết rực rỡ), sharpness=2 (khử nhòe chuyển động), denoise=1, gainceiling=GAINCEILING_8X (triệt tiêu 100% hạt cát trắng trong phòng tối), aec2=0, lenc=0 (chống cháy lóa đèn trần).
-    + Độ phân giải: VGA 640x480 RAW RGB565 -> frame2jpg(75), xclk=10MHz, fb_count=2 trong 8MB PSRAM (triệt tiêu 100% lỗi FB-OVF).
-  - Kiến trúc Đa lõi Dual-Core Zero-Lag:
-    + Core 0: Ghim riêng nhiệm vụ WebSocket Server port 81 (PULL Model 'f' nhị phân trực tiếp).
-    + Core 1: Chuyên trách Camera DMA, Loa, Mic, Màn hình TFT và Serial UART.
-  - WebApp CameraManager & web_viewer.py: Zero-Lag Frame Dropping (< 100ms, không lag tích lũy).
-  - Snapshot thực tế đã lưu: verified_official_upright.jpg và live_web_snap.jpg (33.6 KB, VGA 640x480).
-  - g_speaker_vol = 0.30f (30% mặc định, VOL:MAX để mở full)
-  - Brownout fix: extern "C" void esp_brownout_init(){} + WRITE_PERI_REG(RTC_CNTL_BROWN_OUT_REG,0)
-
-THỨ TỰ KHỞI TẠO BẮT BUỘC (không được đảo):
-  TFT (init trước) → Loa → Mic → Camera (init sau cùng) → WiFi AP → HTTP → WebSocket (Core 0)
-
-CAMERA CONFIG (KHÔNG ĐỔI — đã fix FB-OVF):
-  PIXFORMAT_RGB565 + FRAMESIZE_QVGA + fb_count=2 + CAMERA_FB_IN_PSRAM + xclk=10MHz
-  Encode: frame2jpg(fb, 80, out_buf, out_len)
-
-LỆNH SERIAL HỮU ÍCH:
-  PING → PONG:cam=1,heap=X,psram=Y
-  SNAP → JPEG frame qua USB
-  VOL:MAX / VOL:0.3 → Điều chỉnh âm lượng
-  DISP:text → Hiển thị text lên TFT
-  ROT:3 → Xoay màn hình
+=== HARDWARE STACK (2026-12-29 — Thuần Raspberry Pi 4 Model B 4GB + OV5647; đã bỏ hẳn ESP32-S3) ===
+- **Trung tâm:** Raspberry Pi 4 Model B (4GB RAM), BCM2711 4x1.5GHz, Raspberry Pi OS Bookworm 64-bit, nguồn USB-C PD 5V/3A (15W), Hotspot `SignCam-AI` (`192.168.4.1`, mDNS `signcam.local`, HTTP `:80`, WS `:81`).
+- **Camera POV:** OV5647 (5MP, 3.6mm, MIPI CSI-2 15-pin, 0 chân GPIO), khóa mode 4:3 `640x480 @ 58.9 FPS`.
+- **Ngoại vi mũ (Header 40-pin BCM):** ST7735 1.44" SPI0 (`SCL=11, SDA=10, CS=8, DC=25, RES=27, 3.3V`) | INMP441 I2S (`SCK=18, WS=19, SD=20, 3.3V`) | MAX98357A I2S (`BCLK=18, LRC=19, DIN=21, 5V`).
+- **Nguồn dự phòng:** Giữ Camera điện thoại / Webcam làm fallback khi chưa kết nối Pi 4B.
+- **Gemini Live Token Proxy:** Tách độc lập tại `scripts/gemini_proxy/` (`server.py` + `gemini_token_proxy.py`, `127.0.0.1:5000`).
+- **Mobile 60Hz / 30fps MediaPipe Optimization:** Adaptive Resolution (`480x360` -> `320x240` -> `256x192` với hysteresis 8 frames), giãn nhịp `PoseEngine` ở Observer (`THROTTLED` 2x / `CRITICAL_CONSERVE` 3x), thông báo rõ khi quá tải hoặc rơi về `CPU` delegate.
 
 === RULES STILL ACTIVE ===
 - view_file() before editing ANY file (show output)

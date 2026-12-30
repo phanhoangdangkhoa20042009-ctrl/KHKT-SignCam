@@ -21,8 +21,8 @@ src/
   conversation/    # SentenceBuilder, Predictor, Vietnamese parser
   blind/           # Mobility, object finder, haptic, audio description
   ui/              # Renderers (Three.js, Canvas), controllers, effects, styles/ (merged src/styles/), themes/
-  camera/          # CameraManager (Webcam, ESP32 USB, WebSocket)
-  hardware/        # DeviceHub, IoTTester, ESP32Controller (merged src/iot/) — local only
+  camera/          # CameraManager (Webcam, RPi4 OV5647, WebSocket)
+  hardware/        # DeviceHub, IoTTester, Rpi4EdgeController (merged src/iot/) — local only
   domains/         # ONNX inference engines (sign, audio, vision, speech)
   config/          # modes.js — 8 modes config
   data/            # Vocabulary, curriculum, visemes, dataset store
@@ -48,9 +48,9 @@ src/
 
 ## 5. HARDWARE REFERENCE
 **BẮT BUỘC đọc `docs/HARDWARE_SIGNCAM.md` TRƯỚC KHI làm phần cứng:**
-- Pinout chính xác, thông số ESP32-S3, TFT ST7735, INMP441, MAX98357A
+- Pinout chính xác, thông số Raspberry Pi 4B (4GB), OV5647, TFT ST7735, INMP441, MAX98357A
 - Sơ đồ đấu nối, lịch sử xác nhận dây nối, cảnh báo nguồn điện
-- Trigger keywords: GPIO/pin/chân/dây/nối, màn hình/TFT/ST7735, mic/INMP441, loa/speaker/MAX98357A, nguồn/3.3V/5V, SPI/I2S/SCL/SDA/SCK, sơ đồ/wiring/diagram, upload/COM11/firmware
+- Trigger keywords: GPIO/pin/chân/dây/nối, màn hình/TFT/ST7735, mic/INMP441, loa/speaker/MAX98357A, nguồn/3.3V/5V, SPI/I2S/SCL/SDA/SCK, sơ đồ/wiring/diagram, RPi4/OV5647/signcam.local
 
 ## 6. ROLE TABLE — ACTIVATE WHEN
 | Situation | Activate |
@@ -81,7 +81,7 @@ src/
 - Robot 3D (`avatar 3D`, `lệch tay`, `Three.js`) → `threeui-design` + `signcam-3d-robot.md`
 - Lag/chậm (`giật`, `tụt FPS`, `memory`) → `ecc-agent-performance-optimizer` + `chrome-devtools-mcp`
 - VSL ML (`nhận sai`, `train lại`, `ONNX`) → `ecc-mle-workflow` + `signcam-ml-pipeline.md`
-- Phần cứng (`trắng màn`, `loa rè`, `cam ngược`, `COM8`) → `docs/HARDWARE_SIGNCAM.md` + `fix-bug.md`
+- Phần cứng (`trắng màn`, `loa rè`, `cam ngược`, `RPi4`, `OV5647`) → `docs/HARDWARE_SIGNCAM.md` + `rpi4-signcam-edge` + `fix-bug.md`
 - Bấm thử web (`kiểm tra web`, `E2E`) → `ecc-e2e-testing` + `webapp-testing` + `chrome-devtools-mcp`
 - Deploy (`đưa lên mạng`, `release`, `APK`) → `ecc-verification-loop` + `verify-and-release.md` + `firebase-mcp-server`
 - Office/Tài liệu (`slide`, `Word`, `PDF`, `Excel`) → `pptx` / `docx` / `pdf` / `xlsx`
