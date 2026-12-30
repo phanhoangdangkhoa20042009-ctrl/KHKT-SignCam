@@ -84,7 +84,7 @@ export class Rpi4EdgeController {
     this.defaultMdnsHost = 'signcam.local';
     this.defaultHttpPort = Number(options.httpPort || 80);
     this.defaultWsPort = Number(options.wsPort || 81);
-    this.edgeDbClient = options.edgeDbClient || defaultEdgeDbClient;
+    this._edgeDbClient = options.edgeDbClient || null;
 
     this.ws = null;
     this.deviceIp = null;
@@ -97,6 +97,14 @@ export class Rpi4EdgeController {
     this._healthPollTimer = null;
     this._lastHardwareHealth = null;
     this._intentionalDisconnect = false;
+  }
+
+  get edgeDbClient() {
+    return this._edgeDbClient || defaultEdgeDbClient;
+  }
+
+  set edgeDbClient(client) {
+    this._edgeDbClient = client || null;
   }
 
   buildWsUrl(host) {
